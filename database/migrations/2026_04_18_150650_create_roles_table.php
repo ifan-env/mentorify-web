@@ -14,8 +14,6 @@ return new class extends Migration
         Schema::create('roles', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->foreignId('role_id')->constrained()->cascadeOnDelete();
-            $table->string('phone')->nullable();
             $table->timestamps();
         });
     }
