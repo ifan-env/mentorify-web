@@ -63,10 +63,11 @@
 
             <tbody>
 
+                @foreach($tutors as $tutor)
                 <tr class="border-b">
-                    <td class="p-4">Andi</td>
-                    <td class="p-4">Matematika</td>
-                    <td class="p-4">andi@mail.com</td>
+                    <td class="p-4">{{ $tutor->name }}</td>
+                    <td class="p-4">{{ $tutor->keahlian ?? '-' }}</td>
+                    <td class="p-4">{{ $tutor->email }}</td>
 
                     <td class="p-4 h-16">
                         <div class="flex justify-center items-center">
@@ -74,33 +75,15 @@
                         </div>
                     </td>
 
-                    <td class="p-4">⭐ 4.8</td>
+                    <td class="p-4">⭐ {{ $tutor->rating ?? '0' }}</td>
 
                     <td class="p-4 flex gap-2">
                         <button class="bg-cyan-400 text-white px-3 py-1 rounded-lg">Edit</button>
                         <button class="bg-pink-400 text-white px-3 py-1 rounded-lg">Hapus</button>
                     </td>
                 </tr>
-
-                <tr>
-                    <td class="p-4">Siti</td>
-                    <td class="p-4">Fisika</td>
-                    <td class="p-4">siti@mail.com</td>
-
-                    <td class="p-4 h-16">
-                        <div class="flex justify-center items-center">
-                            <span class="w-3 h-3 bg-yellow-400 rounded-full"></span>
-                        </div>
-                    </td>
-
-                    <td class="p-4">⭐ 4.5</td>
-
-                    <td class="p-4 flex gap-2">
-                        <button class="bg-cyan-400 text-white px-3 py-1 rounded-lg">Edit</button>
-                        <button class="bg-pink-400 text-white px-3 py-1 rounded-lg">Hapus</button>
-                    </td>
-                </tr>
-
+                @endforeach
+        
             </tbody>
         </table>
     </div>
