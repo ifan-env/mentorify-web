@@ -5,7 +5,7 @@
 <!-- Welcome -->
 <div class="bg-white rounded-2xl shadow p-6 mb-6">
     <h1 class="text-3xl font-bold text-purple-400 mb-2">
-        Dashboard
+        Beranda
     </h1>
 
     <p class="text-gray-600">
@@ -30,7 +30,7 @@
         <div class="bg-white rounded-xl p-5 shadow flex items-center gap-4">
             <i data-lucide="graduation-cap" class="w-8 h-8 text-cyan-400"></i>
             <div>
-                <p class="text-sm text-gray-500">Total Tutor</p>
+                <p class="text-sm text-gray-500">Total Pengajar</p>
                 <h2 class="text-2xl font-bold">0</h2>
             </div>
         </div>
@@ -38,7 +38,7 @@
         <div class="bg-white rounded-xl p-5 shadow flex items-center gap-4">
             <i data-lucide="calendar-check" class="w-8 h-8 text-amber-400"></i>
             <div>
-                <p class="text-sm text-gray-500">Total Booking</p>
+                <p class="text-sm text-gray-500">Total Pemesanan</p>
                 <h2 class="text-2xl font-bold">0</h2>
             </div>
         </div>
@@ -58,21 +58,21 @@
 
         <div class="bg-white rounded-xl shadow min-h-[260px]">
             <div class="border-b px-5 py-3 font-semibold text-gray-700">
-                Statistik Booking
+                Statistik Pemesanan
             </div>
 
             <div class="p-5 text-gray-400">
-                Grafik booking akan tampil di sini
+                Grafik pemesanan akan tampil di sini
             </div>
         </div>
 
         <div class="bg-white rounded-xl shadow min-h-[260px]">
             <div class="border-b px-5 py-3 font-semibold text-gray-700">
-                Persetujuan Tutor
+                Persetujuan Pengajar
             </div>
 
             <div class="p-5 text-gray-400">
-                Daftar tutor pending akan tampil di sini
+                Daftar pengajar tertunda akan tampil di sini
             </div>
         </div>
 
@@ -83,21 +83,21 @@
 
         <div class="bg-white rounded-xl shadow xl:col-span-2 min-h-[260px]">
             <div class="border-b px-5 py-3 font-semibold text-gray-700">
-                Riwayat Booking Terbaru
+                Riwayat Pemesanan Terbaru
             </div>
 
             <div class="p-5 text-gray-400">
-                Data booking terbaru akan tampil di sini
+                Data pemesanan terbaru akan tampil di sini
             </div>
         </div>
 
         <div class="bg-white rounded-xl shadow min-h-[260px]">
             <div class="border-b px-5 py-3 font-semibold text-gray-700">
-                Top Ratings
+                Penilaian Terbaik
             </div>
 
             <div class="p-5 text-gray-400">
-                Tutor rating tertinggi akan tampil di sini
+                Penilaian pengajar tertinggi akan tampil di sini
             </div>
         </div>
 
