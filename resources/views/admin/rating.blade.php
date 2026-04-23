@@ -52,31 +52,30 @@
             </thead>
 
             <tbody>
+                
+                @foreach($reviews as $review)
                 <tr class="border-b">
-                    <td class="p-4">Nufi</td>
-                    <td class="p-4">Andi</td>
-                    <td class="p-4 text-yellow-500">⭐⭐⭐⭐⭐</td>
-                    <td class="p-4">Penjelasan sangat jelas!</td>
-                    <td class="p-4">20 Apr 2026</td>
-                    <td class="p-4">
-                        <button class="bg-pink-400 text-white px-3 py-1 rounded-lg">
-                            Hapus
-                        </button>
-                    </td>
-                </tr>
+                    <td class="p-4">{{ $review->user->name ?? '-' }}</td>
+                    <td class="p-4">{{ $review->tutor->name ?? '-' }}</td>
 
-                <tr>
-                    <td class="p-4">Budi</td>
-                    <td class="p-4">Siti</td>
-                    <td class="p-4 text-yellow-500">⭐⭐⭐⭐☆</td>
-                    <td class="p-4">Lumayan membantu</td>
-                    <td class="p-4">18 Apr 2026</td>
+                    <td class="p-4 text-yellow-500">
+                        {{ str_repeat('⭐', $review->rating) }}
+                    </td>
+
+                    <td class="p-4">{{ $review->comment }}</td>
+
+                    <td class="p-4">
+                        {{ \Carbon\Carbon::parse($review->created_at)->format('d M Y') }}
+                    </td>
+
                     <td class="p-4">
                         <button class="bg-pink-400 text-white px-3 py-1 rounded-lg">
                             Hapus
                         </button>
                     </td>
                 </tr>
+                @endforeach
+
             </tbody>
 
         </table>

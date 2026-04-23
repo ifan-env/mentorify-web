@@ -62,53 +62,12 @@
             </thead>
 
             <tbody>
-
-                <tr class="border-b">
-                    <td class="p-4">Nufi</td>
-                    <td class="p-4">nufi123</td>
-                    <td class="p-4">nufi@mail.com</td>
-
-                    <td class="p-4">
-                        <span class="bg-purple-200 text-purple-600 px-3 py-1 rounded-lg text-sm">
-                            Admin
-                        </span>
-                    </td>
-
-                    <td class="p-4 h-16">
-                        <div class="flex justify-center items-center">
-                            <span class="w-3 h-3 bg-green-500 rounded-full"></span>
-                        </div>
-                    </td>
-
-                    <td class="p-4 flex gap-2">
-                        <button class="bg-cyan-400 text-white px-3 py-1 rounded-lg">Edit</button>
-                        <button class="bg-pink-400 text-white px-3 py-1 rounded-lg">Hapus</button>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td class="p-4">Budi</td>
-                    <td class="p-4">budi22</td>
-                    <td class="p-4">budi@mail.com</td>
-
-                    <td class="p-4">
-                        <span class="bg-orange-200 text-orange-600 px-3 py-1 rounded-lg text-sm">
-                            Mahasiswa
-                        </span>
-                    </td>
-
-                    <td class="p-4 h-16">
-                        <div class="flex justify-center items-center">
-                            <span class="w-3 h-3 bg-red-500 rounded-full"></span>
-                        </div>
-                    </td>
-
-                    <td class="p-4 flex gap-2">
-                        <button class="bg-cyan-400 text-white px-3 py-1 rounded-lg">Edit</button>
-                        <button class="bg-pink-400 text-white px-3 py-1 rounded-lg">Hapus</button>
-                    </td>
-                </tr>
-
+            @foreach($users as $user)
+            <tr class="border-b">
+                <td class="p-4">{{ $user->name }}</td>
+                <td class="p-4">{{ $user->email }}</td>
+            </tr>
+            @endforeach
             </tbody>
         </table>
     </div>
@@ -153,51 +112,6 @@
         <h2 class="text-2xl font-bold text-purple-500 mb-6">
             Tambah Pengguna
         </h2>
-
-        <div class="space-y-4">
-
-            <div>
-                <label class="text-gray-600 font-medium">Nama</label>
-                <input type="text" class="w-full mt-1 border rounded-xl px-4 py-2">
-            </div>
-
-            <div>
-                <label class="text-gray-600 font-medium">Username</label>
-                <input type="text" class="w-full mt-1 border rounded-xl px-4 py-2">
-            </div>
-
-            <div>
-                <label class="text-gray-600 font-medium">Email</label>
-                <input type="email" class="w-full mt-1 border rounded-xl px-4 py-2">
-            </div>
-
-            <div>
-                <label class="text-gray-600 font-medium">Kata Sandi</label>
-                <input type="password" class="w-full mt-1 border rounded-xl px-4 py-2">
-            </div>
-
-            <div>
-                <label class="text-gray-600 font-medium">Peran</label>
-                <select class="w-full mt-1 border rounded-xl px-4 py-2">
-                    <option>Admin</option>
-                    <option>Mahasiswa</option>
-                </select>
-            </div>
-
-            <div>
-                <label class="text-gray-600 font-medium">Status</label>
-                <select class="w-full mt-1 border rounded-xl px-4 py-2">
-                    <option>Aktif</option>
-                    <option>Tidak Aktif</option>
-                </select>
-            </div>
-
-        </div>
-
-        <button
-            class="w-full mt-6 py-3 rounded-xl text-white font-semibold bg-gradient-to-r from-purple-400 to-purple-600">
-            Simpan Pengguna
-        </button>
 
     </div>
 </div>
