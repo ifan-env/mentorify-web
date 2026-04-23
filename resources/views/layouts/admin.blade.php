@@ -38,6 +38,8 @@
             <a href="#"
             class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold transition duration-300
             {{ request()->is('admin/pengguna') ? 'bg-purple-100 text-purple-600' : 'text-gray-400 hover:text-purple-600 hover:bg-purple-100' }}">
+            <a href="{{ route('admin.pengguna') }}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-orange-400 font-semibold hover:bg-purple-100 transition duration-300">
 
                 <i data-lucide="user" class="w-5 h-5"></i>
                 Pengguna
@@ -47,6 +49,9 @@
             <a href="#"
             class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold transition duration-300
             {{ request()->is('admin/pengajar') ? 'bg-purple-100 text-purple-600' : 'text-gray-400 hover:text-purple-600 hover:bg-purple-100' }}">
+            <!-- Tutor -->
+            <a href="{{ route('admin.tutor') }}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-400 font-semibold hover:bg-purple-100 transition duration-300">
 
                 <i data-lucide="graduation-cap" class="w-5 h-5"></i>
                 Pengajar
@@ -74,6 +79,8 @@
             <a href="#"
             class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold transition duration-300
             {{ request()->is('admin/penilaian') ? 'bg-purple-100 text-purple-600' : 'text-gray-400 hover:text-purple-600 hover:bg-purple-100' }}">
+            <a href="{{ route('admin.rating') }}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-pink-400 font-semibold hover:bg-purple-100 transition duration-300">
 
                 <i data-lucide="star" class="w-5 h-5"></i>
                 Penilaian
