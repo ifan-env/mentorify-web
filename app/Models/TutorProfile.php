@@ -6,5 +6,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class TutorProfile extends Model
 {
-    //
+    protected $fillable = [
+        'user_id',
+        'bio',
+        'education',
+        'experience',
+        'price_per_session',
+        'rating'
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

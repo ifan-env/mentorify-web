@@ -11,7 +11,7 @@
 
     <div class="flex">
         {{-- Sidebar --}}
-        @include('components.sidebar')
+        @include('components.sidebar-tutor')
 
         {{-- Main Content --}}
         <div class="flex-1 p-6">
