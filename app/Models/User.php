@@ -10,7 +10,7 @@ use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -24,9 +24,8 @@ class User extends Authenticatable
         'password',
         'role_id',
         'status',
+        'otp_code',
     ];
-
-    use HasApiTokens, HasFactory, Notifiable;
 
     public function role()
     {
@@ -47,6 +46,7 @@ class User extends Authenticatable
     {
         return $this->hasMany(Schedule::class, 'tutor_id');
     }
+
     /**
      * The attributes that should be hidden for serialization.
      *
