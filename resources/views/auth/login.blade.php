@@ -57,15 +57,15 @@
                 </svg>
             </div>
 
-            <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">Welcome back</h1>
-            <p class="text-gray-500 mt-2 text-sm max-w-xs mx-auto">Enter your credentials to access your account</p>
+            <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">{{ __('Welcome')}}</h1>
+            <p class="text-gray-500 mt-2 text-sm max-w-xs mx-auto">{{ __('Enter your credentials to access your account')}}</p>
         </div>
 
         <form method="POST" action="{{ route('login') }}" class="space-y-6">
             @csrf
 
             <div>
-                <label for="email" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">Email Address</label>
+                <label for="email" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">{{ __('Email Address')}}</label>
                 <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus
                     class="w-full px-4 py-3 bg-white/50 border {{ $errors->has('email') ? 'border-red-500' : 'border-gray-200' }} rounded-xl text-sm focus:ring-2 focus:ring-purple-400 focus:bg-white transition">
 
@@ -76,9 +76,9 @@
 
             <div>
                 <div class="flex items-center justify-between mb-1.5">
-                    <label for="password" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider">Password</label>
+                    <label for="password" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider">{{ __('Password')}}</label>
                     @if (Route::has('password.request'))
-                    <a href="{{ route('password.request') }}" class="text-xs font-medium text-purple-600 hover:text-purple-500 transition">Forgot password?</a>
+                    <a href="{{ route('password.request') }}" class="text-xs font-medium text-purple-600 hover:text-purple-500 transition">{{ __('Forget Password')}}?</a>
                     @endif
                 </div>
                 <input id="password" name="password" type="password" required
@@ -91,7 +91,7 @@
 
             <button type="submit"
                 class="w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-md text-sm font-semibold text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 transition duration-150 active:scale-[0.98]">
-                Sign in
+                {{ __('Sign In')}}
             </button>
         </form>
 
@@ -99,7 +99,7 @@
             <div class="absolute inset-0 flex items-center">
                 <div class="w-full border-t border-gray-200"></div>
             </div>
-            <div class="relative flex justify-center text-sm"><span class="px-3 bg-transparent text-gray-400 font-medium">Or continue with</span></div>
+            <div class="relative flex justify-center text-sm"><span class="px-3 bg-transparent text-gray-400 font-medium">{{ __('Or Continue With')}}</span></div>
         </div>
 
         <button class="w-full flex items-center justify-center gap-3 py-3 px-4 border border-gray-200 rounded-xl shadow-sm text-sm font-medium text-gray-700 bg-white/80 hover:bg-white transition active:scale-[0.98]">
@@ -113,7 +113,7 @@
         </button>
 
         <div class="mt-10 text-center">
-            <p class="text-sm text-gray-500">Don't have an account? <a href="{{ route('register') }}" class="font-semibold text-purple-600 hover:text-purple-500 transition ml-1">Sign up</a></p>
+            <p class="text-sm text-gray-500">{{ __('Don t have an account')}}? <a href="{{ route('register') }}" class="font-semibold text-purple-600 hover:text-purple-500 transition ml-1">Sign up</a></p>
         </div>
     </div>
 </body>
