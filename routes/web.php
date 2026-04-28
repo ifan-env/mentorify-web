@@ -51,16 +51,23 @@ Route::get('/', function () {
 */
 Route::get('/admin', [AdminController::class, 'index'])->name('admin.dashboard');
 
+// USER
 Route::get('/admin/pengguna', [UserController::class, 'index'])->name('admin.pengguna');
+Route::post('/admin/pengguna', [UserController::class, 'store'])->name('admin.pengguna.store');
+Route::get('/admin/pengguna/{id}/edit', [UserController::class, 'edit'])->name('admin.pengguna.edit');
+Route::put('/admin/pengguna/{id}', [UserController::class, 'update'])->name('admin.pengguna.update');
+Route::delete('/admin/pengguna/{id}', [UserController::class, 'destroy'])->name('admin.pengguna.delete');
 
+// TUTOR
 Route::get('/admin/tutor', [TutorController::class, 'index'])->name('admin.tutor');
 
+// RATING
 Route::get('/admin/rating', [ReviewController::class, 'index'])->name('admin.rating');
+Route::delete('/admin/rating/{id}', [ReviewController::class, 'destroy'])->name('admin.rating.delete');
 
+// FITUR LAIN
 Route::get('/admin/ebook', [EbookController::class, 'index'])->name('admin.ebook');
-
 Route::get('/admin/pemesanan', [BookingController::class, 'index'])->name('admin.booking');
-
 Route::get('/admin/dompet', [WalletController::class, 'index'])->name('admin.wallet');
 
 
@@ -90,7 +97,6 @@ Route::get('/tutor/dashboard', function () {
 |--------------------------------------------------------------------------
 */
 Route::get('/verify-otp', [OtpVerificationController::class, 'show'])->name('otp.verify');
-
 Route::post('/verify-otp', [OtpVerificationController::class, 'check'])->name('otp.check');
 
 
@@ -100,7 +106,6 @@ Route::post('/verify-otp', [OtpVerificationController::class, 'check'])->name('o
 |--------------------------------------------------------------------------
 */
 Route::get('/choose-role', [RoleSelectionController::class, 'show'])->name('role.selection');
-
 Route::post('/choose-role', [RoleSelectionController::class, 'store'])->name('role.store');
 
 
@@ -111,47 +116,28 @@ Route::post('/choose-role', [RoleSelectionController::class, 'store'])->name('ro
 */
 Route::middleware('auth')->group(function () {
 
-    /*
-    | Profile
-    */
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-
-    /*
-    | Tutor Protected Routes
-    */
+    // Tutor
     Route::prefix('tutor')
         ->name('tutor.')
         ->middleware('role:tutor')
         ->group(function () {
-
             Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('dashboard');
-
         });
 
-
-    /*
-    | Admin Protected Routes
-    */
+    // Admin
     Route::prefix('admin')
         ->name('admin.')
         ->middleware('role:admin')
         ->group(function () {
-
             Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('dashboard');
-
         });
 
-
-    /*
-    | Tutor Registration
-    */
+    // Daftar Tutor
     Route::get('/apply-tutor', [TutorRegistrationController::class, 'create'])->name('tutor.register');
-
     Route::post('/apply-tutor', [TutorRegistrationController::class, 'store'])->name('tutor.register.store');
 
 });

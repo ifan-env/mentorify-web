@@ -3,14 +3,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\User;
 
 class Role extends Model
 {
-    protected $fillable = [
-        'name'
-    ];
-    public function role()
+    protected $fillable = ['name'];
+
+    // relasi ke user
+    public function users()
     {
-        return $this->belongsTo(Role::class, 'role_id');
+        return $this->hasMany(User::class);
     }
 }
