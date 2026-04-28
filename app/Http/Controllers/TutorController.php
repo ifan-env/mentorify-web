@@ -10,7 +10,7 @@ class TutorController extends Controller
 {
     public function index()
     {
-        $tutors = TutorProfile::all();
+        $tutors = TutorProfile::latest()->paginate(10);
         return view('admin.tutor', compact('tutors'));
-    }   
+    }
 }

@@ -23,36 +23,28 @@
         </h1>
 
         <!-- Menu -->
-        <nav class="space-y-3">
+        <nav class="space-y-3 flex-1">
 
             <!-- Beranda -->
             <a href="/admin"
             class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold transition duration-300
             {{ request()->is('admin') ? 'bg-purple-100 text-purple-600' : 'text-gray-400 hover:text-purple-600 hover:bg-purple-100' }}">
-
                 <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
                 Beranda
             </a>
 
             <!-- Pengguna -->
-            <a href="#"
+            <a href="{{ route('admin.pengguna') }}"
             class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold transition duration-300
             {{ request()->is('admin/pengguna') ? 'bg-purple-100 text-purple-600' : 'text-gray-400 hover:text-purple-600 hover:bg-purple-100' }}">
-            <a href="{{ route('admin.pengguna') }}"
-               class="flex items-center gap-3 px-4 py-3 rounded-xl text-orange-400 font-semibold hover:bg-purple-100 transition duration-300">
-
                 <i data-lucide="user" class="w-5 h-5"></i>
                 Pengguna
             </a>
 
             <!-- Pengajar -->
-            <a href="#"
-            class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold transition duration-300
-            {{ request()->is('admin/pengajar') ? 'bg-purple-100 text-purple-600' : 'text-gray-400 hover:text-purple-600 hover:bg-purple-100' }}">
-            <!-- Tutor -->
             <a href="{{ route('admin.tutor') }}"
-               class="flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-400 font-semibold hover:bg-purple-100 transition duration-300">
-
+            class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold transition duration-300
+            {{ request()->is('admin/tutor') ? 'bg-purple-100 text-purple-600' : 'text-gray-400 hover:text-purple-600 hover:bg-purple-100' }}">
                 <i data-lucide="graduation-cap" class="w-5 h-5"></i>
                 Pengajar
             </a>
@@ -61,7 +53,6 @@
             <a href="/admin/pemesanan"
             class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold transition duration-300
             {{ request()->is('admin/pemesanan') ? 'bg-purple-100 text-purple-600' : 'text-gray-400 hover:text-purple-600 hover:bg-purple-100' }}">
-
                 <i data-lucide="calendar-days" class="w-5 h-5"></i>
                 Pemesanan
             </a>
@@ -70,35 +61,30 @@
             <a href="/admin/dompet"
             class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold transition duration-300
             {{ request()->is('admin/dompet') ? 'bg-purple-100 text-purple-600' : 'text-gray-400 hover:text-purple-600 hover:bg-purple-100' }}">
-
                 <i data-lucide="wallet" class="w-5 h-5"></i>
-                Dompet Digital
+                Keuangan
             </a>
 
             <!-- Penilaian -->
-            <a href="#"
-            class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold transition duration-300
-            {{ request()->is('admin/penilaian') ? 'bg-purple-100 text-purple-600' : 'text-gray-400 hover:text-purple-600 hover:bg-purple-100' }}">
             <a href="{{ route('admin.rating') }}"
-               class="flex items-center gap-3 px-4 py-3 rounded-xl text-pink-400 font-semibold hover:bg-purple-100 transition duration-300">
-
+            class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold transition duration-300
+            {{ request()->is('admin/rating') ? 'bg-purple-100 text-purple-600' : 'text-gray-400 hover:text-purple-600 hover:bg-purple-100' }}">
                 <i data-lucide="star" class="w-5 h-5"></i>
-                Penilaian
+                Penilaian Pengajar
             </a>
 
             <!-- Buku Digital -->
             <a href="/admin/ebook"
             class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold transition duration-300
             {{ request()->is('admin/ebook') ? 'bg-purple-100 text-purple-600' : 'text-gray-400 hover:text-purple-600 hover:bg-purple-100' }}">
-
                 <i data-lucide="book-open" class="w-5 h-5"></i>
                 Buku Digital
             </a>
 
         </nav>
 
-            <!-- Logout -->
-            <div class="mt-auto pt-6">
+        <!-- Logout -->
+        <div class="pt-6">
 
             <a href="#"
             class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-red-500 font-semibold hover:bg-red-50 transition duration-300">
@@ -107,9 +93,7 @@
                 Keluar
             </a>
 
-</div>
-
-        </nav>
+        </div>
 
     </aside>
 

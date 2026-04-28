@@ -5,7 +5,7 @@
 <!-- Header -->
 <div class="bg-white rounded-2xl shadow p-6 mb-6">
     <h1 class="text-3xl font-bold text-purple-400 mb-2">
-        Manajemen Dompet Digital
+        Manajemen Keuangan
     </h1>
 
     <p class="text-gray-600">

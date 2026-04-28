@@ -69,28 +69,54 @@
 
             <!-- Empty State -->
             <tbody>
-                <tr>
-                    <td colspan="4" class="p-10">
+            @forelse($ebooks as $ebook)
 
-                        <div class="text-center">
+            <tr class="border-t">
+                <td class="p-4">{{ $ebook->title }}</td>
 
-                            <div class="flex justify-center mb-3">
-                                <i data-lucide="book-open"
-                                   class="w-10 h-10 text-purple-300"></i>
-                            </div>
+                <td class="p-4">{{ $ebook->author ?? '-' }}</td>
 
-                            <p class="text-gray-400 text-lg font-medium">
-                                Belum ada data buku digital.
-                            </p>
+                <td class="p-4">
+                    <a href="{{ asset('storage/' . $ebook->file_path) }}"
+                    target="_blank"
+                    class="text-purple-500 hover:underline">
+                        Lihat File
+                    </a>
+                </td>
 
-                            <p class="text-gray-300 text-sm mt-1">
-                                Tambahkan buku baru untuk mulai mengelola data.
-                            </p>
+                <td class="p-4 flex gap-2">
+                    <button class="bg-cyan-500 text-white px-3 py-1 rounded-lg">
+                        Edit
+                    </button>
 
-                        </div>
+                    <button class="bg-pink-500 text-white px-3 py-1 rounded-lg">
+                        Hapus
+                    </button>
+                </td>
+            </tr>
 
-                    </td>
-                </tr>
+            @empty
+
+            <tr>
+            <td colspan="4" class="p-10 text-center">
+
+                <div class="flex justify-center mb-3">
+                    <i data-lucide="book-open"
+                    class="w-10 h-10 text-purple-300"></i>
+                </div>
+
+                <p class="text-gray-400 text-lg font-medium">
+                    Belum ada data buku digital.
+                </p>
+
+                <p class="text-gray-300 text-sm mt-1">
+                    Tambahkan buku baru untuk mulai mengelola data.
+                </p>
+
+            </td>
+            </tr>
+
+            @endforelse
             </tbody>
 
         </table>
@@ -100,30 +126,9 @@
     <!-- Pagination -->
     <div class="flex justify-center flex-wrap gap-2">
 
-        <button
-            class="px-4 py-2 bg-white border border-gray-200 rounded-xl text-gray-400 hover:bg-purple-100 hover:text-purple-600 transition">
-            Sebelumnya
-        </button>
-
-        <button
-            class="px-4 py-2 bg-purple-500 text-white rounded-xl font-semibold">
-            1
-        </button>
-
-        <button
-            class="px-4 py-2 bg-white border border-gray-200 rounded-xl text-gray-500 hover:bg-purple-100 hover:text-purple-600 transition">
-            2
-        </button>
-
-        <button
-            class="px-4 py-2 bg-white border border-gray-200 rounded-xl text-gray-500 hover:bg-purple-100 hover:text-purple-600 transition">
-            3
-        </button>
-
-        <button
-            class="px-4 py-2 bg-white border border-gray-200 rounded-xl text-gray-500 hover:bg-purple-100 hover:text-purple-600 transition">
-            Berikutnya
-        </button>
+        <div class="mt-6">
+        {{ $ebooks->links() }}
+        </div>
 
     </div>
 
