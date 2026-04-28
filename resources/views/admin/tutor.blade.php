@@ -47,11 +47,15 @@
                     <th class="p-4">Keahlian</th>
                     <th class="p-4">Email</th>
                     <th class="p-4">CV</th>
+                    <th class="p-4">Status</th>
+                    <th class="p-4">Rating</th>
+
                     <th class="p-4">Aksi</th>
                 </tr>
             </thead>
 
             <tbody>
+
             @forelse($tutors as $tutor)
             <tr class="border-b">
 
@@ -111,6 +115,36 @@
                 </td>
             </tr>
             @endforelse
+                @forelse($tutors as $tutor)
+                <tr class="border-b">
+                    <td class="p-4">{{ $tutor->name }}</td>
+                    <td class="p-4">{{ $tutor->keahlian ?? '-' }}</td>
+                    <td class="p-4">{{ $tutor->email }}</td>
+
+                    <td class="p-4">
+                        <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm">
+                            Aktif
+                        </span>
+                    </td>
+
+                    <td class="p-4">⭐ {{ $tutor->rating ?? '0' }}</td>
+
+                    <td class="p-4 flex gap-2">
+                        <button class="bg-yellow-400 text-white px-3 py-1 rounded">
+                            Edit
+                        </button>
+                        <button class="bg-red-500 text-white px-3 py-1 rounded">
+                            Hapus
+                        </button>
+                    </td>
+                </tr>
+                @empty
+                <tr>
+                    <td colspan="6" class="text-center p-6 text-gray-400">
+                        Data tidak ditemukan
+                    </td>
+                </tr>
+                @endforelse
             </tbody>
         </table>
 
@@ -124,6 +158,7 @@
 </div>
 
 <!-- Modal -->
+
 <div id="modalTutor"
      class="fixed inset-0 bg-black/40 hidden flex items-center justify-center z-50">
 
@@ -139,15 +174,32 @@
         </h2>
 
         <form method="POST" action="{{ route('admin.tutor.store') }}" enctype="multipart/form-data">
+
+<div id="modalTutor" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+
+    <div class="bg-white rounded-2xl w-[420px] p-6 shadow-xl relative">
+
+        <button onclick="closeModalTutor()" 
+            class="absolute top-4 right-4 text-gray-400 text-xl">
+            ✕
+        </button>
+
+        <h2 class="text-2xl font-bold text-purple-500 mb-6">
+            Tambah Pengajar
+        </h2>
+
+        <form method="POST" class="space-y-4">
             @csrf
 
             <input type="text" name="name" placeholder="Nama" class="w-full border p-2 rounded">
             <input type="email" name="email" placeholder="Email" class="w-full border p-2 rounded">
             <input type="text" name="keahlian" placeholder="Keahlian" class="w-full border p-2 rounded">
+
             <input type="file" name="cv"
                 class="w-full border p-2 rounded"
                 accept=".pdf,.doc,.docx">
             
+
             <button class="w-full bg-purple-500 text-white py-2 rounded">
                 Simpan
             </button>
