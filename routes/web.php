@@ -21,9 +21,13 @@ Route::get('/tutor/dashboard', function () {
     return view('tutor.dashboard');
 })->name('tutor.dashboard');
 
-Route::get('/tutor/dashboard', function () {
-    return view('tutor.dashboard');
-})->name('tutor.dashboard');
+Route::get('/tutor/schedule', function () {
+    return view('tutor.schedule');
+})->name('tutor.schedule');
+
+Route::get('/tutor/settings', function () {
+    return view('tutor.settings');
+})->name('tutor.settings');
 
 Route::get('/verify-otp', function () {
     return "Silakan buka Mailtrap, cek 6 digit angkanya, dan bayangkan ada form input di halaman ini!";
@@ -43,7 +47,15 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:tutor') // <-- Satpam tambahan khusus Tutor
         ->group(function () {
             Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('dashboard');
-            // Jika nanti ada rute jadwal tutor, taruh di sini
+            Route::get('/schedule', function () {
+                return view('tutor.schedule');
+            })->name('schedule');
+            Route::get('/profile', function () {
+                return view('tutor.profile');
+            })->name('profile');
+            Route::get('/settings', function () {
+                return view('tutor.settings');
+            })->name('settings');
         });
 
     // ----------------------------------------------------
