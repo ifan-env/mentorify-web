@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LandingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Auth\OtpVerificationController;
 use App\Http\Controllers\Auth\RoleSelectionController;
@@ -9,14 +10,14 @@ use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Redirect;
+use App\Http\Controllers\Tutor\TutorOnboardingController;
 
 
 // ==============================================================
 // 1. ZONA PUBLIK (Bisa diakses siapa saja tanpa login)
 // ==============================================================
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::get('/jadi-pengajar', [LandingController::class, 'tutorLanding'])->name('pengajar');
 
 // Rute sementara untuk melihat UI Login Modern
 Route::get('/login-modern', function () {
@@ -25,11 +26,11 @@ Route::get('/login-modern', function () {
 
 
 // ==============================================================
-// 2. ZONA GENERAL AUTH (Bisa diakses User/Tutor/Admin yang sudah login)
+// 2. ZONA GENERAL AUTH (Bisa diakses siapa saja yang sudah login)
 // ==============================================================
 Route::middleware('auth')->group(function () {
 
-    // Default Dashboard (Biasanya untuk Student)
+    // Default Dashboard (untuk Student)
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->middleware('verified')->name('dashboard');
@@ -52,24 +53,28 @@ Route::middleware('auth')->group(function () {
 // ==============================================================
 // 3. ZONA KHUSUS TUTOR
 // ==============================================================
+
+// --- ONBOARDING: Hanya butuh login, belum perlu role tutor ---
+// Alur: user klik "Buat Profil Pengajar" → login → masuk sini
+Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () {
+    Route::get('/onboarding',            [TutorOnboardingController::class, 'start'])       ->name('onboarding.start');
+    Route::get('/onboarding/manual',     [TutorOnboardingController::class, 'manual'])      ->name('onboarding.manual');
+    Route::post('/onboarding/manual',    [TutorOnboardingController::class, 'manualStore']) ->name('onboarding.manual.store');
+    Route::post('/onboarding/upload-cv', [TutorOnboardingController::class, 'uploadCv'])    ->name('onboarding.upload-cv');
+});
+
+// --- FITUR TUTOR: Butuh login + sudah punya role tutor ---
 Route::prefix('tutor')->name('tutor.')->middleware(['auth', 'role:tutor'])->group(function () {
 
-    // --- AREA A: PENDAFTARAN & STATUS ---
-    // (Bebas dari middleware tutor.registered agar bisa diakses untuk ngisi form)
+    // Area A: Pendaftaran & Status
     Route::get('/apply-tutor', [TutorRegistrationController::class, 'create'])->name('register');
     Route::post('/apply-tutor', [TutorRegistrationController::class, 'store'])->name('register.store');
-
-    // Rute status (Nanti kamu buat file view-nya: tutor/waiting.blade.php & rejected.blade.php)
     Route::view('/waiting-approval', 'tutor.waiting')->name('waiting');
     Route::view('/rejected', 'tutor.rejected')->name('rejected');
 
-
-    // --- AREA B: FITUR INTI TUTOR ---
-    // (DIPASANGI MIDDLEWARE tutor.registered! Jika belum ngisi form, akan dilempar keluar)
+    // Area B: Fitur Inti Tutor (butuh tutor.registered)
     Route::middleware(['tutor.registered'])->group(function () {
-
         Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('dashboard');
-
         Route::get('/reviews', function () {
             return view('tutor.reviews');
         })->name('reviews');
@@ -86,16 +91,13 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
 
 
 // ==============================================================
-// 4. ZONA KHUSUS BAHASA
+// 5. ZONA KHUSUS BAHASA
 // ==============================================================
-// Route untuk ganti bahasa
 Route::get('lang/{locale}', function ($locale) {
-    // Pastikan hanya bahasa 'id' atau 'en' yang diizinkan
     if (in_array($locale, ['id', 'en'])) {
-        Session::put('locale', $locale); // Simpan pilihan bahasa di session
+        Session::put('locale', $locale);
     }
-    return Redirect::back(); // Kembalikan user ke halaman sebelumnya
+    return Redirect::back();
 })->name('lang.switch');
 
-// Load Auth routes bawaan Laravel (login, register, forgot password, dll)
 require __DIR__ . '/auth.php';
