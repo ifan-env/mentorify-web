@@ -27,6 +27,7 @@ class User extends Authenticatable
         'otp_code',
     ];
 
+
     public function role()
     {
         return $this->belongsTo(Role::class);

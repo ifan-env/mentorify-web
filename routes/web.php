@@ -25,7 +25,9 @@ use App\Http\Controllers\Auth\OtpVerificationController;
 use App\Http\Controllers\Auth\RoleSelectionController;
 use App\Http\Controllers\TutorRegistrationController;
 use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
+use App\Http\Controllers\Tutor\ReviewController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
+
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Redirect;
 
@@ -209,13 +211,13 @@ require __DIR__.'/auth.php';
             Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('dashboard');
         });
     // Verifikasi OTP
-    Route::get('/verify-otp', [OtpVerificationController::class, 'show'])->name('otp.verify');
-    Route::post('/verify-otp', [OtpVerificationController::class, 'check'])->name('otp.check');
 
     // Pemilihan Role
     Route::get('/choose-role', [RoleSelectionController::class, 'show'])->name('role.selection');
     Route::post('/choose-role', [RoleSelectionController::class, 'store'])->name('role.store');
 });
+Route::get('/verify-otp', [OtpVerificationController::class, 'show'])->name('otp.verify');
+Route::post('/verify-otp', [OtpVerificationController::class, 'check'])->name('otp.check');
 
 
 // ==============================================================
@@ -239,9 +241,7 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth', 'role:tutor'])->grou
 
         Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('dashboard');
 
-        Route::get('/reviews', function () {
-            return view('tutor.reviews');
-        })->name('reviews');
+        Route::get('/reviews', [ReviewController::class, 'index'])->name('reviews');
     });
 });
 
@@ -255,7 +255,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
 
 
 // ==============================================================
-// 4. ZONA KHUSUS BAHASA
+// 5. ZONA KHUSUS BAHASA
 // ==============================================================
 // Route untuk ganti bahasa
 Route::get('lang/{locale}', function ($locale) {
