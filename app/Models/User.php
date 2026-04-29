@@ -19,9 +19,11 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
+        'username',
         'email',
         'password',
         'role_id',
+        'status',
         'otp_code',
     ];
 
@@ -45,6 +47,7 @@ class User extends Authenticatable
     {
         return $this->hasMany(Schedule::class, 'tutor_id');
     }
+
     /**
      * The attributes that should be hidden for serialization.
      *
