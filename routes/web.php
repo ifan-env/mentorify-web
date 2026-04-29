@@ -1,40 +1,93 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
-use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Auth;
+
+/*
+|--------------------------------------------------------------------------
+| Controllers Import
+|--------------------------------------------------------------------------
+*/
+use App\Http\Controllers\ProfileController;
+
+// Admin Controllers
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\TutorController;
+use App\Http\Controllers\ReviewController; // Admin Review Controller
+use App\Http\Controllers\EbookController;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\WalletController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
+
+// Auth & Role Controllers
 use App\Http\Controllers\Auth\OtpVerificationController;
 use App\Http\Controllers\Auth\RoleSelectionController;
+
+// Tutor Controllers
 use App\Http\Controllers\TutorRegistrationController;
+use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
+use App\Http\Controllers\Tutor\ReviewController as TutorReviewController; // Alias agar tidak bentrok dengan Admin
 
 
+/*
+|--------------------------------------------------------------------------
+| 1. ZONA PUBLIK & REDIRECTOR PINTAR
+|--------------------------------------------------------------------------
+*/
+
+// Polisi Lalu Lintas: Mengatur arah setelah login / saat buka web pertama kali
 Route::get('/', function () {
-    return view('welcome');
+    // Jika user sudah login
+    if (Auth::check()) {
+        $roleId = Auth::user()->role_id;
+
+        // Arahkan ke dashboard masing-masing sesuai Role ID
+        if ($roleId == 1) {
+            return redirect()->route('admin.dashboard');
+        } elseif ($roleId == 2) {
+            return redirect()->route('tutor.dashboard');
+        } else {
+            return redirect()->route('dashboard'); // Dashboard Student
+        }
+    }
+
+    // Jika belum login, arahkan ke halaman login
+    return redirect()->route('login');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/login-modern', function () {
+    return view('auth.login-modern');
+})->name('login.modern');
 
-Route::get('/tutor/dashboard', function () {
-    return view('tutor.dashboard');
-})->name('tutor.dashboard');
+// OTP Verification (Diluar Auth karena diakses sebelum login penuh)
+Route::get('/verify-otp', [OtpVerificationController::class, 'show'])->name('otp.verify');
+Route::post('/verify-otp', [OtpVerificationController::class, 'check'])->name('otp.check');
 
-Route::get('/tutor/schedule', function () {
-    return view('tutor.schedule');
-})->name('tutor.schedule');
-
-Route::get('/tutor/settings', function () {
-    return view('tutor.settings');
-})->name('tutor.settings');
-
-Route::get('/verify-otp', function () {
-    return "Silakan buka Mailtrap, cek 6 digit angkanya, dan bayangkan ada form input di halaman ini!";
-})->name('otp.verify');
+// Ganti Bahasa
+Route::get('lang/{locale}', function ($locale) {
+    if (in_array($locale, ['id', 'en'])) {
+        Session::put('locale', $locale);
+    }
+    return Redirect::back();
+})->name('lang.switch');
 
 
+/*
+|--------------------------------------------------------------------------
+| 2. ZONA GENERAL AUTH (Bisa diakses jika sudah Login)
+|--------------------------------------------------------------------------
+*/
 Route::middleware('auth')->group(function () {
+
+    // Default Dashboard (Student)
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->middleware('verified')->name('dashboard');
+
+    // Profile Settings
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -64,32 +117,68 @@ Route::middleware('auth')->group(function () {
         ->group(function () {
             Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('dashboard');
         });
+    // Role Selection
+    Route::get('/choose-role', [RoleSelectionController::class, 'show'])->name('role.selection');
+    Route::post('/choose-role', [RoleSelectionController::class, 'store'])->name('role.store');
 });
 
 
-// Halaman untuk memasukkan kode OTP
-Route::get('/verify-otp', [OtpVerificationController::class, 'show'])->name('otp.verify');
+/*
+|--------------------------------------------------------------------------
+| 3. ZONA KHUSUS TUTOR
+|--------------------------------------------------------------------------
+*/
+Route::prefix('tutor')->name('tutor.')->middleware(['auth', 'role:tutor'])->group(function () {
 
-// Proses pengecekan kode OTP saat tombol diklik
-Route::post('/verify-otp', [OtpVerificationController::class, 'check'])->name('otp.check');
+    // --- AREA A: PENDAFTARAN & STATUS ---
+    Route::get('/apply-tutor', [TutorRegistrationController::class, 'create'])->name('register');
+    Route::post('/apply-tutor', [TutorRegistrationController::class, 'store'])->name('register.store');
 
+    Route::view('/waiting-approval', 'tutor.waiting')->name('waiting');
+    Route::view('/rejected', 'tutor.rejected')->name('rejected');
 
-// Rute Pemilihan Role
-Route::get('/choose-role', [RoleSelectionController::class, 'show'])->name('role.selection');
-Route::post('/choose-role', [RoleSelectionController::class, 'store'])->name('role.store');
+    // --- AREA B: FITUR INTI TUTOR (Wajib sudah registrasi tutor) ---
+    Route::middleware(['tutor.registered'])->group(function () {
 
+        Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('dashboard');
+        Route::get('/reviews', [TutorReviewController::class, 'index'])->name('reviews');
 
-Route::middleware('auth')->group(function () {
-    // ... rute profile dll ...
+        Route::get('/schedule', function () {
+            return view('tutor.schedule');
+        })->name('schedule');
 
-    // Rute Pendaftaran Tutor
-    Route::get('/apply-tutor', [TutorRegistrationController::class, 'create'])->name('tutor.register');
-    Route::post('/apply-tutor', [TutorRegistrationController::class, 'store'])->name('tutor.register.store');
+        Route::get('/profile', function () {
+            return view('tutor.profile');
+        })->name('profile');
+
+        Route::get('/settings', function () {
+            return view('tutor.settings');
+        })->name('settings');
+    });
 });
 
-// Rute sementara untuk melihat UI Login Modern
-Route::get('/login-modern', function () {
-    return view('auth.login-modern');
-})->name('login.modern');
 
+/*
+|--------------------------------------------------------------------------
+| 4. ZONA KHUSUS ADMIN
+|--------------------------------------------------------------------------
+*/
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
+
+    Route::get('/', [AdminController::class, 'index'])->name('index');
+    Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('dashboard');
+    Route::get('/pengguna', [UserController::class, 'index'])->name('pengguna');
+    Route::get('/tutor', [TutorController::class, 'index'])->name('tutor');
+    Route::get('/rating', [ReviewController::class, 'index'])->name('rating');
+    Route::get('/ebook', [EbookController::class, 'index'])->name('ebook');
+    Route::get('/pemesanan', [BookingController::class, 'index'])->name('booking');
+    Route::get('/dompet', [WalletController::class, 'index'])->name('wallet');
+});
+
+
+/*
+|--------------------------------------------------------------------------
+| Default Laravel Auth Routes
+|--------------------------------------------------------------------------
+*/
 require __DIR__ . '/auth.php';
