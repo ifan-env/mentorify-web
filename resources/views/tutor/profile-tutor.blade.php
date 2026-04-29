@@ -32,6 +32,15 @@
 
         <main class="h-full overflow-y-auto p-[40px]">
             
+            @if (session('status') === 'profile-updated')
+                <div class="mb-[24px] bg-emerald-50 border border-emerald-100 text-emerald-700 px-[24px] py-[16px] rounded-[16px] flex items-center gap-[12px] shadow-sm animate-in fade-in slide-in-from-top-4 duration-500">
+                    <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M20 6L9 17l-5-5" />
+                    </svg>
+                    <span class="font-bold text-[14px]">Profile successfully updated!</span>
+                </div>
+            @endif
+
             {{-- Page Header --}}
             <div class="mb-[32px]">
                 <h1 class="font-['Sora'] text-[36px] font-bold text-[#6D28D9] mb-[4px]">My Profile</h1>
@@ -60,21 +69,17 @@
                         </div>
                         <div class="flex-1">
                             <div class="flex items-center justify-between mb-[8px]">
-                                <h2 class="font-['Sora'] text-[28px] font-bold text-gray-900">-</h2>
+                                <h2 class="font-['Sora'] text-[28px] font-bold text-gray-900">{{ $user->name }}</h2>
                                 <div class="flex items-center gap-[6px]">
                                     <span class="text-yellow-400 text-[20px]">★</span>
-                                    <span class="font-bold text-gray-900 text-[18px]">0.0</span>
+                                    <span class="font-bold text-gray-900 text-[18px]">{{ number_format($tutorProfile->rating ?? 0, 1) }}</span>
                                     <span class="text-gray-400 text-[14px] font-medium">(0 reviews)</span>
                                 </div>
                             </div>
                             <div class="flex items-center gap-[8px] text-gray-500 mb-[24px] font-medium">
-                                <svg class="w-[18px] h-[18px] text-[#6D28D9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                                </svg>
-                                -
                             </div>
                             <div class="flex gap-[12px]">
-                                <button class="bg-[#6D28D9] text-white px-[28px] py-[12px] rounded-[12px] font-bold text-[15px] shadow-lg shadow-purple-200 hover:bg-[#5B21B6] transition-all">Edit Profile</button>
+                                <a href="{{ route('tutor.settings') }}" class="bg-[#6D28D9] text-white px-[28px] py-[12px] rounded-[12px] font-bold text-[15px] shadow-lg shadow-purple-200 hover:bg-[#5B21B6] transition-all">Edit Profile</a>
                             </div>
                         </div>
                     </div>
@@ -86,22 +91,22 @@
                     
                     {{-- About Me Card --}}
                     <div class="bg-white rounded-[24px] p-[32px] shadow-sm border border-gray-100 relative">
-                        <button class="absolute top-[32px] right-[32px] text-[#6D28D9]">
+                        <a href="{{ route('tutor.settings') }}" class="absolute top-[32px] right-[32px] text-[#6D28D9]">
                             <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
                                 <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
                             </svg>
-                        </button>
+                        </a>
                         <h3 class="font-bold text-[20px] text-gray-900 mb-[16px]">About Me</h3>
-                        <p class="text-gray-400 leading-relaxed text-[15px] font-medium italic">
-                            No description provided.
+                        <p class="text-gray-600 leading-relaxed text-[15px] font-medium">
+                            {{ $tutorProfile->bio ?? 'No description provided.' }}
                         </p>
                     </div>
 
                     {{-- Rate per lesson Card --}}
                     <div class="bg-white rounded-[24px] p-[32px] shadow-sm border border-gray-100 flex flex-col items-center justify-center">
-                        <div class="text-[12px] font-bold text-gray-400 uppercase tracking-[1px] mb-[8px]">Rate per lesson</div>
-                        <div class="font-['Sora'] text-[42px] font-bold text-[#6D28D9] mb-[4px]">$0.00</div>
+                        <div class="text-[12px] font-bold text-gray-400 uppercase tracking-[1px] mb-[8px]">Price per lesson</div>
+                        <div class="font-['Sora'] text-[42px] font-bold text-[#6D28D9] mb-[4px]">Rp{{ number_format($tutorProfile->price_per_session ?? 0, 0, ',', '.') }}</div>
                         <div class="text-[13px] text-gray-400 font-medium mb-[20px]">per lesson</div>
                         <div class="bg-gray-100 text-gray-400 px-[20px] py-[8px] rounded-full text-[12px] font-bold flex items-center gap-[6px]">
                             <svg class="w-[14px] h-[14px]" viewBox="0 0 24 24" fill="currentColor">
@@ -128,7 +133,7 @@
                             <h3 class="font-bold text-[18px] text-gray-900">Education</h3>
                         </div>
                         <div class="flex flex-col gap-[20px]">
-                            <p class="text-[13px] text-gray-400 font-medium">No education history added.</p>
+                            <p class="text-[13px] text-gray-600 font-medium">{{ $tutorProfile->education ?? 'No education history added.' }}</p>
                         </div>
                     </div>
 
@@ -144,7 +149,7 @@
                             <h3 class="font-bold text-[18px] text-gray-900">Experience</h3>
                         </div>
                         <div class="flex flex-col gap-[20px]">
-                            <p class="text-[13px] text-gray-400 font-medium">No experience history added.</p>
+                            <p class="text-[13px] text-gray-600 font-medium">{{ $tutorProfile->experience ?? 'No experience history added.' }}</p>
                         </div>
                     </div>
 

@@ -50,12 +50,9 @@ Route::middleware('auth')->group(function () {
             Route::get('/schedule', function () {
                 return view('tutor.schedule');
             })->name('schedule');
-            Route::get('/profile', function () {
-                return view('tutor.profile');
-            })->name('profile');
-            Route::get('/settings', function () {
-                return view('tutor.settings');
-            })->name('settings');
+            Route::get('/profile', [ProfileController::class, 'showTutorProfile'])->name('profile');
+            Route::get('/settings', [ProfileController::class, 'editTutorSettings'])->name('settings');
+            Route::put('/settings', [ProfileController::class, 'updateTutorSettings'])->name('settings.update');
         });
 
     // ----------------------------------------------------
