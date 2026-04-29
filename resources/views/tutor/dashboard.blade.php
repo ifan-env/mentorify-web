@@ -96,20 +96,20 @@
                     <div class="font-['Sora'] text-[24px] font-bold text-[#1E1B4B] tracking-[-1px]">Rp {{ number_format($walletBalance, 0, ',', '.') }}</div>
                     <div class="text-[12px] text-[#8B8FA8] mt-[3px]">Available to withdraw</div>
                     <div class="inline-flex items-center gap-[3px] text-[11px] font-semibold px-[8px] py-[2px] rounded-[20px] mt-[6px] bg-[#D1FAE5] text-[#065F46]">
-                        ▲ Rp 150k this week
+                        {{$sighIncome}} &nbsp Rp {{ number_format(abs($weeklyIncome), 0, ',', '.') }}
                     </div>
                 </div>
                 <div class="bg-white rounded-[16px] p-[16px_18px] shadow-sm">
                     <div class="text-[11px] font-semibold text-[#9CA3AF] uppercase tracking-[0.8px] mb-[8px]">Sessions done</div>
                     <div class="font-['Sora'] text-[26px] font-bold text-[#1E1B4B] tracking-[-1px]">{{ $sessionsDone }}</div>
                     <div class="text-[12px] text-[#8B8FA8] mt-[3px]">Since Jan 2025</div>
-                    <div class="inline-flex items-center gap-[3px] text-[11px] font-semibold px-[8px] py-[2px] rounded-[20px] mt-[6px] bg-[#D1FAE5] text-[#065F46]">▲ 8 new this week</div>
+                    <div class="inline-flex items-center gap-[3px] text-[11px] font-semibold px-[8px] py-[2px] rounded-[20px] mt-[6px] bg-[#D1FAE5] text-[#065F46]">{{$sighStudent}} &nbsp {{ number_format ($weeklyStudent) }} new this week</div>
                 </div>
                 <div class="bg-white rounded-[16px] p-[16px_18px] shadow-sm">
                     <div class="text-[11px] font-semibold text-[#9CA3AF] uppercase tracking-[0.8px] mb-[8px]">Avg. rating</div>
                     <div class="font-['Sora'] text-[26px] font-bold text-[#1E1B4B] tracking-[-1px]">{{ $avgRating }}</div>
                     <div class="text-[12px] text-[#8B8FA8] mt-[3px]">From 24 reviews</div>
-                    <div class="inline-flex items-center gap-[3px] text-[11px] font-semibold px-[8px] py-[2px] rounded-[20px] mt-[6px] bg-[#D1FAE5] text-[#065F46]">▲ Excellent</div>
+                    <div class="inline-flex items-center gap-[3px] text-[11px] font-semibold px-[8px] py-[2px] rounded-[20px] mt-[6px] bg-[#D1FAE5] text-[#065F46]"> {{$statusAvgRating}}</div>
                 </div>
             </div>
 
@@ -142,7 +142,7 @@
                         </svg>
                     </div>
                     <div>
-                        <h3 class="font-bold text-[#1E1B4B] text-[15px] mb-[2px]">Tutoring Session</h3>
+                        <h3 class="font-bold text-[#1E1B4B] text-[15px] mb-[2px]">{{ $schedule->title ?? 'Session' }}</h3>
                         <p class="{{ $color['text'] }} text-[12px] font-medium">{{ $schedule->student_name }}</p>
                         <div class="mt-[12px] {{ $color['text'] }} text-[13px] font-bold opacity-80">
                             {{ $startTime }} - {{ $endTime }}
@@ -196,7 +196,7 @@
                                 <div class="font-bold text-[#1E1B4B] text-[13px]">{{ $history->student_name }}</div>
                             </td>
                             <td class="px-[20px] py-[16px] whitespace-nowrap">
-                                <span class="px-3 py-1 bg-purple-50 text-purple-600 font-semibold text-[11px] rounded-full">Tutoring Session</span>
+                                <span class="px-3 py-1 bg-purple-50 text-purple-600 font-semibold text-[11px] rounded-full">{{ $history->title ?? 'Session' }}</span>
                             </td>
                             <td class="px-[20px] py-[16px] whitespace-nowrap text-[13px] text-[#6B7280] font-medium">
                                 {{ $date }}
@@ -275,7 +275,7 @@
                 <div class="flex items-center gap-[10px] py-[10px] border-t border-[#F3F4F6] hover:bg-gray-50 transition cursor-default px-1 rounded-lg">
                     <div class="w-[8px] h-[8px] rounded-full shrink-0 {{ $dotColor }}"></div>
                     <div class="flex-1">
-                        <div class="text-[12px] font-semibold text-[#1E1B4B]">Tutoring – {{ $studentFirstName }}</div>
+                        <div class="text-[12px] font-semibold text-[#1E1B4B]">{{ $schedule->title ?? 'Session' }} – {{ $studentFirstName }}</div>
                         <div class="text-[11px] text-[#9CA3AF]">{{ $dateText }}, {{ $startTime }}</div>
                     </div>
                 </div>
