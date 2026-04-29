@@ -92,6 +92,31 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    // ----------------------------------------------------
+    // ZONA KHUSUS TUTOR
+    // ----------------------------------------------------
+    Route::prefix('tutor')
+        ->name('tutor.')
+        ->middleware('role:tutor') // <-- Satpam tambahan khusus Tutor
+        ->group(function () {
+            Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('dashboard');
+            Route::get('/schedule', function () {
+                return view('tutor.schedule');
+            })->name('schedule');
+            Route::get('/profile', [ProfileController::class, 'showTutorProfile'])->name('profile');
+            Route::get('/settings', [ProfileController::class, 'editTutorSettings'])->name('settings');
+            Route::put('/settings', [ProfileController::class, 'updateTutorSettings'])->name('settings.update');
+        });
+
+    // ----------------------------------------------------
+    // ZONA KHUSUS ADMIN
+    // ----------------------------------------------------
+    Route::prefix('admin')
+        ->name('admin.')
+        ->middleware('role:admin') // <-- Satpam tambahan khusus Admin
+        ->group(function () {
+            Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('dashboard');
+        });
     // Role Selection
     Route::get('/choose-role', [RoleSelectionController::class, 'show'])->name('role.selection');
     Route::post('/choose-role', [RoleSelectionController::class, 'store'])->name('role.store');
