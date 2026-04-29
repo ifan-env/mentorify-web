@@ -22,10 +22,21 @@
             background-color: #C4B5FD;
             border-radius: 10px;
         }
+
+        /* CSS untuk Efek Cutout (Notch) menyatu di dalam Card */
+        .card-notch {
+            background-color: #E4D1FB;
+            /* Warna sama dengan background body */
+            border-bottom-left-radius: 28px;
+        }
+
+        .notch-armpit {
+            background: radial-gradient(circle at bottom left, transparent 28px, #E4D1FB 0);
+        }
     </style>
 </head>
 
-<body class="bg-[#EDE6FA] h-screen w-full overflow-hidden font-['Plus_Jakarta_Sans'] text-gray-900">
+<body class="bg-[#E4D1FB] h-screen w-full overflow-hidden font-['Plus_Jakarta_Sans'] text-gray-900">
 
     <div class="grid grid-cols-[220px_1fr_240px] h-full w-full">
 
@@ -33,30 +44,32 @@
 
         <main class="h-full overflow-y-auto p-[30px] flex flex-col gap-[20px]">
 
-            <div class="flex items-center gap-[12px]">
-                <div class="flex-1 flex items-center gap-[8px] bg-white rounded-[12px] py-[10px] px-[14px] border border-black/5 shadow-sm">
-                    <svg class="w-[15px] h-[15px] text-[#9CA3AF] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="8" />
-                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                    </svg>
-                    <input class="border-none outline-none bg-transparent text-[13px] text-gray-800 w-full placeholder:text-[#9CA3AF]" placeholder="Search students, subjects, schedules…" />
-                </div>
-                <div class="w-[40px] h-[40px] bg-white border border-black/5 rounded-[12px] flex items-center justify-center cursor-pointer relative shrink-0 text-[#6B7280] shadow-sm">
-                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" />
-                    </svg>
-                    <span class="w-[8px] h-[8px] bg-red-500 rounded-full absolute top-[9px] right-[9px] border-2 border-white"></span>
-                </div>
-            </div>
 
-            <div class="bg-white rounded-[20px]  grid grid-cols-[1fr_auto] items-center gap-[16px] relative overflow-hidden shadow-sm shrink-0">
+
+            <div class="bg-white rounded-[20px] grid grid-cols-[1fr_auto] items-center gap-[16px] relative overflow-hidden shadow-sm shrink-0 min-h-[160px]">
+
+                <div class="absolute top-0 right-0 w-[74px] h-[74px] card-notch z-20">
+                    <div class="absolute top-0 left-[-28px] w-[28px] h-[28px] notch-armpit"></div>
+                    <div class="absolute bottom-[-28px] right-0 w-[28px] h-[28px] notch-armpit"></div>
+
+                    <div class="absolute top-0 right-0 w-[54px] h-[54px] bg-purple-100 rounded-b-[16px] rounded-tl-[16px] rounded-tr-[20px] shadow-[0_4px_12px_rgb(0,0,0,0.06)] flex items-center justify-center cursor-pointer hover:bg-purple-50 transition-all duration-200 text-[#6B7280] hover:text-purple-600 hover:scale-105 active:scale-95">
+                        <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" />
+                        </svg>
+                        <span class="absolute top-[14px] right-[14px] w-[10px] h-[10px] bg-red-500 border-[2px] border-white rounded-full"></span>
+                    </div>
+                </div>
+
+                <div class="absolute -top-[40px] right-[0px] w-[180px] h-[180px] rounded-full bg-purple-700/5 z-0"></div>
+
                 <div class="relative z-10 p-[24px_28px]">
                     <div class="inline-flex items-center gap-[6px] bg-[#EDE9FE] text-[#6D28D9] text-[11px] font-semibold rounded-[20px] px-[10px] py-[4px] mb-[12px]">
                         <span class="w-[6px] h-[6px] rounded-full bg-[#7C3AED]"></span>
                         Online — ready to teach
                     </div>
-                    <h2 class="font-['Sora'] text-[22px] font-bold text-[#1E1B4B] mb-[4px] tracking-[-0.5px]">Welcome back, Ivan! 👋</h2>
-                    <p class="text-[13px] text-[#8B8FA8] font-medium">You have 3 sessions scheduled today. Let's go!</p>
+                    <h2 class="font-['Sora'] text-[22px] font-bold text-[#1E1B4B] mb-[4px] tracking-[-0.5px]">Welcome back, {{ explode(' ', $tutorName)[0] }}! 👋</h2>
+                    <p class="text-[13px] text-[#8B8FA8] font-medium">You have {{ $todaySessionsCount }} sessions scheduled today. Let's go!</p>
+
                     <div class="mt-[16px] inline-flex items-center gap-[6px] bg-[#6D28D9] text-white text-[12px] font-semibold py-[9px] px-[16px] rounded-[10px] cursor-pointer hover:bg-[#5b21b6] transition shadow-md">
                         <svg class="w-[14px] h-[14px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                             <line x1="12" y1="5" x2="12" y2="19" />
@@ -66,26 +79,35 @@
                     </div>
                 </div>
 
-                <img src="{{ asset('images/foto-kucing.png') }}" alt="Foto Kucing">
-                <div class="absolute -top-[40px] right-[0px] w-[180px] h-[180px] rounded-full bg-purple-700/5"></div>
+                <div class="relative z-10 pr-[32px] pt-[32px] self-end">
+                    <img src="{{ asset('images/foto-kucing.png') }}" alt="Foto Kucing" class="h-[200px] w-auto object-contain">
+                </div>
+
+
+
             </div>
 
             <div class="grid grid-cols-3 gap-[12px] shrink-0">
                 <div class="bg-white rounded-[16px] p-[16px_18px] shadow-sm">
-                    <div class="text-[11px] font-semibold text-[#9CA3AF] uppercase tracking-[0.8px] mb-[8px]">Total students</div>
-                    <div class="font-['Sora'] text-[26px] font-bold text-[#1E1B4B] tracking-[-1px]">24</div>
-                    <div class="text-[12px] text-[#8B8FA8] mt-[3px]">Active this week</div>
-                    <div class="inline-flex items-center gap-[3px] text-[11px] font-semibold px-[8px] py-[2px] rounded-[20px] mt-[6px] bg-[#D1FAE5] text-[#065F46]">▲ 12% this month</div>
+                    <div class="text-[11px] font-semibold text-[#9CA3AF] uppercase tracking-[0.8px] mb-[8px] flex items-center justify-between">
+                        Wallet Balance
+
+                    </div>
+                    <div class="font-['Sora'] text-[24px] font-bold text-[#1E1B4B] tracking-[-1px]">Rp {{ number_format($walletBalance, 0, ',', '.') }}</div>
+                    <div class="text-[12px] text-[#8B8FA8] mt-[3px]">Available to withdraw</div>
+                    <div class="inline-flex items-center gap-[3px] text-[11px] font-semibold px-[8px] py-[2px] rounded-[20px] mt-[6px] bg-[#D1FAE5] text-[#065F46]">
+                        ▲ Rp 150k this week
+                    </div>
                 </div>
                 <div class="bg-white rounded-[16px] p-[16px_18px] shadow-sm">
                     <div class="text-[11px] font-semibold text-[#9CA3AF] uppercase tracking-[0.8px] mb-[8px]">Sessions done</div>
-                    <div class="font-['Sora'] text-[26px] font-bold text-[#1E1B4B] tracking-[-1px]">87</div>
+                    <div class="font-['Sora'] text-[26px] font-bold text-[#1E1B4B] tracking-[-1px]">{{ $sessionsDone }}</div>
                     <div class="text-[12px] text-[#8B8FA8] mt-[3px]">Since Jan 2025</div>
                     <div class="inline-flex items-center gap-[3px] text-[11px] font-semibold px-[8px] py-[2px] rounded-[20px] mt-[6px] bg-[#D1FAE5] text-[#065F46]">▲ 8 new this week</div>
                 </div>
                 <div class="bg-white rounded-[16px] p-[16px_18px] shadow-sm">
                     <div class="text-[11px] font-semibold text-[#9CA3AF] uppercase tracking-[0.8px] mb-[8px]">Avg. rating</div>
-                    <div class="font-['Sora'] text-[26px] font-bold text-[#1E1B4B] tracking-[-1px]">4.9</div>
+                    <div class="font-['Sora'] text-[26px] font-bold text-[#1E1B4B] tracking-[-1px]">{{ $avgRating }}</div>
                     <div class="text-[12px] text-[#8B8FA8] mt-[3px]">From 24 reviews</div>
                     <div class="inline-flex items-center gap-[3px] text-[11px] font-semibold px-[8px] py-[2px] rounded-[20px] mt-[6px] bg-[#D1FAE5] text-[#065F46]">▲ Excellent</div>
                 </div>
@@ -96,32 +118,50 @@
                 <span class="text-[12px] text-[#7C3AED] font-semibold cursor-pointer hover:underline">See all →</span>
             </div>
 
-            <div class="grid grid-cols-[repeat(3,1fr)_auto] gap-[10px] shrink-0">
-                <div class="rounded-[16px] p-[16px] cursor-pointer transition-transform duration-150 hover:-translate-y-[2px] bg-gradient-to-br from-[#FED7AA] to-[#FDE68A] shadow-sm">
-                    <div class="w-[34px] h-[34px] bg-white/70 rounded-[10px] flex items-center justify-center text-[16px] mb-[12px]">➕</div>
-                    <div class="text-[13px] font-bold text-[#1E1B4B] mb-[2px]">Mathematics</div>
-                    <div class="text-[11px] text-[#1E1B4B]/55 font-medium">Andi Pratama</div>
-                    <div class="text-[12px] font-semibold text-[#1E1B4B]/70 mt-[10px]">08.00 – 09.30</div>
+            <div class="grid grid-cols-4 gap-[16px] shrink-0 mb-[6px]">
+
+                @forelse($upcomingSchedules as $index => $schedule)
+                @php
+                // Array warna dinamis agar tiap kartu beda warna sesuai urutan
+                $colors = [
+                ['bg' => 'bg-[#FDE68A]', 'text' => 'text-[#92400E]', 'icon' => 'bg-white/50 text-[#D97706]'], // Kuning
+                ['bg' => 'bg-[#FECACA]', 'text' => 'text-[#991B1B]', 'icon' => 'bg-white/50 text-[#DC2626]'], // Merah
+                ['bg' => 'bg-[#A7F3D0]', 'text' => 'text-[#065F46]', 'icon' => 'bg-white/50 text-[#059669]'], // Hijau
+                ];
+                $color = $colors[$index % count($colors)];
+
+                // Format jam (misal: 08:00:00 jadi 08.00)
+                $startTime = \Carbon\Carbon::parse($schedule->start_time)->format('H.i');
+                $endTime = \Carbon\Carbon::parse($schedule->end_time)->format('H.i');
+                @endphp
+
+                <div class="{{ $color['bg'] }} rounded-[20px] p-[20px] shadow-sm relative overflow-hidden flex flex-col justify-between min-h-[140px] group cursor-pointer transition hover:-translate-y-1 hover:shadow-md">
+                    <div class="w-[36px] h-[36px] rounded-[12px] {{ $color['icon'] }} flex items-center justify-center mb-[12px]">
+                        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-[#1E1B4B] text-[15px] mb-[2px]">Tutoring Session</h3>
+                        <p class="{{ $color['text'] }} text-[12px] font-medium">{{ $schedule->student_name }}</p>
+                        <div class="mt-[12px] {{ $color['text'] }} text-[13px] font-bold opacity-80">
+                            {{ $startTime }} - {{ $endTime }}
+                        </div>
+                    </div>
                 </div>
-                <div class="rounded-[16px] p-[16px] cursor-pointer transition-transform duration-150 hover:-translate-y-[2px] bg-gradient-to-br from-[#FBCFE8] to-[#FCA5A5] shadow-sm">
-                    <div class="w-[34px] h-[34px] bg-white/70 rounded-[10px] flex items-center justify-center text-[16px] mb-[12px]">🧪</div>
-                    <div class="text-[13px] font-bold text-[#1E1B4B] mb-[2px]">Physics</div>
-                    <div class="text-[11px] text-[#1E1B4B]/55 font-medium">Siti Rahma</div>
-                    <div class="text-[12px] font-semibold text-[#1E1B4B]/70 mt-[10px]">10.00 – 11.30</div>
+                @empty
+                <div class="col-span-3 bg-white rounded-[20px] p-[20px] flex items-center justify-center border border-dashed border-gray-300">
+                    <p class="text-gray-500 text-sm font-medium">Belum ada jadwal kelas mendatang.</p>
                 </div>
-                <div class="rounded-[16px] p-[16px] cursor-pointer transition-transform duration-150 hover:-translate-y-[2px] bg-gradient-to-br from-[#99F6E4] to-[#A5F3FC] shadow-sm">
-                    <div class="w-[34px] h-[34px] bg-white/70 rounded-[10px] flex items-center justify-center text-[16px] mb-[12px]">📖</div>
-                    <div class="text-[13px] font-bold text-[#1E1B4B] mb-[2px]">English</div>
-                    <div class="text-[11px] text-[#1E1B4B]/55 font-medium">Budi Santoso</div>
-                    <div class="text-[12px] font-semibold text-[#1E1B4B]/70 mt-[10px]">13.00 – 14.30</div>
-                </div>
-                <div class="bg-[#F5F3FF] border-2 border-dashed border-[#C4B5FD] rounded-[16px] p-[16px] flex flex-col items-center justify-center gap-[4px] cursor-pointer min-w-[80px] transition-colors duration-150 hover:bg-[#EDE9FE]">
-                    <svg class="w-[20px] h-[20px] text-[#7C3AED] mb-[2px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <circle cx="12" cy="12" r="10" />
-                        <line x1="12" y1="8" x2="12" y2="16" />
-                        <line x1="8" y1="12" x2="16" y2="12" />
-                    </svg>
-                    <span class="text-[11px] font-semibold text-[#7C3AED] text-center">View<br>more</span>
+                @endforelse
+
+                <div class="bg-white border-2 border-dashed border-[#C4B5FD] rounded-[20px] p-[20px] flex flex-col items-center justify-center cursor-pointer hover:bg-purple-50 transition min-h-[140px]">
+                    <div class="w-[36px] h-[36px] rounded-full border border-[#C4B5FD] text-[#6D28D9] flex items-center justify-center mb-[8px]">
+                        <svg class="w-[16px] h-[16px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                    </div>
+                    <span class="text-[#6D28D9] font-semibold text-[13px] text-center">View<br>more</span>
                 </div>
             </div>
 
@@ -141,28 +181,48 @@
                             <th class="text-[10px] font-bold text-[#9CA3AF] uppercase tracking-[0.8px] px-[12px] pb-[12px]">Status</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr class="border-b border-[#F3F4F6] last:border-0">
-                            <td class="p-[10px_12px] text-[13px] text-[#374151] font-semibold">Andi Pratama</td>
-                            <td class="p-[10px_12px]"><span class="inline-flex items-center gap-[5px] text-[12px] font-semibold px-[10px] py-[4px] rounded-[20px] bg-[#EDE9FE] text-[#6D28D9]">Mathematics</span></td>
-                            <td class="p-[10px_12px] text-[13px] text-[#9CA3AF]">Apr 22, 2026</td>
-                            <td class="p-[10px_12px] text-[13px] text-[#374151]">90 min</td>
-                            <td class="p-[10px_12px] text-[13px] text-[#374151]"><span class="w-[7px] h-[7px] rounded-full inline-block mr-[5px] bg-[#10B981]"></span>Completed</td>
+                    <tbody class="divide-y divide-gray-100">
+                        @forelse($sessionHistories as $history)
+                        @php
+                        $date = \Carbon\Carbon::parse($history->date)->format('M d, Y');
+
+                        // Hitung durasi (selisih end_time dan start_time)
+                        $start = \Carbon\Carbon::parse($history->start_time);
+                        $end = \Carbon\Carbon::parse($history->end_time);
+                        $durationMins = $start->diffInMinutes($end);
+                        @endphp
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="px-[20px] py-[16px] whitespace-nowrap">
+                                <div class="font-bold text-[#1E1B4B] text-[13px]">{{ $history->student_name }}</div>
+                            </td>
+                            <td class="px-[20px] py-[16px] whitespace-nowrap">
+                                <span class="px-3 py-1 bg-purple-50 text-purple-600 font-semibold text-[11px] rounded-full">Tutoring Session</span>
+                            </td>
+                            <td class="px-[20px] py-[16px] whitespace-nowrap text-[13px] text-[#6B7280] font-medium">
+                                {{ $date }}
+                            </td>
+                            <td class="px-[20px] py-[16px] whitespace-nowrap text-[13px] text-[#6B7280] font-medium">
+                                {{ $durationMins }} min
+                            </td>
+                            <td class="px-[20px] py-[16px] whitespace-nowrap">
+                                @if($history->booking_status == 'completed')
+                                <div class="flex items-center gap-[6px] text-[12px] font-bold text-[#059669]">
+                                    <span class="w-[6px] h-[6px] rounded-full bg-[#10B981]"></span> Completed
+                                </div>
+                                @else
+                                <div class="flex items-center gap-[6px] text-[12px] font-bold text-[#DC2626]">
+                                    <span class="w-[6px] h-[6px] rounded-full bg-[#EF4444]"></span> Canceled
+                                </div>
+                                @endif
+                            </td>
                         </tr>
-                        <tr class="border-b border-[#F3F4F6] last:border-0">
-                            <td class="p-[10px_12px] text-[13px] text-[#374151] font-semibold">Siti Rahma</td>
-                            <td class="p-[10px_12px]"><span class="inline-flex items-center gap-[5px] text-[12px] font-semibold px-[10px] py-[4px] rounded-[20px] bg-[#DCFCE7] text-[#166534]">Physics</span></td>
-                            <td class="p-[10px_12px] text-[13px] text-[#9CA3AF]">Apr 21, 2026</td>
-                            <td class="p-[10px_12px] text-[13px] text-[#374151]">90 min</td>
-                            <td class="p-[10px_12px] text-[13px] text-[#374151]"><span class="w-[7px] h-[7px] rounded-full inline-block mr-[5px] bg-[#10B981]"></span>Completed</td>
+                        @empty
+                        <tr>
+                            <td colspan="5" class="px-[20px] py-[32px] text-center text-gray-500 text-[13px]">
+                                Belum ada riwayat kelas yang diselesaikan.
+                            </td>
                         </tr>
-                        <tr class="border-b border-[#F3F4F6] last:border-0">
-                            <td class="p-[10px_12px] text-[13px] text-[#374151] font-semibold">Budi Santoso</td>
-                            <td class="p-[10px_12px]"><span class="inline-flex items-center gap-[5px] text-[12px] font-semibold px-[10px] py-[4px] rounded-[20px] bg-[#FEF3C7] text-[#92400E]">English</span></td>
-                            <td class="p-[10px_12px] text-[13px] text-[#9CA3AF]">Apr 20, 2026</td>
-                            <td class="p-[10px_12px] text-[13px] text-[#374151]">60 min</td>
-                            <td class="p-[10px_12px] text-[13px] text-[#374151]"><span class="w-[7px] h-[7px] rounded-full inline-block mr-[5px] bg-[#F59E0B]"></span>Rescheduled</td>
-                        </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>
@@ -172,15 +232,15 @@
 
             <div class="w-[72px] h-[72px] bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] rounded-full flex items-center justify-center font-['Sora'] text-[28px] font-bold text-white mb-[12px] relative shadow-md">
                 <div class="absolute -inset-[3px] rounded-full border-2 border-[#DDD6FE]"></div>
-                I
+                {{ strtoupper(substr($tutorName, 0, 1)) }}
             </div>
 
-            <h4 class="font-['Sora'] text-[15px] font-bold text-[#1E1B4B] mb-[3px]">Ivan Setiawan</h4>
-            <p class="text-[12px] text-[#8B8FA8] mb-[20px] font-medium text-center">Informatics Engineering</p>
+            <h4 class="font-['Sora'] text-[15px] font-bold text-[#1E1B4B] mb-[3px]">{{ $tutorName }}</h4>
+            <p class="text-[12px] text-[#8B8FA8] mb-[20px] font-medium text-center">{{ $tutorEducation }}</p>
 
-            <button class="w-full bg-[#EDE9FE] text-[#6D28D9] rounded-[10px] p-[10px] text-[13px] font-semibold cursor-pointer mb-[24px] transition-colors hover:bg-[#DDD6FE]">
+            <a href="{{ route('profile.edit') }}" class="w-full text-center block bg-[#EDE9FE] text-[#6D28D9] rounded-[10px] p-[10px] text-[13px] font-semibold cursor-pointer mb-[24px] transition-colors hover:bg-[#DDD6FE]">
                 ✏ Edit Profile
-            </button>
+            </a>
 
             <div class="text-[10px] font-bold text-[#9CA3AF] tracking-[1px] uppercase self-start mb-[10px]" id="cal-month-year-label">Month Year</div>
             <div class="w-full">
@@ -194,34 +254,38 @@
                 <div id="mini-calendar-grid" class="grid grid-cols-7 gap-[2px] text-center"></div>
             </div>
 
-            <div class="w-full mt-[20px]">
-                <div class="text-[10px] font-bold text-[#9CA3AF] tracking-[1px] uppercase self-start mb-[10px]">Upcoming</div>
+            <div class="w-full mt-[20px] flex-1 overflow-y-auto pr-1">
+                <div class="text-[10px] font-bold text-[#9CA3AF] tracking-[1px] uppercase self-start mb-[10px] sticky top-0 bg-white">Upcoming</div>
 
-                <div class="flex items-center gap-[10px] py-[10px] border-t border-[#F3F4F6]">
-                    <div class="w-[8px] h-[8px] rounded-full shrink-0 bg-[#7C3AED]"></div>
+                @forelse($upcomingSchedules as $index => $schedule)
+                @php
+                // Rotasi warna titik untuk estetik (Ungu, Pink, Teal)
+                $dotColors = ['bg-[#7C3AED]', 'bg-[#EC4899]', 'bg-[#14B8A6]'];
+                $dotColor = $dotColors[$index % count($dotColors)];
+
+                // Format Tanggal & Jam
+                $scheduleDate = \Carbon\Carbon::parse($schedule->date);
+                $dateText = $scheduleDate->isToday() ? 'Today' : $scheduleDate->format('d M');
+                $startTime = \Carbon\Carbon::parse($schedule->start_time)->format('H.i');
+
+                // Ambil nama depan siswa saja biar tidak kepanjangan
+                $studentFirstName = explode(' ', $schedule->student_name)[0];
+                @endphp
+
+                <div class="flex items-center gap-[10px] py-[10px] border-t border-[#F3F4F6] hover:bg-gray-50 transition cursor-default px-1 rounded-lg">
+                    <div class="w-[8px] h-[8px] rounded-full shrink-0 {{ $dotColor }}"></div>
                     <div class="flex-1">
-                        <div class="text-[12px] font-semibold text-[#1E1B4B]">Mathematics – Andi</div>
-                        <div class="text-[11px] text-[#9CA3AF]">Today, 08.00</div>
+                        <div class="text-[12px] font-semibold text-[#1E1B4B]">Tutoring – {{ $studentFirstName }}</div>
+                        <div class="text-[11px] text-[#9CA3AF]">{{ $dateText }}, {{ $startTime }}</div>
                     </div>
                 </div>
-
-                <div class="flex items-center gap-[10px] py-[10px] border-t border-[#F3F4F6]">
-                    <div class="w-[8px] h-[8px] rounded-full shrink-0 bg-[#EC4899]"></div>
-                    <div class="flex-1">
-                        <div class="text-[12px] font-semibold text-[#1E1B4B]">Physics – Siti</div>
-                        <div class="text-[11px] text-[#9CA3AF]">Today, 10.00</div>
-                    </div>
+                @empty
+                <div class="py-[15px] border-t border-[#F3F4F6] text-center">
+                    <div class="text-[11px] text-[#9CA3AF] font-medium">No upcoming sessions</div>
                 </div>
+                @endforelse
 
-                <div class="flex items-center gap-[10px] py-[10px] border-t border-[#F3F4F6]">
-                    <div class="w-[8px] h-[8px] rounded-full shrink-0 bg-[#14B8A6]"></div>
-                    <div class="flex-1">
-                        <div class="text-[12px] font-semibold text-[#1E1B4B]">English – Budi</div>
-                        <div class="text-[11px] text-[#9CA3AF]">Today, 13.00</div>
-                    </div>
-                </div>
             </div>
-
         </aside>
 
     </div>
