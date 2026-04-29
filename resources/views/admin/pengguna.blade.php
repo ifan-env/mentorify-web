@@ -40,45 +40,47 @@
 
     <div class="bg-white rounded-xl shadow overflow-hidden">
 
-        <table class="w-full">
-            <thead class="bg-purple-50">
+        <table class="w-full text-left table-fixed">
+
+            <thead class="bg-purple-50 text-gray-700">
                 <tr>
-                    <th class="p-4">Nama</th>
-                    <th class="p-4">Email</th>
-                    <th class="p-4">Role</th>
-                    <th class="p-4 text-center">Status</th>
-                    <th class="p-4">Aksi</th>
+                    <th class="p-4 w-1/5">Nama</th>
+                    <th class="p-4 w-2/5">Email</th>
+                    <th class="p-4 w-1/5">Role</th>
+                    <th class="p-4 w-1/5">Status</th>
+                    <th class="p-4 w-1/5 text-center">Aksi</th>
                 </tr>
             </thead>
 
             <tbody>
                 @forelse($users as $user)
-                <tr class="border-b">
+                <tr class="border-t">
                     <td class="p-4">{{ $user->name }}</td>
                     <td class="p-4">{{ $user->email }}</td>
                     <td class="p-4">{{ $user->role->name ?? '-' }}</td>
-                    <td class="p-4 text-center">
+
+                    <td class="p-4">
                         <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm">
                             Aktif
                         </span>
                     </td>
-                    <td class="p-4 flex gap-2">
 
-                        <a href="{{ route('admin.pengguna.edit', $user->id) }}"
-                            class="px-3 py-1 bg-yellow-400 text-white rounded">
-                            Edit
-                        </a>
-
-                        <form action="{{ route('admin.pengguna.delete', $user->id) }}" method="POST">
-                            @csrf
-                            @method('DELETE')
-
-                            <button onclick="return confirm('Yakin hapus?')"
-                                class="px-3 py-1 bg-red-500 text-white rounded">
-                                Hapus
+                    <td class="p-4">
+                        <div class="flex justify-center gap-2">
+                            <button onclick='openEditModal(@json($user))'
+                                class="px-3 py-1 bg-yellow-400 text-white rounded">
+                                Edit
                             </button>
-                        </form>
 
+                            <form action="{{ route('admin.pengguna.delete', $user->id) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+
+                                <button class="px-3 py-1 bg-red-500 text-white rounded">
+                                    Hapus
+                                </button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
                 @empty
@@ -101,7 +103,7 @@
 </div>
 
 <!-- Modal -->
-<div id="modalUser" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+<div id="modalUser" class="fixed inset-0 bg-black/40 hidden flex items-center justify-center z-50">
 
     <div class="bg-white rounded-2xl w-[420px] p-6 shadow-xl relative">
 
@@ -135,6 +137,41 @@
     </div>
 </div>
 
+<!-- Modal Edit -->
+<div id="modalEditUser" class="fixed inset-0 bg-black/40 hidden flex items-center justify-center z-50">
+
+    <div class="bg-white rounded-2xl w-[420px] p-6 shadow-xl relative">
+
+        <button onclick="closeEditModal()" 
+            class="absolute top-4 right-4 text-gray-400 text-xl">
+            ✕
+        </button>
+
+        <h2 class="text-2xl font-bold text-purple-500 mb-6">
+            Edit Pengguna
+        </h2>
+
+        <form id="formEditUser" method="POST" class="space-y-4">
+            @csrf
+            @method('PUT')
+
+            <input type="text" id="editName" name="name" class="w-full border p-2 rounded">
+            <input type="email" id="editEmail" name="email" class="w-full border p-2 rounded">
+            <input type="password" name="password" placeholder="Password baru" class="w-full border p-2 rounded">
+
+            <select id="editRole" name="role_id" class="w-full border p-2 rounded">
+                <option value="admin">Admin</option>
+                <option value="user">User</option>
+            </select>
+
+            <button class="w-full bg-purple-500 text-white py-2 rounded">
+                Update
+            </button>
+        </form>
+
+    </div>
+</div>
+
 <script>
 function openModal() {
     document.getElementById('modalUser').classList.remove('hidden');
@@ -142,6 +179,26 @@ function openModal() {
 
 function closeModal() {
     document.getElementById('modalUser').classList.add('hidden');
+}
+
+// 🔥 TAMBAH INI DI SINI
+function openEditModal(user) {
+    const modal = document.getElementById('modalEditUser');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+
+    document.getElementById('editName').value = user.name;
+    document.getElementById('editEmail').value = user.email;
+    document.getElementById('editRole').value = user.role_id;
+
+    // 🔥 INI BAGIAN "ACTION DISET"
+    document.getElementById('formEditUser').action = `/admin/pengguna/${user.id}`;
+}
+
+function closeEditModal() {
+    const modal = document.getElementById('modalEditUser');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
 }
 </script>
 

@@ -54,12 +54,17 @@ Route::get('/admin', [AdminController::class, 'index'])->name('admin.dashboard')
 // USER
 Route::get('/admin/pengguna', [UserController::class, 'index'])->name('admin.pengguna');
 Route::post('/admin/pengguna', [UserController::class, 'store'])->name('admin.pengguna.store');
-Route::get('/admin/pengguna/{id}/edit', [UserController::class, 'edit'])->name('admin.pengguna.edit');
 Route::put('/admin/pengguna/{id}', [UserController::class, 'update'])->name('admin.pengguna.update');
 Route::delete('/admin/pengguna/{id}', [UserController::class, 'destroy'])->name('admin.pengguna.delete');
 
 // TUTOR
 Route::get('/admin/tutor', [TutorController::class, 'index'])->name('admin.tutor');
+Route::post('/admin/tutor', [TutorController::class, 'store'])->name('admin.tutor.store');
+Route::put('/admin/tutor/{id}', [TutorController::class, 'update'])->name('admin.tutor.update');
+Route::delete('/admin/tutor/{id}', [TutorController::class, 'destroy'])->name('admin.tutor.delete');
+Route::post('/admin/tutor/{id}/approve', [TutorController::class, 'approve'])->name('admin.tutor.approve');
+Route::post('/admin/tutor/{id}/reject', [TutorController::class, 'reject'])->name('admin.tutor.reject');
+
 
 // RATING
 Route::get('/admin/rating', [ReviewController::class, 'index'])->name('admin.rating');
