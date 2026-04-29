@@ -42,7 +42,9 @@
                         <p class="text-[15px] text-gray-500 font-medium">Manage your account</p>    
                     </div>
 
-                    <div class="flex flex-col gap-[32px]">
+                    <form action="{{ route('tutor.settings.update') }}" method="POST" class="flex flex-col gap-[32px]">
+                        @csrf
+                        @method('PUT')
                         
                         {{-- Account Settings Card --}}
                         <div class="border border-gray-100 rounded-[24px] p-[32px] shadow-sm">
@@ -58,19 +60,62 @@
                             <div class="grid grid-cols-2 gap-x-[32px] gap-y-[24px]">
                                 <div>
                                     <label class="block text-[13px] font-medium text-gray-700 mb-[8px]">Full Name</label>
-                                    <input type="text" placeholder="Enter full name" class="w-full bg-[#F8F9FA] border-0 rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all">
+                                    <input type="text" name="name" value="{{ old('name', $user->name) }}" placeholder="Enter full name" class="w-full bg-[#F8F9FA] border-2 @error('name') border-red-500 @else border-transparent @enderror rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all">
+                                    @error('name') <p class="text-red-500 text-[12px] mt-[4px] font-medium">{{ $message }}</p> @enderror
                                 </div>
                                 <div>
                                     <label class="block text-[13px] font-medium text-gray-700 mb-[8px]">Email Address</label>
-                                    <input type="email" placeholder="Enter email address" class="w-full bg-[#F8F9FA] border-0 rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all">
+                                    <input type="email" name="email" value="{{ old('email', $user->email) }}" placeholder="Enter email address" class="w-full bg-[#F8F9FA] border-2 @error('email') border-red-500 @else border-transparent @enderror rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all">
+                                    @error('email') <p class="text-red-500 text-[12px] mt-[4px] font-medium">{{ $message }}</p> @enderror
                                 </div>
                                 <div>
                                     <label class="block text-[13px] font-medium text-gray-700 mb-[8px]">Phone Number</label>
-                                    <input type="text" placeholder="Enter phone number" class="w-full bg-[#F8F9FA] border-0 rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all">
+                                    <input type="text" name="phone" value="{{ old('phone', $user->phone) }}" placeholder="Enter phone number" class="w-full bg-[#F8F9FA] border-2 @error('phone') border-red-500 @else border-transparent @enderror rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all">
+                                    @error('phone') <p class="text-red-500 text-[12px] mt-[4px] font-medium">{{ $message }}</p> @enderror
                                 </div>
                                 <div>
                                     <label class="block text-[13px] font-medium text-gray-700 mb-[8px]">Address</label>
-                                    <input type="text" placeholder="Enter address" class="w-full bg-[#F8F9FA] border-0 rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all">
+                                    <input type="text" name="address" value="{{ old('address', $user->address) }}" placeholder="Enter address" class="w-full bg-[#F8F9FA] border-2 @error('address') border-red-500 @else border-transparent @enderror rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all">
+                                    @error('address') <p class="text-red-500 text-[12px] mt-[4px] font-medium">{{ $message }}</p> @enderror
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Tutor Profile Card --}}
+                        <div class="border border-gray-100 rounded-[24px] p-[32px] shadow-sm">
+                            <div class="flex items-center gap-[16px] mb-[32px]">
+                                <div class="w-[48px] h-[48px] bg-[#ECFDF5] rounded-[14px] flex items-center justify-center text-[#10B981]">
+                                    <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                                    </svg>
+                                </div>
+                                <h2 class="font-['Sora'] text-[22px] font-bold text-gray-900">Tutor Profile</h2>
+                            </div>
+
+                            <div class="flex flex-col gap-[24px]">
+                                <div>
+                                    <label class="block text-[13px] font-medium text-gray-700 mb-[8px]">About Me (Bio)</label>
+                                    <textarea name="bio" rows="4" placeholder="Tell students about yourself..." class="w-full bg-[#F8F9FA] border-2 @error('bio') border-red-500 @else border-transparent @enderror rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all resize-none">{{ old('bio', $tutorProfile->bio ?? '') }}</textarea>
+                                    @error('bio') <p class="text-red-500 text-[12px] mt-[4px] font-medium">{{ $message }}</p> @enderror
+                                </div>
+                                
+                                <div class="grid grid-cols-2 gap-[32px]">
+                                    <div>
+                                        <label class="block text-[13px] font-medium text-gray-700 mb-[8px]">Price per Lesson (Rp)</label>
+                                        <input type="number" name="price_per_session" value="{{ old('price_per_session', $tutorProfile->price_per_session ?? 0) }}" placeholder="e.g. 150000" class="w-full bg-[#F8F9FA] border-2 @error('price_per_session') border-red-500 @else border-transparent @enderror rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all">
+                                        @error('price_per_session') <p class="text-red-500 text-[12px] mt-[4px] font-medium">{{ $message }}</p> @enderror
+                                    </div>
+                                    <div>
+                                        <label class="block text-[13px] font-medium text-gray-700 mb-[8px]">Education</label>
+                                        <input type="text" name="education" value="{{ old('education', $tutorProfile->education ?? '') }}" placeholder="e.g. Bachelor of Computer Science" class="w-full bg-[#F8F9FA] border-2 @error('education') border-red-500 @else border-transparent @enderror rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all">
+                                        @error('education') <p class="text-red-500 text-[12px] mt-[4px] font-medium">{{ $message }}</p> @enderror
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-[13px] font-medium text-gray-700 mb-[8px]">Experience</label>
+                                    <textarea name="experience" rows="3" placeholder="Describe your teaching experience..." class="w-full bg-[#F8F9FA] border-2 @error('experience') border-red-500 @else border-transparent @enderror rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all resize-none">{{ old('experience', $tutorProfile->experience ?? '') }}</textarea>
+                                    @error('experience') <p class="text-red-500 text-[12px] mt-[4px] font-medium">{{ $message }}</p> @enderror
                                 </div>
                             </div>
                         </div>
@@ -86,29 +131,34 @@
                                 <h2 class="font-['Sora'] text-[22px] font-bold text-gray-900">Security</h2>
                             </div>
 
-                            <div class="grid grid-cols-2 gap-x-[32px] gap-y-[24px]">
+                            <div class="grid grid-cols-3 gap-x-[24px] gap-y-[24px]">
                                 <div>
                                     <label class="block text-[13px] font-medium text-gray-700 mb-[8px]">Current Password</label>
-                                    <input type="password" placeholder="Enter current password" class="w-full bg-[#F8F9FA] border-0 rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all">
+                                    <input type="password" name="current_password" placeholder="Enter current password" class="w-full bg-[#F8F9FA] border-2 @error('current_password') border-red-500 @else border-transparent @enderror rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all">
+                                    @error('current_password') <p class="text-red-500 text-[12px] mt-[4px] font-medium">{{ $message }}</p> @enderror
                                 </div>
                                 <div>
                                     <label class="block text-[13px] font-medium text-gray-700 mb-[8px]">New Password</label>
-                                    <input type="password" placeholder="Enter new password" class="w-full bg-[#F8F9FA] border-0 rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all">
+                                    <input type="password" name="password" placeholder="Enter new password" class="w-full bg-[#F8F9FA] border-2 @error('password') border-red-500 @else border-transparent @enderror rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all">
+                                    @error('password') <p class="text-red-500 text-[12px] mt-[4px] font-medium">{{ $message }}</p> @enderror
+                                </div>
+                                <div>
+                                    <label class="block text-[13px] font-medium text-gray-700 mb-[8px]">Confirm Password</label>
+                                    <input type="password" name="password_confirmation" placeholder="Confirm new password" class="w-full bg-[#F8F9FA] border-0 rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all">
                                 </div>
                             </div>
                         </div>
 
                         {{-- Action Buttons --}}
                         <div class="flex justify-end gap-[16px] mt-[16px]">
-                            <button class="px-[32px] py-[14px] text-[15px] font-bold text-gray-700 hover:text-gray-900 transition-all">
+                            <a href="{{ route('tutor.profile') }}" class="px-[32px] py-[14px] text-[15px] font-bold text-gray-700 hover:text-gray-900 transition-all flex items-center">
                                 Cancel
-                            </button>
-                            <button class="bg-[#6D28D9] text-white px-[32px] py-[14px] rounded-[12px] font-bold text-[15px] shadow-lg shadow-purple-200 hover:bg-[#5B21B6] transition-all">
+                            </a>
+                            <button type="submit" class="bg-[#6D28D9] text-white px-[32px] py-[14px] rounded-[12px] font-bold text-[15px] shadow-lg shadow-purple-200 hover:bg-[#5B21B6] transition-all">
                                 Save Changes
                             </button>
                         </div>
-
-                    </div>
+                    </form>
                 </div>
             </main>
         </div>
