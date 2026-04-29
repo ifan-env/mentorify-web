@@ -23,6 +23,13 @@ Route::get('/login-modern', function () {
     return view('auth.login-modern');
 })->name('login.modern');
 
+Route::get('/tutor/schedule', function () {
+    return view('tutor.schedule');
+})->name('tutor.schedule');
+
+Route::get('/tutor/settings', function () {
+    return view('tutor.settings');
+})->name('tutor.settings');
 
 // ==============================================================
 // 2. ZONA GENERAL AUTH (Bisa diakses User/Tutor/Admin yang sudah login)
@@ -39,6 +46,34 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    // ----------------------------------------------------
+    // ZONA KHUSUS TUTOR
+    // ----------------------------------------------------
+    Route::prefix('tutor')
+        ->name('tutor.')
+        ->middleware('role:tutor') // <-- Satpam tambahan khusus Tutor
+        ->group(function () {
+            Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('dashboard');
+            Route::get('/schedule', function () {
+                return view('tutor.schedule');
+            })->name('schedule');
+            Route::get('/profile', function () {
+                return view('tutor.profile');
+            })->name('profile');
+            Route::get('/settings', function () {
+                return view('tutor.settings');
+            })->name('settings');
+        });
+
+    // ----------------------------------------------------
+    // ZONA KHUSUS ADMIN
+    // ----------------------------------------------------
+    Route::prefix('admin')
+        ->name('admin.')
+        ->middleware('role:admin') // <-- Satpam tambahan khusus Admin
+        ->group(function () {
+            Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('dashboard');
+        });
     // Verifikasi OTP
     Route::get('/verify-otp', [OtpVerificationController::class, 'show'])->name('otp.verify');
     Route::post('/verify-otp', [OtpVerificationController::class, 'check'])->name('otp.check');
