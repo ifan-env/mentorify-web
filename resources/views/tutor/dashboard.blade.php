@@ -238,7 +238,7 @@
             <h4 class="font-['Sora'] text-[15px] font-bold text-[#1E1B4B] mb-[3px]">{{ $tutorName }}</h4>
             <p class="text-[12px] text-[#8B8FA8] mb-[20px] font-medium text-center">{{ $tutorEducation }}</p>
 
-            <a href="{{ route('profile.edit') }}" class="w-full text-center block bg-[#EDE9FE] text-[#6D28D9] rounded-[10px] p-[10px] text-[13px] font-semibold cursor-pointer mb-[24px] transition-colors hover:bg-[#DDD6FE]">
+            <a href="{{ route('tutor.settings') }}" class="w-full text-center block bg-[#EDE9FE] text-[#6D28D9] rounded-[10px] p-[10px] text-[13px] font-semibold cursor-pointer mb-[24px] transition-colors hover:bg-[#DDD6FE]">
                 ✏ Edit Profile
             </a>
 
