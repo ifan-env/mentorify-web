@@ -6,6 +6,7 @@ use App\Http\Requests\ProfileUpdateRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 
@@ -56,5 +57,65 @@ class ProfileController extends Controller
         $request->session()->regenerateToken();
 
         return Redirect::to('/');
+    }
+    public function showTutorProfile(Request $request): View
+    {
+        $user = $request->user()->load('tutorProfile');
+        
+        return view('tutor.profile-tutor', [
+            'user' => $user,
+            'tutorProfile' => $user->tutorProfile,
+        ]);
+    }
+
+    public function editTutorSettings(Request $request): View
+    {
+        $user = $request->user()->load('tutorProfile');
+        return view('tutor.settings', [
+            'user' => $user,
+            'tutorProfile' => $user->tutorProfile,
+        ]);
+    }
+
+    public function updateTutorSettings(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+        
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email,'.$user->id],
+            'phone' => ['nullable', 'string', 'max:20'],
+            'address' => ['nullable', 'string', 'max:255'],
+            'bio' => ['nullable', 'string'],
+            'price_per_session' => ['nullable', 'numeric', 'min:0'],
+            'education' => ['nullable', 'string'],
+            'experience' => ['nullable', 'string'],
+        ]);
+
+        if ($request->filled('password')) {
+            $request->validate([
+                'current_password' => ['required', 'current_password'],
+                'password' => ['required', 'string', 'min:8', 'confirmed'],
+            ]);
+
+            $user->update([
+                'password' => Hash::make($request->password),
+            ]);
+        }
+
+        $user->fill($request->only(['name', 'email', 'phone', 'address']));
+
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
+        }
+
+        $user->save();
+
+        $user->tutorProfile()->updateOrCreate(
+            ['user_id' => $user->id],
+            $request->only(['bio', 'price_per_session', 'education', 'experience'])
+        );
+
+        return Redirect::route('tutor.profile')->with('status', 'profile-updated');
     }
 }
