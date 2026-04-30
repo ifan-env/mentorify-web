@@ -57,7 +57,11 @@ Route::get('/admin/tutor', [TutorController::class, 'index'])->name('admin.tutor
 
 Route::get('/admin/rating', [ReviewController::class, 'index'])->name('admin.rating');
 
+// e-book
 Route::get('/admin/ebook', [EbookController::class, 'index'])->name('admin.ebook');
+Route::post('/admin/ebook', [EbookController::class, 'store'])->name('admin.ebook.store');
+Route::put('/admin/ebook/{id}', [EbookController::class, 'update'])->name('admin.ebook.update');
+Route::delete('/admin/ebook/{id}', [EbookController::class, 'destroy'])->name('admin.ebook.delete');
 
 Route::get('/admin/pemesanan', [BookingController::class, 'index'])->name('admin.booking');
 

@@ -85,14 +85,18 @@
 
         <!-- Logout -->
         <div class="pt-6">
+            <form id="logoutForm" method="POST" action="{{ route('logout') }}">
+                @csrf
 
-            <a href="#"
-            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-red-500 font-semibold hover:bg-red-50 transition duration-300">
+                <button
+                    type="button"
+                    onclick="confirmLogout()"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-red-500 font-semibold hover:bg-red-50 transition duration-300 w-full">
 
-                <i data-lucide="log-out" class="w-5 h-5"></i>
-                Keluar
-            </a>
-
+                    <i data-lucide="log-out" class="w-5 h-5"></i>
+                    Keluar
+                </button>
+            </form>
         </div>
 
     </aside>
@@ -108,6 +112,43 @@
 <script src="https://unpkg.com/lucide@latest"></script>
 <script>
     lucide.createIcons();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+function confirmLogout() {
+    Swal.fire({
+        title: 'Yakin ingin logout?',
+        text: 'Sesi kamu akan berakhir.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#ef4444',
+        cancelButtonColor: '#9ca3af',
+        confirmButtonText: 'Ya, Logout',
+        cancelButtonText: 'Batal'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            document.getElementById('logoutForm').submit();
+        }
+    });
+}
+
+function confirmDelete(id) {
+    Swal.fire({
+        title: 'Hapus buku ini?',
+        text: 'Data tidak bisa dikembalikan.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#ec4899',
+        cancelButtonColor: '#9ca3af',
+        confirmButtonText: 'Ya, Hapus',
+        cancelButtonText: 'Batal'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            document.getElementById('deleteForm' + id).submit();
+        }
+    });
+}
 </script>
 
 </body>
