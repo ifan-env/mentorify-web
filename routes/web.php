@@ -13,7 +13,6 @@ use Illuminate\Support\Facades\Auth;
 
 // Semua file yang kamu pindah ke folder Admin, path-nya sudah saya sesuaikan ke \Admin\
 use App\Http\Controllers\Admin\LandingController;
-use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\TutorController;
@@ -30,8 +29,9 @@ use App\Http\Controllers\Auth\RoleSelectionController;
 
 // Tutor Controllers (Asumsi masih di folder aslinya)
 use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
-use App\Http\Controllers\Tutor\TutorOnboardingController;
 use App\Http\Controllers\Tutor\ReviewController as TutorReviewController;
+use App\Http\Controllers\Tutor\TutorOnboardingController;
+use App\Http\Controllers\Tutor\ProfileController as TutorProfileController;
 
 
 /*
@@ -88,10 +88,7 @@ Route::middleware('auth')->group(function () {
         return view('dashboard');
     })->middleware('verified')->name('dashboard');
 
-    // Profile Management
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
 
     // Role Selection
     Route::get('/choose-role', [RoleSelectionController::class, 'show'])->name('role.selection');
@@ -133,9 +130,9 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth', 'role:tutor'])->grou
             return view('tutor.schedule');
         })->name('schedule');
 
-        Route::get('/profile', [ProfileController::class, 'showTutorProfile'])->name('profile');
-        Route::get('/settings', [ProfileController::class, 'editTutorSettings'])->name('settings');
-        Route::put('/settings', [ProfileController::class, 'updateTutorSettings'])->name('settings.update');
+        Route::get('/profile', [TutorProfileController::class, 'showTutorProfile'])->name('profile');
+        Route::get('/settings', [TutorProfileController::class, 'editTutorSettings'])->name('settings');
+        Route::put('/settings', [TutorProfileController::class, 'updateTutorSettings'])->name('settings.update');
     });
 });
 

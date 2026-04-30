@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers\Tutor;
 
 use App\Http\Controllers\Controller;
 
@@ -63,7 +63,7 @@ class ProfileController extends Controller
     public function showTutorProfile(Request $request): View
     {
         $user = $request->user()->load('tutorProfile');
-        
+
         return view('tutor.profile-tutor', [
             'user' => $user,
             'tutorProfile' => $user->tutorProfile,
@@ -82,10 +82,10 @@ class ProfileController extends Controller
     public function updateTutorSettings(Request $request): RedirectResponse
     {
         $user = $request->user();
-        
+
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email,'.$user->id],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email,' . $user->id],
             'phone' => ['nullable', 'string', 'max:20'],
             'address' => ['nullable', 'string', 'max:255'],
             'bio' => ['nullable', 'string'],
