@@ -14,7 +14,7 @@
         Dashboard
     </a>
 
-    <a href="#" class="flex items-center gap-[10px] px-[14px] py-[10px] rounded-[10px] text-[13px] font-medium cursor-pointer transition-all duration-150 {{ request()->routeIs('tutor.schedule') ? 'bg-white text-purple-600' : 'text-gray-600 hover:bg-white hover:text-purple-600' }}">
+    <a href="{{ route('tutor.schedule') }}" class="flex items-center gap-[10px] px-[14px] py-[10px] rounded-[10px] text-[13px] font-medium cursor-pointer transition-all duration-150 {{ request()->routeIs('tutor.schedule') ? 'bg-white text-purple-600' : 'text-gray-600 hover:bg-white hover:text-purple-600' }}">
         <svg class="w-[16px] h-[16px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="4" width="18" height="18" rx="2" />
             <line x1="16" y1="2" x2="16" y2="6" />
@@ -37,7 +37,7 @@
         General
     </div>
 
-    <a href="{{ route('profile.edit') }}" class="flex items-center gap-[10px] px-[14px] py-[10px] rounded-[10px] text-[13px] font-medium cursor-pointer transition-all duration-150 {{ request()->routeIs('profile.edit') ? 'bg-white text-purple-600' : 'text-gray-600 hover:bg-white hover:text-purple-600' }}">
+    <a href="{{ route('tutor.profile') }}" class="flex items-center gap-[10px] px-[14px] py-[10px] rounded-[10px] text-[13px] font-medium cursor-pointer transition-all duration-150 {{ request()->routeIs('profile.edit') ? 'bg-white text-purple-600' : 'text-gray-600 hover:bg-white hover:text-purple-600' }}">
         <svg class="w-[16px] h-[16px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M4 19.5A2.5 2.5 0 016.5 17H20" />
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" />
@@ -45,7 +45,7 @@
         Profile
     </a>
 
-    <a href="#" class="flex items-center gap-[10px] px-[14px] py-[10px] rounded-[10px] text-[13px] font-medium cursor-pointer transition-all duration-150 {{ request()->routeIs('settings') ? 'bg-white text-purple-600' : 'text-gray-600 hover:bg-white hover:text-purple-600' }}">
+    <a href="{{ route('tutor.settings') }}" class="flex items-center gap-[10px] px-[14px] py-[10px] rounded-[10px] text-[13px] font-medium cursor-pointer transition-all duration-150 {{ request()->routeIs('settings') ? 'bg-white text-purple-600' : 'text-gray-600 hover:bg-white hover:text-purple-600' }}">
         <svg class="w-[16px] h-[16px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
         </svg>
