@@ -46,7 +46,6 @@
                     <th class="p-4">Nama</th>
                     <th class="p-4">Keahlian</th>
                     <th class="p-4">Email</th>
-                    <th class="p-4">Status</th>
                     <th class="p-4">CV</th>
                     <th class="p-4">Aksi</th>
                 </tr>
