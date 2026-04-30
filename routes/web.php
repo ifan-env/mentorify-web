@@ -88,6 +88,12 @@ Route::post('/admin/tutor/{id}/reject', [TutorController::class, 'reject'])->nam
 Route::get('/admin/rating', [ReviewController::class, 'index'])->name('admin.rating');
 Route::delete('/admin/rating/{id}', [ReviewController::class, 'destroy'])->name('admin.rating.delete');
 
+// e-book
+Route::get('/admin/ebook', [EbookController::class, 'index'])->name('admin.ebook');
+Route::post('/admin/ebook', [EbookController::class, 'store'])->name('admin.ebook.store');
+Route::put('/admin/ebook/{id}', [EbookController::class, 'update'])->name('admin.ebook.update');
+Route::delete('/admin/ebook/{id}', [EbookController::class, 'destroy'])->name('admin.ebook.delete');
+
 // FITUR LAIN
 Route::get('/admin/ebook', [EbookController::class, 'index'])->name('admin.ebook');
 Route::get('/admin/pemesanan', [BookingController::class, 'index'])->name('admin.booking');
