@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LandingController;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Auth;
@@ -29,6 +30,10 @@ use App\Http\Controllers\Auth\RoleSelectionController;
 // Tutor Controllers
 use App\Http\Controllers\TutorRegistrationController;
 use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Redirect;
+use App\Http\Controllers\Tutor\TutorOnboardingController;
 use App\Http\Controllers\Tutor\ReviewController as TutorReviewController; // Alias agar tidak bentrok dengan Admin
 
 
@@ -38,6 +43,11 @@ use App\Http\Controllers\Tutor\ReviewController as TutorReviewController; // Ali
 |--------------------------------------------------------------------------
 */
 
+// ==============================================================
+// 1. ZONA PUBLIK (Bisa diakses siapa saja tanpa login)
+// ==============================================================
+Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::get('/jadi-pengajar', [LandingController::class, 'tutorLanding'])->name('pengajar');
 // Polisi Lalu Lintas: Mengatur arah setelah login / saat buka web pertama kali
 Route::get('/', function () {
     // Jika user sudah login
@@ -109,6 +119,12 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+// ==============================================================
+// 2. ZONA GENERAL AUTH (Bisa diakses siapa saja yang sudah login)
+// ==============================================================
+Route::middleware('auth')->group(function () {
+
+    // Default Dashboard (untuk Student)
 
 /*
 |--------------------------------------------------------------------------
@@ -201,6 +217,29 @@ Route::middleware('auth')->group(function () {
 });
 
 
+// ==============================================================
+// 3. ZONA KHUSUS TUTOR
+// ==============================================================
+
+// --- ONBOARDING: Hanya butuh login, belum perlu role tutor ---
+// Alur: user klik "Buat Profil Pengajar" → login → masuk sini
+Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () {
+    Route::get('/onboarding',            [TutorOnboardingController::class, 'start'])       ->name('onboarding.start');
+    Route::get('/onboarding/manual',     [TutorOnboardingController::class, 'manual'])      ->name('onboarding.manual');
+    Route::post('/onboarding/manual',    [TutorOnboardingController::class, 'manualStore']) ->name('onboarding.manual.store');
+    Route::post('/onboarding/upload-cv', [TutorOnboardingController::class, 'uploadCv'])    ->name('onboarding.upload-cv');
+});
+
+// --- FITUR TUTOR: Butuh login + sudah punya role tutor ---
+Route::prefix('tutor')->name('tutor.')->middleware(['auth', 'role:tutor'])->group(function () {
+
+    // Area A: Pendaftaran & Status
+    Route::get('/apply-tutor', [TutorRegistrationController::class, 'create'])->name('register');
+    Route::post('/apply-tutor', [TutorRegistrationController::class, 'store'])->name('register.store');
+    Route::view('/waiting-approval', 'tutor.waiting')->name('waiting');
+    Route::view('/rejected', 'tutor.rejected')->name('rejected');
+
+    // Area B: Fitur Inti Tutor (butuh tutor.registered)
 /*
 |--------------------------------------------------------------------------
 | 3. ZONA KHUSUS TUTOR
@@ -220,8 +259,10 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth', 'role:tutor'])->grou
 
     // --- AREA B: FITUR INTI TUTOR (Wajib sudah registrasi tutor) ---
     Route::middleware(['tutor.registered'])->group(function () {
-
         Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('dashboard');
+        Route::get('/reviews', function () {
+            return view('tutor.reviews');
+        })->name('reviews');
         Route::get('/reviews', [TutorReviewController::class, 'index'])->name('reviews');
 
         Route::get('/schedule', function () {
@@ -257,6 +298,17 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
 });
 
 
+// ==============================================================
+// 5. ZONA KHUSUS BAHASA
+// ==============================================================
+Route::get('lang/{locale}', function ($locale) {
+    if (in_array($locale, ['id', 'en'])) {
+        Session::put('locale', $locale);
+    }
+    return Redirect::back();
+})->name('lang.switch');
+
+require __DIR__ . '/auth.php';
 require __DIR__.'/auth.php';
 /*
 |--------------------------------------------------------------------------
