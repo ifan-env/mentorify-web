@@ -32,6 +32,7 @@ use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
 use App\Http\Controllers\Tutor\ReviewController as TutorReviewController;
 use App\Http\Controllers\Tutor\TutorOnboardingController;
 use App\Http\Controllers\Tutor\ProfileController as TutorProfileController;
+use App\Http\Controllers\Tutor\ScheduleController as TutorScheduleController;
 
 
 /*
@@ -126,9 +127,10 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth', 'role:tutor'])->grou
         Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('dashboard');
         Route::get('/reviews', [TutorReviewController::class, 'index'])->name('reviews');
 
-        Route::get('/schedule', function () {
-            return view('tutor.schedule');
-        })->name('schedule');
+        Route::get('/schedule', [TutorScheduleController::class, 'index'])->name('schedule');
+        Route::post('/schedule', [TutorScheduleController::class, 'store'])->name('schedule.store');
+        Route::put('/schedule/{id}', [TutorScheduleController::class, 'update'])->name('schedule.update');
+        Route::delete('/schedule/{id}', [TutorScheduleController::class, 'destroy'])->name('schedule.destroy');
 
         Route::get('/profile', [TutorProfileController::class, 'showTutorProfile'])->name('profile');
         Route::get('/settings', [TutorProfileController::class, 'editTutorSettings'])->name('settings');
