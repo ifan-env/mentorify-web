@@ -40,8 +40,8 @@ class OtpVerificationController extends Controller
             // Hapus session sementara
             session()->forget('verify_user_id');
 
-            // Lempar ke halaman pemilihan role!
-            return redirect()->route('role.selection');
+            // Lempar ke halaman Home!
+            return redirect()->route('home')->with('success', 'Selamat datang di Mentorify!');
         }
 
         // Jika salah: balikkan dengan pesan error

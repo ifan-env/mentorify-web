@@ -38,16 +38,32 @@ class User extends Authenticatable
         return $this->hasOne(Wallet::class);
     }
 
+
     public function tutorProfile()
     {
-        return $this->hasOne(TutorProfile::class);
+        return $this->hasOne(TutorProfile::class, 'user_id', 'id');
     }
-
     public function schedules()
     {
         return $this->hasMany(Schedule::class, 'tutor_id');
     }
+    // Fungsi pintar (Helper) untuk mengecek apakah user ini adalah tutor
+    public function isTutor()
+    {
+        // Mengecek apakah user punya profil DAN statusnya sudah disetujui (opsional)
+        return $this->tutorProfile()->exists();
+    }
 
+    public function hasAppliedTutor()
+    {
+        return $this->tutorProfile()->exists();
+    }
+
+    // Cek apakah dia TUTOR RESMI (sudah di-approve admin)
+    public function isApprovedTutor()
+    {
+        return $this->tutorProfile()->where('status', 'approved')->exists();
+    }
     /**
      * The attributes that should be hidden for serialization.
      *

@@ -36,7 +36,7 @@
             </button>
 
             <!-- Search -->
-            <form method="GET" action="{{ route('admin.ebook') }}">
+            <form method="GET" action="{{ route('admin.ebook.index') }}">
 
                 <div class="relative w-72">
 
@@ -106,9 +106,7 @@
                     </button>
 
                     <!-- Hapus -->
-                    <form id="deleteForm{{ $ebook->id }}"
-                        action="{{ route('admin.ebook.delete', $ebook->id) }}"
-                        method="POST">
+                    <<form id="deleteForm{{ $ebook->id }}" action="{{ route('admin.ebook.destroy', $ebook->id) }}" method="POST">
 
                         @csrf
                         @method('DELETE')

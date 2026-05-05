@@ -62,6 +62,7 @@ class DashboardController extends Controller
     {
         $profile = DB::table('tutor_profiles')
             ->where('user_id', $userId)
+            
             ->first();
 
         return $profile ? number_format($profile->rating, 1) : 0.0;

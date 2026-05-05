@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -46,6 +47,70 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'Logout sukses'
+        ], 200);
+    }
+    public function register(Request $request)
+    {
+        // 1. Validasi input (hapus is_tutor)
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users',
+            'password' => 'required|string|min:6',
+        ]);
+
+        // 2. Buat angka acak 6 digit untuk OTP
+        $otp = rand(100000, 999999);
+
+        // 3. Simpan data user baru
+        $user = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'role_id' => 3, // <-- Otomatis jadikan Murid (Sesuaikan angkanya dengan ID Murid di tabel roles kamu)
+            'otp_code' => $otp,
+        ]);
+
+        return response()->json([
+            'message' => 'Registrasi berhasil. Silakan cek email untuk OTP.',
+            'debug_otp' => $otp
+        ], 201);
+    }
+
+    public function verifyOtp(Request $request)
+    {
+        // 1. Validasi input
+        $request->validate([
+            'email' => 'required|email',
+            'otp' => 'required|string'
+        ]);
+
+        // 2. Cari user berdasarkan email dan kecocokan otp_code
+        $user = User::where('email', $request->email)
+            ->where('otp_code', $request->otp)
+            ->first();
+
+        // 3. Jika tidak ketemu atau OTP salah
+        if (!$user) {
+            return response()->json([
+                'message' => 'Kode OTP salah atau sudah tidak berlaku.'
+            ], 400);
+        }
+
+        // 4. Jika OTP benar, kosongkan otp_code agar tidak bisa dipakai 2x
+        $user->otp_code = null;
+
+        // (Opsional) Tandai kapan email diverifikasi jika kamu punya kolom email_verified_at
+        $user->email_verified_at = now(); 
+
+        $user->save();
+
+        // 5. Langsung buatkan Token untuk Login otomatis!
+        $token = $user->createToken('auth_token')->plainTextToken;
+
+        return response()->json([
+            'message' => 'Verifikasi berhasil!',
+            'token' => $token,
+            'user' => $user // Data user dikirim kembali ke Flutter
         ], 200);
     }
 }
