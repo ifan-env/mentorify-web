@@ -34,11 +34,11 @@ class AuthenticatedSessionController extends Controller
             return redirect()->intended(route('tutor.dashboard'));
         } elseif ($roleName === 'admin') { // Sesuaikan string 'student' ini dengan isi di tabel roles kamu
             return redirect()->intended(route('admin.dashboard'));
-            // } elseif ($roleName === 'student') { // Sesuaikan string 'student' ini dengan isi di tabel roles kamu
-            //     return redirect()->intended(route('landing'));
+        } elseif ($roleName === 'student') { // Sesuaikan string 'student' ini dengan isi di tabel roles kamu
+            return redirect()->intended(route('landing'));
         }
         // Default redirect
-        return redirect()->intended(route('dashboard'));
+        return redirect()->intended(route('home'));
     }
 
     /**
