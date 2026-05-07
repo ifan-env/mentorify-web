@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Role;
+use App\Models\TutorProfile;
 
 class TutorOnboardingController extends Controller
 {
@@ -18,62 +19,65 @@ class TutorOnboardingController extends Controller
     }
 
     /**
-     * Halaman form profil manual.
+     * Redirect ke halaman onboarding utama.
      */
     public function manual()
     {
-        return view('landing.manual');
+        return redirect()->route('tutor.onboarding.start');
     }
 
     /**
-     * Simpan data profil manual ke database.
+     * Simpan semua data profil (termasuk portfolio) ke database.
+     * Dipanggil dari form utama di start.blade.php.
      */
     public function manualStore(Request $request)
     {
         $request->validate([
-            'display_name'    => 'nullable|string|max:100',
-            'title'           => 'nullable|string|max:150',
-            'about'           => 'nullable|string|max:3000',
-            'languages'       => 'nullable|string',
-            'skills'          => 'nullable|string',
-            'avatar'          => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'work_title'      => 'nullable|array',
-            'work_company'    => 'nullable|array',
-            'work_start'      => 'nullable|array',
-            'work_end'        => 'nullable|array',
-            'work_desc'       => 'nullable|array',
-            'edu_institution' => 'nullable|array',
-            'edu_field'       => 'nullable|array',
-            'edu_year'        => 'nullable|array',
-            'cert_name'       => 'nullable|array',
-            'cert_issuer'     => 'nullable|array',
-            'cert_year'       => 'nullable|array',
+            'display_name'      => 'nullable|string|max:100',
+            'title'             => 'nullable|string|max:150',
+            'about'             => 'nullable|string|max:3000',
+            'languages'         => 'nullable|string',
+            'skills'            => 'nullable|string',
+            'avatar'            => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'work_title'        => 'nullable|array',
+            'work_company'      => 'nullable|array',
+            'work_start'        => 'nullable|array',
+            'work_end'          => 'nullable|array',
+            'work_desc'         => 'nullable|array',
+            'edu_institution'   => 'nullable|array',
+            'edu_field'         => 'nullable|array',
+            'edu_year'          => 'nullable|array',
+            'cert_name'         => 'nullable|array',
+            'cert_issuer'       => 'nullable|array',
+            'cert_year'         => 'nullable|array',
+            'portfolio_links'   => 'nullable|array',
+            'portfolio_links.*' => 'nullable|url|max:255',
         ]);
 
-        $user = Auth::user();
+        $user = auth()->user();
 
-        // Avatar upload
+        // ── Avatar ──────────────────────────────────────────────
         $avatarPath = null;
         if ($request->hasFile('avatar')) {
             $avatarPath = $request->file('avatar')->store('avatars', 'public');
         }
 
-        // Susun work_experience sebagai JSON
+        // ── Work experience ──────────────────────────────────────
         $workExperience = [];
         if ($request->filled('work_title')) {
             foreach ($request->work_title as $i => $title) {
                 if (empty($title)) continue;
                 $workExperience[] = [
                     'title'       => $title,
-                    'company'     => $request->work_company[$i]  ?? null,
-                    'start_year'  => $request->work_start[$i]    ?? null,
-                    'end_year'    => $request->work_end[$i]       ?? null,
+                    'company'     => $request->work_company[$i] ?? null,
+                    'start_year'  => $request->work_start[$i]   ?? null,
+                    'end_year'    => $request->work_end[$i]      ?? null,
                     'description' => $request->work_desc[$i]     ?? null,
                 ];
             }
         }
 
-        // Susun education sebagai JSON
+        // ── Education ────────────────────────────────────────────
         $education = [];
         if ($request->filled('edu_institution')) {
             foreach ($request->edu_institution as $i => $inst) {
@@ -86,7 +90,7 @@ class TutorOnboardingController extends Controller
             }
         }
 
-        // Susun certifications sebagai JSON
+        // ── Certifications ───────────────────────────────────────
         $certifications = [];
         if ($request->filled('cert_name')) {
             foreach ($request->cert_name as $i => $name) {
@@ -99,30 +103,73 @@ class TutorOnboardingController extends Controller
             }
         }
 
-        // TODO: Simpan ke TutorProfile
-        // \App\Models\TutorProfile::updateOrCreate(
-        //     ['user_id' => $user->id],
-        //     [
-        //         'display_name'    => $request->display_name,
-        //         'title'           => $request->title,
-        //         'about'           => $request->about,
-        //         'avatar'          => $avatarPath,
-        //         'languages'       => $request->languages,
-        //         'skills'          => $request->skills,
-        //         'work_experience' => json_encode($workExperience),
-        //         'education'       => json_encode($education),
-        //         'certifications'  => json_encode($certifications),
-        //     ]
-        // );
+        // ── Portfolio links ──────────────────────────────────────
+        $portfolioLinks = collect($request->portfolio_links ?? [])
+            ->filter(fn($l) => !empty($l))
+            ->values()
+            ->toArray();
 
-        // Assign role tutor ke user setelah onboarding selesai
+        // ── Simpan ke tutor_profiles ─────────────────────────────
+        $data = [
+            'display_name'    => $request->display_name,
+            'title'           => $request->title,
+            'bio'             => $request->about,
+            'languages'       => json_decode($request->languages, true) ?? [],
+            'skills'          => json_decode($request->skills,    true) ?? [],
+            'experience'      => $workExperience,
+            'education'       => $education,
+            'certifications'  => $certifications,
+            'portfolio_links' => $portfolioLinks,
+            'status'          => 'pending',
+        ];
+
+        // Hanya update avatar jika user mengunggah file baru
+        if ($avatarPath) {
+            $data['avatar'] = $avatarPath;
+        }
+
+        TutorProfile::updateOrCreate(['user_id' => $user->id], $data);
+
+        // ── Assign role tutor ────────────────────────────────────
         $tutorRole = Role::where('name', 'tutor')->first();
-        if ($tutorRole) {
+        if ($tutorRole && $user->role_id !== $tutorRole->id) {
             $user->role_id = $tutorRole->id;
             $user->save();
         }
 
-        return redirect()->route('tutor.dashboard')
+        return redirect()->route('tutor.waiting')
+            ->with('success', 'Profil pengajarmu berhasil dibuat! Menunggu persetujuan admin.');
+    }
+
+    /**
+     * Redirect ke halaman onboarding utama.
+     */
+    public function portfolio()
+    {
+        return redirect()->route('tutor.onboarding.start');
+    }
+
+    /**
+     * Simpan portfolio links dari halaman portfolio standalone.
+     */
+    public function portfolioStore(Request $request)
+    {
+        $request->validate([
+            'portfolio_links'   => 'nullable|array',
+            'portfolio_links.*' => 'nullable|url|max:255',
+        ]);
+
+        $links = collect($request->portfolio_links ?? [])
+            ->filter(fn($l) => !empty($l))
+            ->values()
+            ->toArray();
+
+        TutorProfile::updateOrCreate(
+            ['user_id' => auth()->id()],
+            ['portfolio_links' => $links]
+        );
+
+        return redirect()->route('tutor.waiting')
             ->with('success', 'Profil pengajarmu berhasil dibuat!');
     }
 
@@ -139,20 +186,19 @@ class TutorOnboardingController extends Controller
 
         $cvPath = $request->file('cv_file')->store('tutor-cvs', 'public');
 
-        // TODO: Simpan path ke database
-        // \App\Models\TutorProfile::updateOrCreate(
-        //     ['user_id' => $user->id],
-        //     ['cv_file' => $cvPath]
-        // );
+        TutorProfile::updateOrCreate(
+            ['user_id' => $user->id],
+            ['cv_file'  => $cvPath]
+        );
 
         // Assign role tutor ke user setelah upload CV
         $tutorRole = Role::where('name', 'tutor')->first();
-        if ($tutorRole) {
+        if ($tutorRole && $user->role_id !== $tutorRole->id) {
             $user->role_id = $tutorRole->id;
             $user->save();
         }
 
-        return redirect()->route('tutor.onboarding.manual')
+        return redirect()->route('tutor.onboarding.start')
             ->with('success', 'CV berhasil diupload! Silakan lengkapi profil pengajarmu.');
     }
 }
