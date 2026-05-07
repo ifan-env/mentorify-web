@@ -173,7 +173,7 @@
                                 </div>
                                 <div>
                                     <div class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.5px]">Email</div>
-                                    <div class="text-[13px] font-bold text-gray-800">-</div>
+                                    <div class="text-[13px] font-bold text-gray-800">{{ $user->email ?? '-' }}</div>
                                 </div>
                             </div>
                             <div class="flex items-start gap-[12px]">
@@ -184,7 +184,7 @@
                                 </div>
                                 <div>
                                     <div class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.5px]">Phone</div>
-                                    <div class="text-[13px] font-bold text-gray-800">-</div>
+                                    <div class="text-[13px] font-bold text-gray-800">{{ $user->phone ?? '-' }}</div>
                                 </div>
                             </div>
                             <div class="flex items-start gap-[12px]">
@@ -196,7 +196,7 @@
                                 </div>
                                 <div>
                                     <div class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.5px]">Address</div>
-                                    <div class="text-[13px] font-bold text-gray-800">-</div>
+                                    <div class="text-[13px] font-bold text-gray-800">{{ $user->address ?? '-' }}</div>
                                 </div>
                             </div>
                         </div>
