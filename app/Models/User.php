@@ -25,6 +25,8 @@ class User extends Authenticatable
         'role_id',
         'status',
         'otp_code',
+        'phone',
+        'address',
     ];
 
 
