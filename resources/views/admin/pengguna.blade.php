@@ -72,7 +72,7 @@
                                 Edit
                             </button>
 
-                            <form action="{{ route('admin.pengguna.delete', $user->id) }}" method="POST">
+                            <form action="{{ route('admin.pengguna.destroy', $user->id) }}" method="POST">
                                 @csrf
                                 @method('DELETE')
 
