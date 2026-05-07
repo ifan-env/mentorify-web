@@ -5,7 +5,6 @@ use App\Http\Controllers\LandingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Auth\OtpVerificationController;
 use App\Http\Controllers\Auth\RoleSelectionController;
-use App\Http\Controllers\TutorRegistrationController;
 use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
 use Illuminate\Support\Facades\Session;
@@ -58,7 +57,6 @@ Route::middleware('auth')->group(function () {
 // Alur: user klik "Buat Profil Pengajar" → login → masuk sini
 Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () {
     Route::get('/onboarding',            [TutorOnboardingController::class, 'start'])       ->name('onboarding.start');
-    Route::get('/onboarding/manual',     [TutorOnboardingController::class, 'manual'])      ->name('onboarding.manual');
     Route::post('/onboarding/manual',    [TutorOnboardingController::class, 'manualStore']) ->name('onboarding.manual.store');
     Route::post('/onboarding/upload-cv', [TutorOnboardingController::class, 'uploadCv'])    ->name('onboarding.upload-cv');
 });
@@ -66,9 +64,7 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () 
 // --- FITUR TUTOR: Butuh login + sudah punya role tutor ---
 Route::prefix('tutor')->name('tutor.')->middleware(['auth', 'role:tutor'])->group(function () {
 
-    // Area A: Pendaftaran & Status
-    Route::get('/apply-tutor', [TutorRegistrationController::class, 'create'])->name('register');
-    Route::post('/apply-tutor', [TutorRegistrationController::class, 'store'])->name('register.store');
+    // Area A: Status
     Route::view('/waiting-approval', 'tutor.waiting')->name('waiting');
     Route::view('/rejected', 'tutor.rejected')->name('rejected');
 

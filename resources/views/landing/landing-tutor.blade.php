@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -17,10 +17,10 @@
             --text: #0a0a0a;
             --text-muted: #555;
             --text-dim: #999;
-            --accent: #1dbf73;
-            --accent-dark: #19a463;
-            --accent-light: rgba(29,191,115,0.12);
-            --green: #1dbf73;
+            --accent: #B088DE;
+            --accent-dark: #9B6FCC;
+            --accent-light: rgba(176,136,222,0.12);
+            --green: #B088DE;
             --radius: 12px;
         }
 
@@ -36,7 +36,7 @@
             overflow-x: hidden;
         }
 
-        /* ── NAV ─────────────────────────────────── */
+        /* â”€â”€ NAV â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         nav {
             position: fixed;
             top: 0; left: 0; right: 0;
@@ -114,16 +114,16 @@
 
         .nav-avatar:hover { transform: scale(1.08); border-color: var(--text); }
 
-        /* ── LAYOUT ─────────────────────────────── */
+        /* â”€â”€ LAYOUT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .container {
             max-width: 1100px;
             margin: 0 auto;
             padding: 0 24px;
         }
 
-        /* ── HERO ────────────────────────────────── */
+        /* â”€â”€ HERO â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .hero-section {
-            background: linear-gradient(160deg, #f0fdf8 0%, #ffffff 45%, #fafff7 100%);
+            background: linear-gradient(160deg, #f5f0fd 0%, #ffffff 45%, #f8f0ff 100%);
             padding: 130px 24px 80px;
             text-align: center;
             position: relative;
@@ -136,7 +136,7 @@
             top: -120px; right: -120px;
             width: 500px; height: 500px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(29,191,115,0.12) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(176,136,222,0.12) 0%, transparent 70%);
             pointer-events: none;
         }
 
@@ -268,7 +268,7 @@
 
         .partner-name:hover { opacity: 0.85; }
 
-        /* ── FEATURES GRID ───────────────────────── */
+        /* â”€â”€ FEATURES GRID â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .features-section {
             padding: 80px 0;
             background: #fff;
@@ -404,7 +404,7 @@
         .ui-avatar-sm {
             width: 24px; height: 24px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #1dbf73, #0ea05b);
+            background: linear-gradient(135deg, #B088DE, #9B6FCC);
             flex-shrink: 0;
         }
 
@@ -513,7 +513,7 @@
             100% { box-shadow: 0 8px 32px rgba(102,126,234,0.35); }
         }
 
-        /* ── OPPORTUNITIES ───────────────────────── */
+        /* â”€â”€ OPPORTUNITIES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .opps-section {
             padding: 80px 0;
             background: var(--surface);
@@ -651,7 +651,7 @@
             margin-top: 32px;
         }
 
-        /* ── TESTIMONIAL ─────────────────────────── */
+        /* â”€â”€ TESTIMONIAL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .testi-section {
             padding: 80px 0;
             background: #fff;
@@ -799,7 +799,7 @@
             border-radius: 3px;
         }
 
-        /* ── COMMUNITY ───────────────────────────── */
+        /* â”€â”€ COMMUNITY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .community-section {
             padding: 80px 0;
             background: var(--surface);
@@ -895,7 +895,7 @@
         .comm-bg-gold { background: #2d1e0e; }
         .comm-bg-rose { background: #2d0e1e; }
 
-        /* ── BIG CTA ─────────────────────────────── */
+        /* â”€â”€ BIG CTA â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .big-cta-section {
             background: #0a0a0a;
             padding: 100px 24px;
@@ -910,7 +910,7 @@
             top: 50%; left: 50%;
             transform: translate(-50%, -50%);
             width: 700px; height: 400px;
-            background: radial-gradient(ellipse, rgba(29,191,115,0.12) 0%, transparent 70%);
+            background: radial-gradient(ellipse, rgba(176,136,222,0.12) 0%, transparent 70%);
             pointer-events: none;
         }
 
@@ -939,7 +939,7 @@
             position: relative;
         }
 
-        /* ── FOOTER PROMO ────────────────────────── */
+        /* â”€â”€ FOOTER PROMO â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .footer-promo {
             border-top: 1px solid var(--border);
             padding: 48px 0;
@@ -1006,7 +1006,7 @@
 
         .promo-card a:hover { text-decoration: underline; }
 
-        /* ── FOOTER MAIN ─────────────────────────── */
+        /* â”€â”€ FOOTER MAIN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         footer {
             border-top: 1px solid var(--border);
             padding: 40px 0 24px;
@@ -1091,7 +1091,7 @@
 
         .footer-social a:hover { color: var(--text); }
 
-        /* ── ANIMATIONS ──────────────────────────── */
+        /* â”€â”€ ANIMATIONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(24px); }
             to   { opacity: 1; transform: translateY(0); }
@@ -1123,7 +1123,7 @@
         .reveal-stagger.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay:0.32s; }
         .reveal-stagger.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay:0.40s; }
 
-        /* ── RESPONSIVE ──────────────────────────── */
+        /* â”€â”€ RESPONSIVE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         @media (max-width: 900px) {
             .bento-grid {
                 grid-template-columns: 1fr 1fr;
@@ -1148,11 +1148,232 @@
             .footer-grid { grid-template-columns: 1fr; }
             .nav-links .hide-mobile { display: none; }
         }
+
+        /* â”€â”€ PROFILE DROPDOWN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+ 
+        /* Wrapper relatif agar dropdown bisa diposisikan */
+        .nav-avatar-wrap {
+            position: relative;
+        }
+        
+        /* Tombol avatar (gantikan .nav-avatar yang sudah ada) */
+        .nav-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--border-strong);
+            flex-shrink: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--surface2);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+            transition: transform 0.2s, border-color 0.2s;
+            user-select: none;
+            position: relative; /* untuk ring animasi */
+        }
+        
+        .nav-avatar:hover {
+            transform: scale(1.08);
+            border-color: var(--text);
+        }
+        
+        /* Ring animasi saat dropdown terbuka (seperti gambar) */
+        .nav-avatar.open {
+            border-color: transparent;
+            box-shadow:
+                0 0 0 2px #a78bfa,
+                0 0 0 4px #ec4899,
+                0 0 0 6px #f59e0b;
+            animation: avatarRing 2s linear infinite;
+        }
+        
+        @keyframes avatarRing {
+            0%   { box-shadow: 0 0 0 2px #a78bfa, 0 0 0 4px #ec4899, 0 0 0 6px #f59e0b; }
+            33%  { box-shadow: 0 0 0 2px #60a5fa, 0 0 0 4px #a78bfa, 0 0 0 6px #ec4899; }
+            66%  { box-shadow: 0 0 0 2px #34d399, 0 0 0 4px #60a5fa, 0 0 0 6px #a78bfa; }
+            100% { box-shadow: 0 0 0 2px #a78bfa, 0 0 0 4px #ec4899, 0 0 0 6px #f59e0b; }
+        }
+        
+        /* â”€â”€ DROPDOWN CARD â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        .profile-dropdown {
+            position: fixed; /* fixed agar bisa menempel persis di bawah navbar */
+            top: 60px;       /* tinggi navbar â€” sesuaikan jika nav kamu berbeda */
+            right: 16px;
+            z-index: 99;     /* di bawah nav (z-index: 100) tapi di atas konten */
+        
+            width: 260px;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow:
+                0 0 0 1px rgba(0,0,0,0.06),
+                0 8px 32px rgba(0,0,0,0.12),
+                0 2px 8px rgba(0,0,0,0.06);
+            padding: 8px;
+            overflow: hidden;
+        
+            /* Animasi muncul */
+            opacity: 0;
+            transform: translateY(-6px) scale(0.97);
+            pointer-events: none;
+            transition:
+                opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: top right;
+        }
+        
+        .profile-dropdown.open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: all;
+        }
+        
+        /* â”€â”€ HEADER USER â”€â”€ */
+        .dd-user-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px 12px;
+            margin-bottom: 2px;
+        }
+        
+        .dd-user-info { flex: 1; min-width: 0; }
+        
+        .dd-user-name {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #1a1a1a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.3;
+        }
+        
+        .dd-user-email {
+            font-size: 12px;
+            color: #9ca3af;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 1px;
+        }
+        
+        /* Avatar kecil di header (dengan ring pelangi) */
+        .dd-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a78bfa, #ec4899, #f59e0b);
+            padding: 2px;
+            flex-shrink: 0;
+            cursor: default;
+        }
+        
+        .dd-avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: #555;
+            overflow: hidden;
+        }
+        
+        .dd-avatar-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* â”€â”€ MENU ITEMS â”€â”€ */
+        .dd-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+        
+        .dd-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a1a1a;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.13s;
+            background: none;
+            border: none;
+            font-family: inherit;
+            width: 100%;
+            text-align: left;
+            line-height: 1;
+            position: relative;
+        }
+        
+        .dd-item:hover { background: #f3f4f6; }
+        
+        .dd-item.active { background: #f3f4f6; }
+        
+        .dd-item-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #374151;
+            flex-shrink: 0;
+        }
+        
+        .dd-item-label { flex: 1; }
+        
+        /* Badge di kanan item */
+        .dd-item-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 7px;
+            border-radius: 999px;
+            flex-shrink: 0;
+            line-height: 1.4;
+        }
+        
+        .dd-item-badge.green {
+            background: #B088DE;
+            color: #fff;
+        }
+        
+        .dd-item-badge.gray {
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            color: #6b7280;
+        }
+        
+        /* â”€â”€ DIVIDER â”€â”€ */
+        .dd-divider {
+            height: 1px;
+            background: #f0f0f0;
+            margin: 5px 4px;
+        }
+        
+        /* Warna merah untuk logout */
+        .dd-item.danger { color: #dc2626; }
+        .dd-item.danger .dd-item-icon { color: #dc2626; }
+        .dd-item.danger:hover { background: #fef2f2; }
     </style>
 </head>
 <body>
 
-<!-- ══════════════ NAV ══════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• NAV â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <nav id="main-nav">
     <div class="nav-inner">
         <a href="{{ route('landing') }}" class="nav-logo">
@@ -1174,18 +1395,159 @@
                 <a href="{{ route('register') }}" class="nav-cta-green">Bergabung</a>
             @endguest
 
-            @auth
-                <div class="nav-avatar"
-                     title="{{ Auth::user()->name }}"
-                     style="background:#0a0a0a; color:#fff;">
-                    {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+        @auth
+        <div class="nav-avatar-wrap">
+            {{-- Tombol avatar --}}
+            <div class="nav-avatar"
+                id="nav-avatar-btn"
+                onclick="toggleDropdown(event)"
+                title="{{ Auth::user()->name }}">
+                {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+            </div>
+        
+            {{-- Dropdown card --}}
+            <div class="profile-dropdown" id="profile-dropdown">
+        
+                {{-- Header: nama + email + avatar --}}
+                <div class="dd-user-header">
+                    <div class="dd-user-info">
+                        <p class="dd-user-name">{{ Auth::user()->name }}</p>
+                        <p class="dd-user-email">{{ Auth::user()->email }}</p>
+                    </div>
+                    <div class="dd-avatar">
+                        <div class="dd-avatar-inner">
+                            {{-- TODO: Ganti dengan foto profil jika kolom sudah ada --}}
+                            {{-- @if(Auth::user()->avatar)
+                                <img src="{{ asset('storage/' . Auth::user()->avatar) }}" alt="">
+                            @else --}}
+                                {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                            {{-- @endif --}}
+                        </div>
+                    </div>
                 </div>
-            @endauth
+        
+                {{-- Menu utama --}}
+                <div class="dd-menu">
+        
+                    {{-- Beranda --}}
+                    <a href="{{ route('landing') }}" class="dd-item">
+                        <span class="dd-item-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                <polyline points="9 22 9 12 15 12 15 22"/>
+                            </svg>
+                        </span>
+                        <span class="dd-item-label">Beranda</span>
+                    </a>
+        
+                    {{-- Pengaturan --}}
+                    <a href="{{ route('profile.edit') }}" class="dd-item">
+                        <span class="dd-item-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                            </svg>
+                        </span>
+                        <span class="dd-item-label">Pengaturan</span>
+                    </a>
+
+                    {{-- Status pendaftaran / Dashboard tutor --}}
+                    @if(isset($tutorProfile) && $tutorProfile)
+                        @if($tutorProfile->status === 'pending')
+                            <a href="{{ route('tutor.waiting') }}" class="dd-item">
+                                <span class="dd-item-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12 6 12 12 16 14"/>
+                                    </svg>
+                                </span>
+                                <span class="dd-item-label">Status Pendaftaran</span>
+                                <span style="margin-left:auto; font-size:11px; font-weight:600; color:#d97706; background:#fef3c7; border-radius:6px; padding:2px 7px;">Menunggu</span>
+                            </a>
+                        @elseif($tutorProfile->status === 'approved')
+                            <a href="{{ route('tutor.dashboard') }}" class="dd-item">
+                                <span class="dd-item-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                                        <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                                    </svg>
+                                </span>
+                                <span class="dd-item-label">Dashboard Tutor</span>
+                            </a>
+                        @endif
+                    @endif
+
+                    <div class="dd-divider"></div>
+        
+                    {{-- Bahasa --}}
+                    <div class="dd-item" onclick="toggleLangSubmenu(event)">
+                        <span class="dd-item-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="2" y1="12" x2="22" y2="12"/>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                        </span>
+                        <span class="dd-item-label">Bahasa</span>
+                        <span id="current-lang-badge" class="dd-item-badge gray">ID</span>
+                    </div>
+        
+                    {{-- Language sub-options (inline toggle) --}}
+                    <div id="lang-submenu" style="display:none; padding: 0 8px 4px;">
+                        <a href="{{ route('lang.switch', 'id') }}" class="dd-item" style="padding: 8px 10px; font-size:13px; border-radius:8px;">
+                            <span style="font-size:16px; line-height:1;">ðŸ‡®ðŸ‡©</span>
+                            <span class="dd-item-label">Bahasa Indonesia</span>
+                            @if(app()->getLocale() === 'id')
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B088DE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            @endif
+                        </a>
+                        <a href="{{ route('lang.switch', 'en') }}" class="dd-item" style="padding: 8px 10px; font-size:13px; border-radius:8px;">
+                            <span style="font-size:16px; line-height:1;">ðŸ‡¬ðŸ‡§</span>
+                            <span class="dd-item-label">English</span>
+                            @if(app()->getLocale() === 'en')
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B088DE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            @endif
+                        </a>
+                    </div>
+        
+                    {{-- Bantuan & Dukungan --}}
+                    <a href="#" class="dd-item">
+                        <span class="dd-item-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                        </span>
+                        <span class="dd-item-label">Bantuan &amp; Dukungan</span>
+                    </a>
+        
+                    <div class="dd-divider"></div>
+        
+                    {{-- Logout --}}
+                    <form method="POST" action="{{ route('logout') }}" id="logout-form">
+                        @csrf
+                        <button type="submit" class="dd-item danger">
+                            <span class="dd-item-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16 17 21 12 16 7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                            </span>
+                            <span class="dd-item-label">Keluar</span>
+                        </button>
+                    </form>
+        
+                </div>{{-- .dd-menu --}}
+            </div>{{-- .profile-dropdown --}}
+        </div>{{-- .nav-avatar-wrap --}}
+        @endauth
         </div>
     </div>
 </nav>
 
-<!-- ══════════════ HERO ══════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• HERO â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <section class="hero-section">
     <span class="hero-eyebrow">Untuk Para Pengajar</span>
 
@@ -1202,7 +1564,7 @@
         @auth
             <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Buat Profil Pengajarmu</a>
         @else
-            <a href="{{ route('register') }}" class="btn-green">Buat Profil Pengajarmu</a>
+            <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Buat Profil Pengajarmu</a>
         @endauth
             <a href="#cara-kerja" class="btn-outline">Pelajari Cara Kerja</a>
         </div>
@@ -1219,14 +1581,14 @@
     </div>
 </section>
 
-<!-- ══════════════ FEATURES / BENTO ══════════════ -->
-{{-- ══════════════════════════════════════════════════════════
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• FEATURES / BENTO â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
      GANTI SELURUH SECTION <section class="features-section" id="cara-kerja">
      SAMPAI </section> PENUTUPNYA DENGAN KODE DI BAWAH INI
-══════════════════════════════════════════════════════════ --}}
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
 
 <style>
-/* ── FEATURES CARA KERJA ─────────────────────────────────── */
+/* â”€â”€ FEATURES CARA KERJA â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .features-section {
     padding: 80px 0;
     background: #fff;
@@ -1241,7 +1603,7 @@
     line-height: 1.2;
 }
 
-/* Grid: 3 kolom × 2 baris, semua card sama besar */
+/* Grid: 3 kolom Ã— 2 baris, semua card sama besar */
 .bento-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1255,7 +1617,7 @@
     border-radius: 20px;
     overflow: hidden;
     cursor: pointer;
-    /* Hapus semua column/row span — semua sama */
+    /* Hapus semua column/row span â€” semua sama */
     grid-column: auto;
     grid-row: auto;
 }
@@ -1285,7 +1647,7 @@
     justify-content: center;
 }
 
-/* Overlay gradien bawah — selalu ada untuk keterbacaan teks */
+/* Overlay gradien bawah â€” selalu ada untuk keterbacaan teks */
 .bento-overlay {
     position: absolute;
     inset: 0;
@@ -1318,7 +1680,7 @@
     transform: scale(1.04);
 }
 
-/* Konten teks — selalu di atas */
+/* Konten teks â€” selalu di atas */
 .bento-body {
     position: absolute;
     bottom: 0;
@@ -1349,7 +1711,7 @@
     margin: 0;
 }
 
-/* Deskripsi — tersembunyi, muncul saat hover */
+/* Deskripsi â€” tersembunyi, muncul saat hover */
 .bento-desc {
     font-size: 13.5px;
     color: rgba(255,255,255,0.82);
@@ -1383,7 +1745,7 @@
 .bc-mint   { background: #d4ede4; }
 .bc-blur   { background: linear-gradient(135deg, #f8c8b8 0%, #e8b8d8 40%, #b8c8e8 100%); }
 
-/* ── UI Illustrations (untuk card tanpa foto orang) ───────── */
+/* â”€â”€ UI Illustrations (untuk card tanpa foto orang) â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 /* Card 2: badge holografik */
 .ui-holo-badge {
@@ -1442,7 +1804,7 @@
     transition: background 0.2s;
 }
 
-.ui-toggle.on  { background: #1dbf73; }
+.ui-toggle.on  { background: #B088DE; }
 .ui-toggle.off { background: #d1d1d6; }
 
 .ui-toggle::after {
@@ -1584,7 +1946,7 @@
     -webkit-backdrop-filter: blur(0px);
 }
 
-/* ── Mobile responsive ───────────────────────────────────── */
+/* â”€â”€ Mobile responsive â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 900px) {
     .bento-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1614,7 +1976,7 @@
 
         <div class="bento-grid reveal-stagger">
 
-            {{-- Card 1 — EARN: foto orang, bg hijau gelap --}}
+            {{-- Card 1 â€” EARN: foto orang, bg hijau gelap --}}
             <div class="bento-card bc-green">
                 <img
                     class="bento-bg"
@@ -1628,7 +1990,7 @@
                 </div>
             </div>
 
-            {{-- Card 2 — CONNECT: badge holografik, bg silver --}}
+            {{-- Card 2 â€” CONNECT: badge holografik, bg silver --}}
             <div class="bento-card bc-silver">
                 <div class="bento-bg-div">
                     <div class="ui-holo-badge">
@@ -1671,7 +2033,7 @@
                 </div>
             </div>
 
-            {{-- Card 3 — CONTROL: toggle UI, bg iridescent --}}
+            {{-- Card 3 â€” CONTROL: toggle UI, bg iridescent --}}
             <div class="bento-card bc-iris">
                 <div class="bento-bg-div" style="background: linear-gradient(135deg, #c8b8f8 0%, #f0c8f8 30%, #f8e8c8 60%, #c8f0f8 100%);">
                 </div>
@@ -1700,7 +2062,7 @@
                 </div>
             </div>
 
-            {{-- Card 4 — OPTIMIZE: chat UI, bg hitam --}}
+            {{-- Card 4 â€” OPTIMIZE: chat UI, bg hitam --}}
             <div class="bento-card bc-black">
                 <div class="bento-bg-div" style="background:#0a0a0a;">
                 </div>
@@ -1735,7 +2097,7 @@
                 </div>
             </div>
 
-            {{-- Card 5 — SECURE: koin perak, bg mint --}}
+            {{-- Card 5 â€” SECURE: koin perak, bg mint --}}
             <div class="bento-card bc-mint">
                 <div class="bento-bg-div" style="background:#d4ede4;">
                 </div>
@@ -1751,7 +2113,7 @@
                 </div>
             </div>
 
-            {{-- Card 6 — SUPPORT: bg blur warna-warni --}}
+            {{-- Card 6 â€” SUPPORT: bg blur warna-warni --}}
             <div class="bento-card" style="background: linear-gradient(135deg, #f8c8b8 0%, #e8b8d8 40%, #b8c8e8 100%);">
                 <img
                     class="bento-bg"
@@ -1769,12 +2131,16 @@
         </div>{{-- .bento-grid --}}
 
         <div class="features-cta reveal reveal-up" style="display:flex; justify-content:center; margin-top:32px;">
-            <a href="{{ route('register') }}" class="btn-green">Mulai Sekarang</a>
+            @auth
+                <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Sekarang</a>
+            @else
+                <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Sekarang</a>
+            @endauth
         </div>
     </div>
 </section>
 
-<!-- ══════════════ OPPORTUNITIES ══════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• OPPORTUNITIES â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <section class="opps-section">
     <div class="container">
         <h2 class="opps-heading reveal reveal-up">
@@ -2088,7 +2454,7 @@
     </div>
 </section>
 
-<!-- ══════════════ TESTIMONIAL / SLIDER ══════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• TESTIMONIAL / SLIDER â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <section class="testi-section">
     <div class="container">
         <h2 class="testi-heading reveal reveal-up">Lihat bagaimana pengajar terbaik berkembang bersama Mentorify</h2>
@@ -2112,7 +2478,7 @@
                             Pengajar Terverifikasi
                         </span>
                         <div class="testi-rating">
-                            <span class="testi-stars">★★★★★</span>
+                            <span class="testi-stars">â˜…â˜…â˜…â˜…â˜…</span>
                             <span>Rating 4.9 dari 120+ ulasan murid</span>
                         </div>
                     </div>
@@ -2134,7 +2500,7 @@
                             Pengajar Terverifikasi
                         </span>
                         <div class="testi-rating">
-                            <span class="testi-stars">★★★★★</span>
+                            <span class="testi-stars">â˜…â˜…â˜…â˜…â˜…</span>
                             <span>Rating 4.8 dari 90+ ulasan murid</span>
                         </div>
                     </div>
@@ -2156,7 +2522,7 @@
                             Pengajar Terverifikasi
                         </span>
                         <div class="testi-rating">
-                            <span class="testi-stars">★★★★★</span>
+                            <span class="testi-stars">â˜…â˜…â˜…â˜…â˜…</span>
                             <span>Rating 5.0 dari 55+ ulasan murid</span>
                         </div>
                     </div>
@@ -2182,7 +2548,7 @@
     </div>
 </section>
 
-<!-- ══════════════ COMMUNITY ══════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• COMMUNITY â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <section class="community-section" id="komunitas">
     <div class="container">
         <h2 class="community-heading reveal reveal-up">Kita tumbuh bersama</h2>
@@ -2229,19 +2595,21 @@
     </div>
 </section>
 
-<!-- ══════════════ BIG CTA ══════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• BIG CTA â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <section class="big-cta-section">
     <h2 class="big-cta-h2 reveal reveal-up">
         Tunjukkan pada dunia<br>apa yang bisa <em>kamu ajarkan</em>
     </h2>
     <div class="big-cta-actions reveal reveal-up" style="transition-delay:0.1s;">
-        <a href="{{ route('register') }}" class="btn-green" style="font-size:16px; padding:15px 30px;">
-            Mulai Mengajar Sekarang
-        </a>
+        @auth
+            <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Mengajar Sekarang</a>
+        @else
+            <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Mengajar Sekarang</a>
+        @endauth
     </div>
 </section>
 
-<!-- ══════════════ FOOTER PROMO ══════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• FOOTER PROMO â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <section class="footer-promo">
     <div class="container">
         <h3 class="footer-promo-heading reveal reveal-up">Temukan cara mengajar terbaikmu</h3>
@@ -2253,7 +2621,7 @@
                 </div>
                 <h4>Buat kelas perdanamu</h4>
                 <p>Siapkan profil, deskripsi keahlian, dan buka sesi pertamamu. Tim kami siap membantu proses onboarding.</p>
-                <a href="{{ route('register') }}">Buat profil →</a>
+                <a href="{{ route('register') }}">Buat profil â†’</a>
             </div>
 
             <div class="promo-card">
@@ -2262,7 +2630,7 @@
                 </div>
                 <h4>Bantu kami temukan pengajarmu</h4>
                 <p>Ceritakan bidang keahlianmu dan kami akan mencocokkanmu dengan pelajar yang tepat secara otomatis.</p>
-                <a href="{{ route('register') }}">Mulai sekarang →</a>
+                <a href="{{ route('register') }}">Mulai sekarang â†’</a>
             </div>
 
             <div class="promo-card">
@@ -2271,14 +2639,14 @@
                 </div>
                 <h4>Dapatkan tim pengajar untuk institusimu</h4>
                 <p>Punya lembaga atau organisasi? Rekrut tim pengajar terbaik untuk program pelatihanmu.</p>
-                <a href="{{ route('register') }}">Konsultasi gratis →</a>
+                <a href="{{ route('register') }}">Konsultasi gratis â†’</a>
             </div>
 
         </div>
     </div>
 </section>
 
-<!-- ══════════════ FOOTER ══════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• FOOTER â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <footer>
     <div class="container">
         <div class="footer-grid">
@@ -2329,7 +2697,7 @@
         </div>
 
         <div class="footer-bottom">
-            <p>© {{ date('Y') }} Mentorify. Hak cipta dilindungi undang-undang.</p>
+            <p>Â© {{ date('Y') }} Mentorify. Hak cipta dilindungi undang-undang.</p>
             <div class="footer-social">
                 <a href="#">Instagram</a>
                 <a href="#">Twitter / X</a>
@@ -2342,13 +2710,13 @@
 </footer>
 
 <script>
-/* ── NAV SCROLL SHADOW ── */
+/* â”€â”€ NAV SCROLL SHADOW â”€â”€ */
 const nav = document.getElementById('main-nav');
 window.addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', window.scrollY > 20);
 }, { passive: true });
 
-/* ── SCROLL REVEAL ── */
+/* â”€â”€ SCROLL REVEAL â”€â”€ */
 const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
 const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -2360,7 +2728,7 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 revealEls.forEach(el => revealObserver.observe(el));
 
-/* ── TABS ── */
+/* â”€â”€ TABS â”€â”€ */
 const tabBtns = document.querySelectorAll('.tab-btn');
 const tabPanels = document.querySelectorAll('.tab-panel');
 
@@ -2382,7 +2750,7 @@ tabBtns.forEach(btn => {
     });
 });
 
-/* ── TESTIMONIAL SLIDER ── */
+/* â”€â”€ TESTIMONIAL SLIDER â”€â”€ */
 (function () {
     const track  = document.getElementById('testi-track');
     const dots   = document.querySelectorAll('.testi-dot');
@@ -2430,6 +2798,72 @@ tabBtns.forEach(btn => {
 
     startAuto();
 })();
+
+    /* â”€â”€ PROFILE DROPDOWN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    (function () {
+        const avatarBtn = document.getElementById('nav-avatar-btn');
+        const dropdown  = document.getElementById('profile-dropdown');
+    
+        if (!avatarBtn || !dropdown) return;
+    
+        function openDropdown() {
+            dropdown.classList.add('open');
+            avatarBtn.classList.add('open');
+        }
+    
+        function closeDropdown() {
+            dropdown.classList.remove('open');
+            avatarBtn.classList.remove('open');
+            // Juga tutup submenu bahasa
+            const sub = document.getElementById('lang-submenu');
+            if (sub) sub.style.display = 'none';
+        }
+    
+        window.toggleDropdown = function (e) {
+            e.stopPropagation();
+            dropdown.classList.contains('open') ? closeDropdown() : openDropdown();
+        };
+    
+        // Tutup saat klik di luar
+        document.addEventListener('click', function (e) {
+            if (!dropdown.contains(e.target) && !avatarBtn.contains(e.target)) {
+                closeDropdown();
+            }
+        });
+    
+        // Tutup saat tekan Escape
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeDropdown();
+        });
+    
+        // Tutup saat scroll lebih dari 10px
+        let lastScroll = window.scrollY;
+        window.addEventListener('scroll', function () {
+            if (Math.abs(window.scrollY - lastScroll) > 10) {
+                closeDropdown();
+                lastScroll = window.scrollY;
+            }
+        }, { passive: true });
+    })();
+    
+    /* â”€â”€ LANGUAGE SUBMENU â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    window.toggleLangSubmenu = function (e) {
+        e.stopPropagation();
+        const sub = document.getElementById('lang-submenu');
+        if (!sub) return;
+        const isOpen = sub.style.display === 'block';
+        sub.style.display = isOpen ? 'none' : 'block';
+    };
+    
+    // Sync badge bahasa dengan sesi aktif
+    (function () {
+        const badge = document.getElementById('current-lang-badge');
+        if (!badge) return;
+        // Ambil dari cookie/session via data attribute jika perlu
+        // Untuk sekarang kita deteksi dari URL yang aktif
+        const locale = document.documentElement.lang || 'id';
+        badge.textContent = locale.toUpperCase();
+    })();
 </script>
 
 </body>
