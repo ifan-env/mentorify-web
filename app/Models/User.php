@@ -38,16 +38,32 @@ class User extends Authenticatable
         return $this->hasOne(Wallet::class);
     }
 
+
     public function tutorProfile()
     {
-        return $this->hasOne(TutorProfile::class);
+        return $this->hasOne(TutorProfile::class, 'user_id', 'id');
     }
-
     public function schedules()
     {
         return $this->hasMany(Schedule::class, 'tutor_id');
     }
+    // Fungsi pintar (Helper) untuk mengecek apakah user ini adalah tutor
+    public function isTutor()
+    {
+        // Mengecek apakah user punya profil DAN statusnya sudah disetujui (opsional)
+        return $this->tutorProfile()->exists();
+    }
 
+    public function hasAppliedTutor()
+    {
+        return $this->tutorProfile()->exists();
+    }
+
+    // Cek apakah dia TUTOR RESMI (sudah di-approve admin)
+    public function isApprovedTutor()
+    {
+        return $this->tutorProfile()->where('status', 'approved')->exists();
+    }
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -69,5 +85,17 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+    protected $appends = ['avatar_url'];
+    public function getAvatarUrlAttribute()
+    {
+        // Jika user sudah punya foto, ambil dari folder storage server kamu
+        if ($this->avatar) {
+            return asset('storage/' . $this->avatar);
+        }
+
+        // Jika masih kosong, buatkan foto profil otomatis dari inisial nama mereka!
+        // Contoh: Nama "Budi Santoso" otomatis jadi gambar berinisial "BS"
+        return 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . '&background=8B5CF6&color=fff';
     }
 }
