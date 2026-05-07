@@ -3,75 +3,161 @@
 namespace App\Http\Controllers\Tutor;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
-
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        // 1. Ambil data user yang sedang login
         $user = Auth::user();
-        $today = now()->toDateString();
-
-        // 1-5. Data Statistik (Sama seperti sebelumnya)
-        $tutorName = $user->name;
-        $wallet = DB::table('wallets')->where('user_id', $user->id)->first();
-        $walletBalance = $wallet ? $wallet->balance : 0;
-
-        $todaySessionsCount = DB::table('schedules')
-            ->where('tutor_id', $user->id)->where('date', $today)->count();
-
-        $sessionsDone = DB::table('bookings')
-            ->join('schedules', 'bookings.schedule_id', '=', 'schedules.id')
-            ->where('schedules.tutor_id', $user->id)
-            ->where('bookings.status', 'completed')->count();
-
-        $profile = DB::table('tutor_profiles')->where('user_id', $user->id)->first();
-        $avgRating = $profile ? $profile->rating : 0.0;
-
-        $tutorEducation = $profile && $profile->education ? $profile->education : 'Informatics Engineering';
-
-        // 6. Upcoming Schedules (Jadwal Hari Ini / Mendatang)
-        // Kita join tabel schedules dengan bookings (untuk tahu siapa yang pesan) dan users (untuk tahu nama siswanya)
-        $upcomingSchedules = DB::table('schedules')
-            ->join('bookings', 'schedules.id', '=', 'bookings.schedule_id')
-            ->join('users as students', 'bookings.student_id', '=', 'students.id')
-            ->where('schedules.tutor_id', $user->id)
-            ->where('schedules.date', '>=', $today) // Ambil yang hari ini atau ke depan
-            ->whereIn('bookings.status', ['pending', 'confirmed']) // Hanya yang belum selesai
-            ->orderBy('schedules.date', 'asc')
-            ->orderBy('schedules.start_time', 'asc')
-            ->select('schedules.*', 'students.name as student_name', 'bookings.status as booking_status', 'bookings.meeting_link')
-            ->take(3) // Batasi 3 kartu saja di tampilan depan
-            ->get();
-
-        // 7. Session History (Riwayat Sesi yang Selesai/Batal)
-        $sessionHistories = DB::table('schedules')
-            ->join('bookings', 'schedules.id', '=', 'bookings.schedule_id')
-            ->join('users as students', 'bookings.student_id', '=', 'students.id')
-            ->where('schedules.tutor_id', $user->id)
-            ->whereIn('bookings.status', ['completed', 'canceled'])
-            ->orderBy('schedules.date', 'desc')
-            ->select('schedules.*', 'students.name as student_name', 'bookings.status as booking_status')
-            ->take(5) // Batasi 5 baris untuk tabel
-            ->get();
 
         return view('tutor.dashboard', [
-            'tutorName' => $tutorName,
-            'walletBalance' => $walletBalance,
-            'todaySessionsCount' => $todaySessionsCount,
-            'sessionsDone' => $sessionsDone,
-            'avgRating' => number_format($avgRating, 1),
-            'upcomingSchedules' => $upcomingSchedules,
-            'sessionHistories' => $sessionHistories,
-            'tutorEducation' => $tutorEducation,
-        ]);
+            'tutorName' => $user->name,
+            'walletBalance' => $this->getWalletBalance($user->id),
+            'todaySessionsCount' => $this->getTodaySessions($user->id),
+            'sessionsDone' => $this->getCompletedSessions($user->id),
+            'avgRating' => $this->getRating($user->id),
+            'tutorEducation' => $this->getEducation($user->id),
+            'upcomingSchedules' => $this->getUpcomingSchedules($user->id),
+            'sessionHistories' => $this->getSessionHistory($user->id),
+            'weeklyIncome' => $this->getWeeklyIncome($user->id),
+            'sighIncome' => $this->getSign($this->getWeeklyIncome($user->id)),
+            'weeklyStudent' => $this->getWeeklyStudent($user->id),
+            'sighStudent' => $this->getSign($this->getWeeklyStudent($user->id)),
+            'statusAvgRating' => $this->getRatingStatus($this->getRating($user->id)),
 
-        // 3. Lempar data ke view dashboard
-        return view('tutor.dashboard', $data);
+        ]);
+    }
+
+    private function getSign($avgCount)
+    {
+        return $sign = $avgCount >= 0 ? '▲ ' : '▼';
+    }
+
+    private function getWalletBalance($userId)
+    {
+        $wallet = DB::table('wallets')->where('user_id', $userId)->first();
+        return $wallet ? $wallet->balance : 0;
+    }
+
+    private function getTodaySessions($userId)
+    {
+        return DB::table('schedules')
+            ->where('tutor_id', $userId)
+            ->whereDate('date', now())
+            ->count();
+    }
+
+    private function getCompletedSessions($userId)
+    {
+        return DB::table('bookings')
+            ->join('schedules', 'bookings.schedule_id', '=', 'schedules.id')
+            ->where('schedules.tutor_id', $userId)
+            ->where('bookings.status', 'completed')
+            ->count();
+    }
+
+    private function getRating($userId)
+    {
+        $profile = DB::table('tutor_profiles')
+            ->where('user_id', $userId)
+            
+            ->first();
+
+        return $profile ? number_format($profile->rating, 1) : 0.0;
+    }
+
+    private function getEducation($userId)
+    {
+        $profile = DB::table('tutor_profiles')
+            ->where('user_id', $userId)
+            ->first();
+
+        return $profile && $profile->education
+            ? $profile->education
+            : 'Informatics Engineering';
+    }
+
+    private function getUpcomingSchedules($userId)
+    {
+        return DB::table('schedules')
+            ->join('bookings', 'schedules.id', '=', 'bookings.schedule_id')
+            ->join('users as students', 'bookings.student_id', '=', 'students.id')
+            ->where('schedules.tutor_id', $userId)
+            ->whereDate('schedules.date', '>=', now())
+            ->whereIn('bookings.status', ['pending', 'confirmed'])
+            ->orderBy('schedules.date')
+            ->orderBy('schedules.start_time')
+            ->select(
+                'schedules.*',
+                'schedules.title',
+                'students.name as student_name',
+                'bookings.status as booking_status',
+                'bookings.meeting_link'
+            )
+            ->take(3)
+            ->get();
+    }
+
+    private function getSessionHistory($userId)
+    {
+        return DB::table('schedules')
+            ->join('bookings', 'schedules.id', '=', 'bookings.schedule_id')
+            ->join('users as students', 'bookings.student_id', '=', 'students.id')
+            ->where('schedules.tutor_id', $userId)
+            ->whereIn('bookings.status', ['completed', 'canceled'])
+            ->orderByDesc('schedules.date')
+            ->select(
+                'schedules.*',
+                'schedules.title',
+                'students.name as student_name',
+                'bookings.status as booking_status'
+            )
+            ->take(5)
+            ->get();
+    }
+    private function getWeeklyIncome($tutorId)
+    {
+
+        $startDate = now()->startOfWeek(); // 7 hari ke belakang
+        $endDate = now()->endOfWeek();
+
+        return DB::table('transactions')
+            ->where('tutor_id', $tutorId)
+            ->where('status', 'paid')
+            ->whereBetween('created_at', [$startDate, $endDate])
+            ->sum('amount');
+    }
+    private function getWeeklyStudent($tutorId)
+    {
+        $startDate = now()->startOfWeek(); // 7 hari ke belakang
+        $endDate = now()->endOfWeek();
+
+        $students = DB::table('bookings')
+            ->join('users', 'bookings.student_id', '=', 'users.id')
+            ->join('schedules', 'bookings.schedule_id', '=', 'schedules.id')
+            ->where('schedules.tutor_id', $tutorId)
+            ->whereIn('bookings.status', ['completed'])
+            ->whereBetween('bookings.created_at', [$startDate, $endDate])
+            ->select('users.id', 'users.name')
+            ->distinct()
+            ->get();
+    }
+    private function getRatingStatus($avgRating)
+    {
+        $status = "";
+        if ($avgRating >= 4.8) {
+            $status = "Excellent";
+        } elseif ($avgRating >= 4.0) {
+            $status = "Verry good";
+        } elseif ($avgRating >= 3.0) {
+            $status = "Good";
+        } elseif ($avgRating >= 2.0) {
+            $status = "Fair";
+        } else {
+            $status = "Poor";
+        }
+        return $status;
     }
 }
