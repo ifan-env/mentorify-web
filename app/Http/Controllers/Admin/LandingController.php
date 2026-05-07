@@ -4,6 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 
+use App\Models\TutorProfile;
+use Illuminate\Support\Facades\Auth;
+
 class LandingController extends Controller
 {
     public function index()
@@ -11,9 +14,12 @@ class LandingController extends Controller
         return view('landing.landing');
     }
 
-    // Tambahkan method ini ↓
     public function tutorLanding()
     {
-        return view('landing.landing-tutor');
+        $tutorProfile = Auth::check()
+            ? TutorProfile::where('user_id', Auth::id())->first()
+            : null;
+
+        return view('landing.landing-tutor', compact('tutorProfile'));
     }
 }
