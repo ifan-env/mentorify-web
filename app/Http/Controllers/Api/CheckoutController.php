@@ -79,10 +79,39 @@ class CheckoutController extends Controller
         }
     }
 
-    // Fungsi Webhook (Sama seperti versi Web, untuk dipanggil otomatis oleh Midtrans saat sukses bayar)
+    // Fungsi Webhook untuk dipanggil otomatis oleh Midtrans saat ada perubahan status pembayaran
     public function callback(Request $request)
     {
-        // Logika update status database transaksi menjadi 'paid' dan booking menjadi 'confirmed'
-        // (Bisa kamu gunakan ulang kode Webhook yang sudah ada di project Web kamu!)
+        $serverKey = config('midtrans.server_key');
+        $hashed = hash("sha512", $request->order_id . $request->status_code . $request->gross_amount . $serverKey);
+
+        if ($hashed === $request->signature_key) {
+            // Ambil ID transaksi dari order_id (Format: TRX-{id}-{time})
+            $parts = explode('-', $request->order_id);
+            if (count($parts) >= 2) {
+                $transactionId = $parts[1];
+                $transaction = Transaction::find($transactionId);
+                
+                if ($transaction) {
+                    $booking = Booking::find($transaction->booking_id);
+
+                    if ($request->transaction_status == 'capture' || $request->transaction_status == 'settlement') {
+                        // Pembayaran Sukses
+                        $transaction->update(['status' => 'paid', 'paid_at' => now()]);
+                        if ($booking) {
+                            $booking->update(['status' => 'confirmed']);
+                        }
+                    } elseif (in_array($request->transaction_status, ['cancel', 'deny', 'expire'])) {
+                        // Pembayaran Gagal atau Kadaluarsa
+                        $transaction->update(['status' => 'failed']);
+                        if ($booking) {
+                            $booking->update(['status' => 'canceled']);
+                        }
+                    }
+                }
+            }
+        }
+
+        return response()->json(['message' => 'Callback processed']);
     }
 }

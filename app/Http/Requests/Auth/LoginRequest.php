@@ -42,15 +42,31 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
-            RateLimiter::hit($this->throttleKey());
+        // 1. Cari user berdasarkan email terlebih dahulu
+        $user = \App\Models\User::where('email', $this->email)->first();
+
+        // 2. Jika email tidak ditemukan sama sekali di database
+        if (! $user) {
+            \Illuminate\Support\Facades\RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
-                'email' => trans('auth.failed'),
+                'email' => 'Alamat email belum terdaftar di Mentorify.',
             ]);
         }
 
-        RateLimiter::clear($this->throttleKey());
+        // 3. Jika email ditemukan, sekarang cocokan password-nya
+        if (! \Illuminate\Support\Facades\Hash::check($this->password, $user->password)) {
+            \Illuminate\Support\Facades\RateLimiter::hit($this->throttleKey());
+
+            throw ValidationException::withMessages([
+                'password' => 'Kata sandi yang Anda masukkan salah.',
+            ]);
+        }
+
+        // 4. Jika email dan password keduanya benar, login user tersebut!
+        \Illuminate\Support\Facades\Auth::login($user, $this->boolean('remember'));
+
+        \Illuminate\Support\Facades\RateLimiter::clear($this->throttleKey());
     }
 
     /**
@@ -75,12 +91,20 @@ class LoginRequest extends FormRequest
             ]),
         ]);
     }
+    public function messages(): array
+    {
+        return [
+            'email.required' => 'Alamat email tidak boleh kosong.',
+            'email.email' => 'Format email tidak valid.',
+            'password.required' => 'Kata sandi tidak boleh kosong.',
+        ];
+    }
 
     /**
      * Get the rate limiting throttle key for the request.
      */
     public function throttleKey(): string
     {
-        return Str::transliterate(Str::lower($this->string('email')).'|'.$this->ip());
+        return Str::transliterate(Str::lower($this->string('email')) . '|' . $this->ip());
     }
 }

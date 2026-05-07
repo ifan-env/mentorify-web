@@ -86,4 +86,16 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    protected $appends = ['avatar_url'];
+    public function getAvatarUrlAttribute()
+    {
+        // Jika user sudah punya foto, ambil dari folder storage server kamu
+        if ($this->avatar) {
+            return asset('storage/' . $this->avatar);
+        }
+
+        // Jika masih kosong, buatkan foto profil otomatis dari inisial nama mereka!
+        // Contoh: Nama "Budi Santoso" otomatis jadi gambar berinisial "BS"
+        return 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . '&background=8B5CF6&color=fff';
+    }
 }

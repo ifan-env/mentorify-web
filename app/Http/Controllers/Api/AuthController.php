@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
+use Illuminate\Support\Facades\Storage; // Pastikan ini ada di paling atas
+
 class AuthController extends Controller
 {
     public function login(Request $request)
@@ -70,6 +72,9 @@ class AuthController extends Controller
             'otp_code' => $otp,
         ]);
 
+        // Kirim email OTP
+        \Illuminate\Support\Facades\Mail::to($user->email)->send(new \App\Mail\OtpMail($otp));
+
         return response()->json([
             'message' => 'Registrasi berhasil. Silakan cek email untuk OTP.',
             'debug_otp' => $otp
@@ -100,7 +105,7 @@ class AuthController extends Controller
         $user->otp_code = null;
 
         // (Opsional) Tandai kapan email diverifikasi jika kamu punya kolom email_verified_at
-        $user->email_verified_at = now(); 
+        $user->email_verified_at = now();
 
         $user->save();
 
@@ -112,5 +117,36 @@ class AuthController extends Controller
             'token' => $token,
             'user' => $user // Data user dikirim kembali ke Flutter
         ], 200);
+    }
+
+    public function updateAvatar(Request $request)
+    {
+        // Validasi: pastikan yang dikirim benar-benar gambar (maksimal 2MB)
+        $request->validate([
+            'avatar' => 'required|image|mimes:jpeg,png,jpg|max:2048',
+        ]);
+
+        $user = $request->user();
+
+        // Kalau ada file yang dikirim
+        if ($request->hasFile('avatar')) {
+            // Hapus foto lama dari server (biar hardisk gak penuh)
+            if ($user->avatar) {
+                Storage::disk('public')->delete($user->avatar);
+            }
+
+            // Simpan foto baru ke folder "storage/app/public/avatars"
+            $path = $request->file('avatar')->store('avatars', 'public');
+
+            // Simpan nama foldernya ke database
+            $user->avatar = $path;
+            $user->save();
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Foto profil berhasil diperbarui',
+            'avatar_url' => $user->avatar_url // Kembalikan URL yang baru ke Flutter
+        ]);
     }
 }

@@ -8,12 +8,12 @@ use Illuminate\Http\Request;
 
 class TutorController extends Controller
 {
-    // Untuk halaman Class List Screen
+    // Mengambil semua daftar tutor
     public function index()
     {
-        // Ambil user yang rolenya Tutor (Asumsi ID role Tutor di database kamu adalah 3)
-        $tutors = User::where('role_id', 3)
-            ->with('tutorProfile') // Ambil data harga dan rating
+        // Menggunakan has('tutorProfile') untuk mendukung fleksibilitas role
+        $tutors = User::has('tutorProfile')
+            ->with('tutorProfile')
             ->get();
 
         return response()->json([
@@ -22,12 +22,12 @@ class TutorController extends Controller
         ]);
     }
 
-    // Untuk halaman Class Detail Screen
+    // Mengambil detail 1 tutor beserta jadwal aktifnya
     public function show($id)
     {
-        $tutor = User::where('role_id', 3)
+        $tutor = User::has('tutorProfile')
             ->with(['tutorProfile', 'schedules' => function ($query) {
-                // Hanya kirim jadwal yang hari ini atau di masa depan
+                // Hanya ambil jadwal yang hari ini atau ke depannya
                 $query->where('date', '>=', now()->toDateString());
             }])
             ->findOrFail($id);
