@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Models\TutorProfile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -28,17 +29,30 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        $roleName = strtolower($request->user()->role->name);
+        $user     = $request->user();
+        $roleName = strtolower($user->role->name ?? '');
+
+        if ($roleName === 'admin') {
+            return redirect()->intended(route('admin.dashboard'));
+        }
 
         if ($roleName === 'tutor') {
+            $profile = TutorProfile::where('user_id', $user->id)->first();
+
+            if (!$profile) {
+                return redirect()->route('tutor.onboarding.start');
+            }
+            if ($profile->status === 'pending') {
+                return redirect()->route('tutor.waiting');
+            }
+            if ($profile->status === 'rejected') {
+                return redirect()->route('tutor.rejected');
+            }
             return redirect()->intended(route('tutor.dashboard'));
-        } elseif ($roleName === 'admin') { // Sesuaikan string 'student' ini dengan isi di tabel roles kamu
-            return redirect()->intended(route('admin.dashboard'));
-            // } elseif ($roleName === 'student') { // Sesuaikan string 'student' ini dengan isi di tabel roles kamu
-            //     return redirect()->intended(route('landing'));
         }
-        // Default redirect
-        return redirect()->intended(route('dashboard'));
+
+        // Student / default → halaman landing
+        return redirect()->intended(route('landing'));
     }
 
     /**
