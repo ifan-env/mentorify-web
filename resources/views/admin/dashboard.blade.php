@@ -282,4 +282,93 @@
 
 </div>
 
+<script>
+
+const ctx = document.getElementById('bookingChart').getContext('2d');
+
+const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+
+gradient.addColorStop(0, 'rgba(168, 85, 247, 1)');
+gradient.addColorStop(1, 'rgba(192, 132, 252, 0.7)');
+
+new Chart(ctx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: [
+            @foreach($bookingChart as $data)
+                'Bulan {{ $data->month }}',
+            @endforeach
+        ],
+
+        datasets: [{
+
+            label: 'Pemesanan',
+
+            data: [
+                @foreach($bookingChart as $data)
+                    {{ $data->total }},
+                @endforeach
+            ],
+
+            backgroundColor: gradient,
+
+            borderRadius: 12,
+
+            borderSkipped: false,
+
+            maxBarThickness: 40,
+
+            hoverBackgroundColor: '#9333ea'
+        }]
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+                display: false
+            }
+
+        },
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true,
+
+                ticks: {
+                    stepSize: 1
+                },
+
+                grid: {
+                    color: 'rgba(0,0,0,0.05)'
+                }
+
+            },
+
+            x: {
+
+                grid: {
+                    display: false
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
 @endsection
