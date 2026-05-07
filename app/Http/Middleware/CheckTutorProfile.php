@@ -11,7 +11,7 @@ class CheckTutorProfile
 {
     public function handle(Request $request, Closure $next)
     {
-        /** @var \App\Models\User $user */      
+        /** @var \App\Models\User $user */
         $user = Auth::user();
 
         // 1. Kalau dia Tutor resmi, silakan masuk ke Dasbor Tutor
