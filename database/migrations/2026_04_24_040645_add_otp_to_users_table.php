@@ -23,8 +23,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            // Menambahkan kolom otp_code yang boleh kosong (nullable)
-            $table->string('otp_code')->nullable()->after('password');
+            // MENGHAPUS kolom otp_code saat rollback
+            $table->dropColumn('otp_code');
         });
     }
 };

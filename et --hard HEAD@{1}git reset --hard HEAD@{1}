@@ -1,0 +1,14 @@
+[33m2d539fa[m[33m ([m[1;36mHEAD[m[33m)[m HEAD@{0}: pull origin admin-nufi --rebase (start): checkout 2d539fa6aaf6dbc60a2fe6a7e3a04d7071135d59
+[33m4cb2357[m[33m ([m[1;31morigin/admin-nufi[m[33m, [m[1;32madmin-nufi[m[33m)[m HEAD@{1}: commit: fix tutor management + CV upload + approve flow
+[33mb0f72a5[m HEAD@{2}: commit: fix tutor blade conflict
+[33mf10c839[m HEAD@{3}: commit: fix conflict web.php
+[33m2cef8e1[m HEAD@{4}: pull origin admin-nufi: Fast-forward
+[33mbbffaa4[m HEAD@{5}: reset: moving to HEAD
+[33mbbffaa4[m HEAD@{6}: checkout: moving from ifan-update to admin-nufi
+[33m305cdd8[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/ifan-update[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mifan-update[m[33m)[m HEAD@{7}: reset: moving to HEAD
+[33m305cdd8[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/ifan-update[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mifan-update[m[33m)[m HEAD@{8}: checkout: moving from admin-nufi to ifan-update
+[33mbbffaa4[m HEAD@{9}: commit: update fitur terbaru
+[33m3d5cda1[m HEAD@{10}: commit: update
+[33me68ac28[m HEAD@{11}: pull origin admin-nufi: Fast-forward
+[33m313e884[m[33m ([m[1;32mmain[m[33m)[m HEAD@{12}: checkout: moving from main to admin-nufi
+[33m313e884[m[33m ([m[1;32mmain[m[33m)[m HEAD@{13}: clone: from https://github.com/ifan-env/mentorify-web.git
