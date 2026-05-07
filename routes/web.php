@@ -78,7 +78,6 @@ Route::get('lang/{locale}', function ($locale) {
     return Redirect::back();
 })->name('lang.switch');
 
-
 /*
 |--------------------------------------------------------------------------
 | 2. ZONA GENERAL AUTH (Tanpa Rute Dashboard Bawaan)
