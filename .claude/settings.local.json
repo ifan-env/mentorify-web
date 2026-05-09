@@ -1,7 +1,14 @@
 {
   "permissions": {
     "allow": [
-      "Bash(php artisan *)"
+      "Bash(php artisan *)",
+      "PowerShell(cd C:\\\\Users\\\\Mr.Bill\\\\mentorify-web; \\(Get-Content resources\\\\views\\\\landing\\\\start.blade.php\\).Count)",
+      "PowerShell(Test-NetConnection -ComputerName 127.0.0.1 -Port 3306 -InformationLevel Quiet 2>$null)",
+      "PowerShell(Test-NetConnection -ComputerName localhost -Port 8000 -InformationLevel Quiet 2>$null)",
+      "Bash(Get-Content storage\\\\logs\\\\laravel.log -Tail 50)",
+      "Bash(Out-String)",
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\" -Recurse -Directory -Filter \"*lang*\")",
+      "Bash(Select-Object FullName)"
     ]
   }
 }

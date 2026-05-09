@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
@@ -42,11 +43,13 @@ class RegisteredUserController extends Controller
 
         $otpCode = rand(100000, 999999);
 
+        $defaultRole = Role::where('name', 'noRole')->value('id');
+
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role_id' => '4',
+            'role_id' => $defaultRole,
             'otp_code' => $otpCode,
         ]);
 

@@ -9,6 +9,7 @@ use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Redirect;
+use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Tutor\TutorOnboardingController;
 
 
@@ -17,12 +18,23 @@ use App\Http\Controllers\Tutor\TutorOnboardingController;
 // ==============================================================
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::get('/jadi-pengajar', [LandingController::class, 'tutorLanding'])->name('pengajar');
+Route::view('/tentang-kami', 'landing.tentang-kami')->name('tentang-kami');
+Route::view('/karier', 'landing.karier')->name('karier');
+Route::view('/blog', 'landing.blog')->name('blog');
+Route::view('/kebijakan-privasi', 'landing.kebijakan-privasi')->name('kebijakan-privasi');
+Route::view('/syarat-ketentuan', 'landing.syarat-ketentuan')->name('syarat-ketentuan');
 
 // Rute sementara untuk melihat UI Login Modern
 Route::get('/login-modern', function () {
     return view('auth.login-modern');
 })->name('login.modern');
 
+
+// ==============================================================
+// 1b. GOOGLE OAUTH
+// ==============================================================
+Route::get('/auth/google',          [GoogleAuthController::class, 'redirect'])->name('auth.google');
+Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
 
 // ==============================================================
 // 2. ZONA GENERAL AUTH (Bisa diakses siapa saja yang sudah login)
@@ -59,6 +71,8 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () 
     Route::get('/onboarding',            [TutorOnboardingController::class, 'start'])       ->name('onboarding.start');
     Route::post('/onboarding/manual',    [TutorOnboardingController::class, 'manualStore']) ->name('onboarding.manual.store');
     Route::post('/onboarding/upload-cv', [TutorOnboardingController::class, 'uploadCv'])    ->name('onboarding.upload-cv');
+    Route::post('/onboarding/parse-cv',  [TutorOnboardingController::class, 'parseCv'])     ->name('onboarding.parse-cv');
+    Route::post('/onboarding/debug-cv',  [TutorOnboardingController::class, 'debugCv'])     ->name('onboarding.debug-cv');
 });
 
 // --- FITUR TUTOR: Butuh login + sudah punya role tutor ---
