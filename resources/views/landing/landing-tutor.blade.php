@@ -1149,8 +1149,17 @@
             .nav-links .hide-mobile { display: none; }
         }
 
+        /* ── Lang switcher (guest) ── */
+        .nav-lang-btn { display: flex; align-items: center; gap: 5px; background: none; border: 1.5px solid var(--border-strong); border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; font-family: inherit; transition: border-color 0.18s, color 0.18s; position: relative; }
+        .nav-lang-btn:hover { border-color: var(--text); color: var(--text); }
+        .nav-lang-dropdown { position: absolute; top: calc(100% + 8px); right: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.10); padding: 6px; min-width: 170px; z-index: 300; display: none; }
+        .nav-lang-dropdown.open { display: block; }
+        .nav-lang-option { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; font-size: 13px; color: var(--text); transition: background 0.13s; text-decoration: none; }
+        .nav-lang-option:hover { background: var(--surface2); }
+        .nav-lang-option .check { margin-left: auto; color: var(--accent); }
+
         /* â”€â”€ PROFILE DROPDOWN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
- 
+
         /* Wrapper relatif agar dropdown bisa diposisikan */
         .nav-avatar-wrap {
             position: relative;
@@ -1386,13 +1395,29 @@
         </a>
 
         <div class="nav-links">
-            <a href="{{ route('landing') }}" class="hide-mobile">Beranda</a>
-            <a href="#cara-kerja" class="hide-mobile">Cara Kerja</a>
-            <a href="#komunitas" class="hide-mobile">Komunitas</a>
+            <a href="{{ route('landing') }}" class="hide-mobile">{{ __('Home') }}</a>
+            <a href="#cara-kerja" class="hide-mobile">{{ __('How It Works') }}</a>
+            <a href="#komunitas" class="hide-mobile">{{ __('Community') }}</a>
 
             @guest
-                <a href="{{ route('login') }}" class="hide-mobile">Masuk</a>
-                <a href="{{ route('register') }}" class="nav-cta-green">Bergabung</a>
+                <div style="position:relative;" id="nav-lang-wrap">
+                    <button class="nav-lang-btn" onclick="toggleLangMenu(event)">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        {{ strtoupper(app()->getLocale()) }}
+                    </button>
+                    <div class="nav-lang-dropdown" id="nav-lang-dropdown">
+                        <a href="{{ route('lang.switch', 'id') }}" class="nav-lang-option">
+                            <span>🇮🇩</span> {{ __('Indonesian') }}
+                            @if(app()->getLocale() === 'id') <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> @endif
+                        </a>
+                        <a href="{{ route('lang.switch', 'en') }}" class="nav-lang-option">
+                            <span>🇬🇧</span> {{ __('English') }}
+                            @if(app()->getLocale() === 'en') <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> @endif
+                        </a>
+                    </div>
+                </div>
+                <a href="{{ route('login') }}" class="hide-mobile">{{ __('Sign In') }}</a>
+                <a href="{{ route('register') }}" class="nav-cta-green">{{ __('Join') }}</a>
             @endguest
 
         @auth
@@ -2621,7 +2646,7 @@
                 </div>
                 <h4>Buat kelas perdanamu</h4>
                 <p>Siapkan profil, deskripsi keahlian, dan buka sesi pertamamu. Tim kami siap membantu proses onboarding.</p>
-                <a href="{{ route('register') }}">Buat profil â†’</a>
+                <a href="{{ route('register') }}">Buat profil</a>
             </div>
 
             <div class="promo-card">
@@ -2630,7 +2655,7 @@
                 </div>
                 <h4>Bantu kami temukan pengajarmu</h4>
                 <p>Ceritakan bidang keahlianmu dan kami akan mencocokkanmu dengan pelajar yang tepat secara otomatis.</p>
-                <a href="{{ route('register') }}">Mulai sekarang â†’</a>
+                <a href="{{ route('register') }}">Mulai sekarang</a>
             </div>
 
             <div class="promo-card">
@@ -2639,7 +2664,7 @@
                 </div>
                 <h4>Dapatkan tim pengajar untuk institusimu</h4>
                 <p>Punya lembaga atau organisasi? Rekrut tim pengajar terbaik untuk program pelatihanmu.</p>
-                <a href="{{ route('register') }}">Konsultasi gratis â†’</a>
+                <a href="{{ route('register') }}">Konsultasi gratis</a>
             </div>
 
         </div>
@@ -2687,11 +2712,11 @@
             <div class="footer-col">
                 <h5>Perusahaan</h5>
                 <ul>
-                    <li><a href="#">Tentang Kami</a></li>
-                    <li><a href="#">Karier</a></li>
-                    <li><a href="#">Blog</a></li>
-                    <li><a href="#">Kebijakan Privasi</a></li>
-                    <li><a href="#">Syarat & Ketentuan</a></li>
+                    <li><a href="{{ route('tentang-kami') }}">Tentang Kami</a></li>
+                    <li><a href="{{ route('karier') }}">Karier</a></li>
+                    <li><a href="{{ route('blog') }}">Blog</a></li>
+                    <li><a href="{{ route('kebijakan-privasi') }}">Kebijakan Privasi</a></li>
+                    <li><a href="{{ route('syarat-ketentuan') }}">Syarat & Ketentuan</a></li>
                 </ul>
             </div>
         </div>
@@ -2829,13 +2854,14 @@ tabBtns.forEach(btn => {
             if (!dropdown.contains(e.target) && !avatarBtn.contains(e.target)) {
                 closeDropdown();
             }
+            document.getElementById('nav-lang-dropdown')?.classList.remove('open');
         });
-    
+
         // Tutup saat tekan Escape
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') closeDropdown();
         });
-    
+
         // Tutup saat scroll lebih dari 10px
         let lastScroll = window.scrollY;
         window.addEventListener('scroll', function () {
@@ -2845,7 +2871,7 @@ tabBtns.forEach(btn => {
             }
         }, { passive: true });
     })();
-    
+
     /* â”€â”€ LANGUAGE SUBMENU â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
     window.toggleLangSubmenu = function (e) {
         e.stopPropagation();
@@ -2854,6 +2880,15 @@ tabBtns.forEach(btn => {
         const isOpen = sub.style.display === 'block';
         sub.style.display = isOpen ? 'none' : 'block';
     };
+
+    window.toggleLangMenu = function (e) {
+        e.stopPropagation();
+        document.getElementById('nav-lang-dropdown')?.classList.toggle('open');
+    };
+
+    document.addEventListener('click', function () {
+        document.getElementById('nav-lang-dropdown')?.classList.remove('open');
+    });
     
     // Sync badge bahasa dengan sesi aktif
     (function () {

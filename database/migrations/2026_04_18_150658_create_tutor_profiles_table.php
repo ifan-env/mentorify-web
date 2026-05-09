@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->unique()->constrained()->cascadeOnDelete();
             $table->text('bio')->nullable();
-            $table->string('education')->nullable();
+            $table->text('education')->nullable();
             $table->text('experience')->nullable();
-            $table->decimal('price_per_session', 12, 2);
+            $table->decimal('price_per_session', 12, 2)->nullable();
             $table->float('rating')->default(0);
             $table->timestamps();
         });

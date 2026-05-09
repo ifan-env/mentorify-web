@@ -23,6 +23,8 @@ class User extends Authenticatable
         'password',
         'role_id',
         'otp_code',
+        'google_id',
+        'email_verified_at',
     ];
 
     use HasApiTokens, HasFactory, Notifiable;

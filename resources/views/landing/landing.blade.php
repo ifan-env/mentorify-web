@@ -73,7 +73,7 @@
 
         /* â”€â”€ LAYOUT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .container {
-            max-width: 900px;
+            max-width: 1100px;
             margin: 0 auto;
             padding: 0 24px;
         }
@@ -95,7 +95,7 @@
         }
 
         .nav-inner {
-            max-width: 900px;
+            max-width: 1100px;
             margin: 0 auto;
             padding: 0 24px;
             height: 56px;
@@ -230,7 +230,7 @@
         .hero {
             padding: 120px 24px 60px;
             text-align: center;
-            max-width: 900px;
+            max-width: 1100px;
             margin: 0 auto;
             position: relative;
             z-index: 1;
@@ -433,7 +433,7 @@
         }
 
         .services-header {
-            max-width: 900px;
+            max-width: 1100px;
             margin: 0 auto 28px;
             padding: 0 24px;
             display: flex;
@@ -485,7 +485,7 @@
 
         .carousel-track-wrapper {
             padding: 0 24px;
-            max-width: 900px;
+            max-width: 1100px;
             margin: 0 auto;
             position: relative;
         }
@@ -567,7 +567,7 @@
         /* â”€â”€ AI DIRECTOR SECTION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .ai-director-section {
             padding: 0 24px 56px;
-            max-width: 900px;
+            max-width: 1100px;
             margin: 0 auto;
         }
 
@@ -1189,8 +1189,17 @@
             .services-header { flex-direction: column; align-items: flex-start; gap: 12px; }
         }
 
+        /* ── Lang switcher (guest) ── */
+        .nav-lang-btn { display: flex; align-items: center; gap: 5px; background: none; border: 1.5px solid var(--border-strong); border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; font-family: inherit; transition: border-color 0.18s, color 0.18s; position: relative; }
+        .nav-lang-btn:hover { border-color: var(--text); color: var(--text); }
+        .nav-lang-dropdown { position: absolute; top: calc(100% + 8px); right: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.10); padding: 6px; min-width: 170px; z-index: 300; display: none; }
+        .nav-lang-dropdown.open { display: block; }
+        .nav-lang-option { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; font-size: 13px; color: var(--text); transition: background 0.13s; text-decoration: none; }
+        .nav-lang-option:hover { background: var(--surface2); }
+        .nav-lang-option .check { margin-left: auto; color: var(--accent); }
+
         /* â”€â”€ PROFILE DROPDOWN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-        
+
         /* Wrapper relatif agar dropdown bisa diposisikan */
         .nav-avatar-wrap {
             position: relative;
@@ -1604,7 +1613,7 @@
         }
 
         .trusted-inner {
-            max-width: 900px;
+            max-width: 1100px;
             margin: 0 auto;
             padding: 0 24px;
             text-align: center;
@@ -1646,7 +1655,7 @@
         }
 
         .how-inner {
-            max-width: 900px;
+            max-width: 1100px;
             margin: 0 auto;
             padding: 0 24px;
         }
@@ -1727,7 +1736,7 @@
         }
 
         .why-inner {
-            max-width: 900px;
+            max-width: 1100px;
             margin: 0 auto;
             padding: 0 24px;
         }
@@ -1792,7 +1801,7 @@
         }
 
         .tutor-cta-inner {
-            max-width: 900px;
+            max-width: 1100px;
             margin: 0 auto;
             padding: 0 24px;
         }
@@ -1890,13 +1899,27 @@
         </a>
 
         <div class="nav-links">
-            <a href="#features" class="hide-mobile">Materi</a>
-            <a href="{{ route('pengajar') }}" class="hide-mobile">Jadi Pengajar</a>
+            <a href="#features" class="hide-mobile">{{ __('Content') }}</a>
+            <a href="{{ route('pengajar') }}" class="hide-mobile">{{ __('Become a Tutor') }}</a>
             @guest
-                <a href="{{ route('login') }}" class="hide-mobile">Masuk</a>
-                <a href="{{ route('register') }}" class="nav-cta">Bergabung</a>
-
-                {{-- Avatar hidden untuk guest, tidak ditampilkan --}}
+                <div style="position:relative;" id="nav-lang-wrap">
+                    <button class="nav-lang-btn" onclick="toggleLangMenu(event)">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        {{ strtoupper(app()->getLocale()) }}
+                    </button>
+                    <div class="nav-lang-dropdown" id="nav-lang-dropdown">
+                        <a href="{{ route('lang.switch', 'id') }}" class="nav-lang-option">
+                            <span>🇮🇩</span> {{ __('Indonesian') }}
+                            @if(app()->getLocale() === 'id') <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> @endif
+                        </a>
+                        <a href="{{ route('lang.switch', 'en') }}" class="nav-lang-option">
+                            <span>🇬🇧</span> {{ __('English') }}
+                            @if(app()->getLocale() === 'en') <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> @endif
+                        </a>
+                    </div>
+                </div>
+                <a href="{{ route('login') }}" class="hide-mobile">{{ __('Sign In') }}</a>
+                <a href="{{ route('register') }}" class="nav-cta">{{ __('Join') }}</a>
             @endguest
 
         @auth
@@ -2184,7 +2207,7 @@
     </div>
 </div>
 
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• AI DIRECTOR SECTION â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<!-- AI DIRECTOR SECTION -->
 <div class="ai-director-section reveal reveal-up" style="transition-delay:0.05s;">
     <div class="ai-director-card">
         <div class="ai-director-content">
@@ -2244,7 +2267,7 @@
     </div>
 </div>
 
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• HOW IT WORKS â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<!-- HOW IT WORKS -->
 <div class="how-section" id="features">
     <div class="how-inner">
         <div class="how-header reveal reveal-up">
@@ -2362,11 +2385,11 @@
                 Mentorify
             </a>
             <div class="footer-links">
-                <a href="#">Tentang Kami</a>
-                <a href="#">Karir</a>
+                <a href="{{ route('tentang-kami') }}">Tentang Kami</a>
+                <a href="{{ route('karier') }}">Karier</a>
                 <a href="{{ route('pengajar') }}">Jadi Pengajar</a>
-                <a href="#">Privasi</a>
-                <a href="#">Syarat &amp; Ketentuan</a>
+                <a href="{{ route('kebijakan-privasi') }}">Privasi</a>
+                <a href="{{ route('syarat-ketentuan') }}">Syarat & Ketentuan</a>
             </div>
             <p class="footer-copy" style="font-size:12px; color:var(--text-dim); width:100%; padding-top:16px; border-top:1px solid var(--border); text-align:center; margin-top:8px;">
                 &copy; 2026 Mentorify. Hak cipta dilindungi undang-undang.
@@ -2489,6 +2512,7 @@
             if (!dropdown.contains(e.target) && !avatarBtn.contains(e.target)) {
                 closeDropdown();
             }
+            document.getElementById('nav-lang-dropdown')?.classList.remove('open');
         });
     
         // Tutup saat tekan Escape
@@ -2514,7 +2538,16 @@
         const isOpen = sub.style.display === 'block';
         sub.style.display = isOpen ? 'none' : 'block';
     };
-    
+
+    window.toggleLangMenu = function (e) {
+        e.stopPropagation();
+        document.getElementById('nav-lang-dropdown')?.classList.toggle('open');
+    };
+
+    document.addEventListener('click', function () {
+        document.getElementById('nav-lang-dropdown')?.classList.remove('open');
+    });
+
     // Sync badge bahasa dengan sesi aktif
     (function () {
         const badge = document.getElementById('current-lang-badge');

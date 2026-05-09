@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Tutor;
 
 use App\Http\Controllers\Controller;
+use App\Services\CvParserService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Role;
@@ -171,6 +172,44 @@ class TutorOnboardingController extends Controller
 
         return redirect()->route('tutor.waiting')
             ->with('success', 'Profil pengajarmu berhasil dibuat!');
+    }
+
+    /**
+     * Parse CV dan kembalikan data sebagai JSON (untuk auto-fill form).
+     */
+    public function parseCv(Request $request)
+    {
+        $request->validate([
+            'cv_file' => 'required|file|mimes:pdf|max:5120',
+        ]);
+
+        $file    = $request->file('cv_file');
+        $tmpPath = $file->getRealPath();
+
+        $parser = new CvParserService();
+        $data   = $parser->parseFile($tmpPath);
+
+        return response()->json($data);
+    }
+
+    /**
+     * Debug: kembalikan teks mentah dari PDF (hanya di local/dev).
+     */
+    public function debugCv(Request $request)
+    {
+        if (! app()->isLocal()) abort(403);
+
+        $request->validate(['cv_file' => 'required|file|mimes:pdf|max:5120']);
+
+        $tmpPath = $request->file('cv_file')->getRealPath();
+        $parser  = new CvParserService();
+        $rawText = $parser->getRawText($tmpPath);
+        $parsed  = $parser->parseFile($tmpPath);
+
+        return response()->json([
+            'raw_text' => $rawText,
+            'parsed'   => $parsed,
+        ]);
     }
 
     /**
