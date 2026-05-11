@@ -32,6 +32,16 @@ class TutorController extends Controller
             }])
             ->findOrFail($id);
 
+        // Tambahkan flag is_booked agar Flutter tahu jadwal ini sudah dipesan atau belum
+        $tutor->schedules->transform(function ($schedule) {
+            $isBooked = \App\Models\Booking::where('schedule_id', $schedule->id)
+                ->whereIn('status', ['confirmed', 'pending'])
+                ->exists();
+            
+            $schedule->is_booked = $isBooked;
+            return $schedule;
+        });
+
         return response()->json([
             'status' => 'success',
             'data' => $tutor

@@ -24,11 +24,40 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/profile', [ProfileController::class, 'show']);
     Route::post('/profile/update', [ProfileController::class, 'update']);
 
+    Route::get('/checkout/status/{schedule_id}', [CheckoutController::class, 'getStatus']);
+
+
     Route::get('/user', function (Request $request) {
         return $request->user();
     });
     Route::post('/checkout', [CheckoutController::class, 'process']);
 });
 
-// Webhook Midtrans (HARUS di luar auth, karena yang menembak ini server Midtrans)
-Route::post('/midtrans-callback', [CheckoutController::class, 'callback']);
+// RUTE WEBHOOK MIDTRANS (Harus publik!)
+Route::post('/payment/notification', [CheckoutController::class, 'notificationHandler']);
+
+
+// Webhook Midtrans dihapus (duplikat yang salah method)
+
+// Jembatan (Bridge) untuk Redirect Midtrans ke Deep Link Aplikasi Mobile
+// Midtrans hanya menerima http/https, jadi kita arahkan ke sini dulu, lalu lempar ke aplikasi
+Route::get('/payment/redirect', function () {
+    return response("
+        <html>
+            <head>
+                <meta name='viewport' content='width=device-width, initial-scale=1'>
+                <title>Mengembalikan ke Aplikasi...</title>
+                <script>
+                    window.onload = function() {
+                        window.location.href = 'mentorify://app/payment-finish';
+                    };
+                </script>
+            </head>
+            <body style='text-align:center; padding-top:50px; font-family:sans-serif;'>
+                <h3>Pembayaran Terkonfirmasi!</h3>
+                <p>Sedang membuka kembali aplikasi Mentorify...</p>
+                <p>Jika aplikasi tidak terbuka otomatis, <a href='mentorify://app/payment-finish'>klik di sini</a>.</p>
+            </body>
+        </html>
+    ");
+});
