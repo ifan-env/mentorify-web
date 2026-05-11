@@ -43,19 +43,27 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        $otpCode = rand(100000, 999999);
 
-        $defaultRole = Role::where('name', 'noRole')->value('id');
 
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'role_id' => $defaultRole,
-            'otp_code' => $otpCode,
-        ]);
 
-        Mail::to($user->email)->send(new OtpMail($otpCode));
+
+        try {
+            // 1. MULAI TRANSAKSI DATABASE
+            DB::beginTransaction();
+
+            // 2. Buat User (Default role: Student/User biasa)
+            $user = User::create([
+                'name' => $request->name,
+                'email' => $request->email,
+                'password' => Hash::make($request->password),
+                'role_id' => , // Asumsi 4 adalah ID untuk Student
+            ]);
+
+            // 3. Logika Generate & Kirim OTP kamu di sini
+            // Contoh: 
+            $otp = rand(100000, 999999);
+            $user->update(['otp_code' => $otp]);
+            Mail::to($user->email)->send(new OtpMail($otp));
 
             // 4. JIKA SEMUA SUKSES, SIMPAN PERMANEN KE DATABASE
             DB::commit();
