@@ -3,85 +3,53 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Models\Role;
-use App\Models\TutorProfile;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 
 class GoogleAuthController extends Controller
 {
+    // Mengarahkan user ke halaman login Google
     public function redirect()
     {
-        return Socialite::driver('google')->stateless()->redirect();
+        return Socialite::driver('google')->redirect();
     }
 
+    // Menangani kembalian data dari Google setelah user login
     public function callback()
     {
         try {
-            $googleUser = Socialite::driver('google')->stateless()->user();
-        } catch (\Throwable $e) {
-            Log::error('Google callback - Socialite error: ' . $e->getMessage());
-            return redirect()->route('login')->withErrors(['email' => 'Google error: ' . $e->getMessage()]);
-        }
+            $googleUser = Socialite::driver('google')->user();
 
-        try {
-            // Cari user berdasarkan google_id terlebih dahulu
-            $user = User::where('google_id', $googleUser->getId())->first();
+            // Cek apakah email ini sudah pernah terdaftar sebelumnya
+            $user = User::where('email', $googleUser->getEmail())->first();
 
-            if (! $user) {
-                $user = User::where('email', $googleUser->getEmail())->first();
-
-                if ($user) {
-                    $user->google_id = $googleUser->getId();
-                    $user->save();
-                } else {
-                    $defaultRole = Role::where('name', 'noRole')->value('id');
-
-                    $user = User::create([
-                        'name'              => $googleUser->getName(),
-                        'email'             => $googleUser->getEmail(),
-                        'google_id'         => $googleUser->getId(),
-                        'password'          => null,
-                        'role_id'           => $defaultRole,
-                        'email_verified_at' => now(),
-                    ]);
+            if ($user) {
+                // Jika user sudah ada (misal sebelumnya daftar manual), 
+                // update google_id-nya agar akunnya terhubung
+                if (!$user->google_id) {
+                    $user->update(['google_id' => $googleUser->getId()]);
                 }
+                Auth::login($user);
+            } else {
+                // Jika belum ada, buat user baru (Default role: Student/User -> id 4)
+                $user = User::create([
+                    'name' => $googleUser->getName(),
+                    'email' => $googleUser->getEmail(),
+                    'google_id' => $googleUser->getId(),
+                    'password' => Hash::make(Str::random(24)), // Beri password acak karena dia login via Google
+                    'role_id' => 4, // Default role
+                    'email_verified_at' => now(), // Otomatis terverifikasi karena Google sudah valid
+                ]);
+                Auth::login($user);
             }
 
-            Log::info('Google login - user found/created', ['id' => $user->id, 'email' => $user->email]);
-
-            Auth::login($user, true);
-
-            Log::info('Google login - Auth::login done, user authenticated: ' . (Auth::check() ? 'YES' : 'NO'));
-
-            return $this->redirectAfterLogin($user->fresh());
-
-        } catch (\Throwable $e) {
-            Log::error('Google callback - DB/Auth error: ' . $e->getMessage(), ['trace' => $e->getTraceAsString()]);
-            return redirect()->route('login')->withErrors(['email' => 'Error: ' . $e->getMessage()]);
+            // Arahkan ke rute 'home' yang sudah punya "Polisi Lalu Lintas"
+            return redirect()->route('home');
+        } catch (\Exception $e) {
+            return redirect()->route('login')->with('error', 'Gagal terhubung dengan Google.');
         }
-    }
-
-    private function redirectAfterLogin(User $user)
-    {
-        $roleName = strtolower($user->role->name ?? '');
-
-        if ($roleName === 'admin') {
-            return redirect()->route('admin.dashboard');
-        }
-
-        if ($roleName === 'tutor') {
-            $profile = TutorProfile::where('user_id', $user->id)->first();
-
-            if (! $profile)                       return redirect()->route('tutor.onboarding.start');
-            if ($profile->status === 'pending')   return redirect()->route('tutor.waiting');
-            if ($profile->status === 'rejected')  return redirect()->route('tutor.rejected');
-
-            return redirect()->route('tutor.dashboard');
-        }
-
-        return redirect()->route('landing');
     }
 }

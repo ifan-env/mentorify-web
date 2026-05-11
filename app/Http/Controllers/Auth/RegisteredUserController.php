@@ -15,6 +15,8 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\OtpMail;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class RegisteredUserController extends Controller
 {
@@ -55,8 +57,22 @@ class RegisteredUserController extends Controller
 
         Mail::to($user->email)->send(new OtpMail($otpCode));
 
-        session(['verify_user_id' => $user->id]);
+            // 4. JIKA SEMUA SUKSES, SIMPAN PERMANEN KE DATABASE
+            DB::commit();
 
-        return redirect()->route('otp.verify');
+            // 5. Simpan ID user ke session dan arahkan ke halaman OTP
+            session(['verify_user_id' => $user->id]);
+            return redirect()->route('otp.verify')->with('email', $user->email);
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            // Catat errornya di log (storage/logs/laravel.log) agar kamu tahu penyebabnya
+            Log::error('Gagal Registrasi & Kirim OTP: ' . $e->getMessage());
+
+            // Kembalikan ke halaman register dengan pesan error
+            return back()->withInput()->withErrors([
+                'email' => 'Gagal mengirim kode OTP. Silakan periksa koneksi atau coba beberapa saat lagi.'
+            ]);
+        }
     }
 }

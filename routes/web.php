@@ -1,15 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\LandingController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\Auth\OtpVerificationController;
-use App\Http\Controllers\Auth\RoleSelectionController;
-use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
-use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Redirect;
-use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Tutor\TutorOnboardingController;
 
 
@@ -31,12 +24,6 @@ Route::get('/login-modern', function () {
 
 
 // ==============================================================
-// 1b. GOOGLE OAUTH
-// ==============================================================
-Route::get('/auth/google',          [GoogleAuthController::class, 'redirect'])->name('auth.google');
-Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
-
-// ==============================================================
 // 2. ZONA GENERAL AUTH (Bisa diakses siapa saja yang sudah login)
 // ==============================================================
 Route::middleware('auth')->group(function () {
@@ -46,68 +33,101 @@ Route::middleware('auth')->group(function () {
         return view('dashboard');
     })->middleware('verified')->name('dashboard');
 
-    // Profile
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-
-    // Verifikasi OTP
-    Route::get('/verify-otp', [OtpVerificationController::class, 'show'])->name('otp.verify');
-    Route::post('/verify-otp', [OtpVerificationController::class, 'check'])->name('otp.check');
-
-    // Pemilihan Role
-    Route::get('/choose-role', [RoleSelectionController::class, 'show'])->name('role.selection');
-    Route::post('/choose-role', [RoleSelectionController::class, 'store'])->name('role.store');
+// Social Auth (Google)
+Route::controller(GoogleAuthController::class)->group(function () {
+    Route::get('/auth/google', 'redirect')->name('google.redirect');
+    Route::get('/auth/google/callback', 'callback')->name('google.callback');
 });
 
+// OTP Verification
+Route::controller(OtpVerificationController::class)->group(function () {
+    Route::get('/verify-otp', 'show')->name('otp.verify');
+    Route::post('/verify-otp', 'check')->name('otp.check');
+});
 
-// ==============================================================
-// 3. ZONA KHUSUS TUTOR
-// ==============================================================
+// Localization
+Route::get('lang/{locale}', function ($locale) {
+    if (in_array($locale, ['id', 'en'])) Session::put('locale', $locale);
+    return Redirect::back();
+})->name('lang.switch');
 
-// --- ONBOARDING: Hanya butuh login, belum perlu role tutor ---
-// Alur: user klik "Buat Profil Pengajar" → login → masuk sini
+
+/*
+|--------------------------------------------------------------------------
+| 2. AUTHENTICATED ROUTES (GENERAL)
+|--------------------------------------------------------------------------
+*/
+// Route::middleware('auth')->group(function () {
+//     // Rute Profile (Perbaikan untuk error "profile.edit not defined")
+//     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+//     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+//     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+// });
+
+
+/*
+|--------------------------------------------------------------------------
+| 3. TUTOR ROUTES (ROLE: TUTOR)
+|--------------------------------------------------------------------------
+*/
 Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () {
     Route::get('/onboarding',            [TutorOnboardingController::class, 'start'])       ->name('onboarding.start');
     Route::post('/onboarding/manual',    [TutorOnboardingController::class, 'manualStore']) ->name('onboarding.manual.store');
     Route::post('/onboarding/upload-cv', [TutorOnboardingController::class, 'uploadCv'])    ->name('onboarding.upload-cv');
-    Route::post('/onboarding/parse-cv',  [TutorOnboardingController::class, 'parseCv'])     ->name('onboarding.parse-cv');
-    Route::post('/onboarding/debug-cv',  [TutorOnboardingController::class, 'debugCv'])     ->name('onboarding.debug-cv');
 });
 
 // --- FITUR TUTOR: Butuh login + sudah punya role tutor ---
 Route::prefix('tutor')->name('tutor.')->middleware(['auth', 'role:tutor'])->group(function () {
 
-    // Area A: Status
+    // Area A: Pendaftaran & Status
+    Route::get('/apply-tutor', [TutorRegistrationController::class, 'create'])->name('register');
+    Route::post('/apply-tutor', [TutorRegistrationController::class, 'store'])->name('register.store');
     Route::view('/waiting-approval', 'tutor.waiting')->name('waiting');
     Route::view('/rejected', 'tutor.rejected')->name('rejected');
 
-    // Area B: Fitur Inti Tutor (butuh tutor.registered)
+    // Core Tutor Features
     Route::middleware(['tutor.registered'])->group(function () {
         Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('dashboard');
-        Route::get('/reviews', function () {
-            return view('tutor.reviews');
-        })->name('reviews');
+        Route::get('/reviews', [TutorReviewController::class, 'index'])->name('reviews');
+
+        Route::get('/schedule', [TutorScheduleController::class, 'index'])->name('schedule');
+        Route::post('/schedule', [TutorScheduleController::class, 'store'])->name('schedule.store');
+        Route::put('/schedule/{id}', [TutorScheduleController::class, 'update'])->name('schedule.update');
+        Route::delete('/schedule/{id}', [TutorScheduleController::class, 'destroy'])->name('schedule.destroy');
+
+        Route::get('/profile', [TutorProfileController::class, 'showTutorProfile'])->name('profile');
+        Route::get('/settings', [TutorProfileController::class, 'editTutorSettings'])->name('settings');
+        Route::put('/settings', [TutorProfileController::class, 'updateTutorSettings'])->name('settings.update');
+
+        // Profile & Settings
+        
     });
 });
 
 
-// ==============================================================
-// 4. ZONA KHUSUS ADMIN
-// ==============================================================
+/*
+|--------------------------------------------------------------------------
+| 4. ADMIN ROUTES (ROLE: ADMIN)
+|--------------------------------------------------------------------------
+*/
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/', [AdminController::class, 'index'])->name('index');
     Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('dashboard');
+
+    // CRUD Management (Resources)
+    Route::resource('pengguna', UserController::class)->except(['create', 'show', 'edit']);
+    Route::resource('tutor', TutorController::class)->except(['create', 'show', 'edit']);
+    Route::resource('ebook', EbookController::class)->except(['create', 'show', 'edit']);
+
+    // Tutor Approvals
+    Route::post('/tutor/{id}/approve', [TutorController::class, 'approve'])->name('tutor.approve');
+    Route::post('/tutor/{id}/reject', [TutorController::class, 'reject'])->name('tutor.reject');
+
+    // Reviews & Others
+    Route::get('/rating', [ReviewController::class, 'index'])->name('rating');
+    Route::delete('/rating/{id}', [ReviewController::class, 'destroy'])->name('rating.delete');
+    Route::get('/pemesanan', [BookingController::class, 'index'])->name('booking');
+    Route::get('/dompet', [WalletController::class, 'index'])->name('wallet');
 });
-
-
-// ==============================================================
-// 5. ZONA KHUSUS BAHASA
-// ==============================================================
-Route::get('lang/{locale}', function ($locale) {
-    if (in_array($locale, ['id', 'en'])) {
-        Session::put('locale', $locale);
-    }
-    return Redirect::back();
-})->name('lang.switch');
 
 require __DIR__ . '/auth.php';
