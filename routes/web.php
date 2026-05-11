@@ -71,12 +71,12 @@ Route::get('lang/{locale}', function ($locale) {
 | 2. AUTHENTICATED ROUTES (GENERAL)
 |--------------------------------------------------------------------------
 */
-Route::middleware('auth')->group(function () {
-    // Rute Profile (Perbaikan untuk error "profile.edit not defined")
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
+// Route::middleware('auth')->group(function () {
+//     // Rute Profile (Perbaikan untuk error "profile.edit not defined")
+//     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+//     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+//     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+// });
 
 
 /*
@@ -115,7 +115,7 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth', 'role:tutor'])->grou
         Route::put('/settings', [TutorProfileController::class, 'updateTutorSettings'])->name('settings.update');
 
         // Profile & Settings
-
+        
     });
 });
 
