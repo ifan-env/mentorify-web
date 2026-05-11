@@ -14,6 +14,8 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\OtpMail;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class RegisteredUserController extends Controller
 {
@@ -40,20 +42,41 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        $otpCode = rand(100000, 999999);
 
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'role_id' => '4',
-            'otp_code' => $otpCode,
-        ]);
+        try {
+            // 1. MULAI TRANSAKSI DATABASE
+            DB::beginTransaction();
 
-        Mail::to($user->email)->send(new OtpMail($otpCode));
+            // 2. Buat User (Default role: Student/User biasa)
+            $user = User::create([
+                'name' => $request->name,
+                'email' => $request->email,
+                'password' => Hash::make($request->password),
+                'role_id' => 4, // Asumsi 4 adalah ID untuk Student
+            ]);
 
-        session(['verify_user_id' => $user->id]);
+            // 3. Logika Generate & Kirim OTP kamu di sini
+            // Contoh: 
+            $otp = rand(100000, 999999);
+            $user->update(['otp_code' => $otp]);
+            Mail::to($user->email)->send(new OtpMail($otp));
 
-        return redirect()->route('otp.verify');
+            // 4. JIKA SEMUA SUKSES, SIMPAN PERMANEN KE DATABASE
+            DB::commit();
+
+            // 5. Simpan ID user ke session dan arahkan ke halaman OTP
+            session(['verify_user_id' => $user->id]);
+            return redirect()->route('otp.verify')->with('email', $user->email);
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            // Catat errornya di log (storage/logs/laravel.log) agar kamu tahu penyebabnya
+            Log::error('Gagal Registrasi & Kirim OTP: ' . $e->getMessage());
+
+            // Kembalikan ke halaman register dengan pesan error
+            return back()->withInput()->withErrors([
+                'email' => 'Gagal mengirim kode OTP. Silakan periksa koneksi atau coba beberapa saat lagi.'
+            ]);
+        }
     }
 }

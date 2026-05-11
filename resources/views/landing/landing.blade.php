@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TinyShots | Capture. Polish. Done.</title>
+    <title>Mentorify | Temukan Pengajar Terbaikmu</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&display=swap');
@@ -19,7 +19,7 @@
             --text-dim: #999;
             --accent: #0a0a0a;
             --accent-warm: #e05a1e;
-            --green: #16a34a;
+            --green: #B088DE;
             --radius: 12px;
         }
 
@@ -35,7 +35,7 @@
             overflow-x: hidden;
         }
 
-        /* ── PAGE LOADER ─────────────────────────── */
+        /* â”€â”€ PAGE LOADER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         #page-loader {
             position: fixed;
             inset: 0;
@@ -71,14 +71,14 @@
             50%       { opacity: 0.5; transform: scale(0.97); }
         }
 
-        /* ── LAYOUT ─────────────────────────────── */
+        /* â”€â”€ LAYOUT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .container {
             max-width: 900px;
             margin: 0 auto;
             padding: 0 24px;
         }
 
-        /* ── NAV ─────────────────────────────────── */
+        /* â”€â”€ NAV â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         nav {
             position: fixed;
             top: 0; left: 0; right: 0;
@@ -164,7 +164,7 @@
         .nav-avatar svg { color: var(--text-dim); }
         .nav-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* ── HERO ────────────────────────────────── */
+        /* â”€â”€ HERO â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .hero-wrapper {
             position: relative;
             overflow: hidden;
@@ -360,7 +360,7 @@
             animation: fadeUp 0.7s 0.72s ease forwards;
         }
 
-        /* ── BUTTONS ─────────────────────────────── */
+        /* â”€â”€ BUTTONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .btn-primary {
             display: inline-flex;
             align-items: center;
@@ -398,7 +398,7 @@
             transform: translateY(-2px);
         }
 
-        /* ── SECTION BASE ────────────────────────── */
+        /* â”€â”€ SECTION BASE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         section { padding: 64px 0; }
 
         .section-label {
@@ -426,7 +426,7 @@
             max-width: 380px;
         }
 
-        /* ── POPULAR SERVICES CAROUSEL ───────────── */
+        /* â”€â”€ POPULAR SERVICES CAROUSEL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .services-section {
             padding: 56px 0;
             overflow: hidden;
@@ -509,7 +509,7 @@
             width: 180px;
             border-radius: 16px;
             overflow: hidden;
-            background: #1a3d2b;
+            background: #2d1f47;
             border: 1px solid rgba(255,255,255,0.06);
             cursor: pointer;
             transition: transform 0.2s, box-shadow 0.2s;
@@ -550,7 +550,7 @@
         }
 
         /* Each card with its own accent bg */
-        .sc-green  { background: #1a3d2b; }
+        .sc-green  { background: #2d1f47; }
         .sc-peach  { background: #3d2a1e; }
         .sc-olive  { background: #2d3018; }
         .sc-teal   { background: #1a3230; }
@@ -564,7 +564,7 @@
         .sc-img-rose   { background: #e8b8c8; }
         .sc-img-sky    { background: #b8cce8; }
 
-        /* ── AI DIRECTOR SECTION ─────────────────── */
+        /* â”€â”€ AI DIRECTOR SECTION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .ai-director-section {
             padding: 0 24px 56px;
             max-width: 900px;
@@ -705,7 +705,7 @@
             z-index: 3;
         }
 
-        /* ── FEATURE CARDS ───────────────────────── */
+        /* â”€â”€ FEATURE CARDS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .feature-block {
             border: 1px solid var(--border);
             border-radius: 16px;
@@ -772,7 +772,7 @@
 
         .feature-wide-img img { width: 100%; display: block; }
 
-        /* ── MORE FEATURES ───────────────────────── */
+        /* â”€â”€ MORE FEATURES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .more-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -818,7 +818,7 @@
             text-align: center;
         }
 
-        /* ── TESTIMONIAL ─────────────────────────── */
+        /* â”€â”€ TESTIMONIAL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .testimonial-section { padding: 56px 0; }
 
         .testimonial-card {
@@ -858,7 +858,7 @@
         .testimonial-author-name { font-size: 14px; font-weight: 600; color: var(--text); }
         .testimonial-author-handle { font-size: 12px; color: var(--text-dim); }
 
-        /* ── FAQ ─────────────────────────────────── */
+        /* â”€â”€ FAQ â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .faq-section { padding: 56px 0; }
 
         .faq-title {
@@ -937,7 +937,7 @@
             padding: 0 22px 16px;
         }
 
-        /* ── PRICING ─────────────────────────────── */
+        /* â”€â”€ PRICING â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .pricing-section { padding: 56px 0; }
 
         .pricing-title {
@@ -1050,7 +1050,7 @@
 
         .pricing-cta { text-align: center; }
 
-        /* ── CTA FOOTER ──────────────────────────── */
+        /* â”€â”€ CTA FOOTER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .cta-section {
             padding: 56px 0 48px;
             text-align: center;
@@ -1083,7 +1083,7 @@
             margin-top: 14px;
         }
 
-        /* ── FOOTER ──────────────────────────────── */
+        /* â”€â”€ FOOTER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         footer {
             border-top: 1px solid var(--border);
             padding: 24px 0;
@@ -1123,13 +1123,13 @@
 
         .footer-links a:hover { color: var(--text-muted); }
 
-        /* ── BASE FADE UP ────────────────────────── */
+        /* â”€â”€ BASE FADE UP â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(22px); }
             to   { opacity: 1; transform: translateY(0); }
         }
 
-        /* ── SCROLL REVEAL STATES ────────────────── */
+        /* â”€â”€ SCROLL REVEAL STATES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .reveal {
             opacity: 0;
             transition-property: opacity, transform;
@@ -1159,7 +1159,7 @@
         .reveal-stagger.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay:0.32s; }
         .reveal-stagger.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay:0.40s; }
 
-        /* ── RESPONSIVE ──────────────────────────── */
+        /* â”€â”€ RESPONSIVE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         @media (max-width: 680px) {
             .feature-block-inner,
             .feature-block-inner.reverse {
@@ -1188,11 +1188,684 @@
             .nav-links .hide-mobile { display: none; }
             .services-header { flex-direction: column; align-items: flex-start; gap: 12px; }
         }
+
+        /* â”€â”€ PROFILE DROPDOWN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        
+        /* Wrapper relatif agar dropdown bisa diposisikan */
+        .nav-avatar-wrap {
+            position: relative;
+        }
+        
+        /* Tombol avatar (gantikan .nav-avatar yang sudah ada) */
+        .nav-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--border-strong);
+            flex-shrink: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--surface2);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+            transition: transform 0.2s, border-color 0.2s;
+            user-select: none;
+            position: relative; /* untuk ring animasi */
+        }
+        
+        .nav-avatar:hover {
+            transform: scale(1.08);
+            border-color: var(--text);
+        }
+        
+        /* Ring animasi saat dropdown terbuka (seperti gambar) */
+        .nav-avatar.open {
+            border-color: transparent;
+            box-shadow:
+                0 0 0 2px #a78bfa,
+                0 0 0 4px #ec4899,
+                0 0 0 6px #f59e0b;
+            animation: avatarRing 2s linear infinite;
+        }
+        
+        @keyframes avatarRing {
+            0%   { box-shadow: 0 0 0 2px #a78bfa, 0 0 0 4px #ec4899, 0 0 0 6px #f59e0b; }
+            33%  { box-shadow: 0 0 0 2px #60a5fa, 0 0 0 4px #a78bfa, 0 0 0 6px #ec4899; }
+            66%  { box-shadow: 0 0 0 2px #34d399, 0 0 0 4px #60a5fa, 0 0 0 6px #a78bfa; }
+            100% { box-shadow: 0 0 0 2px #a78bfa, 0 0 0 4px #ec4899, 0 0 0 6px #f59e0b; }
+        }
+        
+        /* â”€â”€ DROPDOWN CARD â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        .profile-dropdown {
+            position: fixed; /* fixed agar bisa menempel persis di bawah navbar */
+            top: 60px;       /* tinggi navbar â€” sesuaikan jika nav kamu berbeda */
+            right: 16px;
+            z-index: 99;     /* di bawah nav (z-index: 100) tapi di atas konten */
+        
+            width: 260px;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow:
+                0 0 0 1px rgba(0,0,0,0.06),
+                0 8px 32px rgba(0,0,0,0.12),
+                0 2px 8px rgba(0,0,0,0.06);
+            padding: 8px;
+            overflow: hidden;
+        
+            /* Animasi muncul */
+            opacity: 0;
+            transform: translateY(-6px) scale(0.97);
+            pointer-events: none;
+            transition:
+                opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: top right;
+        }
+        
+        .profile-dropdown.open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: all;
+        }
+        
+        /* â”€â”€ HEADER USER â”€â”€ */
+        .dd-user-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px 12px;
+            margin-bottom: 2px;
+        }
+        
+        .dd-user-info { flex: 1; min-width: 0; }
+        
+        .dd-user-name {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #1a1a1a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.3;
+        }
+        
+        .dd-user-email {
+            font-size: 12px;
+            color: #9ca3af;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 1px;
+        }
+        
+        /* Avatar kecil di header (dengan ring pelangi) */
+        .dd-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a78bfa, #ec4899, #f59e0b);
+            padding: 2px;
+            flex-shrink: 0;
+            cursor: default;
+        }
+        
+        .dd-avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: #555;
+            overflow: hidden;
+        }
+        
+        .dd-avatar-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* â”€â”€ MENU ITEMS â”€â”€ */
+        .dd-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+        
+        .dd-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a1a1a;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.13s;
+            background: none;
+            border: none;
+            font-family: inherit;
+            width: 100%;
+            text-align: left;
+            line-height: 1;
+            position: relative;
+        }
+        
+        .dd-item:hover { background: #f3f4f6; }
+        
+        .dd-item.active { background: #f3f4f6; }
+        
+        .dd-item-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #374151;
+            flex-shrink: 0;
+        }
+        
+        .dd-item-label { flex: 1; }
+        
+        /* Badge di kanan item */
+        .dd-item-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 7px;
+            border-radius: 999px;
+            flex-shrink: 0;
+            line-height: 1.4;
+        }
+        
+        .dd-item-badge.green {
+            background: #B088DE;
+            color: #fff;
+        }
+        
+        .dd-item-badge.gray {
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            color: #6b7280;
+        }
+        
+        /* â”€â”€ DIVIDER â”€â”€ */
+        .dd-divider {
+            height: 1px;
+            background: #f0f0f0;
+            margin: 5px 4px;
+        }
+        
+        /* Warna merah untuk logout */
+        .dd-item.danger { color: #dc2626; }
+        .dd-item.danger .dd-item-icon { color: #dc2626; }
+        .dd-item.danger:hover { background: #fef2f2; }
+
+        /* â”€â”€ HERO REDESIGN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        .hero-wrapper {
+            background: linear-gradient(150deg, #2d1f47 0%, #1e1230 55%, #251642 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 56px;
+        }
+
+        .hero-dot-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.055) 1px, transparent 1px);
+            background-size: 26px 26px;
+            pointer-events: none;
+        }
+
+        .hero-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            pointer-events: none;
+        }
+
+        .hero-blob-1 {
+            width: 520px; height: 520px;
+            background: radial-gradient(circle, rgba(176,136,222,0.22) 0%, transparent 70%);
+            top: -140px; left: -120px;
+        }
+
+        .hero-blob-2 {
+            width: 420px; height: 420px;
+            background: radial-gradient(circle, rgba(176,136,222,0.14) 0%, transparent 70%);
+            bottom: -100px; right: -80px;
+        }
+
+        .hero {
+            padding: 80px 24px 72px;
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 62px);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.1;
+            color: #fff;
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.1s ease forwards;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: #B088DE;
+        }
+
+        .hero-sub {
+            font-size: 16px;
+            color: rgba(255,255,255,0.62);
+            max-width: 480px;
+            margin: 0 auto 32px;
+            line-height: 1.65;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.22s ease forwards;
+        }
+
+        .hero-search {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border-radius: 10px;
+            max-width: 580px;
+            margin: 0 auto 16px;
+            box-shadow: 0 12px 48px rgba(0,0,0,0.32);
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.32s ease forwards;
+        }
+
+        .hero-search-icon {
+            padding: 0 4px 0 18px;
+            color: #9ca3af;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-search input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 16px 12px;
+            font-size: 15px;
+            font-family: inherit;
+            color: #1a1a1a;
+            background: transparent;
+        }
+
+        .hero-search input::placeholder { color: #b0b0b0; }
+
+        .hero-search-btn {
+            background: #B088DE;
+            border: none;
+            height: 54px;
+            padding: 0 26px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            font-family: inherit;
+            transition: background 0.18s;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .hero-search-btn:hover { background: #9B6FCC; }
+
+        .hero-popular {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.42s ease forwards;
+        }
+
+        .hero-popular-label {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            font-weight: 500;
+        }
+
+        .hero-popular-tag {
+            display: inline-flex;
+            padding: 5px 14px;
+            border: 1px solid rgba(255,255,255,0.26);
+            border-radius: 999px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.78);
+            text-decoration: none;
+            background: rgba(255,255,255,0.05);
+            transition: all 0.18s;
+        }
+
+        .hero-popular-tag:hover {
+            border-color: rgba(255,255,255,0.6);
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+        }
+
+        .hero-stats {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 44px;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.52s ease forwards;
+        }
+
+        .hero-stat-num {
+            display: block;
+            font-size: 26px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-stat-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.48);
+            margin-top: 3px;
+            display: block;
+        }
+
+        /* â”€â”€ TRUSTED / WAVE DIVIDER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        .trusted-section {
+            padding: 36px 0 32px;
+            border-bottom: 1px solid var(--border);
+            background: #fff;
+        }
+
+        .trusted-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        .trusted-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+        }
+
+        .trusted-logos {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .trusted-logo {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--text-dim);
+            opacity: 0.5;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .trusted-logo:hover { opacity: 0.9; }
+
+        /* â”€â”€ HOW IT WORKS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        .how-section {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .how-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .how-header {
+            text-align: center;
+            margin-bottom: 52px;
+        }
+
+        .how-eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #B088DE;
+            margin-bottom: 10px;
+        }
+
+        .how-title {
+            font-size: clamp(26px, 4vw, 36px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text);
+            line-height: 1.15;
+        }
+
+        .how-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .how-step {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px 26px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .how-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.07);
+        }
+
+        .how-step-num {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #f0e8fa;
+            color: #B088DE;
+            font-size: 17px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .how-step h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+        }
+
+        .how-step p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        /* â”€â”€ WHY MENTORIFY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        .why-section {
+            padding: 80px 0;
+            background: var(--surface);
+        }
+
+        .why-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .why-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .why-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 26px 26px;
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .why-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.07);
+        }
+
+        .why-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #f0e8fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #B088DE;
+        }
+
+        .why-card h3 {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+            letter-spacing: -0.02em;
+        }
+
+        .why-card p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* â”€â”€ TUTOR CTA â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        .tutor-cta-section {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .tutor-cta-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .tutor-cta-card {
+            background: linear-gradient(140deg, #2d1f47 0%, #1e1230 100%);
+            border-radius: 24px;
+            padding: 56px 52px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tutor-cta-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px);
+            background-size: 22px 22px;
+            pointer-events: none;
+        }
+
+        .tutor-cta-text { position: relative; }
+
+        .tutor-cta-text h2 {
+            font-size: clamp(22px, 3.5vw, 32px);
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.03em;
+            margin-bottom: 10px;
+        }
+
+        .tutor-cta-text p {
+            font-size: 15px;
+            color: rgba(255,255,255,0.58);
+            max-width: 380px;
+            line-height: 1.6;
+        }
+
+        .tutor-cta-action { flex-shrink: 0; position: relative; }
+
+        .tutor-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #B088DE;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.18s, transform 0.15s;
+            white-space: nowrap;
+        }
+
+        .tutor-cta-btn:hover { background: #9B6FCC; transform: translateY(-2px); }
+
+        /* â”€â”€ RESPONSIVE ADDITIONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        @media (max-width: 680px) {
+            .how-steps { grid-template-columns: 1fr; }
+            .why-grid  { grid-template-columns: 1fr; }
+            .tutor-cta-card { flex-direction: column; padding: 36px 26px; }
+            .hero-stats { gap: 24px; }
+        }
     </style>
 </head>
 <body>
 
-<!-- ══════════════ PAGE LOADER ══════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• PAGE LOADER â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <div id="page-loader">
     <div class="loader-logo">
         <svg width="24" height="24" viewBox="0 0 22 22" fill="none">
@@ -1204,7 +1877,7 @@
     </div>
 </div>
 
-<!-- ══════════════ NAV ══════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• NAV â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <nav id="main-nav">
     <div class="nav-inner">
         <a href="/" class="nav-logo">
@@ -1226,67 +1899,199 @@
                 {{-- Avatar hidden untuk guest, tidak ditampilkan --}}
             @endguest
 
-            @auth
-                {{-- Tombol Masuk & Bergabung disembunyikan saat sudah login --}}
-
-                {{-- Avatar dengan inisial nama user --}}
-                <div class="nav-avatar" title="{{ Auth::user()->name }}" style="background: #0a0a0a; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: -0.01em;">
-                    {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+        @auth
+        <div class="nav-avatar-wrap">
+            {{-- Tombol avatar --}}
+            <div class="nav-avatar"
+                id="nav-avatar-btn"
+                onclick="toggleDropdown(event)"
+                title="{{ Auth::user()->name }}">
+                {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+            </div>
+        
+            {{-- Dropdown card --}}
+            <div class="profile-dropdown" id="profile-dropdown">
+        
+                {{-- Header: nama + email + avatar --}}
+                <div class="dd-user-header">
+                    <div class="dd-user-info">
+                        <p class="dd-user-name">{{ Auth::user()->name }}</p>
+                        <p class="dd-user-email">{{ Auth::user()->email }}</p>
+                    </div>
+                    <div class="dd-avatar">
+                        <div class="dd-avatar-inner">
+                            {{-- TODO: Ganti dengan foto profil jika kolom sudah ada --}}
+                            {{-- @if(Auth::user()->avatar)
+                                <img src="{{ asset('storage/' . Auth::user()->avatar) }}" alt="">
+                            @else --}}
+                                {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                            {{-- @endif --}}
+                        </div>
+                    </div>
                 </div>
-            @endauth
+        
+                {{-- Menu utama --}}
+                <div class="dd-menu">
+        
+                    {{-- Beranda --}}
+                    <a href="{{ route('landing') }}" class="dd-item">
+                        <span class="dd-item-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                <polyline points="9 22 9 12 15 12 15 22"/>
+                            </svg>
+                        </span>
+                        <span class="dd-item-label">Beranda</span>
+                    </a>
+        
+                    {{-- Pengaturan --}}
+                    <a href="{{ route('tutor.settings') }}" class="dd-item">
+                        <span class="dd-item-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                            </svg>
+                        </span>
+                        <span class="dd-item-label">Pengaturan</span>
+                    </a>
+        
+                    <div class="dd-divider"></div>
+        
+                    {{-- Bahasa --}}
+                    <div class="dd-item" onclick="toggleLangSubmenu(event)">
+                        <span class="dd-item-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="2" y1="12" x2="22" y2="12"/>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                        </span>
+                        <span class="dd-item-label">Bahasa</span>
+                        <span id="current-lang-badge" class="dd-item-badge gray">ID</span>
+                    </div>
+        
+                    {{-- Language sub-options (inline toggle) --}}
+                    <div id="lang-submenu" style="display:none; padding: 0 8px 4px;">
+                        <a href="{{ route('lang.switch', 'id') }}" class="dd-item" style="padding: 8px 10px; font-size:13px; border-radius:8px;">
+                            <span style="font-size:16px; line-height:1;">ðŸ‡®ðŸ‡©</span>
+                            <span class="dd-item-label">Bahasa Indonesia</span>
+                            @if(app()->getLocale() === 'id')
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B088DE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            @endif
+                        </a>
+                        <a href="{{ route('lang.switch', 'en') }}" class="dd-item" style="padding: 8px 10px; font-size:13px; border-radius:8px;">
+                            <span style="font-size:16px; line-height:1;">ðŸ‡¬ðŸ‡§</span>
+                            <span class="dd-item-label">English</span>
+                            @if(app()->getLocale() === 'en')
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B088DE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            @endif
+                        </a>
+                    </div>
+        
+                    {{-- Bantuan & Dukungan --}}
+                    <a href="#" class="dd-item">
+                        <span class="dd-item-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                        </span>
+                        <span class="dd-item-label">Bantuan &amp; Dukungan</span>
+                    </a>
+        
+                    <div class="dd-divider"></div>
+        
+                    {{-- Logout --}}
+                    <form method="POST" action="{{ route('logout') }}" id="logout-form">
+                        @csrf
+                        <button type="submit" class="dd-item danger">
+                            <span class="dd-item-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16 17 21 12 16 7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                            </span>
+                            <span class="dd-item-label">Keluar</span>
+                        </button>
+                    </form>
+        
+                </div>{{-- .dd-menu --}}
+            </div>{{-- .profile-dropdown --}}
+        </div>{{-- .nav-avatar-wrap --}}
+        @endauth
         </div>
     </div>
 </nav>
 
-<!-- ══════════════ HERO ══════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• HERO â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <div class="hero-wrapper">
-    <div class="hero-orbs">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-        <div class="orb orb-4"></div>
-    </div>
+    <div class="hero-dot-pattern"></div>
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
 
     <div class="hero">
-        <div class="hero-badge">
-            <span class="dot"></span>
-            Pengajar — 1K Pengguna Aktif
+        <h1>Temukan <em>Pengajar</em><br>Terbaikmu</h1>
+
+        <p class="hero-sub">Lebih dari 1.000 pengajar berpengalaman siap membantumu berkembang dan mencapai tujuanmu.</p>
+
+        <div class="hero-search">
+            <span class="hero-search-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </span>
+            <input type="text" placeholder="Cari materi atau pengajar...">
+            <button class="hero-search-btn">Cari Sekarang</button>
         </div>
 
-        <h1><span class="shimmer">Membuka Jendela Ilmu</span></h1>
-
-        <p class="hero-sub">
-            Cara belajar yang lebih efisien dengan pengajar berpengalaman di bidang mereka.
-        </p>
-
-        <div class="hero-actions">
-            <a href="#download" class="btn-primary">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Unduh Aplikasi Android
-            </a>
-            <!-- <a href="#pricing" class="btn-price">$39</a> -->
-            <!-- <a href="#features" class="btn-price" style="background:transparent; border-color:transparent; color:var(--text-muted); font-size:13px; padding:12px 8px;">See features</a> -->
+        <div class="hero-popular">
+            <span class="hero-popular-label">Populer:</span>
+            <a href="#" class="hero-popular-tag">UI/UX Design</a>
+            <a href="#" class="hero-popular-tag">Web Development</a>
+            <a href="#" class="hero-popular-tag">Data Science</a>
+            <a href="#" class="hero-popular-tag">Bahasa Inggris</a>
+            <a href="#" class="hero-popular-tag">Digital Marketing</a>
         </div>
 
-        <p class="hero-note">Dapatkan diskon hingga 50% untuk pengguna baru</p>
-        <p class="hero-meta">Rasakan pengalaman pengalaman belajar dengan pengajar yang kamu inginkan</p>
-
-        <div class="avatar-row">
-            <a href="#"><img src="https://i.pravatar.cc/40?img=1"  alt="Nico"></a>
-            <a href="#"><img src="https://i.pravatar.cc/40?img=5"  alt="Martin"></a>
-            <a href="#"><img src="https://i.pravatar.cc/40?img=8"  alt="Woocassh"></a>
-            <a href="#"><img src="https://i.pravatar.cc/40?img=11" alt="Asaf"></a>
-            <a href="#"><img src="https://i.pravatar.cc/40?img=15" alt="Yeonji"></a>
-            <a href="#"><img src="https://i.pravatar.cc/40?img=20" alt="Lucas"></a>
-            <a href="#"><img src="https://i.pravatar.cc/40?img=25" alt="Pio"></a>
-            <a href="#"><img src="https://i.pravatar.cc/40?img=30" alt="Andi"></a>
-            <a href="#"><img src="https://i.pravatar.cc/40?img=33" alt="Stemonte"></a>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="hero-stat-num">1.000+</span>
+                <span class="hero-stat-label">Pengajar Aktif</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-num">50+</span>
+                <span class="hero-stat-label">Kategori Materi</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-num">4.9 â˜…</span>
+                <span class="hero-stat-label">Rating Rata-rata</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-num">10K+</span>
+                <span class="hero-stat-label">Sesi Terlaksana</span>
+            </div>
         </div>
-        <p class="avatar-label">Dipercaya oleh para dosen universitas ternama di Indonesia</p>
     </div>
 </div>
 
-<!-- ══════════════ POPULAR SERVICES ══════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• TRUSTED â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<div class="trusted-section reveal reveal-fade">
+    <div class="trusted-inner">
+        <p class="trusted-label">Dipercaya oleh pengajar dari institusi terkemuka</p>
+        <div class="trusted-logos">
+            <span class="trusted-logo">Universitas Indonesia</span>
+            <span class="trusted-logo">ITB</span>
+            <span class="trusted-logo">UGM</span>
+            <span class="trusted-logo">ITS</span>
+            <span class="trusted-logo">Unpad</span>
+            <span class="trusted-logo">Binus</span>
+        </div>
+    </div>
+</div>
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• POPULAR SERVICES â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <div class="services-section reveal reveal-up">
     <div class="services-header">
         <h2>Materi terpopuler</h2>
@@ -1379,7 +2184,7 @@
     </div>
 </div>
 
-<!-- ══════════════ AI DIRECTOR SECTION ══════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• AI DIRECTOR SECTION â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <div class="ai-director-section reveal reveal-up" style="transition-delay:0.05s;">
     <div class="ai-director-card">
         <div class="ai-director-content">
@@ -1439,333 +2244,154 @@
     </div>
 </div>
 
-<!-- ══════════════ FEATURES ══════════════ -->
-<div class="container" id="features" style="padding-top: 16px;">
-
-    <div class="feature-block reveal reveal-up">
-        <div class="feature-block-inner">
-            <div class="feature-text">
-                <p class="section-label">Quick access</p>
-                <h2 class="section-title">Always one shortcut away</h2>
-                <p class="section-desc">TinyShots lives in your menu bar with customizable global shortcuts. Take screenshots from anywhere.</p>
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• HOW IT WORKS â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<div class="how-section" id="features">
+    <div class="how-inner">
+        <div class="how-header reveal reveal-up">
+            <p class="how-eyebrow">Cara Kerja</p>
+            <h2 class="how-title">Mulai belajar dalam 3 langkah mudah</h2>
+        </div>
+        <div class="how-steps reveal-stagger">
+            <div class="how-step">
+                <div class="how-step-num">1</div>
+                <h3>Temukan Pengajar</h3>
+                <p>Cari pengajar berdasarkan keahlian, harga, dan ulasan dari pelajar lainnya yang telah berpengalaman.</p>
             </div>
-            <div class="feature-img">
-                <img src="https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?w=600&q=80" alt="Menu bar quick access" style="opacity:0.85;">
+            <div class="how-step">
+                <div class="how-step-num">2</div>
+                <h3>Booking Sesi</h3>
+                <p>Pilih waktu yang sesuai dengan jadwalmu dan lakukan pembayaran dengan aman dan terpercaya.</p>
+            </div>
+            <div class="how-step">
+                <div class="how-step-num">3</div>
+                <h3>Mulai Belajar</h3>
+                <p>Ikuti sesi belajar langsung bersama pengajar pilihanmu dan raih target belajarmu lebih cepat.</p>
             </div>
         </div>
     </div>
 
-    <div class="feature-block reveal reveal-up" style="transition-delay:0.06s;">
-        <div class="feature-block-inner reverse">
-            <div class="feature-text">
-                <p class="section-label">Compositions</p>
-                <h2 class="section-title">Combine multiple images</h2>
-                <p class="section-desc">Drag and drop multiple screenshots onto the canvas. Auto fan-layout arranges them for you. Scale, rotate, and position freely with snap guides.</p>
-            </div>
-            <div class="feature-img">
-                <img src="https://images.unsplash.com/photo-1561736778-92e52a7769ef?w=600&q=80" alt="Multiple screenshots on canvas" style="opacity:0.85;">
-            </div>
-        </div>
-    </div>
+</div>
 
-    <div class="feature-wide reveal reveal-scale">
-        <div class="feature-wide-text">
-            <p class="section-label">Backgrounds</p>
-            <h2 class="section-title">180+ wallpapers. Gradients. Your own.</h2>
-            <p class="section-desc">Seven themed packs with 180+ wallpapers, plus gradient presets. Add your own backgrounds. Add blur and grain for extra texture.</p>
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• WHY MENTORIFY â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<div class="why-section">
+    <div class="why-inner">
+        <div class="why-header reveal reveal-up">
+            <p class="how-eyebrow">Mengapa Mentorify</p>
+            <h2 class="how-title">Kenapa harus memilih kami</h2>
         </div>
-        <div class="feature-wide-img" style="background: linear-gradient(135deg, #f0e6ff 0%, #e6f0ff 25%, #e6fff0 50%, #fffff0 75%, #ffe6e6 100%); min-height: 140px; display:flex; align-items:center; justify-content:center; gap:12px; padding:24px;">
-            <div style="width:68px;height:68px;border-radius:10px;background:linear-gradient(135deg,#667eea,#764ba2);box-shadow:0 4px 16px rgba(102,126,234,0.3);"></div>
-            <div style="width:68px;height:68px;border-radius:10px;background:linear-gradient(135deg,#f093fb,#f5576c);box-shadow:0 4px 16px rgba(240,147,251,0.3);"></div>
-            <div style="width:68px;height:68px;border-radius:10px;background:linear-gradient(135deg,#4facfe,#00f2fe);box-shadow:0 4px 16px rgba(79,172,254,0.3);"></div>
-            <div style="width:68px;height:68px;border-radius:10px;background:linear-gradient(135deg,#43e97b,#38f9d7);box-shadow:0 4px 16px rgba(67,233,123,0.3);"></div>
-            <div style="width:68px;height:68px;border-radius:10px;background:linear-gradient(135deg,#fa709a,#fee140);box-shadow:0 4px 16px rgba(250,112,154,0.3);"></div>
-        </div>
-    </div>
-
-    <div class="feature-block reveal reveal-left">
-        <div class="feature-block-inner">
-            <div class="feature-text">
-                <p class="section-label">Annotate</p>
-                <h2 class="section-title">Arrows, shapes, text, emojis</h2>
-                <p class="section-desc">Three arrow styles with curvature and thickness controls. Rectangles and ellipses with fill, stroke, and corner radius. Text in four fonts with shadow and outline. Drop emojis as stickers.</p>
-            </div>
-            <div class="feature-img" style="background:#f5f5fa; display:flex; align-items:center; justify-content:center; padding:32px;">
-                <div style="position:relative; width:100%; max-width:240px;">
-                    <div style="background:#fff; border-radius:12px; padding:20px; border:1px solid rgba(0,0,0,0.08); box-shadow:0 4px 20px rgba(0,0,0,0.06);">
-                        <div style="height:10px; background:rgba(0,0,0,0.06); border-radius:4px; margin-bottom:8px; width:80%;"></div>
-                        <div style="height:10px; background:rgba(0,0,0,0.06); border-radius:4px; margin-bottom:8px; width:60%;"></div>
-                        <div style="height:10px; background:rgba(0,0,0,0.06); border-radius:4px; width:70%;"></div>
-                    </div>
-                    <svg style="position:absolute;top:-20px;right:-10px;" width="80" height="60" viewBox="0 0 80 60">
-                        <path d="M10 50 Q40 10 70 20" stroke="#e05a1e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                        <polygon points="70,20 60,16 68,28" fill="#e05a1e"/>
+        <div class="why-grid reveal-stagger">
+            <div class="why-card">
+                <div class="why-card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
                     </svg>
-                    <div style="position:absolute;top:8px;left:8px;border:2px solid #16a34a;border-radius:4px;width:55px;height:22px;"></div>
-                    <div style="position:absolute;bottom:-16px;right:16px;font-size:20px;">🎯</div>
+                </div>
+                <div>
+                    <h3>Pengajar Terverifikasi</h3>
+                    <p>Setiap pengajar melewati proses seleksi ketat untuk memastikan kualitas pembelajaran terbaik bagimu.</p>
+                </div>
+            </div>
+            <div class="why-card">
+                <div class="why-card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3>Pembayaran Aman</h3>
+                    <p>Uangmu terlindungi sepenuhnya. Dana baru diteruskan ke pengajar setelah sesi belajar selesai.</p>
+                </div>
+            </div>
+            <div class="why-card">
+                <div class="why-card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3>Jadwal Fleksibel</h3>
+                    <p>Belajar kapan saja sesuai jadwalmu. Pengajar kami tersedia di berbagai waktu dan zona.</p>
+                </div>
+            </div>
+            <div class="why-card">
+                <div class="why-card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3>Komunitas Aktif</h3>
+                    <p>Bergabung dengan ribuan pelajar aktif dan bangun koneksi bersama sesama pebelajar Indonesia.</p>
                 </div>
             </div>
         </div>
     </div>
-
-    <div class="feature-block reveal reveal-right" style="transition-delay:0.05s;">
-        <div class="feature-block-inner reverse">
-            <div class="feature-text">
-                <p class="section-label">On-device AI</p>
-                <h2 class="section-title">Remove backgrounds privately</h2>
-                <p class="section-desc">Powered by Apple's Vision framework. Runs entirely on your Mac, nothing leaves your machine. One click and the background is gone.</p>
-            </div>
-            <div class="feature-img" style="background: repeating-conic-gradient(#ebebeb 0% 25%, #f5f5f5 0% 50%) 0 0 / 20px 20px; display:flex; align-items:center; justify-content:center; padding:32px;">
-                <div style="width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#7c3aed);box-shadow:0 0 40px rgba(124,58,237,0.25);"></div>
-            </div>
-        </div>
-    </div>
-
-    <div class="feature-block reveal reveal-left" style="transition-delay:0.05s;">
-        <div class="feature-block-inner">
-            <div class="feature-text">
-                <p class="section-label">Privacy & precision</p>
-                <h2 class="section-title">Censor, crop, and flip</h2>
-                <p class="section-desc">Blur or pixelate sensitive regions on any layer with adjustable intensity. Crop with an interactive overlay. Flip images horizontal or vertical. All non-destructive.</p>
-            </div>
-            <div class="feature-img" style="background:#f8f8f8; display:flex; align-items:center; justify-content:center; padding:32px;">
-                <div style="background:#fff; border-radius:12px; padding:20px; width:210px; border:1px solid rgba(0,0,0,0.08); box-shadow:0 4px 20px rgba(0,0,0,0.06);">
-                    <div style="height:12px; background:rgba(0,0,0,0.06); border-radius:4px; margin-bottom:10px;"></div>
-                    <div style="height:36px; background: repeating-conic-gradient(#e5e5e5 0% 25%, #f0f0f0 0% 50%) 0 0 / 8px 8px; border-radius:6px; margin-bottom:10px;"></div>
-                    <div style="height:12px; background:rgba(0,0,0,0.06); border-radius:4px; width:70%;"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="feature-wide reveal reveal-flip">
-        <div class="feature-wide-text">
-            <p class="section-label">Automation</p>
-            <h2 class="section-title">CLI for agents and scripts</h2>
-            <p class="section-desc">A full command-line interface for batch processing with preset support. Run it from scripts, or let an AI agent like Claude Code generate polished visuals for you automatically.</p>
-        </div>
-        <div class="feature-wide-img" style="background:#0d0d0d; min-height:130px; padding:22px 26px; font-family:'SF Mono','Fira Code',monospace; font-size:13px; line-height:1.9;">
-            <span style="color:#555;">$</span> <span style="color:#a78bfa;">tinyshots</span> <span style="color:#22c55e;">capture</span> <span style="color:#f5f5f5;">--preset minimal --output ./shots/hero.png</span><br>
-            <span style="color:#555;">$</span> <span style="color:#a78bfa;">tinyshots</span> <span style="color:#22c55e;">batch</span> <span style="color:#f5f5f5;">./raw/*.png --bg gradient-ocean --shadow lg</span><br>
-            <span style="color:#22c55e;">✔</span> <span style="color:#888;">Processed 12 images in 1.4s</span>
-        </div>
-    </div>
-
-    <!-- AND MORE -->
-    <div style="padding: 56px 0 0;">
-        <p class="more-section-title reveal reveal-up">And a whole lot more</p>
-        <p class="more-section-sub reveal reveal-up" style="transition-delay:0.07s;">Everything you need to go from raw screenshot to polished visual.</p>
-
-        <div class="more-grid reveal-stagger">
-            <div class="more-item">
-                <h4>Shadows</h4>
-                <p>Add shadows to any element. Choose between even or directed with full control over angle and intensity.</p>
-            </div>
-            <div class="more-item">
-                <h4>Inset borders</h4>
-                <p>Automatic color-matched borders pulled from the edges of your images.</p>
-            </div>
-            <div class="more-item">
-                <h4>Direct Edit mode</h4>
-                <p>Crop, censor, remove backgrounds, or annotate without any canvas styling. Exports with transparency.</p>
-            </div>
-            <div class="more-item">
-                <h4>Flexible export</h4>
-                <p>PNG, JPEG, or HEIF. Set quality, scale resolution, or copy straight to clipboard.</p>
-            </div>
-            <div class="more-item">
-                <h4>Reusable presets</h4>
-                <p>Save your favorite canvas setup and apply it to any new screenshot in one click.</p>
-            </div>
-            <div class="more-item">
-                <h4>Keyboard-first</h4>
-                <p>Full shortcut support. Nudge, duplicate, select all, undo/redo, cut/copy/paste.</p>
-            </div>
-        </div>
-    </div>
-
 </div>
 
-<!-- ══════════════ TESTIMONIAL ══════════════ -->
-<div class="container testimonial-section">
-    <div class="testimonial-card reveal reveal-scale">
-        <p class="testimonial-quote">TinyShots is ScreenStudio for screenshots.</p>
-        <div class="testimonial-author">
-            <img src="https://i.pravatar.cc/80?img=1" alt="Nico Jeannen">
-            <div>
-                <p class="testimonial-author-name">Nico Jeannen</p>
-                <p class="testimonial-author-handle">53K+ followers on 𝕏</p>
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• TUTOR CTA â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<div class="tutor-cta-section reveal reveal-up">
+    <div class="tutor-cta-inner">
+        <div class="tutor-cta-card">
+            <div class="tutor-cta-text">
+                <h2>Punya keahlian yang ingin kamu bagikan?</h2>
+                <p>Bergabunglah sebagai pengajar di Mentorify dan mulai hasilkan pendapatan dari ilmu yang kamu miliki.</p>
+            </div>
+            <div class="tutor-cta-action">
+                <a href="{{ route('pengajar') }}" class="tutor-cta-btn">
+                    Jadi Pengajar
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
             </div>
         </div>
     </div>
 </div>
 
-<!-- ══════════════ FAQ ══════════════ -->
-<div class="container faq-section">
-    <h2 class="faq-title reveal reveal-up">Frequently asked questions</h2>
-    <div class="faq-list reveal reveal-up" style="transition-delay:0.1s;">
-        <div class="faq-item open">
-            <button class="faq-question" onclick="toggleFaq(this)">
-                Is this a subscription?
-                <span class="faq-icon">+</span>
-            </button>
-            <p class="faq-answer">No. TinyShots is a one-time purchase. You own it and get free updates. If we ever add cloud-based features, those may be priced separately.</p>
-        </div>
-        <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-                Does it work offline?
-                <span class="faq-icon">+</span>
-            </button>
-            <p class="faq-answer">Yes, completely. TinyShots runs entirely on your Mac. No internet connection required, no data leaves your machine.</p>
-        </div>
-        <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-                What macOS version do I need?
-                <span class="faq-icon">+</span>
-            </button>
-            <p class="faq-answer">macOS Sonoma (14) or later. TinyShots is a universal binary that runs natively on both Intel and Apple Silicon Macs.</p>
-        </div>
-        <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-                What export formats are supported?
-                <span class="faq-icon">+</span>
-            </button>
-            <p class="faq-answer">PNG, JPEG, and HEIF. You can set quality, scale resolution, and copy directly to your clipboard.</p>
-        </div>
-        <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-                Can I get a refund?
-                <span class="faq-icon">+</span>
-            </button>
-            <p class="faq-answer">Yes. 30-day money-back guarantee, no questions asked.</p>
-        </div>
-    </div>
-</div>
-
-<!-- ══════════════ PRICING ══════════════ -->
-<div class="container pricing-section" id="pricing">
-    <h2 class="pricing-title reveal reveal-up">Early bird pricing</h2>
-    <p class="pricing-sub reveal reveal-up" style="transition-delay:0.07s;">The price goes up with every batch sold. Early supporters pay less.</p>
-
-    <div class="price-timeline reveal reveal-scale" style="transition-delay:0.1s;">
-        <div class="price-step">
-            <p class="date">Mar 22</p>
-            <p class="amount" style="color:var(--text-dim);">$9</p>
-        </div>
-        <div class="price-step">
-            <p class="date">Mar 23</p>
-            <p class="amount" style="color:var(--text-dim);">$19</p>
-        </div>
-        <div class="price-step">
-            <p class="date">Mar 24</p>
-            <p class="amount" style="color:var(--text-dim);">$29</p>
-        </div>
-        <div class="price-step current">
-            <p class="date">Now</p>
-            <p class="amount">$39</p>
-            <span class="tag">Current</span>
-        </div>
-        <div class="price-step next">
-            <p class="date">Next</p>
-            <p class="amount">$49</p>
-            <span class="tag">↑ Next</span>
-        </div>
-    </div>
-
-    <p class="pricing-note reveal reveal-fade" style="transition-delay:0.15s;">97 spots left before price increases to $49</p>
-
-    <div class="pricing-features reveal reveal-up" style="transition-delay:0.18s;">
-        <div class="pricing-feat">
-            <span class="check">✓</span>
-            <span><strong style="color:var(--text);">Lifetime updates included</strong> — Early bird buyers get free updates forever. Later, updates will be included for 1 year only. Lock in lifetime updates now.</span>
-        </div>
-        <div class="pricing-feat">
-            <span class="check">✓</span>
-            One-time purchase, no subscription
-        </div>
-        <div class="pricing-feat">
-            <span class="check">✓</span>
-            30-day money-back guarantee
-        </div>
-        <div class="pricing-feat">
-            <span class="check">✓</span>
-            Fully offline, no data leaves your Mac
-        </div>
-    </div>
-
-    <p style="font-size:12px; color:var(--text-dim); text-align:center; margin-bottom:24px;">
-        Cloud-based features, if ever added, may be priced separately.
-    </p>
-
-    <div class="pricing-cta reveal reveal-up" style="transition-delay:0.2s;">
-        <a href="#download" class="btn-primary" style="font-size:15px; padding:13px 26px;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download for Mac — $39
-        </a>
-    </div>
-</div>
-
-<!-- ══════════════ CTA ══════════════ -->
-<div class="container cta-section" id="download">
-    <div class="cta-card reveal reveal-scale">
-        <div style="width:44px;height:44px;border-radius:12px;margin:0 auto 18px;overflow:hidden;">
-            <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
-                <rect width="44" height="44" rx="12" fill="#0a0a0a"/>
-                <circle cx="22" cy="22" r="9" stroke="#fff" stroke-width="2.5"/>
-                <circle cx="22" cy="22" r="3.5" fill="#fff"/>
-            </svg>
-        </div>
-        <h2 class="cta-title">Ready to try TinyShots?</h2>
-        <p class="cta-sub">Start making beautiful screenshots in seconds.</p>
-        <div style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;">
-            <a href="#" class="btn-primary" style="font-size:15px; padding:13px 26px;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Download for Mac
-            </a>
-            <a href="#pricing" class="btn-price" style="font-size:15px; padding:13px 26px;">$39</a>
-        </div>
-        <p class="cta-note">One-time purchase. Fully offline. 30-day money-back guarantee.</p>
-    </div>
-</div>
-
-<!-- ══════════════ FOOTER ══════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• FOOTER â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <footer>
     <div class="container">
         <div class="footer-inner">
-            <a href="/" class="footer-logo">
-                <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
-                    <rect width="22" height="22" rx="6" fill="#0a0a0a"/>
-                    <circle cx="11" cy="11" r="5" stroke="#fff" stroke-width="1.8"/>
-                    <circle cx="11" cy="11" r="2" fill="#fff"/>
+            <a href="{{ route('landing') }}" class="footer-logo">
+                <svg width="22" height="22" viewBox="0 0 40 40" fill="none">
+                    <rect width="40" height="40" rx="10" fill="#B088DE"/>
+                    <path d="M12 28 L20 12 L28 28" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M15 22 H25" stroke="white" stroke-width="3" stroke-linecap="round"/>
                 </svg>
-                TinyShots
+                Mentorify
             </a>
             <div class="footer-links">
-                <a href="#features">Features</a>
-                <a href="#download">Download</a>
-                <a href="#">Legal Notice</a>
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Service</a>
+                <a href="#">Tentang Kami</a>
+                <a href="#">Karir</a>
+                <a href="{{ route('pengajar') }}">Jadi Pengajar</a>
+                <a href="#">Privasi</a>
+                <a href="#">Syarat &amp; Ketentuan</a>
             </div>
+            <p class="footer-copy" style="font-size:12px; color:var(--text-dim); width:100%; padding-top:16px; border-top:1px solid var(--border); text-align:center; margin-top:8px;">
+                &copy; 2026 Mentorify. Hak cipta dilindungi undang-undang.
+            </p>
         </div>
     </div>
 </footer>
 
+
+
 <script>
-    /* ── PAGE LOADER ── */
+    /* â”€â”€ PAGE LOADER â”€â”€ */
     window.addEventListener('load', () => {
         setTimeout(() => {
             document.getElementById('page-loader').classList.add('hidden');
         }, 700);
     });
 
-    /* ── NAV SCROLL SHADOW ── */
+    /* â”€â”€ NAV SCROLL SHADOW â”€â”€ */
     const nav = document.getElementById('main-nav');
     window.addEventListener('scroll', () => {
         nav.classList.toggle('scrolled', window.scrollY > 20);
     }, { passive: true });
 
-    /* ── FAQ TOGGLE ── */
+    /* â”€â”€ FAQ TOGGLE â”€â”€ */
     function toggleFaq(btn) {
         const item = btn.closest('.faq-item');
         const isOpen = item.classList.contains('open');
@@ -1773,7 +2399,7 @@
         if (!isOpen) item.classList.add('open');
     }
 
-    /* ── SCROLL REVEAL ── */
+    /* â”€â”€ SCROLL REVEAL â”€â”€ */
     const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -1786,7 +2412,7 @@
 
     revealEls.forEach(el => observer.observe(el));
 
-    /* ── SERVICES CAROUSEL ── */
+    /* â”€â”€ SERVICES CAROUSEL â”€â”€ */
     (function () {
         const track   = document.getElementById('carousel-track');
         const btnPrev = document.getElementById('carousel-prev');
@@ -1831,6 +2457,72 @@
             const walk = (x - startX) * 1.5;
             track.scrollLeft = scrollLeft - walk;
         });
+    })();
+
+    /* â”€â”€ PROFILE DROPDOWN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    (function () {
+        const avatarBtn = document.getElementById('nav-avatar-btn');
+        const dropdown  = document.getElementById('profile-dropdown');
+    
+        if (!avatarBtn || !dropdown) return;
+    
+        function openDropdown() {
+            dropdown.classList.add('open');
+            avatarBtn.classList.add('open');
+        }
+    
+        function closeDropdown() {
+            dropdown.classList.remove('open');
+            avatarBtn.classList.remove('open');
+            // Juga tutup submenu bahasa
+            const sub = document.getElementById('lang-submenu');
+            if (sub) sub.style.display = 'none';
+        }
+    
+        window.toggleDropdown = function (e) {
+            e.stopPropagation();
+            dropdown.classList.contains('open') ? closeDropdown() : openDropdown();
+        };
+    
+        // Tutup saat klik di luar
+        document.addEventListener('click', function (e) {
+            if (!dropdown.contains(e.target) && !avatarBtn.contains(e.target)) {
+                closeDropdown();
+            }
+        });
+    
+        // Tutup saat tekan Escape
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeDropdown();
+        });
+    
+        // Tutup saat scroll lebih dari 10px
+        let lastScroll = window.scrollY;
+        window.addEventListener('scroll', function () {
+            if (Math.abs(window.scrollY - lastScroll) > 10) {
+                closeDropdown();
+                lastScroll = window.scrollY;
+            }
+        }, { passive: true });
+    })();
+    
+    /* â”€â”€ LANGUAGE SUBMENU â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    window.toggleLangSubmenu = function (e) {
+        e.stopPropagation();
+        const sub = document.getElementById('lang-submenu');
+        if (!sub) return;
+        const isOpen = sub.style.display === 'block';
+        sub.style.display = isOpen ? 'none' : 'block';
+    };
+    
+    // Sync badge bahasa dengan sesi aktif
+    (function () {
+        const badge = document.getElementById('current-lang-badge');
+        if (!badge) return;
+        // Ambil dari cookie/session via data attribute jika perlu
+        // Untuk sekarang kita deteksi dari URL yang aktif
+        const locale = document.documentElement.lang || 'id';
+        badge.textContent = locale.toUpperCase();
     })();
 </script>
 
