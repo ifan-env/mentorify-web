@@ -96,6 +96,7 @@ class DashboardController extends Controller
                 'bookings.status as booking_status',
                 'bookings.meeting_link'
             )
+            ->distinct()
             ->take(3)
             ->get();
     }
@@ -143,6 +144,8 @@ class DashboardController extends Controller
             ->select('users.id', 'users.name')
             ->distinct()
             ->get();
+
+        return $students->count();
     }
     private function getRatingStatus($avgRating)
     {
