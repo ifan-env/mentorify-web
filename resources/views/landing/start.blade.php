@@ -71,7 +71,7 @@
         }
         .option-card:hover { border-color: #bdbdbd; }
         .option-card.selected {
-            border-color: #1dbf73;
+            border-color: #B088DE;
             box-shadow: 0 0 0 2px rgba(29,191,115,0.15);
         }
         .option-header {
@@ -82,7 +82,7 @@
         .option-title { font-size: 15px; font-weight: 500; color: #1a1a1a; }
         .option-duration { font-size: 14px; color: #9ca3af; font-weight: 400; }
         .badge-recommended {
-            background: #e6f9f1; color: #1dbf73; font-size: 11px; font-weight: 600;
+            background: #f3eefb; color: #B088DE; font-size: 11px; font-weight: 600;
             padding: 3px 10px; border-radius: 999px; white-space: nowrap;
         }
         .option-chevron {
@@ -100,10 +100,10 @@
         }
         .option-radio-inner {
             width: 10px; height: 10px; border-radius: 50%;
-            background: #1dbf73; transform: scale(0);
+            background: #B088DE; transform: scale(0);
             transition: transform 0.2s cubic-bezier(0.22,1,0.36,1);
         }
-        .option-card.selected .option-radio { border-color: #1dbf73; }
+        .option-card.selected .option-radio { border-color: #B088DE; }
         .option-card.selected .option-radio-inner { transform: scale(1); }
 
         .option-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -124,14 +124,14 @@
         .browser-tab { font-size: 9px; color: #9ca3af; padding: 2px 6px; border-radius: 4px; background: #efefef; }
         .browser-tab.active { background: #fff; color: #374151; font-weight: 500; }
         .browser-body { padding: 10px; position: relative; min-height: 90px; }
-        .browser-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #667eea, #764ba2); margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .browser-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #B088DE, #9B6FCC); margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
         .browser-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .browser-actions { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; }
         .browser-action-btn { font-size: 8px; padding: 2px 6px; border-radius: 4px; border: 1px solid #e0e0e0; color: #374151; }
-        .browser-action-btn.highlight { background: #1dbf73; color: #fff; border-color: #1dbf73; }
+        .browser-action-btn.highlight { background: #B088DE; color: #fff; border-color: #B088DE; }
         .browser-arrow { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: #6b7280; }
         .drop-zone { border: 1.5px dashed #d0d0d0; border-radius: 10px; padding: 28px 20px; text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s; margin-bottom: 10px; }
-        .drop-zone:hover, .drop-zone.dragover { border-color: #1dbf73; background: #f0fdf8; }
+        .drop-zone:hover, .drop-zone.dragover { border-color: #B088DE; background: #f8f4fd; }
         .drop-zone-text { font-size: 14px; color: #6b7280; margin-bottom: 10px; }
         .btn-select-file { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid #1a1a1a; border-radius: 8px; padding: 8px 18px; font-size: 13px; font-weight: 500; color: #1a1a1a; background: #fff; cursor: pointer; font-family: inherit; transition: background 0.18s; }
         .btn-select-file:hover { background: #f5f5f5; }
@@ -139,8 +139,8 @@
         /* CV file card (after selection) */
         .cv-file-card { display: none; align-items: center; gap: 14px; padding: 14px 16px; background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; margin-bottom: 10px; }
         .cv-file-card.visible { display: flex; }
-        .cv-file-card-icon { width: 44px; height: 52px; background: #f0f4ff; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; gap: 2px; }
-        .cv-file-card-ext { font-size: 9px; font-weight: 700; color: #4f46e5; letter-spacing: 0.05em; }
+        .cv-file-card-icon { width: 44px; height: 52px; background: #f3eefb; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; gap: 2px; }
+        .cv-file-card-ext { font-size: 9px; font-weight: 700; color: #B088DE; letter-spacing: 0.05em; }
         .cv-file-card-info { flex: 1; min-width: 0; }
         .cv-file-card-name { font-size: 14px; font-weight: 600; color: #1a1a1a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .cv-file-card-size { font-size: 12px; color: #9ca3af; margin-top: 2px; }
@@ -159,7 +159,7 @@
         .cv-step-label { flex: 1; font-size: 14px; color: #374151; font-weight: 500; }
         .cv-step-status { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .cv-step-spinner-el { width: 16px; height: 16px; border: 2px solid #e0e0e0; border-top-color: #B088DE; border-radius: 50%; animation: spin 0.75s linear infinite; }
-        .cv-step-check-el { color: #1dbf73; }
+        .cv-step-check-el { color: #B088DE; }
         .file-selected-info { display: none; }
         .file-remove { display: none; }
         .no-linkedin-box { border: 1px solid #e8e8e8; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #6b7280; cursor: pointer; transition: background 0.15s; }
@@ -172,7 +172,7 @@
         .preview-bar { display: flex; gap: 5px; padding: 12px 14px; border-bottom: 1px solid #f0f0f0; }
         .preview-dot { width: 8px; height: 8px; border-radius: 50%; background: #e0e0e0; }
         .preview-profile-row { display: flex; align-items: center; gap: 14px; padding: 18px 20px 14px; }
-        .preview-avatar { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #1dbf73, #0ea05b); overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+        .preview-avatar { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #B088DE, #9B6FCC); overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
         .preview-avatar-initials { font-size: 22px; font-weight: 700; color: #fff; }
         .preview-name { font-size: 16px; font-weight: 700; color: #1a1a1a; }
         .preview-role { font-size: 13px; color: #6b7280; }
@@ -347,7 +347,7 @@
             align-items: center;
             gap: 4px;
             font-size: 13px;
-            color: #1dbf73;
+            color: #B088DE;
             font-weight: 500;
             cursor: pointer;
             text-decoration: underline;
@@ -658,7 +658,7 @@
         .splash-screen.active { display: flex; animation: splashIn 0.25s ease; }
         @keyframes splashIn { from { opacity: 0; } to { opacity: 1; } }
         .splash-logo { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; color: #1a1a1a; }
-        .splash-spinner { width: 36px; height: 36px; border: 3px solid #e0e0e0; border-top-color: #1dbf73; border-radius: 50%; animation: spin 0.75s linear infinite; }
+        .splash-spinner { width: 36px; height: 36px; border: 3px solid #e0e0e0; border-top-color: #B088DE; border-radius: 50%; animation: spin 0.75s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
         .portfolio-avatar-blur { position: absolute; border-radius: 50%; backdrop-filter: blur(5px) brightness(0.96); -webkit-backdrop-filter: blur(5px) brightness(0.96); z-index: 1; pointer-events: none; }
         .portfolio-blur-bg { position: absolute; inset: 0; background: #fff; z-index: 2; }
@@ -726,7 +726,7 @@
 <!-- NAV -->
 <nav class="onb-nav">
     <a href="{{ route('landing') }}" class="onb-logo">
-        Mentorify<span style="width:7px;height:7px;border-radius:50%;background:#1dbf73;display:inline-block;margin-left:3px;"></span>
+        Mentorify<span style="width:7px;height:7px;border-radius:50%;background:#B088DE;display:inline-block;margin-left:3px;"></span>
     </a>
     <a href="{{ route('landing') }}" class="onb-exit">Keluar</a>
 </nav>
@@ -787,7 +787,7 @@
                         <input type="file" id="cv-file-input" name="cv_file" accept=".pdf">
                         <div class="cv-file-card" id="cv-file-card">
                             <div class="cv-file-card-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B088DE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                                 <span class="cv-file-card-ext">PDF</span>
                             </div>
                             <div class="cv-file-card-info">
@@ -992,9 +992,9 @@
                 <rect x="14" y="34" width="26" height="3" rx="1.5" fill="#c8ccd8"/>
                 <rect x="14" y="40" width="20" height="3" rx="1.5" fill="#dde0ea"/>
                 <!-- Green accent block -->
-                <rect x="32" y="10" width="20" height="14" rx="3" fill="#1dbf73" opacity="0.2"/>
-                <rect x="35" y="14" width="14" height="2.5" rx="1.2" fill="#1dbf73" opacity="0.7"/>
-                <rect x="35" y="18" width="10" height="2.5" rx="1.2" fill="#1dbf73" opacity="0.5"/>
+                <rect x="32" y="10" width="20" height="14" rx="3" fill="#B088DE" opacity="0.2"/>
+                <rect x="35" y="14" width="14" height="2.5" rx="1.2" fill="#B088DE" opacity="0.7"/>
+                <rect x="35" y="18" width="10" height="2.5" rx="1.2" fill="#B088DE" opacity="0.5"/>
             </svg>
         </div>
     </div>
@@ -1040,9 +1040,9 @@
                 <rect x="12" y="22" width="16" height="3" rx="1.5" fill="#dde0ea"/>
                 <rect x="12" y="28" width="20" height="3" rx="1.5" fill="#dde0ea"/>
                 <!-- Green skill block -->
-                <rect x="28" y="20" width="22" height="14" rx="3" fill="#1dbf73" opacity="0.18"/>
-                <rect x="31" y="24" width="14" height="3" rx="1.5" fill="#1dbf73" opacity="0.7"/>
-                <rect x="31" y="29" width="10" height="2" rx="1" fill="#1dbf73" opacity="0.4"/>
+                <rect x="28" y="20" width="22" height="14" rx="3" fill="#B088DE" opacity="0.18"/>
+                <rect x="31" y="24" width="14" height="3" rx="1.5" fill="#B088DE" opacity="0.7"/>
+                <rect x="31" y="29" width="10" height="2" rx="1" fill="#B088DE" opacity="0.4"/>
                 <!-- lines below -->
                 <rect x="12" y="36" width="24" height="2.5" rx="1.2" fill="#dde0ea"/>
                 <rect x="12" y="41" width="18" height="2.5" rx="1.2" fill="#dde0ea"/>
@@ -1125,9 +1125,9 @@
                 <rect x="12" y="40" width="26" height="2.5" rx="1.2" fill="#dde0ea"/>
                 <rect x="12" y="45" width="18" height="2.5" rx="1.2" fill="#dde0ea"/>
                 <!-- Green + icon -->
-                <circle cx="46" cy="46" r="10" fill="#1dbf73" opacity="0.2"/>
-                <line x1="46" y1="41" x2="46" y2="51" stroke="#1dbf73" stroke-width="2" stroke-linecap="round"/>
-                <line x1="41" y1="46" x2="51" y2="46" stroke="#1dbf73" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="46" cy="46" r="10" fill="#B088DE" opacity="0.2"/>
+                <line x1="46" y1="41" x2="46" y2="51" stroke="#B088DE" stroke-width="2" stroke-linecap="round"/>
+                <line x1="41" y1="46" x2="51" y2="46" stroke="#B088DE" stroke-width="2" stroke-linecap="round"/>
             </svg>
         </div>
     </div>
@@ -1988,7 +1988,7 @@ showView('start');
 <div class="splash-screen" id="splash-screen">
     <div class="splash-logo">
         <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="40" height="40" rx="10" fill="#1dbf73"/>
+            <rect width="40" height="40" rx="10" fill="#B088DE"/>
             <path d="M12 28 L20 12 L28 28" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M15 22 H25" stroke="white" stroke-width="3" stroke-linecap="round"/>
         </svg>
