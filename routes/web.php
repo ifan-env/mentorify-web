@@ -3,8 +3,23 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Redirect;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\BookingController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
+use App\Http\Controllers\Admin\EbookController;
+use App\Http\Controllers\Admin\LandingController;
+use App\Http\Controllers\Admin\ReviewController;
+use App\Http\Controllers\Admin\TutorController;
+use App\Http\Controllers\Admin\TutorRegistrationController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\WalletController;
+use App\Http\Controllers\Auth\GoogleAuthController;
+use App\Http\Controllers\Auth\OtpVerificationController;
+use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
+use App\Http\Controllers\Tutor\ProfileController as TutorProfileController;
+use App\Http\Controllers\Tutor\ReviewController as TutorReviewController;
+use App\Http\Controllers\Tutor\ScheduleController as TutorScheduleController;
 use App\Http\Controllers\Tutor\TutorOnboardingController;
-
 
 // ==============================================================
 // 1. ZONA PUBLIK (Bisa diakses siapa saja tanpa login)
@@ -32,11 +47,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->middleware('verified')->name('dashboard');
+});
 
 // Social Auth (Google)
 Route::controller(GoogleAuthController::class)->group(function () {
-    Route::get('/auth/google', 'redirect')->name('google.redirect');
-    Route::get('/auth/google/callback', 'callback')->name('google.callback');
+    Route::get('/auth/google', 'redirect')->name('auth.google');
+    Route::get('/auth/google/callback', 'callback')->name('auth.google.callback');
 });
 
 // OTP Verification
