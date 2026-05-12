@@ -71,7 +71,7 @@
         }
         .option-card:hover { border-color: #bdbdbd; }
         .option-card.selected {
-            border-color: #1dbf73;
+            border-color: #B088DE;
             box-shadow: 0 0 0 2px rgba(29,191,115,0.15);
         }
         .option-header {
@@ -82,7 +82,7 @@
         .option-title { font-size: 15px; font-weight: 500; color: #1a1a1a; }
         .option-duration { font-size: 14px; color: #9ca3af; font-weight: 400; }
         .badge-recommended {
-            background: #e6f9f1; color: #1dbf73; font-size: 11px; font-weight: 600;
+            background: #f3eefb; color: #B088DE; font-size: 11px; font-weight: 600;
             padding: 3px 10px; border-radius: 999px; white-space: nowrap;
         }
         .option-chevron {
@@ -100,10 +100,10 @@
         }
         .option-radio-inner {
             width: 10px; height: 10px; border-radius: 50%;
-            background: #1dbf73; transform: scale(0);
+            background: #B088DE; transform: scale(0);
             transition: transform 0.2s cubic-bezier(0.22,1,0.36,1);
         }
-        .option-card.selected .option-radio { border-color: #1dbf73; }
+        .option-card.selected .option-radio { border-color: #B088DE; }
         .option-card.selected .option-radio-inner { transform: scale(1); }
 
         .option-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -124,21 +124,44 @@
         .browser-tab { font-size: 9px; color: #9ca3af; padding: 2px 6px; border-radius: 4px; background: #efefef; }
         .browser-tab.active { background: #fff; color: #374151; font-weight: 500; }
         .browser-body { padding: 10px; position: relative; min-height: 90px; }
-        .browser-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #667eea, #764ba2); margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .browser-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #B088DE, #9B6FCC); margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
         .browser-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .browser-actions { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; }
         .browser-action-btn { font-size: 8px; padding: 2px 6px; border-radius: 4px; border: 1px solid #e0e0e0; color: #374151; }
-        .browser-action-btn.highlight { background: #1dbf73; color: #fff; border-color: #1dbf73; }
+        .browser-action-btn.highlight { background: #B088DE; color: #fff; border-color: #B088DE; }
         .browser-arrow { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: #6b7280; }
         .drop-zone { border: 1.5px dashed #d0d0d0; border-radius: 10px; padding: 28px 20px; text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s; margin-bottom: 10px; }
-        .drop-zone:hover, .drop-zone.dragover { border-color: #1dbf73; background: #f0fdf8; }
+        .drop-zone:hover, .drop-zone.dragover { border-color: #B088DE; background: #f8f4fd; }
         .drop-zone-text { font-size: 14px; color: #6b7280; margin-bottom: 10px; }
         .btn-select-file { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid #1a1a1a; border-radius: 8px; padding: 8px 18px; font-size: 13px; font-weight: 500; color: #1a1a1a; background: #fff; cursor: pointer; font-family: inherit; transition: background 0.18s; }
         .btn-select-file:hover { background: #f5f5f5; }
         #cv-file-input { display: none; }
-        .file-selected-info { display: none; align-items: center; gap: 8px; padding: 10px 14px; background: #f0fdf8; border: 1px solid #a7f3d0; border-radius: 8px; margin-bottom: 10px; font-size: 13px; color: #065f46; }
-        .file-selected-info.visible { display: flex; }
-        .file-remove { margin-left: auto; color: #6b7280; cursor: pointer; font-size: 16px; line-height: 1; background: none; border: none; padding: 0; }
+        /* CV file card (after selection) */
+        .cv-file-card { display: none; align-items: center; gap: 14px; padding: 14px 16px; background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; margin-bottom: 10px; }
+        .cv-file-card.visible { display: flex; }
+        .cv-file-card-icon { width: 44px; height: 52px; background: #f3eefb; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; gap: 2px; }
+        .cv-file-card-ext { font-size: 9px; font-weight: 700; color: #B088DE; letter-spacing: 0.05em; }
+        .cv-file-card-info { flex: 1; min-width: 0; }
+        .cv-file-card-name { font-size: 14px; font-weight: 600; color: #1a1a1a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cv-file-card-size { font-size: 12px; color: #9ca3af; margin-top: 2px; }
+        .cv-file-card-remove { background: none; border: none; cursor: pointer; color: #c0c0c0; padding: 4px; display: flex; align-items: center; flex-shrink: 0; transition: color 0.15s; }
+        .cv-file-card-remove:hover { color: #ef4444; }
+        /* CV Processing Overlay */
+        .cv-processing-overlay { display: none; position: fixed; inset: 0; z-index: 998; background: #f9fafb; }
+        .cv-processing-overlay.active { display: flex; align-items: center; justify-content: center; animation: splashIn 0.25s ease; }
+        .cv-processing-bg-blur { position: absolute; inset: 0; background: linear-gradient(135deg, #f5f0fd 0%, #ede9fb 100%); opacity: 0.5; }
+        .cv-processing-card { position: relative; z-index: 2; width: 100%; max-width: 420px; background: #fff; border-radius: 20px; border: 1px solid #e8e8e8; box-shadow: 0 20px 60px rgba(0,0,0,0.08); padding: 36px 32px; margin: 16px; }
+        .cv-processing-title { font-size: 22px; font-weight: 700; color: #1a1a1a; text-align: center; margin-bottom: 32px; letter-spacing: -0.025em; }
+        .cv-step-row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #f5f5f5; opacity: 0.3; transition: opacity 0.35s; }
+        .cv-step-row:last-child { border-bottom: none; }
+        .cv-step-row.active, .cv-step-row.done { opacity: 1; }
+        .cv-step-icon { width: 36px; height: 36px; border-radius: 8px; background: #f5f5f5; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #6b7280; }
+        .cv-step-label { flex: 1; font-size: 14px; color: #374151; font-weight: 500; }
+        .cv-step-status { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .cv-step-spinner-el { width: 16px; height: 16px; border: 2px solid #e0e0e0; border-top-color: #B088DE; border-radius: 50%; animation: spin 0.75s linear infinite; }
+        .cv-step-check-el { color: #B088DE; }
+        .file-selected-info { display: none; }
+        .file-remove { display: none; }
         .no-linkedin-box { border: 1px solid #e8e8e8; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #6b7280; cursor: pointer; transition: background 0.15s; }
         .no-linkedin-box:hover { background: #f9f9f9; }
         .no-linkedin-box strong { color: #1a1a1a; font-weight: 600; }
@@ -149,7 +172,7 @@
         .preview-bar { display: flex; gap: 5px; padding: 12px 14px; border-bottom: 1px solid #f0f0f0; }
         .preview-dot { width: 8px; height: 8px; border-radius: 50%; background: #e0e0e0; }
         .preview-profile-row { display: flex; align-items: center; gap: 14px; padding: 18px 20px 14px; }
-        .preview-avatar { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #1dbf73, #0ea05b); overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+        .preview-avatar { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #B088DE, #9B6FCC); overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
         .preview-avatar-initials { font-size: 22px; font-weight: 700; color: #fff; }
         .preview-name { font-size: 16px; font-weight: 700; color: #1a1a1a; }
         .preview-role { font-size: 13px; color: #6b7280; }
@@ -167,6 +190,8 @@
         #view-manual {
             display: none;
             padding: 80px 24px 120px;
+            background: #fff;
+            min-height: 100vh;
         }
 
         /* Page title area */
@@ -190,20 +215,32 @@
         .manual-outer-card {
             max-width: 800px;
             margin: 0 auto;
-            background: #fff;
-            border: 1px solid #e0e0e0;
+            background: #ffffff;
+            border: 1px solid #e4e4e4;
             border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
+            padding: 20px 20px 24px;
         }
+
+        /* ── Section block: each section is its own card ── */
+        .section-block {
+            background: #fff;
+            border: 1px solid #e4e4e4;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+        .section-block:last-child { margin-bottom: 0; }
 
         /* ── Profile header inside card ── */
         .profile-header-section {
-            padding: 28px 28px 24px;
+            padding: 24px 28px 28px;
             display: flex;
             align-items: flex-start;
             gap: 20px;
             border-bottom: 1px solid #f0f0f0;
+            margin-bottom: 16px;
         }
 
         .avatar-upload-wrap {
@@ -212,15 +249,15 @@
             cursor: pointer;
         }
         .avatar-circle {
-            width: 80px;
-            height: 80px;
+            width: 96px;
+            height: 96px;
             border-radius: 50%;
             background: #e8e8e8;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            font-size: 28px;
+            font-size: 34px;
             font-weight: 700;
             color: #6b7280;
         }
@@ -228,7 +265,7 @@
         .avatar-cam-btn {
             position: absolute;
             bottom: 2px; right: 2px;
-            width: 24px; height: 24px;
+            width: 28px; height: 28px;
             border-radius: 50%;
             background: #fff;
             border: 1.5px solid #e0e0e0;
@@ -236,6 +273,7 @@
             color: #6b7280;
             cursor: pointer;
             transition: background 0.15s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.10);
         }
         .avatar-cam-btn:hover { background: #f5f5f5; }
         #avatar-input { display: none; }
@@ -309,7 +347,7 @@
             align-items: center;
             gap: 4px;
             font-size: 13px;
-            color: #1dbf73;
+            color: #B088DE;
             font-weight: 500;
             cursor: pointer;
             text-decoration: underline;
@@ -337,7 +375,7 @@
             align-items: flex-start;
             justify-content: space-between;
             padding: 28px 28px 28px;
-            gap: 20px;
+            gap: 24px;
             background: #fff;
             position: relative;
         }
@@ -346,7 +384,6 @@
         .section-two-col {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            border-top: 1px solid #f0f0f0;
         }
         .section-two-col .section-card-new {
             flex-direction: column;
@@ -358,11 +395,11 @@
         .section-card-left { flex: 1; min-width: 0; }
 
         .section-card-title {
-            font-size: 17px;
+            font-size: 20px;
             font-weight: 700;
-            letter-spacing: -0.015em;
+            letter-spacing: -0.02em;
             color: #1a1a1a;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -373,9 +410,9 @@
             color: #9ca3af;
         }
         .section-card-desc {
-            font-size: 13px;
+            font-size: 14px;
             color: #6b7280;
-            line-height: 1.55;
+            line-height: 1.6;
             margin-bottom: 20px;
         }
 
@@ -384,39 +421,41 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            border: 1.5px solid #c8c8c8;
-            border-radius: 6px;
-            padding: 7px 16px;
-            font-size: 13px;
+            border: 1.5px solid #d0d0d0;
+            border-radius: 7px;
+            padding: 8px 18px;
+            font-size: 13.5px;
             font-weight: 500;
             color: #1a1a1a;
             background: #fff;
             cursor: pointer;
             font-family: inherit;
-            transition: border-color 0.18s, background 0.18s;
+            transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
             white-space: nowrap;
         }
-        .btn-add-section-new:hover { border-color: #1a1a1a; background: #fafafa; }
+        .btn-add-section-new:hover {
+            border-color: #1a1a1a;
+            background: #fafafa;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+        }
 
         /* Illustration box */
         .section-card-illustration {
-            width: 100px;
-            height: 84px;
+            width: 108px;
+            height: 90px;
             flex-shrink: 0;
-            border: 1px solid #e8e8e8;
-            border-radius: 10px;
-            background: #f9fafb;
+            border: 1px solid #eaecf0;
+            border-radius: 12px;
+            background: #f5f6f8;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
         }
 
-        /* expand panel inside new card */
+        /* expand panel inside section-block */
         .section-expand-panel-new {
             display: none;
-            border-top: 1px solid #f0f0f0;
-            padding: 0 28px 24px;
             background: #fff;
         }
         .section-expand-panel-new.open {
@@ -428,13 +467,47 @@
             to   { opacity: 1; transform: translateY(0); }
         }
 
+        /* ── When a panel is open: clean up the header card ── */
+        .section-block:has(> .section-expand-panel-new.open) .section-card-illustration {
+            display: none;
+        }
+        .section-block:has(> .section-expand-panel-new.open) .section-card-desc {
+            display: none;
+        }
+        /* For single-card sections (not two-col), condense the header */
+        .section-block:has(> .section-expand-panel-new.open) > .section-card-new {
+            padding: 20px 28px 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .section-block:has(> .section-expand-panel-new.open) > .section-card-new .section-card-title {
+            font-size: 18px;
+            margin-bottom: 0;
+        }
+        .section-block:has(> .section-expand-panel-new.open) > .section-card-new .section-optional-badge {
+            display: none;
+        }
+        /* For two-col sections (edu+cert), condense the two-col header */
+        .section-block:has(> .section-expand-panel-new.open) > .section-two-col {
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .section-block:has(> .section-expand-panel-new.open) > .section-two-col .section-card-new {
+            padding: 16px 20px;
+        }
+        .section-block:has(> .section-expand-panel-new.open) > .section-two-col .section-card-title {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
         /* ── Section preview cards ── */
         .section-preview-card {
             display: none;
             background: #fff;
-            padding: 24px 28px;
+            padding: 20px 28px 24px;
+            border-top: 1px solid #f0f0f0;
+            transition: background 0.15s;
         }
         .section-preview-card.visible { display: block; }
+        .section-preview-card[onclick]:hover { background: #fafafa; }
         .section-preview-header {
             display: flex;
             align-items: center;
@@ -522,7 +595,7 @@
         .char-counter { font-size: 12px; color: #9ca3af; text-align: right; margin-top: -8px; margin-bottom: 12px; }
 
         /* About textarea */
-        .about-info-box { background: #f0f7ff; border: 1px solid #dbeafe; border-radius: 10px; padding: 12px 16px; display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #374151; line-height: 1.55; margin-top: 20px; margin-bottom: 14px; }
+        .about-info-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; color: #374151; line-height: 1.6; margin-top: 0; margin-bottom: 16px; }
         .about-info-box svg { color: #3b82f6; flex-shrink: 0; margin-top: 1px; }
         .about-textarea-wrap { position: relative; border: 2px solid #1a1a1a; border-radius: 10px; overflow: hidden; background: #fff; }
         .about-textarea-wrap textarea { width: 100%; min-height: 140px; border: none; outline: none; padding: 14px 16px 40px; font-size: 14px; font-family: inherit; color: #1a1a1a; resize: vertical; background: transparent; line-height: 1.6; }
@@ -532,19 +605,21 @@
         .about-char-count { font-size: 12px; color: #9ca3af; }
 
         /* Skill */
-        .skill-add-box { margin-top: 20px; border: 2px solid #1a1a1a; border-radius: 10px; padding: 16px 20px 20px; background: #fff; margin-bottom: 14px; }
-        .skill-add-box-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-        .skill-add-box-title { font-size: 14px; font-weight: 600; color: #1a1a1a; display: flex; align-items: center; gap: 6px; }
-        .skill-add-box-close { background: none; border: none; cursor: pointer; color: #9ca3af; padding: 2px; transition: color 0.15s; display: flex; align-items: center; }
-        .skill-add-box-close:hover { color: #374151; }
-        .skill-info-box { background: #f0f7ff; border: 1px solid #dbeafe; border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #374151; margin-bottom: 14px; display: flex; align-items: flex-start; gap: 7px; line-height: 1.5; }
+        .skill-add-box { margin: 16px 28px 24px; border: 2px solid #1a1a1a; border-radius: 12px; overflow: hidden; padding: 0; background: #fff; }
+        .skill-add-box-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #f0f0f0; }
+        .skill-add-box-title { font-size: 15px; font-weight: 600; color: #1a1a1a; display: flex; align-items: center; gap: 6px; }
+        .skill-add-box-close { background: none; border: none; cursor: pointer; color: #9ca3af; padding: 4px; transition: color 0.15s; display: flex; align-items: center; }
+        .skill-add-box-close:hover { color: #1a1a1a; }
+        .skill-info-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 12px 14px; font-size: 13px; color: #374151; margin: 14px 20px; display: flex; align-items: flex-start; gap: 7px; line-height: 1.55; }
         .skill-info-box svg { color: #3b82f6; flex-shrink: 0; margin-top: 1px; }
-        .skill-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+        .skill-form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 0 20px; margin-bottom: 0; }
         .skill-select-wrap { position: relative; }
-        .skill-select { width: 100%; border: 1.5px solid #e0e0e0; border-radius: 8px; padding: 10px 36px 10px 14px; font-size: 14px; font-family: inherit; color: #6b7280; outline: none; appearance: none; -webkit-appearance: none; background: #fff; cursor: pointer; transition: border-color 0.18s; }
+        .skill-select { width: 100%; border: 1.5px solid #e0e0e0; border-radius: 8px; padding: 12px 36px 12px 14px; font-size: 14px; font-family: inherit; color: #6b7280; outline: none; appearance: none; -webkit-appearance: none; background: #fff; cursor: pointer; transition: border-color 0.18s; }
         .skill-select:focus { border-color: #1a1a1a; color: #1a1a1a; }
+        .skill-input-text { cursor: text !important; }
+        .skill-input-text::placeholder { color: #9ca3af; }
         .skill-select-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #9ca3af; pointer-events: none; }
-        .skill-form-actions { display: flex; justify-content: flex-end; gap: 8px; }
+        .skill-form-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px 16px; }
         .btn-cancel-sm { background: none; border: 1.5px solid #e0e0e0; border-radius: 8px; padding: 8px 18px; font-size: 13px; font-weight: 500; color: #374151; cursor: pointer; font-family: inherit; transition: background 0.15s; }
         .btn-cancel-sm:hover { background: #f5f5f5; }
         .btn-save-sm { background: #1a1a1a; border: none; border-radius: 8px; padding: 8px 18px; font-size: 13px; font-weight: 600; color: #fff; cursor: pointer; font-family: inherit; transition: background 0.15s; }
@@ -566,9 +641,10 @@
         .section-item-menu:hover { color: #374151; }
 
         /* Work add box */
-        .work-add-box { margin-top: 20px; border: 2px solid #1a1a1a; border-radius: 10px; padding: 16px 20px 20px; background: #fff; margin-bottom: 14px; }
-        .work-add-box-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-        .work-add-box-title { font-size: 14px; font-weight: 600; color: #1a1a1a; display: flex; align-items: center; gap: 6px; }
+        .work-add-box { margin: 16px 28px 24px; border: 2px solid #1a1a1a; border-radius: 12px; overflow: hidden; padding: 0; background: #fff; }
+        .work-add-box-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #f0f0f0; margin-bottom: 0; }
+        .work-add-box-body { padding: 16px 20px 4px; }
+        .work-add-box-title { font-size: 15px; font-weight: 600; color: #1a1a1a; display: flex; align-items: center; gap: 6px; }
         .work-add-box-close { background: none; border: none; cursor: pointer; color: #9ca3af; padding: 2px; display: flex; align-items: center; }
         .work-add-box-close:hover { color: #374151; }
 
@@ -582,7 +658,7 @@
         .splash-screen.active { display: flex; animation: splashIn 0.25s ease; }
         @keyframes splashIn { from { opacity: 0; } to { opacity: 1; } }
         .splash-logo { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; color: #1a1a1a; }
-        .splash-spinner { width: 36px; height: 36px; border: 3px solid #e0e0e0; border-top-color: #1dbf73; border-radius: 50%; animation: spin 0.75s linear infinite; }
+        .splash-spinner { width: 36px; height: 36px; border: 3px solid #e0e0e0; border-top-color: #B088DE; border-radius: 50%; animation: spin 0.75s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
         .portfolio-avatar-blur { position: absolute; border-radius: 50%; backdrop-filter: blur(5px) brightness(0.96); -webkit-backdrop-filter: blur(5px) brightness(0.96); z-index: 1; pointer-events: none; }
         .portfolio-blur-bg { position: absolute; inset: 0; background: #fff; z-index: 2; }
@@ -632,6 +708,8 @@
 
         /* ── Responsive ── */
         @media (max-width: 600px) {
+            .manual-outer-card { padding: 12px 12px 16px; }
+            .section-block { margin-bottom: 10px; }
             .section-two-col { grid-template-columns: 1fr; }
             .section-two-col .section-card-new:first-child { border-right: none; border-bottom: 1px solid #f0f0f0; }
             .lang-popover { width: calc(100vw - 32px); left: -50px; }
@@ -648,7 +726,7 @@
 <!-- NAV -->
 <nav class="onb-nav">
     <a href="{{ route('landing') }}" class="onb-logo">
-        Mentorify<span style="width:7px;height:7px;border-radius:50%;background:#1dbf73;display:inline-block;margin-left:3px;"></span>
+        Mentorify<span style="width:7px;height:7px;border-radius:50%;background:#B088DE;display:inline-block;margin-left:3px;"></span>
     </a>
     <a href="{{ route('landing') }}" class="onb-exit">Keluar</a>
 </nav>
@@ -707,10 +785,18 @@
                     <form method="POST" action="{{ route('tutor.onboarding.upload-cv') }}" enctype="multipart/form-data" id="cv-upload-form">
                         @csrf
                         <input type="file" id="cv-file-input" name="cv_file" accept=".pdf">
-                        <div class="file-selected-info" id="file-selected-info">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1dbf73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                            <span id="file-selected-name">file.pdf</span>
-                            <button type="button" class="file-remove" onclick="removeFile()">×</button>
+                        <div class="cv-file-card" id="cv-file-card">
+                            <div class="cv-file-card-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B088DE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                <span class="cv-file-card-ext">PDF</span>
+                            </div>
+                            <div class="cv-file-card-info">
+                                <div class="cv-file-card-name" id="cv-file-card-name">file.pdf</div>
+                                <div class="cv-file-card-size" id="cv-file-card-size">0 KB</div>
+                            </div>
+                            <button type="button" class="cv-file-card-remove" onclick="removeFile()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            </button>
                         </div>
                         <div class="drop-zone" id="drop-zone" onclick="document.getElementById('cv-file-input').click()">
                             <p class="drop-zone-text">Seret dan jatuhkan file atau</p>
@@ -883,12 +969,12 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div>{{-- .profile-header-section --}}
 
     <!-- ══════════════════════════════
          SECTION: ABOUT
     ══════════════════════════════ -->
-    <div class="section-divider"></div>
+    <div class="section-block">
     <div class="section-card-new" id="card-about">
         <div class="section-card-left">
             <h3 class="section-card-title">Tentang</h3>
@@ -906,42 +992,37 @@
                 <rect x="14" y="34" width="26" height="3" rx="1.5" fill="#c8ccd8"/>
                 <rect x="14" y="40" width="20" height="3" rx="1.5" fill="#dde0ea"/>
                 <!-- Green accent block -->
-                <rect x="32" y="10" width="20" height="14" rx="3" fill="#1dbf73" opacity="0.2"/>
-                <rect x="35" y="14" width="14" height="2.5" rx="1.2" fill="#1dbf73" opacity="0.7"/>
-                <rect x="35" y="18" width="10" height="2.5" rx="1.2" fill="#1dbf73" opacity="0.5"/>
+                <rect x="32" y="10" width="20" height="14" rx="3" fill="#B088DE" opacity="0.2"/>
+                <rect x="35" y="14" width="14" height="2.5" rx="1.2" fill="#B088DE" opacity="0.7"/>
+                <rect x="35" y="18" width="10" height="2.5" rx="1.2" fill="#B088DE" opacity="0.5"/>
             </svg>
         </div>
     </div>
     <div class="section-expand-panel-new" id="panel-about">
-        <div class="about-info-box">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <span>Tambahkan detail tentang keahlianmu dan layanan yang kamu tawarkan untuk membantu pelajar mengenal dirimu lebih baik.</span>
-        </div>
-        <div class="about-textarea-wrap">
-            <textarea name="about" id="about-textarea" placeholder="Ceritakan tentang dirimu, latar belakang, dan apa yang membuatmu unik sebagai pengajar..." oninput="updateAboutCount(this.value); document.getElementById('hidden-about').value = this.value;" maxlength="3000"></textarea>
-            <div class="about-textarea-footer">
-                <span class="about-textarea-footer-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
-                <span class="about-char-count" id="about-char-count">Minimum 150 karakter</span>
+        <div style="padding: 20px 28px 28px;">
+            <div class="about-info-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span>Tambahkan detail tentang keahlianmu dan layanan yang kamu tawarkan untuk membantu pelajar mengenal dirimu lebih baik.</span>
+            </div>
+            <div class="about-textarea-wrap">
+                <textarea name="about" id="about-textarea" placeholder="Ceritakan tentang dirimu, latar belakang, dan apa yang membuatmu unik sebagai pengajar..." oninput="updateAboutCount(this.value); document.getElementById('hidden-about').value = this.value;" maxlength="3000"></textarea>
+                <div class="about-textarea-footer">
+                    <span class="about-textarea-footer-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+                    <span class="about-char-count" id="about-char-count">Minimum 150 karakter</span>
+                </div>
             </div>
         </div>
-        <div style="display:flex; justify-content:flex-end; margin-top:12px;">
-            <button type="button" class="btn-save-sm" onclick="closePanelNew('about')">Simpan</button>
-        </div>
     </div>
-    <div class="section-preview-card" id="preview-about">
-        <div class="section-preview-header">
-            <h3 class="section-preview-title">Tentang</h3>
-            <button type="button" class="section-preview-edit-btn" onclick="editSectionPreview('about')" title="Edit">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-            </button>
-        </div>
+    <div class="section-preview-card" id="preview-about" onclick="editSectionPreview('about'); event.stopPropagation();" style="cursor:pointer;" title="Klik untuk edit">
+        <h3 class="section-preview-title" style="margin-bottom:10px;">Tentang</h3>
         <p class="section-preview-text" id="preview-about-text"></p>
     </div>
+    </div>{{-- .section-block about --}}
 
     <!-- ══════════════════════════════
          SECTION: SKILLS
     ══════════════════════════════ -->
-    <div class="section-divider"></div>
+    <div class="section-block">
     <div class="section-card-new" id="card-skills">
         <div class="section-card-left">
             <h3 class="section-card-title">Keahlian dan Kemampuan</h3>
@@ -959,9 +1040,9 @@
                 <rect x="12" y="22" width="16" height="3" rx="1.5" fill="#dde0ea"/>
                 <rect x="12" y="28" width="20" height="3" rx="1.5" fill="#dde0ea"/>
                 <!-- Green skill block -->
-                <rect x="28" y="20" width="22" height="14" rx="3" fill="#1dbf73" opacity="0.18"/>
-                <rect x="31" y="24" width="14" height="3" rx="1.5" fill="#1dbf73" opacity="0.7"/>
-                <rect x="31" y="29" width="10" height="2" rx="1" fill="#1dbf73" opacity="0.4"/>
+                <rect x="28" y="20" width="22" height="14" rx="3" fill="#B088DE" opacity="0.18"/>
+                <rect x="31" y="24" width="14" height="3" rx="1.5" fill="#B088DE" opacity="0.7"/>
+                <rect x="31" y="29" width="10" height="2" rx="1" fill="#B088DE" opacity="0.4"/>
                 <!-- lines below -->
                 <rect x="12" y="36" width="24" height="2.5" rx="1.2" fill="#dde0ea"/>
                 <rect x="12" y="41" width="18" height="2.5" rx="1.2" fill="#dde0ea"/>
@@ -985,7 +1066,8 @@
             </div>
             <div class="skill-form-grid">
                 <div class="skill-select-wrap">
-                    <input type="text" class="form-input" id="skill-name-input" placeholder="Tambah keahlian (cth: JavaScript)" style="margin-bottom:0;">
+                    <input type="text" class="skill-select skill-input-text" id="skill-name-input" placeholder="Tambah keahlian atau kemampuan (cth: JavaScript)">
+                    <div class="skill-select-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
                 </div>
                 <div class="skill-select-wrap">
                     <select class="skill-select" id="skill-level-select">
@@ -1014,11 +1096,12 @@
         </div>
         <div class="skill-cards-list" id="skill-cards-list"></div>
     </div>
+    </div>{{-- .section-block skills --}}
 
     <!-- ══════════════════════════════
          SECTION: WORK EXPERIENCE
     ══════════════════════════════ -->
-    <div class="section-divider"></div>
+    <div class="section-block">
     <div class="section-card-new" id="card-work">
         <div class="section-card-left">
             <h3 class="section-card-title">
@@ -1042,9 +1125,9 @@
                 <rect x="12" y="40" width="26" height="2.5" rx="1.2" fill="#dde0ea"/>
                 <rect x="12" y="45" width="18" height="2.5" rx="1.2" fill="#dde0ea"/>
                 <!-- Green + icon -->
-                <circle cx="46" cy="46" r="10" fill="#1dbf73" opacity="0.2"/>
-                <line x1="46" y1="41" x2="46" y2="51" stroke="#1dbf73" stroke-width="2" stroke-linecap="round"/>
-                <line x1="41" y1="46" x2="51" y2="46" stroke="#1dbf73" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="46" cy="46" r="10" fill="#B088DE" opacity="0.2"/>
+                <line x1="46" y1="41" x2="46" y2="51" stroke="#B088DE" stroke-width="2" stroke-linecap="round"/>
+                <line x1="41" y1="46" x2="51" y2="46" stroke="#B088DE" stroke-width="2" stroke-linecap="round"/>
             </svg>
         </div>
     </div>
@@ -1059,29 +1142,31 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
-            <label class="form-label">Jabatan / Posisi</label>
-            <input type="text" class="form-input" id="work-title-input" placeholder="Contoh: Senior Frontend Developer">
+        <div class="work-add-box-body">
+            <input type="text" class="form-input" id="work-title-input" placeholder="Jabatan / Posisi">
             <div class="form-select-wrap">
                 <select class="form-select" id="work-type-input"><option value="">Tipe Pekerjaan (Opsional)</option><option>Full-time</option><option>Part-time</option><option>Freelance</option><option value="Internship">Magang</option><option value="Contract">Kontrak</option></select>
                 <div class="form-select-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
             </div>
-            <label class="form-label">Nama Perusahaan / Institusi</label>
-            <input type="text" class="form-input" id="work-company-input" placeholder="Contoh: PT. Teknologi Maju">
+            <div class="skill-select-wrap" style="margin-bottom:12px;">
+                <input type="text" class="skill-select skill-input-text" id="work-company-input" placeholder="Nama Perusahaan / Institusi">
+                <div class="skill-select-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
             <div class="form-checkbox-row">
                 <input type="checkbox" id="work-current-check" onchange="toggleWorkEnd(this)">
                 <label for="work-current-check">Saya masih bekerja di sini</label>
             </div>
-            <div class="form-grid-2">
-                <div><label class="form-label">Tanggal Mulai</label><input type="text" class="form-input" id="work-start-input" placeholder="Contoh: 2020"></div>
-                <div id="work-end-wrap"><label class="form-label">Tanggal Selesai</label><input type="text" class="form-input" id="work-end-input" placeholder="Contoh: 2024"></div>
+            <div class="form-grid-2" style="margin-bottom:12px;">
+                <input type="text" class="form-input" id="work-start-input" placeholder="Tanggal Mulai" style="margin-bottom:0;">
+                <div id="work-end-wrap"><input type="text" class="form-input" id="work-end-input" placeholder="Tanggal Selesai" style="margin-bottom:0;"></div>
             </div>
-            <label class="form-label">Deskripsi</label>
             <textarea class="form-input form-textarea" id="work-desc-input" placeholder="Tambahkan riwayat pekerjaan dan pencapaianmu..." maxlength="2000" oninput="updateWorkCount(this.value)"></textarea>
-            <div class="char-counter"><span id="work-char-count">0</span>/2000 karakter</div>
-            <div class="skill-form-actions" style="margin-top:4px;">
+            <div class="char-counter" style="margin-top:-8px;"><span id="work-char-count">0</span>/2000 karakter</div>
+            <div class="skill-form-actions" style="padding: 12px 0 12px;">
                 <button type="button" class="btn-cancel-sm" onclick="closePanelNew('work')">Batal</button>
                 <button type="button" class="btn-save-sm" onclick="saveWorkEntry()">Tambah</button>
             </div>
+        </div>
         </div>
     </div>
     <div class="section-preview-card" id="preview-work">
@@ -1095,10 +1180,12 @@
         <div class="section-items-list" id="work-items-list"></div>
         <div id="work-hidden-inputs"></div>
     </div>
+    </div>{{-- .section-block work --}}
 
     <!-- ══════════════════════════════
          SECTION: EDUCATION + CERT (2 col)
     ══════════════════════════════ -->
+    <div class="section-block">
     <div class="section-two-col">
         <!-- Education -->
         <div class="section-card-new" id="card-edu">
@@ -1107,6 +1194,7 @@
                     Pendidikan
                     <span class="section-optional-badge">(Opsional)</span>
                 </h3>
+                <p class="section-card-desc">Bagikan latar belakang akademis yang mendukung keahlianmu.</p>
                 <button type="button" class="btn-add-section-new" onclick="togglePanelNew('edu', event)">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                     Tambah baru
@@ -1123,6 +1211,7 @@
                     Sertifikasi
                     <span class="section-optional-badge">(Opsional)</span>
                 </h3>
+                <p class="section-card-desc">Tunjukkan sertifikat atau penghargaan profesional yang kamu miliki.</p>
                 <button type="button" class="btn-add-section-new" onclick="togglePanelNew('cert', event)">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                     Tambah baru
@@ -1171,6 +1260,7 @@
             </div>
         </div>
     </div>
+    </div>{{-- .section-block edu+cert --}}
 
 </div>{{-- .manual-outer-card --}}
 
@@ -1326,11 +1416,12 @@ function updateStartContinue() {
 }
 function handleStartContinue() {
     if (!selectedOption) return;
-    if (selectedOption === 'manual') { showView('manual'); }
-    else {
-        const fi = document.getElementById('cv-file-input');
-        if (fi.files.length > 0) document.getElementById('cv-upload-form').submit();
-        else showView('manual');
+    if (selectedOption === 'manual') { showView('manual'); return; }
+    const fi = document.getElementById('cv-file-input');
+    if (fi.files.length > 0) {
+        startCvProcessing(fi.files[0]);
+    } else {
+        showView('manual');
     }
 }
 
@@ -1367,11 +1458,21 @@ function togglePanelNew(id, event) {
     if (event) event.stopPropagation();
     const panel = document.getElementById('panel-' + id);
     const isOpen = panel.classList.contains('open');
-    allPanels.forEach(p => document.getElementById('panel-' + p).classList.remove('open'));
-    if (!isOpen) panel.classList.add('open');
+    allPanels.forEach(p => {
+        document.getElementById('panel-' + p).classList.remove('open');
+        const btn = document.querySelector('#card-' + p + ' .btn-add-section-new');
+        if (btn) btn.style.display = '';
+    });
+    if (!isOpen) {
+        panel.classList.add('open');
+        const btn = document.querySelector('#card-' + id + ' .btn-add-section-new');
+        if (btn) btn.style.display = 'none';
+    }
 }
 function closePanelNew(id) {
     document.getElementById('panel-' + id).classList.remove('open');
+    const btn = document.querySelector('#card-' + id + ' .btn-add-section-new');
+    if (btn) btn.style.display = '';
     updateSectionPreviews();
 }
 
@@ -1404,7 +1505,7 @@ function editSectionPreview(id) {
 
 document.addEventListener('click', function(e) {
     if (!allPanels.some(id => document.getElementById('panel-' + id).classList.contains('open'))) return;
-    if (!e.target.closest('.section-expand-panel-new')) {
+    if (!e.target.closest('.section-expand-panel-new') && !e.target.closest('.section-preview-card')) {
         allPanels.forEach(id => closePanelNew(id));
     }
 });
@@ -1622,30 +1723,206 @@ function syncCertHidden() {
    CV DRAG & DROP
 ════════════════════════════════════════ */
 (function() {
-    const dropZone=document.getElementById('drop-zone');
-    const fileInput=document.getElementById('cv-file-input');
-    const fileInfo=document.getElementById('file-selected-info');
-    const fileName=document.getElementById('file-selected-name');
-    fileInput.addEventListener('change',function(){ if(this.files.length>0) showCvFile(this.files[0].name); });
-    dropZone.addEventListener('dragover',e=>{ e.preventDefault(); dropZone.classList.add('dragover'); });
-    dropZone.addEventListener('dragleave',()=>dropZone.classList.remove('dragover'));
-    dropZone.addEventListener('drop',e=>{
+    const dropZone  = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('cv-file-input');
+    fileInput.addEventListener('change', function() {
+        if (this.files.length > 0) showCvFile(this.files[0]);
+    });
+    dropZone.addEventListener('dragover',  e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+    dropZone.addEventListener('dragleave', ()  => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', e => {
         e.preventDefault(); dropZone.classList.remove('dragover');
-        const files=e.dataTransfer.files;
-        if(files.length>0&&files[0].type==='application/pdf'){
-            const dt=new DataTransfer(); dt.items.add(files[0]); fileInput.files=dt.files;
-            showCvFile(files[0].name);
+        const files = e.dataTransfer.files;
+        if (files.length > 0 && files[0].type === 'application/pdf') {
+            const dt = new DataTransfer(); dt.items.add(files[0]); fileInput.files = dt.files;
+            showCvFile(files[0]);
         }
     });
-    function showCvFile(name) {
-        dropZone.style.display='none'; fileName.textContent=name; fileInfo.classList.add('visible');
-        document.getElementById('option-upload').classList.add('selected'); selectedOption='upload'; updateStartContinue();
-    }
 })();
+
+function showCvFile(file) {
+    const name     = file.name;
+    const sizeKb   = Math.round(file.size / 1024);
+    const sizeText = sizeKb >= 1024 ? (sizeKb / 1024).toFixed(1) + ' MB' : sizeKb + ' KB';
+    document.getElementById('drop-zone').style.display        = 'none';
+    document.getElementById('cv-file-card-name').textContent  = name;
+    document.getElementById('cv-file-card-size').textContent  = sizeText;
+    document.getElementById('cv-file-card').classList.add('visible');
+    document.getElementById('option-upload').classList.add('selected');
+    selectedOption = 'upload';
+    updateStartContinue();
+}
+
 function removeFile() {
-    document.getElementById('cv-file-input').value='';
-    document.getElementById('file-selected-info').classList.remove('visible');
-    document.getElementById('drop-zone').style.display='';
+    document.getElementById('cv-file-input').value = '';
+    document.getElementById('cv-file-card').classList.remove('visible');
+    document.getElementById('drop-zone').style.display = '';
+    document.getElementById('option-upload').classList.remove('selected');
+    selectedOption = null;
+    updateStartContinue();
+}
+
+/* ════════════════════════════════════════
+   CV PROCESSING OVERLAY
+════════════════════════════════════════ */
+const cvStepIds = ['reading','name','profession','languages','summary'];
+
+function setCvStepActive(id) {
+    document.getElementById('cv-step-' + id).classList.add('active');
+    document.getElementById('status-' + id).innerHTML =
+        '<div class="cv-step-spinner-el"></div>';
+}
+function setCvStepDone(id) {
+    document.getElementById('cv-step-' + id).classList.remove('active');
+    document.getElementById('cv-step-' + id).classList.add('done');
+    document.getElementById('status-' + id).innerHTML =
+        '<svg class="cv-step-check-el" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+}
+
+function startCvProcessing(file) {
+    document.getElementById('cv-processing-overlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    // Reset all steps
+    cvStepIds.forEach(id => {
+        const row = document.getElementById('cv-step-' + id);
+        row.classList.remove('active','done');
+        document.getElementById('status-' + id).innerHTML =
+            '<svg class="cv-step-pending-el" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg>';
+    });
+
+    // Animate steps sequentially
+    const delays = [0, 700, 1400, 2100, 2800];
+    cvStepIds.forEach((id, i) => {
+        setTimeout(() => setCvStepActive(id), delays[i]);
+        if (i < cvStepIds.length - 1) {
+            setTimeout(() => setCvStepDone(id), delays[i + 1] - 100);
+        }
+    });
+
+    // AJAX: parse CV
+    const formData = new FormData();
+    formData.append('cv_file', file);
+    formData.append('_token', document.querySelector('meta[name="csrf-token"]') ?
+        document.querySelector('meta[name="csrf-token"]').content :
+        '{{ csrf_token() }}');
+
+    const minDelay  = new Promise(r => setTimeout(r, 3400));
+    const parseCall = fetch('{{ route("tutor.onboarding.parse-cv") }}', {
+        method: 'POST',
+        body: formData,
+        headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Accept': 'application/json' },
+    }).then(r => r.json()).catch(() => ({}));
+
+    Promise.all([minDelay, parseCall]).then(([, data]) => {
+        setCvStepDone('summary');
+        setTimeout(() => {
+            document.getElementById('cv-processing-overlay').classList.remove('active');
+            document.body.style.overflow = '';
+            fillFormFromParsed(data || {});
+            showView('manual');
+        }, 400);
+    });
+}
+
+/* ════════════════════════════════════════
+   FILL FORM FROM PARSED CV DATA
+════════════════════════════════════════ */
+function getLevelLabel(level) {
+    return {basic:'Dasar', conversational:'Percakapan', fluent:'Fasih', native:'Penutur Asli / Bilingual'}[level] || 'Percakapan';
+}
+
+function fillFormFromParsed(data) {
+    if (!data) return;
+
+    // Display name
+    if (data.display_name) {
+        const el = document.getElementById('display-name-text');
+        el.textContent = data.display_name;
+        el.classList.remove('placeholder');
+        document.getElementById('hidden-display-name').value = data.display_name;
+        document.getElementById('input-display-name').value  = data.display_name;
+        requiredFields.display_name = true;
+    }
+
+    // Title
+    if (data.title) {
+        const el = document.getElementById('title-text');
+        el.textContent = data.title;
+        el.classList.remove('placeholder');
+        document.getElementById('hidden-title').value = data.title;
+        document.getElementById('input-title').value  = data.title;
+        requiredFields.title = true;
+    }
+
+    // Bio / Summary
+    if (data.bio && data.bio.length > 0) {
+        const ta = document.getElementById('about-textarea');
+        ta.value = data.bio;
+        document.getElementById('hidden-about').value = data.bio;
+        updateAboutCount(data.bio);
+        // Open about panel to show content
+        if (data.bio.length >= 150) {
+            togglePanelNew('about', null);
+        }
+    }
+
+    // Languages
+    if (Array.isArray(data.languages) && data.languages.length > 0) {
+        languages = data.languages.map(l => ({
+            lang: l.lang, level: l.level,
+            label: l.lang, levelLabel: getLevelLabel(l.level),
+        }));
+        renderLangTags();
+        syncLangHidden();
+    }
+
+    // Skills (max 10)
+    if (Array.isArray(data.skills) && data.skills.length > 0) {
+        skills = data.skills.slice(0, 10).map(s => ({ name: s.name, level: s.level || 'Menengah' }));
+        renderSkillCards();
+        syncSkillsHidden();
+        requiredFields.skills = true;
+    }
+
+    // Work experience
+    if (Array.isArray(data.experience) && data.experience.length > 0) {
+        workEntries = data.experience.map(e => ({
+            title:   e.title   || '',
+            type:    '',
+            company: e.company || '',
+            start:   e.start_year || '',
+            end:     e.end_year   || '',
+            desc:    e.description || '',
+        }));
+        renderWorkItems();
+        syncWorkHidden();
+    }
+
+    // Education
+    if (Array.isArray(data.education) && data.education.length > 0) {
+        eduEntries = data.education.map(e => ({
+            institution: e.institution     || '',
+            field:       e.field           || '',
+            year:        e.graduation_year || '',
+        }));
+        renderEduItems();
+        syncEduHidden();
+    }
+
+    // Certifications
+    if (Array.isArray(data.certifications) && data.certifications.length > 0) {
+        certEntries = data.certifications.map(c => ({
+            name:   c.name   || '',
+            issuer: c.issuer || '',
+            year:   c.year   || '',
+        }));
+        renderCertItems();
+        syncCertHidden();
+    }
+
+    checkFormValid();
+    updateSectionPreviews();
 }
 
 /* ESC key */
@@ -1674,11 +1951,44 @@ checkFormValid();
 showView('start');
 </script>
 
+<!-- CV Processing Overlay -->
+<div class="cv-processing-overlay" id="cv-processing-overlay">
+    <div class="cv-processing-bg-blur"></div>
+    <div class="cv-processing-card">
+        <h2 class="cv-processing-title">Sedang membaca profilmu...</h2>
+        <div id="cv-step-reading" class="cv-step-row">
+            <div class="cv-step-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <span class="cv-step-label">Membaca file Anda</span>
+            <div class="cv-step-status" id="status-reading"><svg class="cv-step-pending-el" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg></div>
+        </div>
+        <div id="cv-step-name" class="cv-step-row">
+            <div class="cv-step-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <span class="cv-step-label">Mendapatkan nama Anda</span>
+            <div class="cv-step-status" id="status-name"><svg class="cv-step-pending-el" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg></div>
+        </div>
+        <div id="cv-step-profession" class="cv-step-row">
+            <div class="cv-step-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+            <span class="cv-step-label">Mendeteksi profesi Anda</span>
+            <div class="cv-step-status" id="status-profession"><svg class="cv-step-pending-el" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg></div>
+        </div>
+        <div id="cv-step-languages" class="cv-step-row">
+            <div class="cv-step-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <span class="cv-step-label">Memindai bahasa</span>
+            <div class="cv-step-status" id="status-languages"><svg class="cv-step-pending-el" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg></div>
+        </div>
+        <div id="cv-step-summary" class="cv-step-row">
+            <div class="cv-step-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+            <span class="cv-step-label">Menulis ringkasan Anda</span>
+            <div class="cv-step-status" id="status-summary"><svg class="cv-step-pending-el" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg></div>
+        </div>
+    </div>
+</div>
+
 <!-- Splash Screen -->
 <div class="splash-screen" id="splash-screen">
     <div class="splash-logo">
         <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="40" height="40" rx="10" fill="#1dbf73"/>
+            <rect width="40" height="40" rx="10" fill="#B088DE"/>
             <path d="M12 28 L20 12 L28 28" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M15 22 H25" stroke="white" stroke-width="3" stroke-linecap="round"/>
         </svg>

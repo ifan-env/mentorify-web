@@ -1,22 +1,11 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 
+// Kolom price_per_session sudah nullable sejak create_tutor_profiles_table.
+// Migration ini dipertahankan agar urutan migrasi tidak berubah.
 return new class extends Migration
 {
-    public function up(): void
-    {
-        Schema::table('tutor_profiles', function (Blueprint $table) {
-            $table->decimal('price_per_session', 12, 2)->nullable()->change();
-        });
-    }
-
-    public function down(): void
-    {
-        Schema::table('tutor_profiles', function (Blueprint $table) {
-            $table->decimal('price_per_session', 12, 2)->nullable(false)->change();
-        });
-    }
+    public function up(): void {}
+    public function down(): void {}
 };

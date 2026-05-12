@@ -3,54 +3,56 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Redirect;
-use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\BookingController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
+use App\Http\Controllers\Admin\EbookController;
+use App\Http\Controllers\Admin\LandingController;
+use App\Http\Controllers\Admin\ReviewController;
+use App\Http\Controllers\Admin\TutorController;
+use App\Http\Controllers\Admin\TutorRegistrationController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\WalletController;
+use App\Http\Controllers\Auth\GoogleAuthController;
+use App\Http\Controllers\Auth\OtpVerificationController;
+use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
+use App\Http\Controllers\Tutor\ProfileController as TutorProfileController;
+use App\Http\Controllers\Tutor\ReviewController as TutorReviewController;
+use App\Http\Controllers\Tutor\ScheduleController as TutorScheduleController;
+use App\Http\Controllers\Tutor\TutorOnboardingController;
 
-// Import Controllers
-use App\Http\Controllers\Admin\{
-    LandingController,
-    ProfileController,
-    AdminController,
-    UserController,
-    TutorController,
-    ReviewController,
-    EbookController,
-    BookingController,
-    WalletController,
-    TutorRegistrationController,
-    DashboardController as AdminDashboard
-};
-use App\Http\Controllers\Auth\{OtpVerificationController, RoleSelectionController, GoogleAuthController};
-use App\Http\Controllers\Tutor\{
-    DashboardController as TutorDashboard,
-    ReviewController as TutorReviewController,
-    TutorOnboardingController,
-    ProfileController as TutorProfileController,
-    ScheduleController as TutorScheduleController
-};
-
-/*
-|--------------------------------------------------------------------------
-| 1. PUBLIC ROUTES & AUTHENTICATION
-|--------------------------------------------------------------------------
-*/
-
+// ==============================================================
+// 1. ZONA PUBLIK (Bisa diakses siapa saja tanpa login)
+// ==============================================================
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::get('/jadi-pengajar', [LandingController::class, 'tutorLanding'])->name('pengajar');
+Route::view('/tentang-kami', 'landing.tentang-kami')->name('tentang-kami');
+Route::view('/karier', 'landing.karier')->name('karier');
+Route::view('/blog', 'landing.blog')->name('blog');
+Route::view('/kebijakan-privasi', 'landing.kebijakan-privasi')->name('kebijakan-privasi');
+Route::view('/syarat-ketentuan', 'landing.syarat-ketentuan')->name('syarat-ketentuan');
 
-// Redirector cerdas setelah login
-Route::get('/home', function () {
-    if (Auth::check()) {
-        return Auth::user()->role_id == 1
-            ? redirect()->route('admin.dashboard')
-            : redirect()->route('landing');
-    }
-    return redirect()->route('login');
-})->name('home');
+// Rute sementara untuk melihat UI Login Modern
+Route::get('/login-modern', function () {
+    return view('auth.login-modern');
+})->name('login.modern');
+
+
+// ==============================================================
+// 2. ZONA GENERAL AUTH (Bisa diakses siapa saja yang sudah login)
+// ==============================================================
+Route::middleware('auth')->group(function () {
+
+    // Default Dashboard (untuk Student)
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->middleware('verified')->name('dashboard');
+});
 
 // Social Auth (Google)
 Route::controller(GoogleAuthController::class)->group(function () {
-    Route::get('/auth/google', 'redirect')->name('google.redirect');
-    Route::get('/auth/google/callback', 'callback')->name('google.callback');
+    Route::get('/auth/google', 'redirect')->name('auth.google');
+    Route::get('/auth/google/callback', 'callback')->name('auth.google.callback');
 });
 
 // OTP Verification
@@ -85,10 +87,9 @@ Route::get('lang/{locale}', function ($locale) {
 |--------------------------------------------------------------------------
 */
 Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () {
-    Route::get('/onboarding',            [TutorOnboardingController::class, 'start'])->name('onboarding.start');
-    Route::get('/onboarding/manual',     [TutorOnboardingController::class, 'manual'])->name('onboarding.manual');
-    Route::post('/onboarding/manual',    [TutorOnboardingController::class, 'manualStore'])->name('onboarding.manual.store');
-    Route::post('/onboarding/upload-cv', [TutorOnboardingController::class, 'uploadCv'])->name('onboarding.upload-cv');
+    Route::get('/onboarding',            [TutorOnboardingController::class, 'start'])       ->name('onboarding.start');
+    Route::post('/onboarding/manual',    [TutorOnboardingController::class, 'manualStore']) ->name('onboarding.manual.store');
+    Route::post('/onboarding/upload-cv', [TutorOnboardingController::class, 'uploadCv'])    ->name('onboarding.upload-cv');
 });
 
 // --- FITUR TUTOR: Butuh login + sudah punya role tutor ---
