@@ -17,6 +17,7 @@ Route::post('/verify-otp', [AuthController::class, 'verifyOtp']); // <-- Rute ba
 Route::get('/tutors', [TutorController::class, 'index']);
 Route::get('/tutors/{id}', [TutorController::class, 'show']);
 
+// Route pake token
 // Route Tertutup (Butuh Token)
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
