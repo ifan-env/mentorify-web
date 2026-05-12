@@ -8,6 +8,8 @@ class Schedule extends Model
 {
     protected $fillable = [
         'tutor_id',
+        'title',
+        'description',
         'date',
         'start_time',
         'end_time'

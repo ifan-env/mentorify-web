@@ -150,19 +150,12 @@
                     </div>
                 </div>
                 @empty
-                <div class="col-span-3 bg-white rounded-[20px] p-[20px] flex items-center justify-center border border-dashed border-gray-300">
+                <!-- Tampilan jika belum ada jadwal sama sekali. Dibuat span 4 agar memenuhi grid. -->
+                <div class="col-span-4 bg-white rounded-[20px] p-[20px] flex items-center justify-center border border-dashed border-gray-300 min-h-[140px]">
                     <p class="text-gray-500 text-sm font-medium">Belum ada jadwal kelas mendatang.</p>
                 </div>
                 @endforelse
 
-                <div class="bg-white border-2 border-dashed border-[#C4B5FD] rounded-[20px] p-[20px] flex flex-col items-center justify-center cursor-pointer hover:bg-purple-50 transition min-h-[140px]">
-                    <div class="w-[36px] h-[36px] rounded-full border border-[#C4B5FD] text-[#6D28D9] flex items-center justify-center mb-[8px]">
-                        <svg class="w-[16px] h-[16px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                        </svg>
-                    </div>
-                    <span class="text-[#6D28D9] font-semibold text-[13px] text-center">View<br>more</span>
-                </div>
             </div>
 
             <div class="flex items-center justify-between mt-2 shrink-0">
@@ -238,7 +231,7 @@
             <h4 class="font-['Sora'] text-[15px] font-bold text-[#1E1B4B] mb-[3px]">{{ $tutorName }}</h4>
             <p class="text-[12px] text-[#8B8FA8] mb-[20px] font-medium text-center">{{ $tutorEducation }}</p>
 
-            <a href="{{ route('profile.edit') }}" class="w-full text-center block bg-[#EDE9FE] text-[#6D28D9] rounded-[10px] p-[10px] text-[13px] font-semibold cursor-pointer mb-[24px] transition-colors hover:bg-[#DDD6FE]">
+            <a href="{{ route('tutor.settings') }}" class="w-full text-center block bg-[#EDE9FE] text-[#6D28D9] rounded-[10px] p-[10px] text-[13px] font-semibold cursor-pointer mb-[24px] transition-colors hover:bg-[#DDD6FE]">
                 ✏ Edit Profile
             </a>
 

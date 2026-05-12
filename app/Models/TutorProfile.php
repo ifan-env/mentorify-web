@@ -8,11 +8,29 @@ class TutorProfile extends Model
 {
     protected $fillable = [
         'user_id',
+        'status',
         'bio',
         'education',
         'experience',
         'price_per_session',
-        'rating'
+        'rating',
+        'display_name',
+        'title',
+        'avatar',
+        'cv_file',
+        'languages',
+        'skills',
+        'certifications',
+        'portfolio_links',
+    ];
+
+    protected $casts = [
+        'languages'         => 'array',
+        'skills'            => 'array',
+        'certifications'    => 'array',
+        'portfolio_links'   => 'array',
+        'price_per_session' => 'decimal:2',
+        'rating'            => 'float',
     ];
 
     public function user()
