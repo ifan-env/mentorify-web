@@ -16,8 +16,12 @@ class CheckRole
             return redirect('login');
         }
 
-        // Ambil nama role dari database
-        $userRole = strtolower($request->user()->role->name);
+        $role = $request->user()->role;
+        if (! $role) {
+            abort(403, 'Akun tidak memiliki role yang valid.');
+        }
+
+        $userRole = strtolower($role->name);
 
         // Jika rolenya TIDAK SAMA dengan yang diizinkan di Route, blokir!
         if ($userRole !== $role) {

@@ -97,13 +97,26 @@ class CheckoutController extends Controller
     public function notificationHandler(Request $request)
     {
         $payload = $request->all();
-        $orderId = $payload['order_id']; // Contoh: TRX-10
+
+        $required = ['order_id', 'status_code', 'gross_amount', 'signature_key', 'transaction_status'];
+        foreach ($required as $key) {
+            if (! array_key_exists($key, $payload) || $payload[$key] === null || $payload[$key] === '') {
+                return response()->json(['status' => 'error', 'message' => 'Invalid notification payload'], 400);
+            }
+        }
+
+        $orderId = $payload['order_id'];
         $statusCode = $payload['status_code'];
         $grossAmount = $payload['gross_amount'];
         $signatureKey = $payload['signature_key'];
         $transactionStatus = $payload['transaction_status'];
 
         $serverKey = env('MIDTRANS_SERVER_KEY');
+        if (! $serverKey) {
+            Log::error('Midtrans notification: MIDTRANS_SERVER_KEY tidak di-set');
+
+            return response()->json(['status' => 'error', 'message' => 'Server misconfigured'], 500);
+        }
 
         // 1. Verifikasi Signature Key
         $mySignatureKey = hash('sha512', $orderId . $statusCode . $grossAmount . $serverKey);

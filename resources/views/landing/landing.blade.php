@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1377,18 +1377,7 @@
         /* panel switch */
         .auth-panel { display: none; }
         .auth-panel.active { display: block; }
-
-        /* ── Lang switcher (guest) ── */
-        .nav-lang-btn { display: flex; align-items: center; gap: 5px; background: none; border: 1.5px solid var(--border-strong); border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; font-family: inherit; transition: border-color 0.18s, color 0.18s; position: relative; }
-        .nav-lang-btn:hover { border-color: var(--text); color: var(--text); }
-        .nav-lang-dropdown { position: absolute; top: calc(100% + 8px); right: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.10); padding: 6px; min-width: 170px; z-index: 300; display: none; }
-        .nav-lang-dropdown.open { display: block; }
-        .nav-lang-option { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; font-size: 13px; color: var(--text); transition: background 0.13s; text-decoration: none; }
-        .nav-lang-option:hover { background: var(--surface2); }
-        .nav-lang-option .check { margin-left: auto; color: var(--accent); }
-
-        /* â”€â”€ PROFILE DROPDOWN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-
+        /* PROFILE DROPDOWN */
         /* Wrapper relatif agar dropdown bisa diposisikan */
         .nav-avatar-wrap {
             position: relative;
@@ -2091,22 +2080,7 @@
             <a href="#features" class="hide-mobile">{{ __('Content') }}</a>
             <a href="{{ route('pengajar') }}" class="hide-mobile">{{ __('Become a Tutor') }}</a>
             @guest
-                <div style="position:relative;" id="nav-lang-wrap">
-                    <button class="nav-lang-btn" onclick="toggleLangMenu(event)">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                        {{ strtoupper(app()->getLocale()) }}
-                    </button>
-                    <div class="nav-lang-dropdown" id="nav-lang-dropdown">
-                        <a href="{{ route('lang.switch', 'id') }}" class="nav-lang-option">
-                            <span>🇮🇩</span> {{ __('Indonesian') }}
-                            @if(app()->getLocale() === 'id') <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> @endif
-                        </a>
-                        <a href="{{ route('lang.switch', 'en') }}" class="nav-lang-option">
-                            <span>🇬🇧</span> {{ __('English') }}
-                            @if(app()->getLocale() === 'en') <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> @endif
-                        </a>
-                    </div>
-                </div>
+                <x-lang-switcher variant="nav" />
                 <a href="{{ route('login') }}" class="hide-mobile" onclick="openAuthModal('login');return false;">{{ __('Sign In') }}</a>
                 <a href="{{ route('register') }}" class="nav-cta" onclick="openAuthModal('register');return false;">{{ __('Join') }}</a>
             @endguest
@@ -2178,26 +2152,13 @@
                                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
                             </svg>
                         </span>
-                        <span class="dd-item-label">Bahasa</span>
-                        <span id="current-lang-badge" class="dd-item-badge gray">ID</span>
+                        <span class="dd-item-label">{{ __('Language') }}</span>
+                        <span id="current-lang-badge" class="dd-item-badge gray">{{ strtoupper(app()->getLocale()) }}</span>
                     </div>
         
                     {{-- Language sub-options (inline toggle) --}}
                     <div id="lang-submenu" style="display:none; padding: 0 8px 4px;">
-                        <a href="{{ route('lang.switch', 'id') }}" class="dd-item" style="padding: 8px 10px; font-size:13px; border-radius:8px;">
-                            <span style="font-size:16px; line-height:1;">ðŸ‡®ðŸ‡©</span>
-                            <span class="dd-item-label">Bahasa Indonesia</span>
-                            @if(app()->getLocale() === 'id')
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B088DE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                            @endif
-                        </a>
-                        <a href="{{ route('lang.switch', 'en') }}" class="dd-item" style="padding: 8px 10px; font-size:13px; border-radius:8px;">
-                            <span style="font-size:16px; line-height:1;">ðŸ‡¬ðŸ‡§</span>
-                            <span class="dd-item-label">English</span>
-                            @if(app()->getLocale() === 'en')
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B088DE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                            @endif
-                        </a>
+                        <x-lang-switcher variant="submenu" />
                     </div>
         
                     {{-- Bantuan & Dukungan --}}
@@ -2670,8 +2631,7 @@
             track.scrollLeft = scrollLeft - walk;
         });
     })();
-
-    /* â”€â”€ PROFILE DROPDOWN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        /* PROFILE DROPDOWN */
     (function () {
         const avatarBtn = document.getElementById('nav-avatar-btn');
         const dropdown  = document.getElementById('profile-dropdown');
@@ -2728,23 +2688,12 @@
         sub.style.display = isOpen ? 'none' : 'block';
     };
 
-    window.toggleLangMenu = function (e) {
-        e.stopPropagation();
-        document.getElementById('nav-lang-dropdown')?.classList.toggle('open');
-    };
-
-    document.addEventListener('click', function () {
-        document.getElementById('nav-lang-dropdown')?.classList.remove('open');
-    });
-
-    // Sync badge bahasa dengan sesi aktif
+    // Sync badge bahasa dengan locale aktif (document.lang diset server)
     (function () {
         const badge = document.getElementById('current-lang-badge');
         if (!badge) return;
-        // Ambil dari cookie/session via data attribute jika perlu
-        // Untuk sekarang kita deteksi dari URL yang aktif
         const locale = document.documentElement.lang || 'id';
-        badge.textContent = locale.toUpperCase();
+        badge.textContent = locale.replace('-', '_').split('_')[0].toUpperCase();
     })();
 </script>
 

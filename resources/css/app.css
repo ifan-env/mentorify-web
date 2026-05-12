@@ -1,3 +1,62 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+| Shared language switcher (landing, company, landing-tutor).
+| Uses CSS variables when present (:root on those pages), else neutral fallbacks.
+*/
+.nav-lang-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: 1.5px solid var(--border-strong, rgba(0, 0, 0, 0.14));
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted, #555);
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.18s, color 0.18s;
+    position: relative;
+}
+.nav-lang-btn:hover {
+    border-color: var(--text, #0a0a0a);
+    color: var(--text, #0a0a0a);
+}
+.nav-lang-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: #fff;
+    border: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    padding: 6px;
+    min-width: 170px;
+    z-index: 300;
+    display: none;
+}
+.nav-lang-dropdown.open {
+    display: block;
+}
+.nav-lang-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text, #0a0a0a);
+    transition: background 0.13s;
+    text-decoration: none;
+}
+.nav-lang-option:hover {
+    background: var(--surface2, #f2f2f2);
+}
+.nav-lang-option .check {
+    margin-left: auto;
+    color: var(--accent, #7c3aed);
+}

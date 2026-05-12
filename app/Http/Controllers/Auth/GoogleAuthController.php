@@ -34,14 +34,14 @@ class GoogleAuthController extends Controller
                 }
                 Auth::login($user);
             } else {
-                // Jika belum ada, buat user baru (Default role: Student/User -> id 4)
+                // User baru: role student (sesuai RoleSeeder, id 3 = student)
                 $user = User::create([
                     'name' => $googleUser->getName(),
                     'email' => $googleUser->getEmail(),
                     'google_id' => $googleUser->getId(),
-                    'password' => Hash::make(Str::random(24)), // Beri password acak karena dia login via Google
-                    'role_id' => 4, // Default role
-                    'email_verified_at' => now(), // Otomatis terverifikasi karena Google sudah valid
+                    'password' => Hash::make(Str::random(24)),
+                    'role_id' => 3,
+                    'email_verified_at' => now(),
                 ]);
                 Auth::login($user);
             }
