@@ -12,10 +12,13 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::post('/register', [AuthController::class, 'register']); // <-- Rute baru
 Route::post('/verify-otp', [AuthController::class, 'verifyOtp']); // <-- Rute baru
 
+
 // Route pake token
+
 Route::get('/tutors', [TutorController::class, 'index']);
 Route::get('/tutors/{id}', [TutorController::class, 'show']);
 
+// Route pake token
 // Route Tertutup (Butuh Token)
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -26,7 +29,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/checkout/status/{schedule_id}', [CheckoutController::class, 'getStatus']);
 
+
     // Ambil data user mau login
+
 
     Route::get('/user', function (Request $request) {
         return $request->user();
