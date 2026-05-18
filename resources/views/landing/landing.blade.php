@@ -2185,14 +2185,14 @@
                     {{-- Language sub-options (inline toggle) --}}
                     <div id="lang-submenu" style="display:none; padding: 0 8px 4px;">
                         <a href="{{ route('lang.switch', 'id') }}" class="dd-item" style="padding: 8px 10px; font-size:13px; border-radius:8px;">
-                            <span style="font-size:16px; line-height:1;">ðŸ‡®ðŸ‡©</span>
+                            <span style="font-size:16px; line-height:1;"></span>
                             <span class="dd-item-label">Bahasa Indonesia</span>
                             @if(app()->getLocale() === 'id')
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B088DE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                             @endif
                         </a>
                         <a href="{{ route('lang.switch', 'en') }}" class="dd-item" style="padding: 8px 10px; font-size:13px; border-radius:8px;">
-                            <span style="font-size:16px; line-height:1;">ðŸ‡¬ðŸ‡§</span>
+                            <span style="font-size:16px; line-height:1;"></span>
                             <span class="dd-item-label">English</span>
                             @if(app()->getLocale() === 'en')
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B088DE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
