@@ -40,6 +40,11 @@ class User extends Authenticatable
         return $this->hasOne(Wallet::class);
     }
 
+    public function withdrawals()
+    {
+        return $this->hasMany(Withdrawal::class);
+    }
+
 
     public function tutorProfile()
     {
