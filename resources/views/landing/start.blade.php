@@ -227,10 +227,14 @@
             background: #fff;
             border: 1px solid #e4e4e4;
             border-radius: 12px;
-            overflow: hidden;
+            overflow: visible;
             margin-bottom: 12px;
             box-shadow: 0 1px 4px rgba(0,0,0,0.05);
         }
+        /* Clip first/last children to preserve rounded corners without overflow:hidden */
+        .section-block > *:first-child { border-radius: 12px 12px 0 0; }
+        .section-block > *:last-child  { border-radius: 0 0 12px 12px; }
+        .section-block > *:only-child  { border-radius: 12px; }
         .section-block:last-child { margin-bottom: 0; }
 
         /* ── Profile header inside card ── */
@@ -239,7 +243,6 @@
             display: flex;
             align-items: flex-start;
             gap: 20px;
-            border-bottom: 1px solid #f0f0f0;
             margin-bottom: 16px;
         }
 
@@ -380,16 +383,16 @@
             position: relative;
         }
 
-        /* Two-column layout for Edu + Cert */
-        .section-two-col {
+        /* Two separate blocks for Edu + Cert side by side */
+        .section-two-blocks {
             display: grid;
             grid-template-columns: 1fr 1fr;
+            align-items: start;
+            gap: 12px;
+            margin-bottom: 12px;
         }
-        .section-two-col .section-card-new {
-            flex-direction: column;
-        }
-        .section-two-col .section-card-new:first-child {
-            border-right: 1px solid #f0f0f0;
+        .section-two-blocks .section-block {
+            margin-bottom: 0;
         }
 
         .section-card-left { flex: 1; min-width: 0; }
@@ -477,25 +480,12 @@
         /* For single-card sections (not two-col), condense the header */
         .section-block:has(> .section-expand-panel-new.open) > .section-card-new {
             padding: 20px 28px 16px;
-            border-bottom: 1px solid #f0f0f0;
         }
         .section-block:has(> .section-expand-panel-new.open) > .section-card-new .section-card-title {
-            font-size: 18px;
             margin-bottom: 0;
         }
         .section-block:has(> .section-expand-panel-new.open) > .section-card-new .section-optional-badge {
             display: none;
-        }
-        /* For two-col sections (edu+cert), condense the two-col header */
-        .section-block:has(> .section-expand-panel-new.open) > .section-two-col {
-            border-bottom: 1px solid #f0f0f0;
-        }
-        .section-block:has(> .section-expand-panel-new.open) > .section-two-col .section-card-new {
-            padding: 16px 20px;
-        }
-        .section-block:has(> .section-expand-panel-new.open) > .section-two-col .section-card-title {
-            font-size: 16px;
-            margin-bottom: 6px;
         }
 
         /* ── Section preview cards ── */
@@ -510,14 +500,14 @@
         .section-preview-card[onclick]:hover { background: #fafafa; }
         .section-preview-header {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
+            flex-direction: column;
+            align-items: flex-start;
             margin-bottom: 16px;
             gap: 12px;
             flex-wrap: wrap;
         }
         .section-preview-title {
-            font-size: 17px;
+            font-size: 20px;
             font-weight: 700;
             color: #1a1a1a;
             letter-spacing: -0.02em;
@@ -605,7 +595,8 @@
         .about-char-count { font-size: 12px; color: #9ca3af; }
 
         /* Skill */
-        .skill-add-box { margin: 16px 28px 24px; border: 2px solid #1a1a1a; border-radius: 12px; overflow: hidden; padding: 0; background: #fff; }
+        .skill-add-box { margin: 16px 28px 24px; border: 2px solid #1a1a1a; border-radius: 12px; overflow: visible; padding: 0; background: #fff; }
+        .section-preview-card .skill-add-box { margin: 0 0 16px; }
         .skill-add-box-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #f0f0f0; }
         .skill-add-box-title { font-size: 15px; font-weight: 600; color: #1a1a1a; display: flex; align-items: center; gap: 6px; }
         .skill-add-box-close { background: none; border: none; cursor: pointer; color: #9ca3af; padding: 4px; transition: color 0.15s; display: flex; align-items: center; }
@@ -619,17 +610,76 @@
         .skill-input-text { cursor: text !important; }
         .skill-input-text::placeholder { color: #9ca3af; }
         .skill-select-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #9ca3af; pointer-events: none; }
+        .skill-chevron { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #9ca3af; pointer-events: none; }
+        /* ── Modern skill combobox (skf = skill field) ── */
+        .skf-wrap { position: relative; }
+        .skf-input, .skf-display {
+            width: 100%; border: 1.5px solid #e0e0e0; border-radius: 8px;
+            padding: 11px 40px 11px 14px; font-size: 14px; font-family: inherit;
+            color: #1a1a1a; background: #fff; outline: none; box-sizing: border-box;
+            transition: border-color 0.15s, border-radius 0.15s;
+        }
+        .skf-input { cursor: text; }
+        .skf-input::placeholder { color: #9ca3af; }
+        .skf-display {
+            display: flex; align-items: center; cursor: pointer; user-select: none;
+            min-height: 44px;
+        }
+        .skf-display-placeholder { color: #9ca3af; }
+        .skf-display-text { color: #1a1a1a; }
+        .skf-wrap.open .skf-input,
+        .skf-wrap.open .skf-display {
+            border-color: #1a1a1a; border-radius: 8px;
+        }
+        .skf-chevron {
+            position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
+            pointer-events: none; color: #6b7280;
+            transition: transform 0.2s;
+        }
+        .skf-wrap.open .skf-chevron { transform: translateY(-50%) rotate(180deg); }
+        .skf-panel {
+            display: none; position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+            background: #fff; border: none;
+            border-radius: 10px; z-index: 9999;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+        }
+        .skf-wrap.open .skf-panel { display: block; }
+        .skf-list { max-height: 224px; overflow-y: auto; }
+        .skf-list::-webkit-scrollbar { width: 5px; }
+        .skf-list::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        .skf-hint { padding: 14px 16px; text-align: center; font-size: 14px; color: #9ca3af; }
+        .skf-empty { padding: 12px 16px; font-size: 13px; color: #9ca3af; font-style: italic; }
+        .skf-item {
+            padding: 11px 16px; cursor: pointer; font-size: 14px; color: #1a1a1a;
+            transition: background 0.1s; border-bottom: 1px solid #f5f5f5;
+        }
+        .skf-item:last-child { border-bottom: none; }
+        .skf-item:hover, .skf-item.focused { background: #f5f5f5; }
         .skill-form-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px 16px; }
         .btn-cancel-sm { background: none; border: 1.5px solid #e0e0e0; border-radius: 8px; padding: 8px 18px; font-size: 13px; font-weight: 500; color: #374151; cursor: pointer; font-family: inherit; transition: background 0.15s; }
         .btn-cancel-sm:hover { background: #f5f5f5; }
         .btn-save-sm { background: #1a1a1a; border: none; border-radius: 8px; padding: 8px 18px; font-size: 13px; font-weight: 600; color: #fff; cursor: pointer; font-family: inherit; transition: background 0.15s; }
         .btn-save-sm:hover { background: #2d2d2d; }
-        .skill-cards-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
-        .skill-card-item { background: #fff; border: 1px solid #e8e8e8; border-radius: 10px; padding: 14px 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+        .skill-cards-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; align-items: start; margin-top: 12px; }
+        .skill-card-item { background: #fff; border: 1px solid #e8e8e8; border-radius: 10px; padding: 14px 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; transition: border-color 0.18s; cursor: default; }
+        .skill-card-item:not(.skill-card-edit):hover { border-color: #1a1a1a; }
         .skill-card-name { font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 2px; }
         .skill-card-level { font-size: 12px; color: #9ca3af; }
         .skill-card-menu { background: none; border: none; cursor: pointer; color: #9ca3af; padding: 2px; display: flex; align-items: center; }
         .skill-card-menu:hover { color: #374151; }
+        .skill-card-menu-wrap { position: relative; flex-shrink: 0; }
+        .skill-card-dropdown { display: none; position: absolute; top: calc(100% + 6px); right: 0; background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.13); z-index: 300; min-width: 140px; overflow: hidden; }
+        .skill-card-dropdown.open { display: block; }
+        .skill-card-dropdown-item { display: flex; align-items: center; gap: 10px; padding: 12px 16px; font-size: 14px; color: #1a1a1a; cursor: pointer; transition: background 0.1s; }
+        .skill-card-dropdown-item:hover { background: #f5f5f5; }
+        .skill-card-dropdown-item.danger { color: #ef4444; }
+        .skill-card-edit { display: block; border-color: #1a1a1a !important; }
+        .skill-edit-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+        .skill-delete-link { background: none; border: none; cursor: pointer; font-size: 13px; font-weight: 400; color: #6b7280; padding: 0; font-family: inherit; transition: color 0.15s; }
+        .skill-delete-link:hover { color: #ef4444; }
+        .btn-update-sm { background: #1a1a1a; border: none; border-radius: 8px; padding: 7px 14px; font-size: 13px; font-weight: 600; color: #fff; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+        .btn-update-sm:hover { background: #2d2d2d; }
+        .btn-update-sm:disabled { background: #e5e7eb; color: #9ca3af; cursor: not-allowed; }
 
         /* Work/Edu/Cert item */
         .section-items-list { display: flex; flex-direction: column; gap: 10px; }
@@ -661,8 +711,15 @@
         .splash-spinner { width: 36px; height: 36px; border: 3px solid #e0e0e0; border-top-color: #B088DE; border-radius: 50%; animation: spin 0.75s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
         .portfolio-avatar-blur { position: absolute; border-radius: 50%; backdrop-filter: blur(5px) brightness(0.96); -webkit-backdrop-filter: blur(5px) brightness(0.96); z-index: 1; pointer-events: none; }
-        .portfolio-blur-bg { position: absolute; inset: 0; background: #fff; z-index: 2; }
-        .portfolio-content { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; z-index: 3; }
+        .portfolio-blur-bg {
+            position: absolute; inset: 0; z-index: 2;
+            background:
+                radial-gradient(circle at 88% 12%, rgba(176,136,222,0.22) 0%, rgba(176,136,222,0.08) 35%, transparent 60%),
+                radial-gradient(circle at 10% 88%, rgba(176,136,222,0.15) 0%, rgba(176,136,222,0.05) 35%, transparent 55%),
+                radial-gradient(circle at 50% 50%, rgba(176,136,222,0.04) 0%, transparent 70%),
+                #fff;
+        }
+        .portfolio-content { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 24px 80px; z-index: 3; }
         .portfolio-heading { font-size: clamp(20px, 3.5vw, 28px); font-weight: 700; letter-spacing: -0.03em; color: #1a1a1a; text-align: center; margin-bottom: 6px; }
         .portfolio-sub { font-size: 14px; color: #9ca3af; text-align: center; margin-bottom: 32px; }
         .portfolio-card { width: 100%; max-width: 580px; background: #fff; border: 1px solid #e0e0e0; border-radius: 18px; padding: 28px 28px 24px; box-shadow: 0 4px 24px rgba(0,0,0,0.07); }
@@ -931,33 +988,44 @@
                             <span>Tambahkan bahasa yang kamu gunakan saat mengajar beserta tingkat kefasihanmu.</span>
                         </div>
                         <div class="lang-popover-body">
-                            <div class="custom-select-wrap">
-                                <select class="custom-select" id="lang-select">
-                                    <option value="">Pilih Bahasa</option>
-                                    <option value="Bahasa Indonesia" selected>Bahasa Indonesia</option>
-                                    <option value="English">English</option>
-                                    <option value="Jawa">Jawa</option>
-                                    <option value="Sunda">Sunda</option>
-                                    <option value="Mandarin">Mandarin</option>
-                                    <option value="Arabic">Arab</option>
-                                    <option value="Japanese">Jepang</option>
-                                    <option value="Korean">Korea</option>
-                                    <option value="French">Prancis</option>
-                                    <option value="German">Jerman</option>
-                                    <option value="Spanish">Spanyol</option>
-                                </select>
-                                <div class="custom-select-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+                            <div class="skf-wrap" id="skf-lang-select" style="margin-bottom:10px;" tabindex="0"
+                                onclick="skfToggle('skf-lang-select')"
+                                onblur="setTimeout(()=>skfClose('skf-lang-select'),150)">
+                                <div class="skf-display">
+                                    <span id="skf-lang-select-txt" class="skf-display-placeholder">Pilih Bahasa</span>
+                                </div>
+                                <svg class="skf-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                <div class="skf-panel">
+                                    <div class="skf-list">
+                                        <div class="skf-item" onmousedown="selectLang('Bahasa Indonesia','Bahasa Indonesia')">Bahasa Indonesia</div>
+                                        <div class="skf-item" onmousedown="selectLang('English','English')">English</div>
+                                        <div class="skf-item" onmousedown="selectLang('Jawa','Jawa')">Jawa</div>
+                                        <div class="skf-item" onmousedown="selectLang('Sunda','Sunda')">Sunda</div>
+                                        <div class="skf-item" onmousedown="selectLang('Mandarin','Mandarin')">Mandarin</div>
+                                        <div class="skf-item" onmousedown="selectLang('Arabic','Arab')">Arab</div>
+                                        <div class="skf-item" onmousedown="selectLang('Japanese','Jepang')">Jepang</div>
+                                        <div class="skf-item" onmousedown="selectLang('Korean','Korea')">Korea</div>
+                                        <div class="skf-item" onmousedown="selectLang('French','Prancis')">Prancis</div>
+                                        <div class="skf-item" onmousedown="selectLang('German','Jerman')">Jerman</div>
+                                        <div class="skf-item" onmousedown="selectLang('Spanish','Spanyol')">Spanyol</div>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="lang-select" value="">
                             </div>
-                            <div class="level-dropdown-wrap">
-                                <button type="button" class="level-dropdown-trigger" id="level-trigger" onclick="toggleLevelMenu()">
-                                    <span id="level-trigger-text">Level</span>
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                                </button>
-                                <div class="level-dropdown-menu" id="level-menu">
-                                    <div class="level-option" onclick="selectLevel('basic','Dasar')"><span>Dasar</span></div>
-                                    <div class="level-option" onclick="selectLevel('conversational','Percakapan')"><span>Percakapan</span></div>
-                                    <div class="level-option" onclick="selectLevel('fluent','Fasih')"><span>Fasih</span></div>
-                                    <div class="level-option" onclick="selectLevel('native','Penutur Asli / Bilingual')"><span>Penutur Asli / Bilingual</span></div>
+                            <div class="skf-wrap" id="skf-lang-level" tabindex="0"
+                                onclick="skfToggle('skf-lang-level')"
+                                onblur="setTimeout(()=>skfClose('skf-lang-level'),150)">
+                                <div class="skf-display">
+                                    <span id="skf-lang-level-txt" class="skf-display-placeholder">Level</span>
+                                </div>
+                                <svg class="skf-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                <div class="skf-panel">
+                                    <div class="skf-list">
+                                        <div class="skf-item" onmousedown="selectLevel('basic','Dasar')">Dasar</div>
+                                        <div class="skf-item" onmousedown="selectLevel('conversational','Percakapan')">Percakapan</div>
+                                        <div class="skf-item" onmousedown="selectLevel('fluent','Fasih')">Fasih</div>
+                                        <div class="skf-item" onmousedown="selectLevel('native','Penutur Asli / Bilingual')">Penutur Asli / Bilingual</div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1065,19 +1133,40 @@
                 <span>Menambahkan keahlian spesifik membantu pelajar yang tepat menemukan kamu lebih mudah.</span>
             </div>
             <div class="skill-form-grid">
-                <div class="skill-select-wrap">
-                    <input type="text" class="skill-select skill-input-text" id="skill-name-input" placeholder="Tambah keahlian atau kemampuan (cth: JavaScript)">
-                    <div class="skill-select-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+                {{-- Skill search combobox --}}
+                <div class="skf-wrap" id="skf-skill-wrap">
+                    <input type="text" id="skill-name-input" class="skf-input"
+                        placeholder="Cari mata pelajaran yang diajarkan..."
+                        autocomplete="off"
+                        oninput="filterSkillSuggestions(this.value)"
+                        onfocus="openSkfSkill()"
+                        onblur="setTimeout(closeSkfSkill,150)"
+                        onkeydown="handleSkillKey(event)">
+                    <svg class="skf-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    <div class="skf-panel">
+                        <div class="skf-list" id="skill-suggestions">
+                            <div class="skf-hint">Mulai ketik untuk mencari mata pelajaran</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="skill-select-wrap">
-                    <select class="skill-select" id="skill-level-select">
-                        <option value="">Tingkat keahlian</option>
-                        <option value="Pemula">Pemula</option>
-                        <option value="Menengah">Menengah</option>
-                        <option value="Mahir">Mahir</option>
-                        <option value="Ahli">Ahli</option>
-                    </select>
-                    <div class="skill-select-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+                {{-- Level custom dropdown --}}
+                <div class="skf-wrap" id="skf-level-wrap">
+                    <div class="skf-display" id="skf-level-display" tabindex="0"
+                        onclick="toggleSkfLevel()"
+                        onblur="setTimeout(closeSkfLevel,150)"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSkfLevel();}">
+                        <span id="skf-level-text" class="skf-display-placeholder">Tingkat keahlian</span>
+                    </div>
+                    <svg class="skf-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    <div class="skf-panel">
+                        <div class="skf-list">
+                            <div class="skf-item" onmousedown="selectSkfLevel('Pemula')">Pemula</div>
+                            <div class="skf-item" onmousedown="selectSkfLevel('Menengah')">Menengah</div>
+                            <div class="skf-item" onmousedown="selectSkfLevel('Mahir')">Mahir</div>
+                            <div class="skf-item" onmousedown="selectSkfLevel('Ahli')">Ahli</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="skill-level-select" value="">
                 </div>
             </div>
             <div class="skill-form-actions">
@@ -1144,9 +1233,24 @@
             </div>
         <div class="work-add-box-body">
             <input type="text" class="form-input" id="work-title-input" placeholder="Jabatan / Posisi">
-            <div class="form-select-wrap">
-                <select class="form-select" id="work-type-input"><option value="">Tipe Pekerjaan (Opsional)</option><option>Full-time</option><option>Part-time</option><option>Freelance</option><option value="Internship">Magang</option><option value="Contract">Kontrak</option></select>
-                <div class="form-select-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            <div class="skf-wrap" id="skf-work-type" style="margin-bottom:12px;">
+                <div class="skf-display" tabindex="0"
+                    onclick="skfToggle('skf-work-type')"
+                    onblur="setTimeout(()=>skfClose('skf-work-type'),150)"
+                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();skfToggle('skf-work-type');}">
+                    <span id="skf-work-type-txt" class="skf-display-placeholder">Tipe Pekerjaan (Opsional)</span>
+                </div>
+                <svg class="skf-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                <div class="skf-panel">
+                    <div class="skf-list">
+                        <div class="skf-item" onmousedown="skfSelect('skf-work-type','skf-work-type-txt','work-type-input','Full-time')">Full-time</div>
+                        <div class="skf-item" onmousedown="skfSelect('skf-work-type','skf-work-type-txt','work-type-input','Part-time')">Part-time</div>
+                        <div class="skf-item" onmousedown="skfSelect('skf-work-type','skf-work-type-txt','work-type-input','Freelance')">Freelance</div>
+                        <div class="skf-item" onmousedown="skfSelect('skf-work-type','skf-work-type-txt','work-type-input','Internship')">Magang</div>
+                        <div class="skf-item" onmousedown="skfSelect('skf-work-type','skf-work-type-txt','work-type-input','Contract')">Kontrak</div>
+                    </div>
+                </div>
+                <input type="hidden" id="work-type-input" value="">
             </div>
             <div class="skill-select-wrap" style="margin-bottom:12px;">
                 <input type="text" class="skill-select skill-input-text" id="work-company-input" placeholder="Nama Perusahaan / Institusi">
@@ -1183,84 +1287,173 @@
     </div>{{-- .section-block work --}}
 
     <!-- ══════════════════════════════
-         SECTION: EDUCATION + CERT (2 col)
+         SECTION: EDUCATION + CERT (2 separate blocks)
     ══════════════════════════════ -->
-    <div class="section-block">
-    <div class="section-two-col">
-        <!-- Education -->
-        <div class="section-card-new" id="card-edu">
-            <div class="section-card-left" style="width:100%;">
-                <h3 class="section-card-title">
-                    Pendidikan
-                    <span class="section-optional-badge">(Opsional)</span>
-                </h3>
-                <p class="section-card-desc">Bagikan latar belakang akademis yang mendukung keahlianmu.</p>
-                <button type="button" class="btn-add-section-new" onclick="togglePanelNew('edu', event)">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                    Tambah baru
-                </button>
-                <div class="section-items-list" id="edu-items-list" style="margin-top:12px;"></div>
-                <div id="edu-hidden-inputs"></div>
+    <div class="section-two-blocks">
+
+        <!-- Education block -->
+        <div class="section-block">
+            <div class="section-card-new" id="card-edu">
+                <div class="section-card-left" style="width:100%;">
+                    <h3 class="section-card-title">
+                        Pendidikan
+                        <span class="section-optional-badge">(Opsional)</span>
+                    </h3>
+                    <p class="section-card-desc">Bagikan latar belakang akademis yang mendukung keahlianmu.</p>
+                    <button type="button" class="btn-add-section-new" onclick="togglePanelNew('edu', event)">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        Tambah baru
+                    </button>
+                    <div class="section-items-list" id="edu-items-list" style="margin-top:12px;"></div>
+                    <div id="edu-hidden-inputs"></div>
+                </div>
+            </div>
+            <div class="section-expand-panel-new" id="panel-edu">
+                <div class="work-add-box">
+                    <div class="work-add-box-header">
+                        <span class="work-add-box-title">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Tambah baru
+                        </span>
+                        <button type="button" class="work-add-box-close" onclick="closePanelNew('edu')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                    </div>
+                    <div class="work-add-box-body">
+                        <div class="skf-wrap" id="skf-edu-country" style="margin-bottom:10px;">
+                            <div class="skf-display" tabindex="0"
+                                onclick="skfToggle('skf-edu-country')"
+                                onblur="setTimeout(()=>skfClose('skf-edu-country'),150)"
+                                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();skfToggle('skf-edu-country');}">
+                                <span id="skf-edu-country-txt" class="skf-display-placeholder">Negara</span>
+                            </div>
+                            <svg class="skf-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                            <div class="skf-panel">
+                                <div class="skf-list">
+                                    <div class="skf-item" onmousedown="skfSelect('skf-edu-country','skf-edu-country-txt','edu-country-input','Indonesia')">Indonesia</div>
+                                    <div class="skf-item" onmousedown="skfSelect('skf-edu-country','skf-edu-country-txt','edu-country-input','Malaysia')">Malaysia</div>
+                                    <div class="skf-item" onmousedown="skfSelect('skf-edu-country','skf-edu-country-txt','edu-country-input','Singapura')">Singapura</div>
+                                    <div class="skf-item" onmousedown="skfSelect('skf-edu-country','skf-edu-country-txt','edu-country-input','Australia')">Australia</div>
+                                    <div class="skf-item" onmousedown="skfSelect('skf-edu-country','skf-edu-country-txt','edu-country-input','Amerika Serikat')">Amerika Serikat</div>
+                                    <div class="skf-item" onmousedown="skfSelect('skf-edu-country','skf-edu-country-txt','edu-country-input','Inggris')">Inggris</div>
+                                    <div class="skf-item" onmousedown="skfSelect('skf-edu-country','skf-edu-country-txt','edu-country-input','Jepang')">Jepang</div>
+                                    <div class="skf-item" onmousedown="skfSelect('skf-edu-country','skf-edu-country-txt','edu-country-input','Belanda')">Belanda</div>
+                                    <div class="skf-item" onmousedown="skfSelect('skf-edu-country','skf-edu-country-txt','edu-country-input','Lainnya')">Lainnya</div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="edu-country-input" value="">
+                        </div>
+                        <input type="text" class="form-input" id="edu-institution-input"
+                            placeholder="Sekolah / Universitas" style="margin-bottom:10px;">
+                        <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-bottom:10px;">
+                            <div class="skf-wrap" id="skf-edu-degree" tabindex="0"
+                                onclick="skfToggle('skf-edu-degree')"
+                                onblur="setTimeout(()=>skfClose('skf-edu-degree'),150)">
+                                <div class="skf-display">
+                                    <span id="skf-edu-degree-txt" class="skf-display-placeholder">Gelar</span>
+                                </div>
+                                <svg class="skf-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                <div class="skf-panel">
+                                    <div class="skf-list">
+                                        <div class="skf-item" onmousedown="skfSelect('skf-edu-degree','skf-edu-degree-txt','edu-degree-input','SD')">SD</div>
+                                        <div class="skf-item" onmousedown="skfSelect('skf-edu-degree','skf-edu-degree-txt','edu-degree-input','SMP')">SMP</div>
+                                        <div class="skf-item" onmousedown="skfSelect('skf-edu-degree','skf-edu-degree-txt','edu-degree-input','SMA/SMK')">SMA/SMK</div>
+                                        <div class="skf-item" onmousedown="skfSelect('skf-edu-degree','skf-edu-degree-txt','edu-degree-input','D1')">D1</div>
+                                        <div class="skf-item" onmousedown="skfSelect('skf-edu-degree','skf-edu-degree-txt','edu-degree-input','D2')">D2</div>
+                                        <div class="skf-item" onmousedown="skfSelect('skf-edu-degree','skf-edu-degree-txt','edu-degree-input','D3')">D3</div>
+                                        <div class="skf-item" onmousedown="skfSelect('skf-edu-degree','skf-edu-degree-txt','edu-degree-input','D4')">D4</div>
+                                        <div class="skf-item" onmousedown="skfSelect('skf-edu-degree','skf-edu-degree-txt','edu-degree-input','S1')">S1</div>
+                                        <div class="skf-item" onmousedown="skfSelect('skf-edu-degree','skf-edu-degree-txt','edu-degree-input','S2')">S2</div>
+                                        <div class="skf-item" onmousedown="skfSelect('skf-edu-degree','skf-edu-degree-txt','edu-degree-input','S3')">S3</div>
+                                        <div class="skf-item" onmousedown="skfSelect('skf-edu-degree','skf-edu-degree-txt','edu-degree-input','Lainnya')">Lainnya</div>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="edu-degree-input" value="">
+                            </div>
+                            <input type="text" class="form-input" id="edu-field-input" placeholder="Program Studi">
+                        </div>
+                        <div class="skf-wrap" id="skf-edu-year" tabindex="0"
+                            onclick="skfToggle('skf-edu-year')"
+                            onblur="setTimeout(()=>skfClose('skf-edu-year'),150)">
+                            <div class="skf-display">
+                                <span id="skf-edu-year-txt" class="skf-display-placeholder">Tahun lulus</span>
+                            </div>
+                            <svg class="skf-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                            <div class="skf-panel">
+                                <div class="skf-list">
+                                    @for($y = date('Y'); $y >= 1970; $y--)
+                                        <div class="skf-item" onmousedown="skfSelect('skf-edu-year','skf-edu-year-txt','edu-year-input','{{ $y }}')">{{ $y }}</div>
+                                    @endfor
+                                </div>
+                            </div>
+                            <input type="hidden" id="edu-year-input" value="">
+                        </div>
+                    </div>
+                    <div class="skill-form-actions">
+                        <button type="button" class="btn-cancel-sm" onclick="closePanelNew('edu')">Batal</button>
+                        <button type="button" class="btn-save-sm" onclick="saveEduEntry()">Tambah</button>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- Certifications -->
-        <div class="section-card-new" id="card-cert">
-            <div class="section-card-left" style="width:100%;">
-                <h3 class="section-card-title">
-                    Sertifikasi
-                    <span class="section-optional-badge">(Opsional)</span>
-                </h3>
-                <p class="section-card-desc">Tunjukkan sertifikat atau penghargaan profesional yang kamu miliki.</p>
-                <button type="button" class="btn-add-section-new" onclick="togglePanelNew('cert', event)">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                    Tambah baru
-                </button>
-                <div class="section-items-list" id="cert-items-list" style="margin-top:12px;"></div>
-                <div id="cert-hidden-inputs"></div>
+        <!-- Certifications block -->
+        <div class="section-block">
+            <div class="section-card-new" id="card-cert">
+                <div class="section-card-left" style="width:100%;">
+                    <h3 class="section-card-title">
+                        Sertifikasi
+                        <span class="section-optional-badge">(Opsional)</span>
+                    </h3>
+                    <p class="section-card-desc">Tunjukkan sertifikat atau penghargaan profesional yang kamu miliki.</p>
+                    <button type="button" class="btn-add-section-new" onclick="togglePanelNew('cert', event)">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        Tambah baru
+                    </button>
+                    <div class="section-items-list" id="cert-items-list" style="margin-top:12px;"></div>
+                    <div id="cert-hidden-inputs"></div>
+                </div>
+            </div>
+            <div class="section-expand-panel-new" id="panel-cert">
+                <div class="work-add-box">
+                    <div class="work-add-box-header">
+                        <span class="work-add-box-title">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Tambah baru
+                        </span>
+                        <button type="button" class="work-add-box-close" onclick="closePanelNew('cert')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                    </div>
+                    <div class="work-add-box-body">
+                        <input type="text" class="form-input" id="cert-name-input"
+                            placeholder="Sertifikat atau penghargaan" style="margin-bottom:10px;">
+                        <input type="text" class="form-input" id="cert-issuer-input"
+                            placeholder="Diterima dari (Contoh: Adobe)" style="margin-bottom:10px;">
+                        <div class="skf-wrap" id="skf-cert-year" tabindex="0"
+                            onclick="skfToggle('skf-cert-year')"
+                            onblur="setTimeout(()=>skfClose('skf-cert-year'),150)">
+                            <div class="skf-display">
+                                <span id="skf-cert-year-txt" class="skf-display-placeholder">Tahun diterima</span>
+                            </div>
+                            <svg class="skf-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                            <div class="skf-panel">
+                                <div class="skf-list">
+                                    @for($y = date('Y'); $y >= 1970; $y--)
+                                        <div class="skf-item" onmousedown="skfSelect('skf-cert-year','skf-cert-year-txt','cert-year-input','{{ $y }}')">{{ $y }}</div>
+                                    @endfor
+                                </div>
+                            </div>
+                            <input type="hidden" id="cert-year-input" value="">
+                        </div>
+                    </div>
+                    <div class="skill-form-actions">
+                        <button type="button" class="btn-cancel-sm" onclick="closePanelNew('cert')">Batal</button>
+                        <button type="button" class="btn-save-sm" onclick="saveCertEntry()">Tambah</button>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- Panel Pendidikan (di luar two-col) -->
-    <div class="section-expand-panel-new" id="panel-edu">
-        <div class="work-add-box">
-            <div class="work-add-box-header">
-                <span class="work-add-box-title">Tambah Pendidikan</span>
-                <button type="button" class="work-add-box-close" onclick="closePanelNew('edu')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-            </div>
-            <label class="form-label">Nama Institusi</label>
-            <input type="text" class="form-input" id="edu-institution-input" placeholder="Universitas Indonesia">
-            <label class="form-label">Jurusan / Program Studi</label>
-            <input type="text" class="form-input" id="edu-field-input" placeholder="Ilmu Komputer">
-            <label class="form-label">Tahun Lulus</label>
-            <input type="number" class="form-input" id="edu-year-input" placeholder="2022" min="1970" max="2030">
-            <div class="skill-form-actions" style="margin-top:4px;">
-                <button type="button" class="btn-cancel-sm" onclick="closePanelNew('edu')">Batal</button>
-                <button type="button" class="btn-save-sm" onclick="saveEduEntry()">Tambah</button>
-            </div>
-        </div>
-    </div>
-    <!-- Cert expand panel -->
-    <div class="section-expand-panel-new" id="panel-cert">
-        <div class="work-add-box">
-            <div class="work-add-box-header">
-                <span class="work-add-box-title">Tambah Sertifikasi</span>
-                <button type="button" class="work-add-box-close" onclick="closePanelNew('cert')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-            </div>
-            <label class="form-label">Nama Sertifikasi</label>
-            <input type="text" class="form-input" id="cert-name-input" placeholder="Google Data Analytics Certificate">
-            <label class="form-label">Lembaga Penerbit</label>
-            <input type="text" class="form-input" id="cert-issuer-input" placeholder="Google / Coursera">
-            <label class="form-label">Tahun</label>
-            <input type="number" class="form-input" id="cert-year-input" placeholder="2023" min="1970" max="2030">
-            <div class="skill-form-actions" style="margin-top:4px;">
-                <button type="button" class="btn-cancel-sm" onclick="closePanelNew('cert')">Batal</button>
-                <button type="button" class="btn-save-sm" onclick="saveCertEntry()">Tambah</button>
-            </div>
-        </div>
-    </div>
-    </div>{{-- .section-block edu+cert --}}
+    </div>{{-- .section-two-blocks --}}
 
 </div>{{-- .manual-outer-card --}}
 
@@ -1454,25 +1647,49 @@ function renderPortfolioLinks() {
    PANEL TOGGLE (new design)
 ════════════════════════════════════════ */
 const allPanels = ['about','skills','work','edu','cert'];
+function _restorePanelPosition(p) {
+    const pPanel = document.getElementById('panel-' + p);
+    if (pPanel && pPanel._origParent) {
+        pPanel._origParent.insertBefore(pPanel, pPanel._origNext || null);
+        pPanel._origParent = null; pPanel._origNext = null;
+    }
+}
 function togglePanelNew(id, event) {
     if (event) event.stopPropagation();
     const panel = document.getElementById('panel-' + id);
     const isOpen = panel.classList.contains('open');
     allPanels.forEach(p => {
         document.getElementById('panel-' + p).classList.remove('open');
+        _restorePanelPosition(p);
         const btn = document.querySelector('#card-' + p + ' .btn-add-section-new');
         if (btn) btn.style.display = '';
+        const previewBtn = document.querySelector('#preview-' + p + ' .btn-add-section-new');
+        if (previewBtn) previewBtn.style.display = '';
     });
     if (!isOpen) {
+        if (id === 'skills') {
+            const preview = document.getElementById('preview-skills');
+            if (preview && preview.classList.contains('visible')) {
+                panel._origParent = panel.parentElement;
+                panel._origNext = panel.nextSibling;
+                preview.insertBefore(panel, document.getElementById('skill-cards-list'));
+                const previewBtn = preview.querySelector('.btn-add-section-new');
+                if (previewBtn) previewBtn.style.display = 'none';
+            }
+        }
         panel.classList.add('open');
         const btn = document.querySelector('#card-' + id + ' .btn-add-section-new');
         if (btn) btn.style.display = 'none';
     }
 }
 function closePanelNew(id) {
-    document.getElementById('panel-' + id).classList.remove('open');
+    const panel = document.getElementById('panel-' + id);
+    panel.classList.remove('open');
+    _restorePanelPosition(id);
     const btn = document.querySelector('#card-' + id + ' .btn-add-section-new');
     if (btn) btn.style.display = '';
+    const previewBtn = document.querySelector('#preview-' + id + ' .btn-add-section-new');
+    if (previewBtn) previewBtn.style.display = '';
     updateSectionPreviews();
 }
 
@@ -1569,32 +1786,32 @@ function toggleLangPopover(e) { e.stopPropagation(); document.getElementById('la
 function closeLangPopover() {
     document.getElementById('lang-popover').classList.remove('open');
     selectedLevel=null; selectedLevelLabel=null;
-    document.getElementById('level-trigger-text').textContent='Level';
-    document.getElementById('level-trigger').classList.remove('has-value');
-    document.querySelectorAll('.level-option').forEach(o=>{ o.classList.remove('selected'); const c=o.querySelector('.level-check'); if(c) c.remove(); });
+    skfReset('skf-lang-select','skf-lang-select-txt','lang-select','Pilih Bahasa');
+    const lvlTxt=document.getElementById('skf-lang-level-txt');
+    lvlTxt.textContent='Level'; lvlTxt.className='skf-display-placeholder';
+    skfClose('skf-lang-level');
     document.getElementById('btn-lang-save').disabled=true;
 }
-function toggleLevelMenu() { document.getElementById('level-menu').classList.toggle('open'); }
+function selectLang(val,label) {
+    document.getElementById('lang-select').value=val;
+    const txt=document.getElementById('skf-lang-select-txt');
+    txt.textContent=label; txt.className='skf-display-text';
+    skfClose('skf-lang-select');
+    checkLangSaveBtn();
+}
 function selectLevel(val,label) {
     selectedLevel=val; selectedLevelLabel=label;
-    document.getElementById('level-trigger-text').textContent=label;
-    document.getElementById('level-trigger').classList.add('has-value');
-    document.getElementById('level-menu').classList.remove('open');
-    document.querySelectorAll('.level-option').forEach(opt=>{
-        opt.classList.remove('selected');
-        const ex=opt.querySelector('.level-check'); if(ex) ex.remove();
-        if (opt.getAttribute('onclick')&&opt.getAttribute('onclick').includes(`'${val}'`)) {
-            opt.classList.add('selected');
-            const check=document.createElement('span'); check.className='level-check';
-            check.innerHTML=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
-            opt.appendChild(check);
-        }
-    });
-    document.getElementById('btn-lang-save').disabled=false;
+    const txt=document.getElementById('skf-lang-level-txt');
+    txt.textContent=label; txt.className='skf-display-text';
+    skfClose('skf-lang-level');
+    checkLangSaveBtn();
+}
+function checkLangSaveBtn() {
+    document.getElementById('btn-lang-save').disabled=!document.getElementById('lang-select').value||!selectedLevel;
 }
 function saveLang() {
-    const sel=document.getElementById('lang-select');
-    const langVal=sel.value, langText=sel.options[sel.selectedIndex].text;
+    const langVal=document.getElementById('lang-select').value;
+    const langText=document.getElementById('skf-lang-select-txt').textContent;
     if (!langVal||!selectedLevel) return;
     if (languages.find(l=>l.lang===langVal)) { alert('Bahasa ini sudah ditambahkan.'); return; }
     languages.push({lang:langVal,level:selectedLevel,label:langText,levelLabel:selectedLevelLabel});
@@ -1621,27 +1838,263 @@ function updateAboutCount(val) {
 }
 
 /* ════════════════════════════════════════
-   SKILLS
+   SKILLS — predefined subject list + modern combobox
 ════════════════════════════════════════ */
+const SKILL_LIST = [
+    'Matematika','Fisika','Kimia','Biologi',
+    'Bahasa Indonesia','Bahasa Inggris','Bahasa Arab','Bahasa Mandarin',
+    'Bahasa Jepang','Bahasa Jerman','Bahasa Perancis','Bahasa Korea',
+    'Sejarah','Geografi','Ekonomi','Akuntansi','Sosiologi',
+    'Seni Rupa','Seni Musik',
+    'Pendidikan Agama Islam','Pendidikan Agama Kristen',
+    'Pendidikan Agama Hindu','Pendidikan Agama Budha',
+    'Pendidikan Kewarganegaraan','Ilmu Pengetahuan Sosial (IPS)',
+    'Ilmu Pengetahuan Alam (IPA)',
+    'Kalkulus','Statistika','Aljabar Linear',
+    'Microsoft Office','Komputer Dasar',
+    'Pemrograman Python','Pemrograman JavaScript','Pemrograman Java',
+    'Pemrograman C/C++','Pemrograman PHP',
+    'Web Development','Mobile Development (Android/iOS)',
+    'Data Science','Machine Learning','Desain Grafis',
+    'Fotografi & Videografi','Persiapan UTBK/SBMPTN',
+    'Persiapan TOEFL/IELTS','Manajemen Bisnis','Pemasaran Digital',
+    'Psikologi Umum','Fisika Modern','Teknik Elektro Dasar',
+    'Olahraga & Kesehatan'
+];
+
 let skills=[];
+let skillSuggIdx=-1;
+
+/* ── Skill search combobox ── */
+function openSkfSkill() {
+    document.getElementById('skf-skill-wrap').classList.add('open');
+    const box=document.getElementById('skill-suggestions');
+    if (!document.getElementById('skill-name-input').value.trim()) {
+        box.innerHTML='<div class="skf-hint">Mulai ketik untuk mencari mata pelajaran</div>';
+    }
+}
+function closeSkfSkill() {
+    document.getElementById('skf-skill-wrap').classList.remove('open');
+}
+
+function filterSkillSuggestions(q) {
+    const box=document.getElementById('skill-suggestions');
+    const val=q.trim().toLowerCase();
+    skillSuggIdx=-1;
+    document.getElementById('skf-skill-wrap').classList.add('open');
+    if (!val) {
+        box.innerHTML='<div class="skf-hint">Mulai ketik untuk mencari mata pelajaran</div>';
+        return;
+    }
+    const matches=SKILL_LIST.filter(s=>s.toLowerCase().includes(val));
+    if (!matches.length) {
+        box.innerHTML='<div class="skf-empty">Tidak ditemukan dalam daftar mata pelajaran</div>';
+        return;
+    }
+    const esc=val.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    box.innerHTML=matches.map(s=>{
+        const idx=s.toLowerCase().indexOf(val);
+        const pre=s.slice(0,idx), mid=s.slice(idx,idx+val.length), suf=s.slice(idx+val.length);
+        const safe=s.replace(/'/g,"\\'");
+        return `<div class="skf-item" data-value="${s}" onmousedown="selectSkillSugg('${safe}')">${pre}${mid}${suf?`<strong>${suf}</strong>`:''}</div>`;
+    }).join('');
+}
+
+function selectSkillSugg(val) {
+    document.getElementById('skill-name-input').value=val;
+    document.getElementById('skill-suggestions').innerHTML='';
+    document.getElementById('skf-skill-wrap').classList.remove('open');
+    skillSuggIdx=-1;
+}
+
+function handleSkillKey(e) {
+    const box=document.getElementById('skill-suggestions');
+    const items=box.querySelectorAll('.skf-item');
+    if (e.key==='ArrowDown') {
+        e.preventDefault();
+        skillSuggIdx=Math.min(skillSuggIdx+1,items.length-1);
+        items.forEach((el,i)=>el.classList.toggle('focused',i===skillSuggIdx));
+        if(items[skillSuggIdx]) items[skillSuggIdx].scrollIntoView({block:'nearest'});
+    } else if (e.key==='ArrowUp') {
+        e.preventDefault();
+        skillSuggIdx=Math.max(skillSuggIdx-1,0);
+        items.forEach((el,i)=>el.classList.toggle('focused',i===skillSuggIdx));
+    } else if (e.key==='Enter') {
+        e.preventDefault();
+        if(skillSuggIdx>=0&&items[skillSuggIdx]) selectSkillSugg(items[skillSuggIdx].dataset.value);
+        else addSkill();
+    } else if (e.key==='Escape') {
+        closeSkfSkill();
+    }
+}
+
+/* ── Level custom dropdown ── */
+function toggleSkfLevel() {
+    document.getElementById('skf-level-wrap').classList.toggle('open');
+}
+function closeSkfLevel() {
+    document.getElementById('skf-level-wrap').classList.remove('open');
+}
+function selectSkfLevel(val) {
+    document.getElementById('skill-level-select').value=val;
+    const txt=document.getElementById('skf-level-text');
+    txt.textContent=val; txt.className='skf-display-text';
+    closeSkfLevel();
+}
+
+/* ── addSkill ── */
 function addSkill() {
-    const name=document.getElementById('skill-name-input').value.trim();
+    const rawName=document.getElementById('skill-name-input').value.trim();
     const level=document.getElementById('skill-level-select').value;
-    if (!name) return;
-    if (skills.find(s=>s.name.toLowerCase()===name.toLowerCase())) { alert('Keahlian ini sudah ditambahkan.'); return; }
-    skills.push({name, level: level||'Pemula'});
+    if (!rawName) return;
+    const exact=SKILL_LIST.find(s=>s.toLowerCase()===rawName.toLowerCase());
+    if (!exact) {
+        document.getElementById('skill-name-input').value='';
+        closeSkfSkill();
+        return;
+    }
+    if (skills.find(s=>s.name.toLowerCase()===exact.toLowerCase())) { alert('Mata pelajaran ini sudah ditambahkan.'); return; }
+    skills.push({name:exact, level:level||'Pemula'});
     document.getElementById('skill-name-input').value='';
+    closeSkfSkill();
     document.getElementById('skill-level-select').value='';
+    const txt=document.getElementById('skf-level-text');
+    txt.textContent='Tingkat keahlian'; txt.className='skf-display-placeholder';
+    renderSkillCards(); syncSkillsHidden();
+    requiredFields.skills=skills.length>0; checkFormValid(); updateSectionPreviews();
+    closePanelNew('skills');
+}
+function removeSkill(i) { skills.splice(i,1); renderSkillCards(); syncSkillsHidden(); requiredFields.skills=skills.length>0; checkFormValid(); updateSectionPreviews(); }
+function toggleSkillMenu(i,e) {
+    e.stopPropagation();
+    const menu=document.getElementById('skill-menu-'+i);
+    const isOpen=menu.classList.contains('open');
+    closeAllSkillMenus();
+    if (!isOpen) menu.classList.add('open');
+}
+function closeAllSkillMenus() { document.querySelectorAll('.skill-card-dropdown').forEach(m=>m.classList.remove('open')); }
+let editingSkillIndex=null, editSkillName='', editSkillLevel='', originalSkillName='', originalSkillLevel='';
+function editSkill(i) {
+    closeAllSkillMenus();
+    editingSkillIndex=i;
+    editSkillName=originalSkillName=skills[i].name;
+    editSkillLevel=originalSkillLevel=skills[i].level;
+    renderSkillCards();
+}
+function checkEditChanged() {
+    const btn=document.getElementById('edit-update-btn');
+    if (!btn) return;
+    btn.disabled=(editSkillName===originalSkillName && editSkillLevel===originalSkillLevel);
+}
+function cancelEditSkill() { editingSkillIndex=null; renderSkillCards(); }
+function deleteSkillFromEdit() {
+    if (editingSkillIndex===null) return;
+    skills.splice(editingSkillIndex,1);
+    editingSkillIndex=null;
     renderSkillCards(); syncSkillsHidden();
     requiredFields.skills=skills.length>0; checkFormValid(); updateSectionPreviews();
 }
-function removeSkill(i) { skills.splice(i,1); renderSkillCards(); syncSkillsHidden(); requiredFields.skills=skills.length>0; checkFormValid(); updateSectionPreviews(); }
+function updateSkill() {
+    if (editingSkillIndex===null||!editSkillName||!editSkillLevel) return;
+    skills[editingSkillIndex]={name:editSkillName,level:editSkillLevel};
+    editingSkillIndex=null;
+    renderSkillCards(); syncSkillsHidden();
+}
+function setEditSkillName(val) {
+    editSkillName=val;
+    const txt=document.getElementById('edit-skill-name-txt');
+    if (txt) { txt.textContent=val; txt.className='skf-display-text'; }
+    skfClose('edit-skill-name-wrap');
+    checkEditChanged();
+}
+function setEditSkillLevel(val) {
+    editSkillLevel=val;
+    const txt=document.getElementById('edit-skill-level-txt');
+    if (txt) { txt.textContent=val; txt.className='skf-display-text'; }
+    skfClose('edit-skill-level-wrap');
+    checkEditChanged();
+}
+function getSkillListHTML(fn) {
+    return SKILL_LIST.map(sk=>`<div class="skf-item" onmousedown="${fn}('${sk}')">${sk}</div>`).join('');
+}
+document.addEventListener('click', function(e) {
+    closeAllSkillMenus();
+    if (editingSkillIndex !== null) {
+        const editCard = document.querySelector('.skill-card-edit');
+        if (editCard && !editCard.contains(e.target)) cancelEditSkill();
+    }
+});
 function renderSkillCards() {
-    document.getElementById('skill-cards-list').innerHTML=skills.length===0?'':skills.map((s,i)=>
-        `<div class="skill-card-item"><div><div class="skill-card-name">${s.name}</div><div class="skill-card-level">${s.level}</div></div><button type="button" class="skill-card-menu" onclick="removeSkill(${i})"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>`
-    ).join('');
+    document.getElementById('skill-cards-list').innerHTML=skills.length===0?'':skills.map((s,i)=>{
+        if (i===editingSkillIndex) {
+            return `<div class="skill-card-item skill-card-edit">
+                <div class="skf-wrap" id="edit-skill-name-wrap" style="margin-bottom:10px;" tabindex="0"
+                    onclick="skfToggle('edit-skill-name-wrap')"
+                    onblur="setTimeout(()=>skfClose('edit-skill-name-wrap'),150)">
+                    <div class="skf-display"><span id="edit-skill-name-txt" class="skf-display-text">${s.name}</span></div>
+                    <svg class="skf-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    <div class="skf-panel"><div class="skf-list">${getSkillListHTML('setEditSkillName')}</div></div>
+                </div>
+                <div class="skf-wrap" id="edit-skill-level-wrap" tabindex="0"
+                    onclick="skfToggle('edit-skill-level-wrap')"
+                    onblur="setTimeout(()=>skfClose('edit-skill-level-wrap'),150)">
+                    <div class="skf-display"><span id="edit-skill-level-txt" class="skf-display-text">${s.level}</span></div>
+                    <svg class="skf-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    <div class="skf-panel"><div class="skf-list">
+                        <div class="skf-item" onmousedown="setEditSkillLevel('Pemula')">Pemula</div>
+                        <div class="skf-item" onmousedown="setEditSkillLevel('Menengah')">Menengah</div>
+                        <div class="skf-item" onmousedown="setEditSkillLevel('Mahir')">Mahir</div>
+                        <div class="skf-item" onmousedown="setEditSkillLevel('Ahli')">Ahli</div>
+                    </div></div>
+                </div>
+                <div class="skill-edit-actions">
+                    <button type="button" class="skill-delete-link" onclick="deleteSkillFromEdit()">Hapus</button>
+                    <div style="display:flex;gap:6px;">
+                        <button type="button" class="btn-cancel-sm" style="padding:7px 14px;" onclick="cancelEditSkill()">Batal</button>
+                        <button type="button" class="btn-update-sm" id="edit-update-btn" onclick="updateSkill()" disabled>Simpan</button>
+                    </div>
+                </div>
+            </div>`;
+        }
+        return `<div class="skill-card-item">
+            <div><div class="skill-card-name">${s.name}</div><div class="skill-card-level">${s.level}</div></div>
+            <div class="skill-card-menu-wrap">
+                <button type="button" class="skill-card-menu" onclick="toggleSkillMenu(${i},event)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                </button>
+                <div class="skill-card-dropdown" id="skill-menu-${i}">
+                    <div class="skill-card-dropdown-item" onmousedown="editSkill(${i})">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        Edit
+                    </div>
+                    <div class="skill-card-dropdown-item danger" onmousedown="removeSkill(${i})">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                        Delete
+                    </div>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
 }
 function syncSkillsHidden() { document.getElementById('hidden-skills').value=JSON.stringify(skills); }
+
+/* ════════════════════════════════════════
+   GENERIC SKF DROPDOWN HELPERS
+════════════════════════════════════════ */
+function skfToggle(wrapId) { document.getElementById(wrapId).classList.toggle('open'); }
+function skfClose(wrapId)  { document.getElementById(wrapId).classList.remove('open'); }
+function skfSelect(wrapId, txtId, inputId, val) {
+    document.getElementById(inputId).value = val;
+    const t = document.getElementById(txtId);
+    t.textContent = val; t.className = 'skf-display-text';
+    skfClose(wrapId);
+}
+function skfReset(wrapId, txtId, inputId, placeholder) {
+    document.getElementById(inputId).value = '';
+    const t = document.getElementById(txtId);
+    if (t) { t.textContent = placeholder; t.className = 'skf-display-placeholder'; }
+    skfClose(wrapId);
+}
 
 /* ════════════════════════════════════════
    WORK
@@ -1655,7 +2108,7 @@ function saveWorkEntry() {
     workEntries.push({ title, type:document.getElementById('work-type-input').value, company:document.getElementById('work-company-input').value.trim(), start:document.getElementById('work-start-input').value.trim(), end:document.getElementById('work-current-check').checked?'Sekarang':document.getElementById('work-end-input').value.trim(), desc:document.getElementById('work-desc-input').value.trim() });
     renderWorkItems(); syncWorkHidden(); closePanelNew('work');
     ['work-title-input','work-company-input','work-start-input','work-end-input','work-desc-input'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
-    document.getElementById('work-type-input').value='';
+    skfReset('skf-work-type','skf-work-type-txt','work-type-input','Tipe Pekerjaan (Opsional)');
     document.getElementById('work-current-check').checked=false;
     document.getElementById('work-char-count').textContent='0';
 }
@@ -1678,20 +2131,29 @@ let eduEntries=[];
 function saveEduEntry() {
     const inst=document.getElementById('edu-institution-input').value.trim();
     if (!inst) { alert('Nama institusi wajib diisi.'); return; }
-    eduEntries.push({ institution:inst, field:document.getElementById('edu-field-input').value.trim(), year:document.getElementById('edu-year-input').value.trim() });
+    eduEntries.push({
+        country: document.getElementById('edu-country-input').value.trim(),
+        institution: inst,
+        degree: document.getElementById('edu-degree-input').value.trim(),
+        field: document.getElementById('edu-field-input').value.trim(),
+        year: document.getElementById('edu-year-input').value.trim()
+    });
     renderEduItems(); syncEduHidden();
-    ['edu-institution-input','edu-field-input','edu-year-input'].forEach(id=>document.getElementById(id).value='');
+    ['edu-institution-input','edu-field-input'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+    skfReset('skf-edu-country','skf-edu-country-txt','edu-country-input','Negara');
+    skfReset('skf-edu-degree','skf-edu-degree-txt','edu-degree-input','Gelar');
+    skfReset('skf-edu-year','skf-edu-year-txt','edu-year-input','Tahun lulus');
     closePanelNew('edu');
 }
 function removeEduEntry(i) { eduEntries.splice(i,1); renderEduItems(); syncEduHidden(); }
 function renderEduItems() {
     document.getElementById('edu-items-list').innerHTML=eduEntries.length===0?'':eduEntries.map((e,i)=>
-        `<div class="section-item-card"><div><div class="section-item-title">${e.institution}</div><div class="section-item-sub">${e.field||''}</div><div class="section-item-meta">${e.year?'Lulus '+e.year:''}</div></div><button type="button" class="section-item-menu" onclick="removeEduEntry(${i})"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>`
+        `<div class="section-item-card"><div><div class="section-item-title">${e.institution}${e.country?' &mdash; '+e.country:''}</div><div class="section-item-sub">${[e.degree,e.field].filter(Boolean).join(', ')}</div><div class="section-item-meta">${e.year?'Lulus '+e.year:''}</div></div><button type="button" class="section-item-menu" onclick="removeEduEntry(${i})"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>`
     ).join('');
 }
 function syncEduHidden() {
     document.getElementById('edu-hidden-inputs').innerHTML=eduEntries.map(e=>
-        `<input type="hidden" name="edu_institution[]" value="${e.institution}"><input type="hidden" name="edu_field[]" value="${e.field}"><input type="hidden" name="edu_year[]" value="${e.year}">`
+        `<input type="hidden" name="edu_country[]" value="${e.country}"><input type="hidden" name="edu_institution[]" value="${e.institution}"><input type="hidden" name="edu_degree[]" value="${e.degree}"><input type="hidden" name="edu_field[]" value="${e.field}"><input type="hidden" name="edu_year[]" value="${e.year}">`
     ).join('');
 }
 
@@ -1704,7 +2166,8 @@ function saveCertEntry() {
     if (!name) { alert('Nama sertifikasi wajib diisi.'); return; }
     certEntries.push({ name, issuer:document.getElementById('cert-issuer-input').value.trim(), year:document.getElementById('cert-year-input').value.trim() });
     renderCertItems(); syncCertHidden();
-    ['cert-name-input','cert-issuer-input','cert-year-input'].forEach(id=>document.getElementById(id).value='');
+    ['cert-name-input','cert-issuer-input'].forEach(id=>document.getElementById(id).value='');
+    skfReset('skf-cert-year','skf-cert-year-txt','cert-year-input','Tahun diterima');
     closePanelNew('cert');
 }
 function removeCertEntry(i) { certEntries.splice(i,1); renderCertItems(); syncCertHidden(); }
@@ -1902,7 +2365,9 @@ function fillFormFromParsed(data) {
     // Education
     if (Array.isArray(data.education) && data.education.length > 0) {
         eduEntries = data.education.map(e => ({
+            country:     e.country         || '',
             institution: e.institution     || '',
+            degree:      e.degree          || '',
             field:       e.field           || '',
             year:        e.graduation_year || '',
         }));

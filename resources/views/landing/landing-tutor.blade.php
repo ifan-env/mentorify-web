@@ -1543,7 +1543,7 @@
                                 <polyline points="9 22 9 12 15 12 15 22"/>
                             </svg>
                         </span>
-                        <span class="dd-item-label">Beranda</span>
+                        <span class="dd-item-label">{{ __('Home') }}</span>
                     </a>
         
                     {{-- Pengaturan --}}
@@ -1554,7 +1554,7 @@
                                 <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
                             </svg>
                         </span>
-                        <span class="dd-item-label">Pengaturan</span>
+                        <span class="dd-item-label">{{ __('Settings') }}</span>
                     </a>
 
                     {{-- Status pendaftaran / Dashboard tutor --}}
@@ -1567,7 +1567,7 @@
                                         <polyline points="12 6 12 12 16 14"/>
                                     </svg>
                                 </span>
-                                <span class="dd-item-label">Status Pendaftaran</span>
+                                <span class="dd-item-label">{{ __('Registration Status') }}</span>
                                 <span style="margin-left:auto; font-size:11px; font-weight:600; color:#d97706; background:#fef3c7; border-radius:6px; padding:2px 7px;">Menunggu</span>
                             </a>
                         @elseif($tutorProfile->status === 'approved')
@@ -1578,7 +1578,7 @@
                                         <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
                                     </svg>
                                 </span>
-                                <span class="dd-item-label">Dashboard Tutor</span>
+                                <span class="dd-item-label">{{ __('Tutor Dashboard') }}</span>
                             </a>
                         @endif
                     @endif
@@ -1594,22 +1594,22 @@
                                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
                             </svg>
                         </span>
-                        <span class="dd-item-label">Bahasa</span>
-                        <span id="current-lang-badge" class="dd-item-badge gray">ID</span>
+                        <span class="dd-item-label">{{ __('Language') }}</span>
+                        <span id="current-lang-badge" class="dd-item-badge gray">{{ strtoupper(app()->getLocale()) }}</span>
                     </div>
         
                     {{-- Language sub-options (inline toggle) --}}
                     <div id="lang-submenu" style="display:none; padding: 0 8px 4px;">
                         <a href="{{ route('lang.switch', 'id') }}" class="dd-item" style="padding: 8px 10px; font-size:13px; border-radius:8px;">
-                            <span style="font-size:16px; line-height:1;">ðŸ‡®ðŸ‡©</span>
-                            <span class="dd-item-label">Bahasa Indonesia</span>
+                            <span style="font-size:16px; line-height:1;"></span>
+                            <span class="dd-item-label">{{ __('Indonesian') }}</span>
                             @if(app()->getLocale() === 'id')
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B088DE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                             @endif
                         </a>
                         <a href="{{ route('lang.switch', 'en') }}" class="dd-item" style="padding: 8px 10px; font-size:13px; border-radius:8px;">
-                            <span style="font-size:16px; line-height:1;">ðŸ‡¬ðŸ‡§</span>
-                            <span class="dd-item-label">English</span>
+                            <span style="font-size:16px; line-height:1;"></span>
+                            <span class="dd-item-label">{{ __('English') }}</span>
                             @if(app()->getLocale() === 'en')
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B088DE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                             @endif
@@ -1625,7 +1625,7 @@
                                 <line x1="12" y1="17" x2="12.01" y2="17"/>
                             </svg>
                         </span>
-                        <span class="dd-item-label">Bantuan &amp; Dukungan</span>
+                        <span class="dd-item-label">{{ __('Help & Support') }}</span>
                     </a>
         
                     <div class="dd-divider"></div>
@@ -1641,7 +1641,7 @@
                                     <line x1="21" y1="12" x2="9" y2="12"/>
                                 </svg>
                             </span>
-                            <span class="dd-item-label">Keluar</span>
+                            <span class="dd-item-label">{{ __('Sign Out') }}</span>
                         </button>
                     </form>
         
@@ -1668,7 +1668,11 @@
     <div class="hero-cta">
         <div style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;">
         @auth
-            <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Buat Profil Pengajarmu</a>
+            @if(isset($tutorProfile) && $tutorProfile && $tutorProfile->status === 'approved')
+                <a href="{{ route('tutor.dashboard') }}" class="btn-green">Ke Dashboard Saya</a>
+            @else
+                <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Buat Profil Pengajarmu</a>
+            @endif
         @else
             <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Buat Profil Pengajarmu</a>
         @endauth
@@ -2238,7 +2242,11 @@
 
         <div class="features-cta reveal reveal-up" style="display:flex; justify-content:center; margin-top:32px;">
             @auth
-                <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Sekarang</a>
+                @if(isset($tutorProfile) && $tutorProfile && $tutorProfile->status === 'approved')
+                    <a href="{{ route('tutor.dashboard') }}" class="btn-green">Ke Dashboard Saya</a>
+                @else
+                    <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Sekarang</a>
+                @endif
             @else
                 <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Sekarang</a>
             @endauth
@@ -2708,7 +2716,11 @@
     </h2>
     <div class="big-cta-actions reveal reveal-up" style="transition-delay:0.1s;">
         @auth
-            <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Mengajar Sekarang</a>
+            @if(isset($tutorProfile) && $tutorProfile && $tutorProfile->status === 'approved')
+                <a href="{{ route('tutor.dashboard') }}" class="btn-green">Ke Dashboard Saya</a>
+            @else
+                <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Mengajar Sekarang</a>
+            @endif
         @else
             <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Mengajar Sekarang</a>
         @endauth
