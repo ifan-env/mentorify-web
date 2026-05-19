@@ -31,6 +31,13 @@ Route::get('/login-modern', function () {
 
 
 // ==============================================================
+// 1a. OTP VERIFIKASI (guest, sebelum akun dibuat)
+// ==============================================================
+Route::get('/verify-otp',   [OtpVerificationController::class, 'show'])   ->name('otp.verify');
+Route::post('/verify-otp',  [OtpVerificationController::class, 'check'])  ->name('otp.check');
+Route::post('/otp/resend',  [OtpVerificationController::class, 'resend']) ->name('otp.resend');
+
+// ==============================================================
 // 1b. GOOGLE OAUTH
 // ==============================================================
 Route::get('/auth/google',          [GoogleAuthController::class, 'redirect'])->name('auth.google');
@@ -50,10 +57,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-
-    // Verifikasi OTP
-    Route::get('/verify-otp', [OtpVerificationController::class, 'show'])->name('otp.verify');
-    Route::post('/verify-otp', [OtpVerificationController::class, 'check'])->name('otp.check');
 
     // Pemilihan Role
     Route::get('/choose-role', [RoleSelectionController::class, 'show'])->name('role.selection');
@@ -75,15 +78,15 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () 
     Route::post('/onboarding/debug-cv',  [TutorOnboardingController::class, 'debugCv'])     ->name('onboarding.debug-cv');
 });
 
-// --- FITUR TUTOR: Butuh login + sudah punya role tutor ---
-Route::prefix('tutor')->name('tutor.')->middleware(['auth', 'role:tutor'])->group(function () {
+// --- FITUR TUTOR: Butuh login + punya tutor profile ---
+Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () {
 
-    // Area A: Status
+    // Area A: Status (hanya butuh login)
     Route::view('/waiting-approval', 'tutor.waiting')->name('waiting');
     Route::view('/rejected', 'tutor.rejected')->name('rejected');
 
-    // Area B: Fitur Inti Tutor (butuh tutor.registered)
-    Route::middleware(['tutor.registered'])->group(function () {
+    // Area B: Fitur Inti Tutor (butuh profil tutor approved)
+    Route::middleware(['is.tutor'])->group(function () {
         Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('dashboard');
         Route::get('/reviews', function () {
             return view('tutor.reviews');

@@ -16,7 +16,10 @@
       "PowerShell(Start-Process \"code\" -ArgumentList \"--new-window `\"c:\\\\Users\\\\Mr.Bill\\\\mentorify-mobile`\"\")",
       "Bash(echo \"\")",
       "Bash(echo \"# Claude Code\")",
-      "Bash(echo \".claude/\")"
+      "Bash(echo \".claude/\")",
+      "Bash(flutter analyze *)",
+      "Bash(flutter pub *)",
+      "Bash(curl -s -X GET \"http://localhost:8000/api/conversations\" -H \"Authorization: Bearer 5|3hqC30JZRRgT85es86aLVF9TkqD4UQuCb2zj8WABc86d3fd2\" -H \"Accept: application/json\")"
     ]
   }
 }

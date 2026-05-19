@@ -4,58 +4,48 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\Role;
-use App\Models\User;
-use Illuminate\Auth\Events\Registered;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rules;
-use Illuminate\Validation\ValidationException;
-use Illuminate\View\View;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\Rules;
 use App\Mail\OtpMail;
 
 class RegisteredUserController extends Controller
 {
-    /**
-     * Display the registration view.
-     */
-    public function create(): View
+    public function create()
     {
         return view('auth.register');
     }
 
-
-
-    /**
-     * Handle an incoming registration request.
-     *
-     * @throws ValidationException
-     */
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request)
     {
         $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
+            'name'     => ['required', 'string', 'max:255'],
+            'email'    => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
         $otpCode = rand(100000, 999999);
 
-        $defaultRole = Role::where('name', 'noRole')->value('id');
-
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'role_id' => $defaultRole,
-            'otp_code' => $otpCode,
+        // Simpan data registrasi + OTP di session — belum masuk database
+        session([
+            'pending_registration' => [
+                'name'       => $request->name,
+                'email'      => $request->email,
+                'password'   => Hash::make($request->password),
+                'otp_code'   => $otpCode,
+                'expires_at' => now()->addMinutes(10)->timestamp,
+            ],
         ]);
 
-        Mail::to($user->email)->send(new OtpMail($otpCode));
+        Mail::to($request->email)->send(new OtpMail($otpCode));
 
-        session(['verify_user_id' => $user->id]);
+        if ($request->expectsJson()) {
+            return response()->json([
+                'status' => 'otp_sent',
+                'email'  => $request->email,
+            ]);
+        }
 
         return redirect()->route('otp.verify');
     }

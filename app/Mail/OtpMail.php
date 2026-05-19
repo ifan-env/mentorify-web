@@ -22,7 +22,7 @@ class OtpMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Kode Verifikasi MindBloom Anda',
+            subject: 'Kode Verifikasi Mentorify Anda',
         );
     }
 
