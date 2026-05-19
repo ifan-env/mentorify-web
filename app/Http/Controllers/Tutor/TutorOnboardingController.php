@@ -16,6 +16,11 @@ class TutorOnboardingController extends Controller
      */
     public function start()
     {
+        $profile = TutorProfile::where('user_id', auth()->id())->first();
+        if ($profile && $profile->status === 'approved') {
+            return redirect()->route('tutor.dashboard');
+        }
+
         return view('landing.start');
     }
 
@@ -121,7 +126,7 @@ class TutorOnboardingController extends Controller
             'education'       => $education,
             'certifications'  => $certifications,
             'portfolio_links' => $portfolioLinks,
-            'status'          => 'pending',
+            'status'          => 'approved',
         ];
 
         // Hanya update avatar jika user mengunggah file baru
@@ -138,8 +143,8 @@ class TutorOnboardingController extends Controller
             $user->save();
         }
 
-        return redirect()->route('tutor.waiting')
-            ->with('success', 'Profil pengajarmu berhasil dibuat! Menunggu persetujuan admin.');
+        return redirect()->route('tutor.dashboard')
+            ->with('success', 'Profil pengajarmu berhasil dibuat! Selamat datang di dashboard.');
     }
 
     /**
