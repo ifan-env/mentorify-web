@@ -98,7 +98,7 @@
     </style>
 </head>
 
-<body class="bg-[#F3E8FF] h-screen w-full overflow-hidden font-['Plus_Jakarta_Sans'] text-gray-900" x-data="{ showAddModal: false, showEditModal: false, showDeleteModal: false, editData: {}, deleteUrl: '' }">
+<body class="bg-[#F3E8FF] h-screen w-full overflow-hidden font-['Plus_Jakarta_Sans'] text-gray-900" x-data="{ showAddModal: {{ request('action') == 'add' ? 'true' : 'false' }}, showEditModal: false, showDeleteModal: false, editData: {}, deleteUrl: '' }">
 
     <div class="grid grid-cols-[260px_1fr] h-full w-full">
 

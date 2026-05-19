@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
-use App\Models\TutorProfile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -17,6 +16,8 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): View
     {
+        // Sesuaikan dengan nama file blade login kamu, 
+        // jika menggunakan login-modern, ubah menjadi view('auth.login-modern')
         return view('auth.login');
     }
 
@@ -25,36 +26,14 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
+        // 1. Validasi email dan password (memanggil fungsi di LoginRequest)
         $request->authenticate();
 
+        // 2. Cegah serangan session fixation
         $request->session()->regenerate();
 
-        $user     = $request->user();
-        $roleName = strtolower($user->role->name ?? '');
-
-        if ($roleName === 'admin') {
-            return redirect()->intended(route('admin.dashboard'));
-        }
-
-        if ($roleName === 'tutor') {
-            $profile = TutorProfile::where('user_id', $user->id)->first();
-
-            if (!$profile) {
-                return redirect()->route('tutor.onboarding.start');
-            }
-            if ($profile->status === 'pending') {
-                return redirect()->route('tutor.waiting');
-            }
-            if ($profile->status === 'rejected') {
-                return redirect()->route('tutor.rejected');
-            }
-            return redirect()->intended(route('tutor.dashboard'));
-        } elseif ($roleName === 'admin') { // Sesuaikan string 'student' ini dengan isi di tabel roles kamu
-            return redirect()->intended(route('admin.dashboard'));
-        } elseif ($roleName === 'student') { // Sesuaikan string 'student' ini dengan isi di tabel roles kamu
-            return redirect()->intended(route('landing'));
-        }
-        // Default redirect
+        // 3. Arahkan ke URL tujuan awal mereka sebelum login, 
+        // ATAU lempar ke "Polisi Lalu Lintas" kita di rute /home jika tidak ada tujuan awal.
         return redirect()->intended(route('home'));
     }
 
@@ -69,6 +48,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerateToken();
 
+        // Setelah logout, kembali ke Landing Page
         return redirect('/');
     }
 }

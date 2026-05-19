@@ -29,6 +29,8 @@ class TutorProfile extends Model
         'skills'            => 'array',
         'certifications'    => 'array',
         'portfolio_links'   => 'array',
+        'education'         => 'array',
+        'experience'        => 'array',
         'price_per_session' => 'decimal:2',
         'rating'            => 'float',
     ];

@@ -10,6 +10,8 @@ use Illuminate\Http\Request;
 use Midtrans\Config;
 use Midtrans\Snap;
 use Illuminate\Support\Facades\Log;
+use App\Models\User; // 🔥 Wajib import Model User untuk memanggil Tutor
+use App\Notifications\NewBookingNotification;
 
 class CheckoutController extends Controller
 {
@@ -128,6 +130,16 @@ class CheckoutController extends Controller
         if ($transactionStatus == 'capture' || $transactionStatus == 'settlement') {
             $transaction->update(['status' => 'paid', 'paid_at' => now()]);
             if ($booking) $booking->update(['status' => 'confirmed']);
+
+            $tutor = User::find($transaction->tutor_id);
+
+            if ($tutor) {
+                // Panggil relasi 'student' agar nama murid bisa dibaca oleh Notifikasi
+                $booking->load('student');
+
+                // Tembakkan notifikasi ke sistem (Masuk Database & Broadcast Reverb)
+                $tutor->notify(new NewBookingNotification($booking));
+            }
         } else if ($transactionStatus == 'pending') {
             $transaction->update(['status' => 'pending']);
         } else if (in_array($transactionStatus, ['deny', 'expire', 'cancel'])) {

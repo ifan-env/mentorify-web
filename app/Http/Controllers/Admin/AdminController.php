@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+
 use App\Models\Booking;
 use App\Models\Transaction;
 use App\Models\TutorProfile;
@@ -14,9 +16,14 @@ class AdminController extends Controller
 {
     public function index()
     {
-        $totalMahasiswa = User::query()->count();
+        $user = Auth::user();
 
-        $totalPengajar = TutorProfile::query()->count();
+        $namaAdmin = $user->name;
+
+
+        $totalMahasiswa = User::where('role_id', 3)->count();
+
+        $totalPengajar = TutorProfile::where('status', 'approved')->count();
 
         $totalPemesanan = Booking::query()->count();
 
@@ -28,6 +35,7 @@ class AdminController extends Controller
             ->get();
 
         $pendingTutors = TutorProfile::with('user')
+            ->where('status', 'pending')
             ->latest()
             ->take(5)
             ->get();
@@ -38,9 +46,9 @@ class AdminController extends Controller
             ->get();
 
         $bookingChart = Booking::select(
-                DB::raw('MONTH(created_at) as month'),
-                DB::raw('COUNT(*) as total')
-            )
+            DB::raw('MONTH(created_at) as month'),
+            DB::raw('COUNT(*) as total')
+        )
             ->groupBy('month')
             ->orderBy('month')
             ->get();
@@ -53,7 +61,8 @@ class AdminController extends Controller
             'recentBookings',
             'pendingTutors',
             'bestReviews',
-            'bookingChart'
+            'bookingChart',
+            'namaAdmin'
         ));
     }
 }
