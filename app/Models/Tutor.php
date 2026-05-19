@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Schedule;
 
 class Tutor extends Model
 {
@@ -12,4 +13,9 @@ class Tutor extends Model
         'keahlian',
         'rating'
     ];
+
+    public function schedules()
+    {
+        return $this->hasMany(Schedule::class);
+    }
 }
