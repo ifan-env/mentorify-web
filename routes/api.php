@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\TutorController;
 use App\Http\Controllers\Api\CheckoutController;
 use App\Http\Controllers\Api\tutor\ProfileController;
+use App\Http\Controllers\Api\tutor\WalletController;
 use App\Http\Controllers\Api\EbookController;
 
 
@@ -26,6 +27,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/update-avatar', [AuthController::class, 'updateAvatar']);
     Route::get('/profile', [ProfileController::class, 'show']);
     Route::post('/profile/update', [ProfileController::class, 'update']);
+    Route::get('/tutor/balance', [WalletController::class, 'getBalance']);
+    Route::get('/tutor/schedule', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'getSchedules']);
+    Route::post('/tutor/schedule', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'store']);
+    Route::delete('/tutor/schedule/{id}', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'destroy']);
 
     Route::get('/checkout/status/{schedule_id}', [CheckoutController::class, 'getStatus']);
 
@@ -34,6 +39,10 @@ Route::middleware('auth:sanctum')->group(function () {
         return $request->user();
     });
     Route::post('/checkout', [CheckoutController::class, 'process']);
+
+    // Withdrawal Routes
+    Route::get('/withdrawals', [\App\Http\Controllers\Api\WithdrawalController::class, 'index']);
+    Route::post('/withdrawals', [\App\Http\Controllers\Api\WithdrawalController::class, 'store']);
 });
 
 // RUTE WEBHOOK MIDTRANS (Harus publik!)
