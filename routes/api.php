@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\TutorController;
 use App\Http\Controllers\Api\CheckoutController;
 use App\Http\Controllers\Api\tutor\ProfileController;
+use App\Http\Controllers\Api\EbookController;
 
 
 
@@ -16,6 +17,7 @@ Route::post('/verify-otp', [AuthController::class, 'verifyOtp']); // <-- Rute ba
 
 Route::get('/tutors', [TutorController::class, 'index']);
 Route::get('/tutors/{id}', [TutorController::class, 'show']);
+Route::get('/ebooks', [EbookController::class, 'index']);
 
 // Route pake token
 // Route Tertutup (Butuh Token)
