@@ -6,5 +6,19 @@ use Illuminate\Database\Eloquent\Model;
 
 class Withdrawal extends Model
 {
-    //
+    protected $fillable = [
+        'user_id',
+        'account_name',
+        'account_number',
+        'method',
+        'amount',
+        'fee',
+        'final_amount',
+        'status',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
