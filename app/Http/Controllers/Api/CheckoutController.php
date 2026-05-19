@@ -97,9 +97,18 @@ class CheckoutController extends Controller
 
                     if ($request->transaction_status == 'capture' || $request->transaction_status == 'settlement') {
                         // Pembayaran Sukses
-                        $transaction->update(['status' => 'paid', 'paid_at' => now()]);
-                        if ($booking) {
-                            $booking->update(['status' => 'confirmed']);
+                        if ($transaction->status !== 'paid') {
+                            $transaction->update(['status' => 'paid', 'paid_at' => now()]);
+                            if ($booking) {
+                                $booking->update(['status' => 'confirmed']);
+                            }
+
+                            // Tambah saldo wallet tutor
+                            $wallet = \App\Models\Wallet::firstOrCreate(
+                                ['user_id' => $transaction->tutor_id],
+                                ['balance' => 0]
+                            );
+                            $wallet->increment('balance', $transaction->amount);
                         }
                     } elseif (in_array($request->transaction_status, ['cancel', 'deny', 'expire'])) {
                         // Pembayaran Gagal atau Kadaluarsa
