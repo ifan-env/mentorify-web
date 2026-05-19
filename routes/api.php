@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\TutorController;
 use App\Http\Controllers\Api\CheckoutController;
 use App\Http\Controllers\Api\tutor\ProfileController;
 use App\Http\Controllers\Api\tutor\WalletController;
+use App\Http\Controllers\Api\EbookController;
 
 
 
@@ -17,7 +18,9 @@ Route::post('/verify-otp', [AuthController::class, 'verifyOtp']); // <-- Rute ba
 
 Route::get('/tutors', [TutorController::class, 'index']);
 Route::get('/tutors/{id}', [TutorController::class, 'show']);
+Route::get('/ebooks', [EbookController::class, 'index']);
 
+// Route pake token
 // Route Tertutup (Butuh Token)
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -29,6 +32,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/tutor/schedule', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'store']);
     Route::delete('/tutor/schedule/{id}', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'destroy']);
 
+    Route::get('/checkout/status/{schedule_id}', [CheckoutController::class, 'getStatus']);
+
+
     Route::get('/user', function (Request $request) {
         return $request->user();
     });
@@ -39,5 +45,31 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/withdrawals', [\App\Http\Controllers\Api\WithdrawalController::class, 'store']);
 });
 
-// Webhook Midtrans (HARUS di luar auth, karena yang menembak ini server Midtrans)
-Route::post('/midtrans-callback', [CheckoutController::class, 'callback']);
+// RUTE WEBHOOK MIDTRANS (Harus publik!)
+Route::post('/payment/notification', [CheckoutController::class, 'notificationHandler']);
+
+
+// Webhook Midtrans dihapus (duplikat yang salah method)
+
+// Jembatan (Bridge) untuk Redirect Midtrans ke Deep Link Aplikasi Mobile
+// Midtrans hanya menerima http/https, jadi kita arahkan ke sini dulu, lalu lempar ke aplikasi
+Route::get('/payment/redirect', function () {
+    return response("
+        <html>
+            <head>
+                <meta name='viewport' content='width=device-width, initial-scale=1'>
+                <title>Mengembalikan ke Aplikasi...</title>
+                <script>
+                    window.onload = function() {
+                        window.location.href = 'mentorify://app/payment-finish';
+                    };
+                </script>
+            </head>
+            <body style='text-align:center; padding-top:50px; font-family:sans-serif;'>
+                <h3>Pembayaran Terkonfirmasi!</h3>
+                <p>Sedang membuka kembali aplikasi Mentorify...</p>
+                <p>Jika aplikasi tidak terbuka otomatis, <a href='mentorify://app/payment-finish'>klik di sini</a>.</p>
+            </body>
+        </html>
+    ");
+});

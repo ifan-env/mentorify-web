@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
@@ -43,6 +44,9 @@ class RegisteredUserController extends Controller
         ]);
 
 
+
+
+
         try {
             // 1. MULAI TRANSAKSI DATABASE
             DB::beginTransaction();
@@ -52,7 +56,7 @@ class RegisteredUserController extends Controller
                 'name' => $request->name,
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
-                'role_id' => 4, // Asumsi 4 adalah ID untuk Student
+                'role_id' => 3, // Asumsi 4 adalah ID untuk Student
             ]);
 
             // 3. Logika Generate & Kirim OTP kamu di sini
