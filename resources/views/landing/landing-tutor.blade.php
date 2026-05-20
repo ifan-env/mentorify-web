@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Jadi Pengajar | Mentorify</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
@@ -1457,6 +1458,17 @@
         .auth-footer { text-align: center; margin-top: 24px; font-size: 13px; color: #6b7280; }
         .auth-footer a { font-weight: 700; color: #7c3aed; text-decoration: none; }
         .auth-footer a:hover { color: #6d28d9; }
+        /* OTP panel */
+        .otp-email-hint { font-size: 13px; color: #6b7280; text-align: center; margin-bottom: 24px; }
+        .otp-email-hint strong { color: #1a1a1a; }
+        .otp-digits { display: flex; gap: 10px; justify-content: center; margin-bottom: 8px; }
+        .otp-digit { width: 48px; height: 56px; border: 1.5px solid #e0e0e0; border-radius: 12px; text-align: center; font-size: 22px; font-weight: 700; font-family: inherit; color: #1a1a1a; outline: none; transition: border-color 0.18s; background: #fff; }
+        .otp-digit:focus { border-color: #7c3aed; }
+        .otp-digit.is-error { border-color: #ef4444; }
+        .otp-error { font-size: 13px; color: #ef4444; text-align: center; margin-bottom: 12px; min-height: 20px; }
+        .otp-resend { text-align: center; font-size: 13px; color: #6b7280; margin-top: 16px; }
+        .otp-resend button { background: none; border: none; cursor: pointer; font-weight: 600; color: #7c3aed; font-family: inherit; font-size: 13px; padding: 0; }
+        .otp-resend button:disabled { color: #9ca3af; cursor: default; }
         .auth-panel { display: none; }
         .auth-panel.active { display: block; }
     </style>
@@ -1543,7 +1555,7 @@
                                 <polyline points="9 22 9 12 15 12 15 22"/>
                             </svg>
                         </span>
-                        <span class="dd-item-label">Beranda</span>
+                        <span class="dd-item-label">{{ __('Home') }}</span>
                     </a>
         
                     {{-- Pengaturan --}}
@@ -1554,7 +1566,7 @@
                                 <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
                             </svg>
                         </span>
-                        <span class="dd-item-label">Pengaturan</span>
+                        <span class="dd-item-label">{{ __('Settings') }}</span>
                     </a>
 
                     {{-- Status pendaftaran / Dashboard tutor --}}
@@ -1567,7 +1579,7 @@
                                         <polyline points="12 6 12 12 16 14"/>
                                     </svg>
                                 </span>
-                                <span class="dd-item-label">Status Pendaftaran</span>
+                                <span class="dd-item-label">{{ __('Registration Status') }}</span>
                                 <span style="margin-left:auto; font-size:11px; font-weight:600; color:#d97706; background:#fef3c7; border-radius:6px; padding:2px 7px;">Menunggu</span>
                             </a>
                         @elseif($tutorProfile->status === 'approved')
@@ -1578,7 +1590,7 @@
                                         <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
                                     </svg>
                                 </span>
-                                <span class="dd-item-label">Dashboard Tutor</span>
+                                <span class="dd-item-label">{{ __('Tutor Dashboard') }}</span>
                             </a>
                         @endif
                     @endif
@@ -1594,22 +1606,22 @@
                                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
                             </svg>
                         </span>
-                        <span class="dd-item-label">Bahasa</span>
-                        <span id="current-lang-badge" class="dd-item-badge gray">ID</span>
+                        <span class="dd-item-label">{{ __('Language') }}</span>
+                        <span id="current-lang-badge" class="dd-item-badge gray">{{ strtoupper(app()->getLocale()) }}</span>
                     </div>
         
                     {{-- Language sub-options (inline toggle) --}}
                     <div id="lang-submenu" style="display:none; padding: 0 8px 4px;">
                         <a href="{{ route('lang.switch', 'id') }}" class="dd-item" style="padding: 8px 10px; font-size:13px; border-radius:8px;">
-                            <span style="font-size:16px; line-height:1;">ðŸ‡®ðŸ‡©</span>
-                            <span class="dd-item-label">Bahasa Indonesia</span>
+                            <span style="font-size:16px; line-height:1;"></span>
+                            <span class="dd-item-label">{{ __('Indonesian') }}</span>
                             @if(app()->getLocale() === 'id')
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B088DE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                             @endif
                         </a>
                         <a href="{{ route('lang.switch', 'en') }}" class="dd-item" style="padding: 8px 10px; font-size:13px; border-radius:8px;">
-                            <span style="font-size:16px; line-height:1;">ðŸ‡¬ðŸ‡§</span>
-                            <span class="dd-item-label">English</span>
+                            <span style="font-size:16px; line-height:1;"></span>
+                            <span class="dd-item-label">{{ __('English') }}</span>
                             @if(app()->getLocale() === 'en')
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B088DE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                             @endif
@@ -1625,7 +1637,7 @@
                                 <line x1="12" y1="17" x2="12.01" y2="17"/>
                             </svg>
                         </span>
-                        <span class="dd-item-label">Bantuan &amp; Dukungan</span>
+                        <span class="dd-item-label">{{ __('Help & Support') }}</span>
                     </a>
         
                     <div class="dd-divider"></div>
@@ -1641,7 +1653,7 @@
                                     <line x1="21" y1="12" x2="9" y2="12"/>
                                 </svg>
                             </span>
-                            <span class="dd-item-label">Keluar</span>
+                            <span class="dd-item-label">{{ __('Sign Out') }}</span>
                         </button>
                     </form>
         
@@ -1668,7 +1680,11 @@
     <div class="hero-cta">
         <div style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;">
         @auth
-            <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Buat Profil Pengajarmu</a>
+            @if(isset($tutorProfile) && $tutorProfile && $tutorProfile->status === 'approved')
+                <a href="{{ route('tutor.dashboard') }}" class="btn-green">Ke Dashboard Saya</a>
+            @else
+                <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Buat Profil Pengajarmu</a>
+            @endif
         @else
             <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Buat Profil Pengajarmu</a>
         @endauth
@@ -2238,7 +2254,11 @@
 
         <div class="features-cta reveal reveal-up" style="display:flex; justify-content:center; margin-top:32px;">
             @auth
-                <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Sekarang</a>
+                @if(isset($tutorProfile) && $tutorProfile && $tutorProfile->status === 'approved')
+                    <a href="{{ route('tutor.dashboard') }}" class="btn-green">Ke Dashboard Saya</a>
+                @else
+                    <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Sekarang</a>
+                @endif
             @else
                 <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Sekarang</a>
             @endauth
@@ -2708,7 +2728,11 @@
     </h2>
     <div class="big-cta-actions reveal reveal-up" style="transition-delay:0.1s;">
         @auth
-            <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Mengajar Sekarang</a>
+            @if(isset($tutorProfile) && $tutorProfile && $tutorProfile->status === 'approved')
+                <a href="{{ route('tutor.dashboard') }}" class="btn-green">Ke Dashboard Saya</a>
+            @else
+                <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Mengajar Sekarang</a>
+            @endif
         @else
             <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Mengajar Sekarang</a>
         @endauth
@@ -3103,6 +3127,33 @@ tabBtns.forEach(btn => {
                 <a href="#" onclick="switchAuthPanel('login');return false;">{{ __('Sign In') }}</a>
             </p>
         </div>
+
+        {{-- ── PANEL OTP ── --}}
+        <div class="auth-panel" id="panel-otp">
+            <div class="auth-icon-box">
+                <svg width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 0118.1 16.42 2 2 0 0122 16.92z"/><path d="M14.05 2a9 9 0 018 7.94"/><path d="M14.05 6A5 5 0 0118 10"/></svg>
+            </div>
+            <h2 class="auth-title">Verifikasi Email</h2>
+            <p class="auth-subtitle">Masukkan kode 6 digit yang dikirim ke</p>
+            <p class="otp-email-hint"><strong id="otp-target-email"></strong></p>
+
+            <div class="otp-digits" id="otp-digits">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-index="0">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-index="1">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-index="2">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-index="3">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-index="4">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-index="5">
+            </div>
+            <p class="otp-error" id="otp-error"></p>
+
+            <button type="button" class="auth-submit" id="btn-verify-otp" onclick="submitOtp()">Verifikasi</button>
+
+            <div class="otp-resend">
+                Tidak menerima kode?
+                <button type="button" id="btn-resend-otp" onclick="resendOtp()">Kirim ulang</button>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -3122,6 +3173,150 @@ tabBtns.forEach(btn => {
         document.getElementById('panel-' + panel).classList.add('active');
         authCard.classList.toggle('auth-card--wide', panel === 'register');
     }
+
+    /* ── Register via AJAX ── */
+    document.getElementById('panel-register').querySelector('form')
+        .addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const form    = e.target;
+            const btn     = form.querySelector('button[type=submit]');
+            const errBox  = form.querySelector('[data-reg-error]');
+            btn.disabled  = true;
+            btn.textContent = 'Memproses...';
+            if (errBox) errBox.style.display = 'none';
+
+            try {
+                const res = await fetch(form.action, {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content },
+                    body: new FormData(form),
+                });
+                const data = await res.json();
+                if (res.ok && data.status === 'otp_sent') {
+                    document.getElementById('otp-target-email').textContent = data.email;
+                    document.querySelectorAll('.otp-digit').forEach(i => { i.value=''; i.classList.remove('is-error'); });
+                    document.getElementById('otp-error').textContent = '';
+                    switchAuthPanel('otp');
+                    document.querySelectorAll('.otp-digit')[0].focus();
+                } else {
+                    showRegisterError(data.message || Object.values(data.errors || {})[0]?.[0] || 'Terjadi kesalahan.');
+                }
+            } catch {
+                showRegisterError('Gagal terhubung ke server.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '{{ __("Sign Up") }}';
+            }
+        });
+
+    function showRegisterError(msg) {
+        let box = document.querySelector('#panel-register [data-reg-error]');
+        if (!box) {
+            box = document.createElement('div');
+            box.setAttribute('data-reg-error','');
+            box.style.cssText = 'background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 14px;font-size:13px;color:#dc2626;margin-bottom:16px;';
+            document.querySelector('#panel-register form').prepend(box);
+        }
+        box.textContent = msg;
+        box.style.display = '';
+    }
+
+    /* ── OTP digit inputs auto-advance ── */
+    document.querySelectorAll('.otp-digit').forEach(function(input, idx, inputs) {
+        input.addEventListener('input', function() {
+            this.value = this.value.replace(/\D/, '');
+            if (this.value && idx < inputs.length - 1) inputs[idx + 1].focus();
+        });
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Backspace' && !this.value && idx > 0) inputs[idx - 1].focus();
+        });
+        input.addEventListener('paste', function(e) {
+            e.preventDefault();
+            const digits = (e.clipboardData.getData('text').replace(/\D/g, '')).slice(0, 6);
+            digits.split('').forEach(function(d, i) { if (inputs[i]) inputs[i].value = d; });
+            if (inputs[Math.min(digits.length, 5)]) inputs[Math.min(digits.length, 5)].focus();
+        });
+    });
+
+    async function submitOtp() {
+        const code = Array.from(document.querySelectorAll('.otp-digit')).map(i => i.value).join('');
+        const errEl = document.getElementById('otp-error');
+        const btn   = document.getElementById('btn-verify-otp');
+        errEl.textContent = '';
+        document.querySelectorAll('.otp-digit').forEach(i => i.classList.remove('is-error'));
+
+        if (code.length < 6) {
+            errEl.textContent = 'Masukkan semua 6 digit kode.';
+            return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Memverifikasi...';
+
+        try {
+            const res = await fetch('{{ route("otp.check") }}', {
+                method: 'POST',
+                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content },
+                body: JSON.stringify({ otp_code: code }),
+            });
+            const data = await res.json();
+            if (res.ok && data.status === 'verified') {
+                switchAuthPanel('login');
+                /* Tampilkan pesan sukses di panel login */
+                let successBox = document.getElementById('login-success-msg');
+                if (!successBox) {
+                    successBox = document.createElement('div');
+                    successBox.id = 'login-success-msg';
+                    successBox.style.cssText = 'background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 14px;font-size:13px;color:#16a34a;margin-bottom:16px;';
+                    document.querySelector('#panel-login form').prepend(successBox);
+                }
+                successBox.textContent = 'Akun berhasil dibuat! Silakan masuk.';
+                successBox.style.display = '';
+            } else {
+                errEl.textContent = data.message || 'Kode OTP salah.';
+                document.querySelectorAll('.otp-digit').forEach(i => i.classList.add('is-error'));
+            }
+        } catch {
+            errEl.textContent = 'Gagal terhubung ke server.';
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Verifikasi';
+        }
+    }
+
+    async function resendOtp() {
+        const btn = document.getElementById('btn-resend-otp');
+        btn.disabled = true;
+        document.getElementById('otp-error').textContent = '';
+        try {
+            const res = await fetch('{{ route("otp.resend") }}', {
+                method: 'POST',
+                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content },
+                body: '{}',
+            });
+            const data = await res.json();
+            if (res.ok) {
+                document.getElementById('otp-error').style.color = '#16a34a';
+                document.getElementById('otp-error').textContent = 'Kode baru telah dikirim.';
+                setTimeout(() => {
+                    document.getElementById('otp-error').textContent = '';
+                    document.getElementById('otp-error').style.color = '';
+                }, 3000);
+                /* cooldown 30 detik */
+                let secs = 30;
+                const interval = setInterval(() => {
+                    btn.textContent = 'Kirim ulang (' + secs + 's)';
+                    if (--secs < 0) { clearInterval(interval); btn.textContent = 'Kirim ulang'; btn.disabled = false; }
+                }, 1000);
+            } else {
+                document.getElementById('otp-error').textContent = data.message || 'Gagal mengirim ulang kode.';
+            }
+        } catch {
+            document.getElementById('otp-error').textContent = 'Gagal terhubung ke server.';
+            btn.disabled = false;
+        }
+    }
+
     (function () {
         @if($errors->any())
             @if(old('name'))
