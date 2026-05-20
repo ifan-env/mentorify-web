@@ -3,34 +3,51 @@
 namespace App\Notifications;
 
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Notifications\Messages\BroadcastMessage; // Wajib import
 use Illuminate\Notifications\Notification;
 
 class NewBookingNotification extends Notification
 {
     use Queueable;
 
-    protected $bookingData;
+    public $booking;
 
-    // Terima data pesanan dari controller
-    public function __construct($bookingData)
+    public function __construct($booking)
     {
-        $this->bookingData = $bookingData;
+        $this->booking = $booking;
     }
 
-    // Beritahu Laravel untuk menyimpan notif ini ke Database
-    public function via($notifiable)
+    // Kita ingin notif masuk ke Database DAN Real-time (Broadcast)
+    public function via(object $notifiable): array
     {
-        return ['database'];
+        return ['database', 'broadcast'];
     }
 
-    // Format data yang akan disimpan di tabel notifications
-    public function toArray($notifiable)
+    // Data yang disimpan di database
+    public function toArray(object $notifiable): array
     {
+        $schedule = $this->booking->schedule;
+
         return [
-            'title' => 'Pesanan Kelas Baru!',
-            'message' => $this->bookingData['student_name'] . ' telah memesan kelas Anda.',
-            'url' => '/tutor/schedule', // Link saat notif diklik
-            'icon' => 'calendar' // Bisa dipakai untuk ikon UI di Blade
+            'title' => 'Pesanan Baru!',
+            'message' => 'Siswa ' . $this->booking->student->name . ' memesan jadwal Anda.',
+            'url' => route('tutor.schedule'),
+            'schedule_title' => $schedule?->title ?? 'Sesi Bimbingan',
+            'student_name' => $this->booking->student->name,
+            'date' => $schedule?->date ? \Carbon\Carbon::parse($schedule->date)->format('d M Y') : '-',
+            'time' => $schedule
+                ? \Carbon\Carbon::parse($schedule->start_time)->format('H:i') . ' - ' . \Carbon\Carbon::parse($schedule->end_time)->format('H:i')
+                : '-',
         ];
+    }
+
+    // Data yang dikirim secara live lewat Reverb
+    public function toBroadcast(object $notifiable): BroadcastMessage
+    {
+        return new BroadcastMessage([
+            ...$this->toArray($notifiable),
+            'count' => $notifiable->unreadNotifications()->count() + 1,
+        ]);
     }
 }

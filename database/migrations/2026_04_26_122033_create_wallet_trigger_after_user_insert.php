@@ -19,7 +19,7 @@ return new class extends Migration
             BEGIN
                 -- Memasukkan data ke tabel wallets setiap kali ada user baru
                 INSERT INTO wallets (user_id, balance, created_at, updated_at)
-                VALUES (NEW.id, 0, NOW(), NOW());
+                VALUES (NEW.id, 0, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
             END
         ');
     }

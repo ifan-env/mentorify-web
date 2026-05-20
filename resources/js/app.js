@@ -1,4 +1,5 @@
 import './bootstrap';
+import './tutor-notifications';
 
 import Alpine from 'alpinejs';
 

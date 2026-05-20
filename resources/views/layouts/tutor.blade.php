@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Mentorify</title>
-    @vite('resources/css/app.css')
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 <body class="bg-[#F6F2FF] font-sans">

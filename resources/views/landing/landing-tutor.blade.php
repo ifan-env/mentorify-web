@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Jadi Pengajar | Mentorify</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
@@ -1149,8 +1150,17 @@
             .nav-links .hide-mobile { display: none; }
         }
 
+        /* ── Lang switcher (guest) ── */
+        .nav-lang-btn { display: flex; align-items: center; gap: 5px; background: none; border: 1.5px solid var(--border-strong); border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; font-family: inherit; transition: border-color 0.18s, color 0.18s; position: relative; }
+        .nav-lang-btn:hover { border-color: var(--text); color: var(--text); }
+        .nav-lang-dropdown { position: absolute; top: calc(100% + 8px); right: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.10); padding: 6px; min-width: 170px; z-index: 300; display: none; }
+        .nav-lang-dropdown.open { display: block; }
+        .nav-lang-option { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; font-size: 13px; color: var(--text); transition: background 0.13s; text-decoration: none; }
+        .nav-lang-option:hover { background: var(--surface2); }
+        .nav-lang-option .check { margin-left: auto; color: var(--accent); }
+
         /* â”€â”€ PROFILE DROPDOWN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
- 
+
         /* Wrapper relatif agar dropdown bisa diposisikan */
         .nav-avatar-wrap {
             position: relative;
@@ -1369,6 +1379,98 @@
         .dd-item.danger { color: #dc2626; }
         .dd-item.danger .dd-item-icon { color: #dc2626; }
         .dd-item.danger:hover { background: #fef2f2; }
+
+        /* ── Auth Modal ── */
+        .auth-modal-overlay {
+            display: none; position: fixed; inset: 0; z-index: 9999;
+            background: rgba(0,0,0,0.45);
+            align-items: center; justify-content: center; padding: 16px;
+        }
+        .auth-modal-overlay.open { display: flex; }
+        .auth-blob-wrap { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+        .auth-blob { position: absolute; width: 380px; height: 380px; border-radius: 50%; filter: blur(80px); opacity: 0.55; }
+        .auth-blob-1 { background: #d8b4fe; top: -60px; left: -60px; animation: authBlob 10s infinite alternate cubic-bezier(.45,.05,.55,.95); }
+        .auth-blob-2 { background: #93c5fd; top: -60px; right: -60px; animation: authBlob 10s infinite alternate cubic-bezier(.45,.05,.55,.95) 2s; }
+        .auth-blob-3 { background: #f9a8d4; bottom: -60px; left: 60px; animation: authBlob 10s infinite alternate cubic-bezier(.45,.05,.55,.95) 4s; }
+        @keyframes authBlob {
+            0%   { transform: translate(0,0) scale(1); }
+            33%  { transform: translate(60px,-40px) scale(1.15); }
+            66%  { transform: translate(-40px,50px) scale(0.9); }
+            100% { transform: translate(0,0) scale(1); }
+        }
+        .auth-card {
+            position: relative; z-index: 1; width: 100%; max-width: 440px;
+            background: rgba(255,255,255,0.82); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.5); border-radius: 24px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.18); padding: 36px 40px 32px;
+            transform: translateY(-8px) scale(0.97); opacity: 0;
+            transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), opacity 0.28s;
+        }
+        .auth-modal-overlay.open .auth-card { transform: translateY(0) scale(1); opacity: 1; }
+        .auth-card.auth-card--wide { max-width: 620px; }
+        .auth-close {
+            position: absolute; top: 16px; right: 16px; width: 30px; height: 30px;
+            border: none; background: rgba(0,0,0,0.06); border-radius: 50%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; color: #6b7280;
+            transition: background 0.18s;
+        }
+        .auth-close:hover { background: rgba(0,0,0,0.12); }
+        .auth-icon-box {
+            width: 52px; height: 52px; background: #111827; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px; box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+        }
+        .auth-title { font-size: 26px; font-weight: 800; color: #111827; letter-spacing: -0.03em; text-align: center; margin-bottom: 6px; }
+        .auth-subtitle { font-size: 13px; color: #6b7280; text-align: center; margin-bottom: 28px; line-height: 1.5; }
+        .auth-field { margin-bottom: 14px; }
+        .auth-fields-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+        .auth-fields-grid .auth-field { margin-bottom: 14px; }
+        .auth-field-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+        .auth-label { font-size: 11px; font-weight: 700; color: #374151; text-transform: uppercase; letter-spacing: 0.06em; }
+        .auth-forgot { font-size: 12px; font-weight: 500; color: #7c3aed; text-decoration: none; }
+        .auth-forgot:hover { color: #6d28d9; }
+        .auth-input {
+            width: 100%; padding: 12px 14px; background: rgba(255,255,255,0.6);
+            border: 1.5px solid #e5e7eb; border-radius: 12px; font-size: 14px;
+            font-family: inherit; color: #111827; outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+        .auth-input:focus { border-color: #a78bfa; box-shadow: 0 0 0 3px rgba(167,139,250,0.18); background: #fff; }
+        .auth-input.is-error { border-color: #f87171; }
+        .auth-field-error { font-size: 12px; color: #ef4444; margin-top: 4px; }
+        .auth-submit {
+            width: 100%; padding: 13px; background: #7c3aed; color: #fff; border: none;
+            border-radius: 12px; font-size: 14px; font-weight: 700; font-family: inherit;
+            cursor: pointer; transition: background 0.18s, transform 0.12s; margin-top: 8px;
+        }
+        .auth-submit:hover { background: #6d28d9; }
+        .auth-submit:active { transform: scale(0.98); }
+        .auth-divider { display: flex; align-items: center; gap: 12px; margin: 22px 0; }
+        .auth-divider-line { flex: 1; height: 1px; background: #e5e7eb; }
+        .auth-divider-text { font-size: 13px; color: #9ca3af; font-weight: 500; }
+        .auth-google {
+            width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 12px; background: rgba(255,255,255,0.85); border: 1.5px solid #e5e7eb;
+            border-radius: 12px; font-size: 13.5px; font-weight: 600; color: #374151;
+            font-family: inherit; cursor: pointer; text-decoration: none; transition: background 0.18s;
+        }
+        .auth-google:hover { background: #fff; }
+        .auth-footer { text-align: center; margin-top: 24px; font-size: 13px; color: #6b7280; }
+        .auth-footer a { font-weight: 700; color: #7c3aed; text-decoration: none; }
+        .auth-footer a:hover { color: #6d28d9; }
+        /* OTP panel */
+        .otp-email-hint { font-size: 13px; color: #6b7280; text-align: center; margin-bottom: 24px; }
+        .otp-email-hint strong { color: #1a1a1a; }
+        .otp-digits { display: flex; gap: 10px; justify-content: center; margin-bottom: 8px; }
+        .otp-digit { width: 48px; height: 56px; border: 1.5px solid #e0e0e0; border-radius: 12px; text-align: center; font-size: 22px; font-weight: 700; font-family: inherit; color: #1a1a1a; outline: none; transition: border-color 0.18s; background: #fff; }
+        .otp-digit:focus { border-color: #7c3aed; }
+        .otp-digit.is-error { border-color: #ef4444; }
+        .otp-error { font-size: 13px; color: #ef4444; text-align: center; margin-bottom: 12px; min-height: 20px; }
+        .otp-resend { text-align: center; font-size: 13px; color: #6b7280; margin-top: 16px; }
+        .otp-resend button { background: none; border: none; cursor: pointer; font-weight: 600; color: #7c3aed; font-family: inherit; font-size: 13px; padding: 0; }
+        .otp-resend button:disabled { color: #9ca3af; cursor: default; }
+        .auth-panel { display: none; }
+        .auth-panel.active { display: block; }
     </style>
 </head>
 <body>
@@ -1386,13 +1488,29 @@
         </a>
 
         <div class="nav-links">
-            <a href="{{ route('landing') }}" class="hide-mobile">Beranda</a>
-            <a href="#cara-kerja" class="hide-mobile">Cara Kerja</a>
-            <a href="#komunitas" class="hide-mobile">Komunitas</a>
+            <a href="{{ route('landing') }}" class="hide-mobile">{{ __('Home') }}</a>
+            <a href="#cara-kerja" class="hide-mobile">{{ __('How It Works') }}</a>
+            <a href="#komunitas" class="hide-mobile">{{ __('Community') }}</a>
 
             @guest
-                <a href="{{ route('login') }}" class="hide-mobile">Masuk</a>
-                <a href="{{ route('register') }}" class="nav-cta-green">Bergabung</a>
+                <div style="position:relative;" id="nav-lang-wrap">
+                    <button class="nav-lang-btn" onclick="toggleLangMenu(event)">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        {{ strtoupper(app()->getLocale()) }}
+                    </button>
+                    <div class="nav-lang-dropdown" id="nav-lang-dropdown">
+                        <a href="{{ route('lang.switch', 'id') }}" class="nav-lang-option">
+                            <span>🇮🇩</span> {{ __('Indonesian') }}
+                            @if(app()->getLocale() === 'id') <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> @endif
+                        </a>
+                        <a href="{{ route('lang.switch', 'en') }}" class="nav-lang-option">
+                            <span>🇬🇧</span> {{ __('English') }}
+                            @if(app()->getLocale() === 'en') <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> @endif
+                        </a>
+                    </div>
+                </div>
+                <a href="{{ route('login') }}" class="hide-mobile" onclick="openAuthModal('login');return false;">{{ __('Sign In') }}</a>
+                <a href="{{ route('register') }}" class="nav-cta-green" onclick="openAuthModal('register');return false;">{{ __('Join') }}</a>
             @endguest
 
         @auth
@@ -1437,18 +1555,18 @@
                                 <polyline points="9 22 9 12 15 12 15 22"/>
                             </svg>
                         </span>
-                        <span class="dd-item-label">Beranda</span>
+                        <span class="dd-item-label">{{ __('Home') }}</span>
                     </a>
         
                     {{-- Pengaturan --}}
-                    <a href="{{ route('profile.edit') }}" class="dd-item">
+                    <a href="{{ route('tutor.settings') }}" class="dd-item">
                         <span class="dd-item-icon">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="3"/>
                                 <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
                             </svg>
                         </span>
-                        <span class="dd-item-label">Pengaturan</span>
+                        <span class="dd-item-label">{{ __('Settings') }}</span>
                     </a>
 
                     {{-- Status pendaftaran / Dashboard tutor --}}
@@ -1461,7 +1579,7 @@
                                         <polyline points="12 6 12 12 16 14"/>
                                     </svg>
                                 </span>
-                                <span class="dd-item-label">Status Pendaftaran</span>
+                                <span class="dd-item-label">{{ __('Registration Status') }}</span>
                                 <span style="margin-left:auto; font-size:11px; font-weight:600; color:#d97706; background:#fef3c7; border-radius:6px; padding:2px 7px;">Menunggu</span>
                             </a>
                         @elseif($tutorProfile->status === 'approved')
@@ -1472,7 +1590,7 @@
                                         <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
                                     </svg>
                                 </span>
-                                <span class="dd-item-label">Dashboard Tutor</span>
+                                <span class="dd-item-label">{{ __('Tutor Dashboard') }}</span>
                             </a>
                         @endif
                     @endif
@@ -1488,22 +1606,22 @@
                                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
                             </svg>
                         </span>
-                        <span class="dd-item-label">Bahasa</span>
-                        <span id="current-lang-badge" class="dd-item-badge gray">ID</span>
+                        <span class="dd-item-label">{{ __('Language') }}</span>
+                        <span id="current-lang-badge" class="dd-item-badge gray">{{ strtoupper(app()->getLocale()) }}</span>
                     </div>
         
                     {{-- Language sub-options (inline toggle) --}}
                     <div id="lang-submenu" style="display:none; padding: 0 8px 4px;">
                         <a href="{{ route('lang.switch', 'id') }}" class="dd-item" style="padding: 8px 10px; font-size:13px; border-radius:8px;">
-                            <span style="font-size:16px; line-height:1;">ðŸ‡®ðŸ‡©</span>
-                            <span class="dd-item-label">Bahasa Indonesia</span>
+                            <span style="font-size:16px; line-height:1;"></span>
+                            <span class="dd-item-label">{{ __('Indonesian') }}</span>
                             @if(app()->getLocale() === 'id')
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B088DE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                             @endif
                         </a>
                         <a href="{{ route('lang.switch', 'en') }}" class="dd-item" style="padding: 8px 10px; font-size:13px; border-radius:8px;">
-                            <span style="font-size:16px; line-height:1;">ðŸ‡¬ðŸ‡§</span>
-                            <span class="dd-item-label">English</span>
+                            <span style="font-size:16px; line-height:1;"></span>
+                            <span class="dd-item-label">{{ __('English') }}</span>
                             @if(app()->getLocale() === 'en')
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B088DE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                             @endif
@@ -1519,7 +1637,7 @@
                                 <line x1="12" y1="17" x2="12.01" y2="17"/>
                             </svg>
                         </span>
-                        <span class="dd-item-label">Bantuan &amp; Dukungan</span>
+                        <span class="dd-item-label">{{ __('Help & Support') }}</span>
                     </a>
         
                     <div class="dd-divider"></div>
@@ -1535,7 +1653,7 @@
                                     <line x1="21" y1="12" x2="9" y2="12"/>
                                 </svg>
                             </span>
-                            <span class="dd-item-label">Keluar</span>
+                            <span class="dd-item-label">{{ __('Sign Out') }}</span>
                         </button>
                     </form>
         
@@ -1562,7 +1680,11 @@
     <div class="hero-cta">
         <div style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;">
         @auth
-            <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Buat Profil Pengajarmu</a>
+            @if(isset($tutorProfile) && $tutorProfile && $tutorProfile->status === 'approved')
+                <a href="{{ route('tutor.dashboard') }}" class="btn-green">Ke Dashboard Saya</a>
+            @else
+                <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Buat Profil Pengajarmu</a>
+            @endif
         @else
             <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Buat Profil Pengajarmu</a>
         @endauth
@@ -2132,7 +2254,11 @@
 
         <div class="features-cta reveal reveal-up" style="display:flex; justify-content:center; margin-top:32px;">
             @auth
-                <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Sekarang</a>
+                @if(isset($tutorProfile) && $tutorProfile && $tutorProfile->status === 'approved')
+                    <a href="{{ route('tutor.dashboard') }}" class="btn-green">Ke Dashboard Saya</a>
+                @else
+                    <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Sekarang</a>
+                @endif
             @else
                 <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Sekarang</a>
             @endauth
@@ -2449,7 +2575,7 @@
         </div>
 
         <div class="opps-discover reveal reveal-up">
-            <a href="{{ route('register') }}" class="btn-green">Temukan Lebih Banyak</a>
+            <a href="{{ route('register') }}" class="btn-green" onclick="openAuthModal('register');return false;">Temukan Lebih Banyak</a>
         </div>
     </div>
 </section>
@@ -2602,7 +2728,11 @@
     </h2>
     <div class="big-cta-actions reveal reveal-up" style="transition-delay:0.1s;">
         @auth
-            <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Mengajar Sekarang</a>
+            @if(isset($tutorProfile) && $tutorProfile && $tutorProfile->status === 'approved')
+                <a href="{{ route('tutor.dashboard') }}" class="btn-green">Ke Dashboard Saya</a>
+            @else
+                <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Mengajar Sekarang</a>
+            @endif
         @else
             <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Mulai Mengajar Sekarang</a>
         @endauth
@@ -2621,7 +2751,7 @@
                 </div>
                 <h4>Buat kelas perdanamu</h4>
                 <p>Siapkan profil, deskripsi keahlian, dan buka sesi pertamamu. Tim kami siap membantu proses onboarding.</p>
-                <a href="{{ route('register') }}">Buat profil â†’</a>
+                <a href="{{ route('register') }}" onclick="openAuthModal('register');return false;">Buat profil</a>
             </div>
 
             <div class="promo-card">
@@ -2630,7 +2760,7 @@
                 </div>
                 <h4>Bantu kami temukan pengajarmu</h4>
                 <p>Ceritakan bidang keahlianmu dan kami akan mencocokkanmu dengan pelajar yang tepat secara otomatis.</p>
-                <a href="{{ route('register') }}">Mulai sekarang â†’</a>
+                <a href="{{ route('register') }}" onclick="openAuthModal('register');return false;">Mulai sekarang</a>
             </div>
 
             <div class="promo-card">
@@ -2639,7 +2769,7 @@
                 </div>
                 <h4>Dapatkan tim pengajar untuk institusimu</h4>
                 <p>Punya lembaga atau organisasi? Rekrut tim pengajar terbaik untuk program pelatihanmu.</p>
-                <a href="{{ route('register') }}">Konsultasi gratis â†’</a>
+                <a href="{{ route('register') }}" onclick="openAuthModal('register');return false;">Konsultasi gratis</a>
             </div>
 
         </div>
@@ -2687,11 +2817,11 @@
             <div class="footer-col">
                 <h5>Perusahaan</h5>
                 <ul>
-                    <li><a href="#">Tentang Kami</a></li>
-                    <li><a href="#">Karier</a></li>
-                    <li><a href="#">Blog</a></li>
-                    <li><a href="#">Kebijakan Privasi</a></li>
-                    <li><a href="#">Syarat & Ketentuan</a></li>
+                    <li><a href="{{ route('tentang-kami') }}">Tentang Kami</a></li>
+                    <li><a href="{{ route('karier') }}">Karier</a></li>
+                    <li><a href="{{ route('blog') }}">Blog</a></li>
+                    <li><a href="{{ route('kebijakan-privasi') }}">Kebijakan Privasi</a></li>
+                    <li><a href="{{ route('syarat-ketentuan') }}">Syarat & Ketentuan</a></li>
                 </ul>
             </div>
         </div>
@@ -2829,13 +2959,14 @@ tabBtns.forEach(btn => {
             if (!dropdown.contains(e.target) && !avatarBtn.contains(e.target)) {
                 closeDropdown();
             }
+            document.getElementById('nav-lang-dropdown')?.classList.remove('open');
         });
-    
+
         // Tutup saat tekan Escape
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') closeDropdown();
         });
-    
+
         // Tutup saat scroll lebih dari 10px
         let lastScroll = window.scrollY;
         window.addEventListener('scroll', function () {
@@ -2845,7 +2976,7 @@ tabBtns.forEach(btn => {
             }
         }, { passive: true });
     })();
-    
+
     /* â”€â”€ LANGUAGE SUBMENU â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
     window.toggleLangSubmenu = function (e) {
         e.stopPropagation();
@@ -2854,6 +2985,15 @@ tabBtns.forEach(btn => {
         const isOpen = sub.style.display === 'block';
         sub.style.display = isOpen ? 'none' : 'block';
     };
+
+    window.toggleLangMenu = function (e) {
+        e.stopPropagation();
+        document.getElementById('nav-lang-dropdown')?.classList.toggle('open');
+    };
+
+    document.addEventListener('click', function () {
+        document.getElementById('nav-lang-dropdown')?.classList.remove('open');
+    });
     
     // Sync badge bahasa dengan sesi aktif
     (function () {
@@ -2864,6 +3004,331 @@ tabBtns.forEach(btn => {
         const locale = document.documentElement.lang || 'id';
         badge.textContent = locale.toUpperCase();
     })();
+</script>
+
+{{-- ══ AUTH MODAL ══════════════════════════════════════════════════════════ --}}
+<div class="auth-modal-overlay" id="auth-modal" onclick="if(event.target===this)closeAuthModal()">
+    <div class="auth-blob-wrap">
+        <div class="auth-blob auth-blob-1"></div>
+        <div class="auth-blob auth-blob-2"></div>
+        <div class="auth-blob auth-blob-3"></div>
+    </div>
+    <div class="auth-card">
+        <button class="auth-close" onclick="closeAuthModal()" aria-label="Tutup">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+
+        {{-- ── PANEL LOGIN ── --}}
+        <div class="auth-panel" id="panel-login">
+            <div class="auth-icon-box">
+                <svg width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h2 class="auth-title">{{ __('Welcome') }}</h2>
+            <p class="auth-subtitle">{{ __('Enter your credentials to access your account') }}</p>
+
+            @if($errors->any() && !old('name'))
+                <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 14px;font-size:13px;color:#dc2626;margin-bottom:16px;">
+                    {{ $errors->first() }}
+                </div>
+            @endif
+
+            <form method="POST" action="{{ route('login') }}">
+                @csrf
+                <div class="auth-field">
+                    <div class="auth-field-header">
+                        <label class="auth-label" for="login_email">{{ __('Email Address') }}</label>
+                    </div>
+                    <input class="auth-input {{ $errors->has('email') && !old('name') ? 'is-error' : '' }}"
+                        id="login_email" name="email" type="email" value="{{ old('email') }}" required autofocus>
+                </div>
+                <div class="auth-field">
+                    <div class="auth-field-header">
+                        <label class="auth-label" for="login_password">{{ __('Password') }}</label>
+                        @if(Route::has('password.request'))
+                            <a href="{{ route('password.request') }}" class="auth-forgot">{{ __('Forget Password') }}?</a>
+                        @endif
+                    </div>
+                    <input class="auth-input {{ $errors->has('password') && !old('name') ? 'is-error' : '' }}"
+                        id="login_password" name="password" type="password" required>
+                </div>
+                <button type="submit" class="auth-submit">{{ __('Sign In') }}</button>
+            </form>
+
+            <div class="auth-divider">
+                <div class="auth-divider-line"></div>
+                <span class="auth-divider-text">{{ __('Or Continue With') }}</span>
+                <div class="auth-divider-line"></div>
+            </div>
+            <a href="{{ route('auth.google') }}" class="auth-google">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                Google
+            </a>
+            <p class="auth-footer">
+                {{ __("Don't have an account?") }}
+                <a href="#" onclick="switchAuthPanel('register');return false;">{{ __('Create an account') }}</a>
+            </p>
+        </div>
+
+        {{-- ── PANEL REGISTER ── --}}
+        <div class="auth-panel" id="panel-register">
+            <div class="auth-icon-box">
+                <svg width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+            </div>
+            <h2 class="auth-title">{{ __('Create an account') }}</h2>
+            <p class="auth-subtitle">{{ __('Join Mentorify to start your learning journey') }}</p>
+
+            @if($errors->any() && old('name'))
+                <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 14px;font-size:13px;color:#dc2626;margin-bottom:16px;">
+                    {{ $errors->first() }}
+                </div>
+            @endif
+
+            <form method="POST" action="{{ route('register') }}">
+                @csrf
+                <div class="auth-fields-grid">
+                    <div class="auth-field">
+                        <label class="auth-label" for="reg_name">{{ __('Full Name') }}</label>
+                        <input class="auth-input {{ $errors->has('name') ? 'is-error' : '' }}"
+                            id="reg_name" name="name" type="text" value="{{ old('name') }}" required placeholder="Nama lengkap">
+                        @error('name')<p class="auth-field-error">{{ $message }}</p>@enderror
+                    </div>
+                    <div class="auth-field">
+                        <label class="auth-label" for="reg_email">{{ __('Email Address') }}</label>
+                        <input class="auth-input {{ $errors->has('email') && old('name') ? 'is-error' : '' }}"
+                            id="reg_email" name="email" type="email" value="{{ old('email') }}" required placeholder="email@contoh.com">
+                        @error('email')<p class="auth-field-error">{{ $message }}</p>@enderror
+                    </div>
+                    <div class="auth-field">
+                        <label class="auth-label" for="reg_password">{{ __('Password') }}</label>
+                        <input class="auth-input {{ $errors->has('password') && old('name') ? 'is-error' : '' }}"
+                            id="reg_password" name="password" type="password" required placeholder="••••••••">
+                        @error('password')<p class="auth-field-error">{{ $message }}</p>@enderror
+                    </div>
+                    <div class="auth-field">
+                        <label class="auth-label" for="reg_password_confirmation">{{ __('Confirm Password') }}</label>
+                        <input class="auth-input"
+                            id="reg_password_confirmation" name="password_confirmation" type="password" required placeholder="••••••••">
+                    </div>
+                </div>
+                <button type="submit" class="auth-submit">{{ __('Sign Up') }}</button>
+            </form>
+
+            <div class="auth-divider">
+                <div class="auth-divider-line"></div>
+                <span class="auth-divider-text">{{ __('Or Continue With') }}</span>
+                <div class="auth-divider-line"></div>
+            </div>
+            <a href="{{ route('auth.google') }}" class="auth-google">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                Google
+            </a>
+            <p class="auth-footer">
+                {{ __('Already have an account') }}?
+                <a href="#" onclick="switchAuthPanel('login');return false;">{{ __('Sign In') }}</a>
+            </p>
+        </div>
+
+        {{-- ── PANEL OTP ── --}}
+        <div class="auth-panel" id="panel-otp">
+            <div class="auth-icon-box">
+                <svg width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 0118.1 16.42 2 2 0 0122 16.92z"/><path d="M14.05 2a9 9 0 018 7.94"/><path d="M14.05 6A5 5 0 0118 10"/></svg>
+            </div>
+            <h2 class="auth-title">Verifikasi Email</h2>
+            <p class="auth-subtitle">Masukkan kode 6 digit yang dikirim ke</p>
+            <p class="otp-email-hint"><strong id="otp-target-email"></strong></p>
+
+            <div class="otp-digits" id="otp-digits">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-index="0">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-index="1">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-index="2">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-index="3">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-index="4">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-index="5">
+            </div>
+            <p class="otp-error" id="otp-error"></p>
+
+            <button type="button" class="auth-submit" id="btn-verify-otp" onclick="submitOtp()">Verifikasi</button>
+
+            <div class="otp-resend">
+                Tidak menerima kode?
+                <button type="button" id="btn-resend-otp" onclick="resendOtp()">Kirim ulang</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const authCard = document.querySelector('.auth-card');
+    function openAuthModal(panel) {
+        switchAuthPanel(panel || 'login');
+        document.getElementById('auth-modal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeAuthModal() {
+        document.getElementById('auth-modal').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    function switchAuthPanel(panel) {
+        document.querySelectorAll('.auth-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById('panel-' + panel).classList.add('active');
+        authCard.classList.toggle('auth-card--wide', panel === 'register');
+    }
+
+    /* ── Register via AJAX ── */
+    document.getElementById('panel-register').querySelector('form')
+        .addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const form    = e.target;
+            const btn     = form.querySelector('button[type=submit]');
+            const errBox  = form.querySelector('[data-reg-error]');
+            btn.disabled  = true;
+            btn.textContent = 'Memproses...';
+            if (errBox) errBox.style.display = 'none';
+
+            try {
+                const res = await fetch(form.action, {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content },
+                    body: new FormData(form),
+                });
+                const data = await res.json();
+                if (res.ok && data.status === 'otp_sent') {
+                    document.getElementById('otp-target-email').textContent = data.email;
+                    document.querySelectorAll('.otp-digit').forEach(i => { i.value=''; i.classList.remove('is-error'); });
+                    document.getElementById('otp-error').textContent = '';
+                    switchAuthPanel('otp');
+                    document.querySelectorAll('.otp-digit')[0].focus();
+                } else {
+                    showRegisterError(data.message || Object.values(data.errors || {})[0]?.[0] || 'Terjadi kesalahan.');
+                }
+            } catch {
+                showRegisterError('Gagal terhubung ke server.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '{{ __("Sign Up") }}';
+            }
+        });
+
+    function showRegisterError(msg) {
+        let box = document.querySelector('#panel-register [data-reg-error]');
+        if (!box) {
+            box = document.createElement('div');
+            box.setAttribute('data-reg-error','');
+            box.style.cssText = 'background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 14px;font-size:13px;color:#dc2626;margin-bottom:16px;';
+            document.querySelector('#panel-register form').prepend(box);
+        }
+        box.textContent = msg;
+        box.style.display = '';
+    }
+
+    /* ── OTP digit inputs auto-advance ── */
+    document.querySelectorAll('.otp-digit').forEach(function(input, idx, inputs) {
+        input.addEventListener('input', function() {
+            this.value = this.value.replace(/\D/, '');
+            if (this.value && idx < inputs.length - 1) inputs[idx + 1].focus();
+        });
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Backspace' && !this.value && idx > 0) inputs[idx - 1].focus();
+        });
+        input.addEventListener('paste', function(e) {
+            e.preventDefault();
+            const digits = (e.clipboardData.getData('text').replace(/\D/g, '')).slice(0, 6);
+            digits.split('').forEach(function(d, i) { if (inputs[i]) inputs[i].value = d; });
+            if (inputs[Math.min(digits.length, 5)]) inputs[Math.min(digits.length, 5)].focus();
+        });
+    });
+
+    async function submitOtp() {
+        const code = Array.from(document.querySelectorAll('.otp-digit')).map(i => i.value).join('');
+        const errEl = document.getElementById('otp-error');
+        const btn   = document.getElementById('btn-verify-otp');
+        errEl.textContent = '';
+        document.querySelectorAll('.otp-digit').forEach(i => i.classList.remove('is-error'));
+
+        if (code.length < 6) {
+            errEl.textContent = 'Masukkan semua 6 digit kode.';
+            return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Memverifikasi...';
+
+        try {
+            const res = await fetch('{{ route("otp.check") }}', {
+                method: 'POST',
+                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content },
+                body: JSON.stringify({ otp_code: code }),
+            });
+            const data = await res.json();
+            if (res.ok && data.status === 'verified') {
+                switchAuthPanel('login');
+                /* Tampilkan pesan sukses di panel login */
+                let successBox = document.getElementById('login-success-msg');
+                if (!successBox) {
+                    successBox = document.createElement('div');
+                    successBox.id = 'login-success-msg';
+                    successBox.style.cssText = 'background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 14px;font-size:13px;color:#16a34a;margin-bottom:16px;';
+                    document.querySelector('#panel-login form').prepend(successBox);
+                }
+                successBox.textContent = 'Akun berhasil dibuat! Silakan masuk.';
+                successBox.style.display = '';
+            } else {
+                errEl.textContent = data.message || 'Kode OTP salah.';
+                document.querySelectorAll('.otp-digit').forEach(i => i.classList.add('is-error'));
+            }
+        } catch {
+            errEl.textContent = 'Gagal terhubung ke server.';
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Verifikasi';
+        }
+    }
+
+    async function resendOtp() {
+        const btn = document.getElementById('btn-resend-otp');
+        btn.disabled = true;
+        document.getElementById('otp-error').textContent = '';
+        try {
+            const res = await fetch('{{ route("otp.resend") }}', {
+                method: 'POST',
+                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content },
+                body: '{}',
+            });
+            const data = await res.json();
+            if (res.ok) {
+                document.getElementById('otp-error').style.color = '#16a34a';
+                document.getElementById('otp-error').textContent = 'Kode baru telah dikirim.';
+                setTimeout(() => {
+                    document.getElementById('otp-error').textContent = '';
+                    document.getElementById('otp-error').style.color = '';
+                }, 3000);
+                /* cooldown 30 detik */
+                let secs = 30;
+                const interval = setInterval(() => {
+                    btn.textContent = 'Kirim ulang (' + secs + 's)';
+                    if (--secs < 0) { clearInterval(interval); btn.textContent = 'Kirim ulang'; btn.disabled = false; }
+                }, 1000);
+            } else {
+                document.getElementById('otp-error').textContent = data.message || 'Gagal mengirim ulang kode.';
+            }
+        } catch {
+            document.getElementById('otp-error').textContent = 'Gagal terhubung ke server.';
+            btn.disabled = false;
+        }
+    }
+
+    (function () {
+        @if($errors->any())
+            @if(old('name'))
+                openAuthModal('register');
+            @else
+                openAuthModal('login');
+            @endif
+        @endif
+    })();
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeAuthModal();
+    });
 </script>
 
 </body>

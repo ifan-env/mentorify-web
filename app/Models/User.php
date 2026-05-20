@@ -25,8 +25,8 @@ class User extends Authenticatable
         'role_id',
         'status',
         'otp_code',
-        'phone',
-        'address',
+        'google_id',
+        'email_verified_at',
     ];
 
 
@@ -38,6 +38,11 @@ class User extends Authenticatable
     public function wallet()
     {
         return $this->hasOne(Wallet::class);
+    }
+
+    public function withdrawals()
+    {
+        return $this->hasMany(Withdrawal::class);
     }
 
 
