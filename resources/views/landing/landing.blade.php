@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Mentorify | Temukan Pengajar Terbaikmu</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
@@ -1373,7 +1374,17 @@
         }
         .auth-footer a { font-weight: 700; color: #7c3aed; text-decoration: none; }
         .auth-footer a:hover { color: #6d28d9; }
-
+        /* OTP panel */
+        .otp-email-hint { font-size: 13px; color: #6b7280; text-align: center; margin-bottom: 24px; }
+        .otp-email-hint strong { color: #1a1a1a; }
+        .otp-digits { display: flex; gap: 10px; justify-content: center; margin-bottom: 8px; }
+        .otp-digit { width: 48px; height: 56px; border: 1.5px solid #e0e0e0; border-radius: 12px; text-align: center; font-size: 22px; font-weight: 700; font-family: inherit; color: #1a1a1a; outline: none; transition: border-color 0.18s; background: #fff; }
+        .otp-digit:focus { border-color: #7c3aed; }
+        .otp-digit.is-error { border-color: #ef4444; }
+        .otp-error { font-size: 13px; color: #ef4444; text-align: center; margin-bottom: 12px; min-height: 20px; }
+        .otp-resend { text-align: center; font-size: 13px; color: #6b7280; margin-top: 16px; }
+        .otp-resend button { background: none; border: none; cursor: pointer; font-weight: 600; color: #7c3aed; font-family: inherit; font-size: 13px; padding: 0; }
+        .otp-resend button:disabled { color: #9ca3af; cursor: default; }
         /* panel switch */
         .auth-panel { display: none; }
         .auth-panel.active { display: block; }
@@ -2880,6 +2891,33 @@
             </p>
         </div>
 
+        {{-- ── PANEL OTP ── --}}
+        <div class="auth-panel" id="panel-otp">
+            <div class="auth-icon-box">
+                <svg width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 0118.1 16.42 2 2 0 0122 16.92z"/><path d="M14.05 2a9 9 0 018 7.94"/><path d="M14.05 6A5 5 0 0118 10"/></svg>
+            </div>
+            <h2 class="auth-title">Verifikasi Email</h2>
+            <p class="auth-subtitle">Masukkan kode 6 digit yang dikirim ke</p>
+            <p class="otp-email-hint"><strong id="otp-target-email"></strong></p>
+
+            <div class="otp-digits" id="otp-digits">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-index="0">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-index="1">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-index="2">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-index="3">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-index="4">
+                <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" data-index="5">
+            </div>
+            <p class="otp-error" id="otp-error"></p>
+
+            <button type="button" class="auth-submit" id="btn-verify-otp" onclick="submitOtp()">Verifikasi</button>
+
+            <div class="otp-resend">
+                Tidak menerima kode?
+                <button type="button" id="btn-resend-otp" onclick="resendOtp()">Kirim ulang</button>
+            </div>
+        </div>
+
     </div>
 </div>
 
@@ -2899,6 +2937,142 @@
         document.querySelectorAll('.auth-panel').forEach(p => p.classList.remove('active'));
         document.getElementById('panel-' + panel).classList.add('active');
         authCard.classList.toggle('auth-card--wide', panel === 'register');
+    }
+
+    /* ── Register via AJAX ── */
+    document.getElementById('panel-register').querySelector('form')
+        .addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const form   = e.target;
+            const btn    = form.querySelector('button[type=submit]');
+            const errBox = form.querySelector('[data-reg-error]');
+            btn.disabled = true;
+            btn.textContent = 'Memproses...';
+            if (errBox) errBox.style.display = 'none';
+
+            try {
+                const res = await fetch(form.action, {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content },
+                    body: new FormData(form),
+                });
+                const data = await res.json();
+                if (res.ok && data.status === 'otp_sent') {
+                    document.getElementById('otp-target-email').textContent = data.email;
+                    document.querySelectorAll('.otp-digit').forEach(i => { i.value=''; i.classList.remove('is-error'); });
+                    document.getElementById('otp-error').textContent = '';
+                    switchAuthPanel('otp');
+                    document.querySelectorAll('.otp-digit')[0].focus();
+                } else {
+                    showRegisterError(data.message || Object.values(data.errors || {})[0]?.[0] || 'Terjadi kesalahan.');
+                }
+            } catch {
+                showRegisterError('Gagal terhubung ke server.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '{{ __("Sign Up") }}';
+            }
+        });
+
+    function showRegisterError(msg) {
+        let box = document.querySelector('#panel-register [data-reg-error]');
+        if (!box) {
+            box = document.createElement('div');
+            box.setAttribute('data-reg-error','');
+            box.style.cssText = 'background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 14px;font-size:13px;color:#dc2626;margin-bottom:16px;';
+            document.querySelector('#panel-register form').prepend(box);
+        }
+        box.textContent = msg;
+        box.style.display = '';
+    }
+
+    /* ── OTP digit inputs auto-advance ── */
+    document.querySelectorAll('.otp-digit').forEach(function(input, idx, inputs) {
+        input.addEventListener('input', function() {
+            this.value = this.value.replace(/\D/, '');
+            if (this.value && idx < inputs.length - 1) inputs[idx + 1].focus();
+        });
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Backspace' && !this.value && idx > 0) inputs[idx - 1].focus();
+        });
+        input.addEventListener('paste', function(e) {
+            e.preventDefault();
+            const digits = (e.clipboardData.getData('text').replace(/\D/g, '')).slice(0, 6);
+            digits.split('').forEach(function(d, i) { if (inputs[i]) inputs[i].value = d; });
+            if (inputs[Math.min(digits.length, 5)]) inputs[Math.min(digits.length, 5)].focus();
+        });
+    });
+
+    async function submitOtp() {
+        const code  = Array.from(document.querySelectorAll('.otp-digit')).map(i => i.value).join('');
+        const errEl = document.getElementById('otp-error');
+        const btn   = document.getElementById('btn-verify-otp');
+        errEl.textContent = '';
+        document.querySelectorAll('.otp-digit').forEach(i => i.classList.remove('is-error'));
+
+        if (code.length < 6) { errEl.textContent = 'Masukkan semua 6 digit kode.'; return; }
+
+        btn.disabled = true;
+        btn.textContent = 'Memverifikasi...';
+
+        try {
+            const res = await fetch('{{ route("otp.check") }}', {
+                method: 'POST',
+                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content },
+                body: JSON.stringify({ otp_code: code }),
+            });
+            const data = await res.json();
+            if (res.ok && data.status === 'verified') {
+                switchAuthPanel('login');
+                let successBox = document.getElementById('login-success-msg');
+                if (!successBox) {
+                    successBox = document.createElement('div');
+                    successBox.id = 'login-success-msg';
+                    successBox.style.cssText = 'background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 14px;font-size:13px;color:#16a34a;margin-bottom:16px;';
+                    document.querySelector('#panel-login form').prepend(successBox);
+                }
+                successBox.textContent = 'Akun berhasil dibuat! Silakan masuk.';
+                successBox.style.display = '';
+            } else {
+                errEl.textContent = data.message || 'Kode OTP salah.';
+                document.querySelectorAll('.otp-digit').forEach(i => i.classList.add('is-error'));
+            }
+        } catch {
+            errEl.textContent = 'Gagal terhubung ke server.';
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Verifikasi';
+        }
+    }
+
+    async function resendOtp() {
+        const btn = document.getElementById('btn-resend-otp');
+        btn.disabled = true;
+        document.getElementById('otp-error').textContent = '';
+        try {
+            const res = await fetch('{{ route("otp.resend") }}', {
+                method: 'POST',
+                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content },
+                body: '{}',
+            });
+            const data = await res.json();
+            if (res.ok) {
+                document.getElementById('otp-error').style.color = '#16a34a';
+                document.getElementById('otp-error').textContent = 'Kode baru telah dikirim.';
+                setTimeout(() => { document.getElementById('otp-error').textContent = ''; document.getElementById('otp-error').style.color = ''; }, 3000);
+                let secs = 30;
+                const interval = setInterval(() => {
+                    btn.textContent = 'Kirim ulang (' + secs + 's)';
+                    if (--secs < 0) { clearInterval(interval); btn.textContent = 'Kirim ulang'; btn.disabled = false; }
+                }, 1000);
+            } else {
+                document.getElementById('otp-error').textContent = data.message || 'Gagal mengirim ulang kode.';
+                btn.disabled = false;
+            }
+        } catch {
+            document.getElementById('otp-error').textContent = 'Gagal terhubung ke server.';
+            btn.disabled = false;
+        }
     }
 
     // Auto-open jika ada error validasi setelah submit
