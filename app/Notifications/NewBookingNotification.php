@@ -27,10 +27,18 @@ class NewBookingNotification extends Notification
     // Data yang disimpan di database
     public function toArray(object $notifiable): array
     {
+        $schedule = $this->booking->schedule;
+
         return [
             'title' => 'Pesanan Baru!',
             'message' => 'Siswa ' . $this->booking->student->name . ' memesan jadwal Anda.',
             'url' => route('tutor.schedule'),
+            'schedule_title' => $schedule?->title ?? 'Sesi Bimbingan',
+            'student_name' => $this->booking->student->name,
+            'date' => $schedule?->date ? \Carbon\Carbon::parse($schedule->date)->format('d M Y') : '-',
+            'time' => $schedule
+                ? \Carbon\Carbon::parse($schedule->start_time)->format('H:i') . ' - ' . \Carbon\Carbon::parse($schedule->end_time)->format('H:i')
+                : '-',
         ];
     }
 
@@ -38,8 +46,7 @@ class NewBookingNotification extends Notification
     public function toBroadcast(object $notifiable): BroadcastMessage
     {
         return new BroadcastMessage([
-            'title' => 'Pesanan Baru!',
-            'message' => 'Siswa ' . $this->booking->student->name . ' memesan jadwal Anda.',
+            ...$this->toArray($notifiable),
             'count' => $notifiable->unreadNotifications()->count() + 1,
         ]);
     }
