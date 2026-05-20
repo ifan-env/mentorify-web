@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ChatController;
+use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\Facades\Route;
 
 // ══════════════════════════════════════════
@@ -10,6 +11,9 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('auth')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
 });
+
+// Broadcasting channel auth (butuh Sanctum)
+Broadcast::routes(['middleware' => ['auth:sanctum']]);
 
 // ══════════════════════════════════════════
 // PROTECTED — butuh Sanctum token

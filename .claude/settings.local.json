@@ -19,7 +19,16 @@
       "Bash(echo \".claude/\")",
       "Bash(flutter analyze *)",
       "Bash(flutter pub *)",
-      "Bash(curl -s -X GET \"http://localhost:8000/api/conversations\" -H \"Authorization: Bearer 5|3hqC30JZRRgT85es86aLVF9TkqD4UQuCb2zj8WABc86d3fd2\" -H \"Accept: application/json\")"
+      "Bash(curl -s -X GET \"http://localhost:8000/api/conversations\" -H \"Authorization: Bearer 5|3hqC30JZRRgT85es86aLVF9TkqD4UQuCb2zj8WABc86d3fd2\" -H \"Accept: application/json\")",
+      "Bash(findstr -i reverb)",
+      "Bash(findstr reverb *)",
+      "Bash(cat \"C:\\\\Users\\\\Mr.Bill\\\\AppData\\\\Local\\\\ngrok\\\\ngrok.yml\" 2>/dev/null || echo \"FILE_NOT_FOUND\")",
+      "Read(//c/Users/Mr.Bill/AppData/Local/ngrok/**)",
+      "Bash(ipconfig)",
+      "Bash(findstr \"IPv4\")",
+      "Bash(findstr /s \"init\" \"c:\\\\Users\\\\Mr.Bill\\\\flutter\\\\.pub-cache\\\\hosted\\\\pub.dev\\\\pusher_channels_flutter-2.1.0\\\\lib\\\\pusher_channels_flutter.dart\")",
+      "Bash(findstr broadcast *)",
+      "Bash(netsh advfirewall *)"
     ]
   }
 }
