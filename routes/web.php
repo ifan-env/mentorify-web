@@ -54,6 +54,13 @@ Route::get('/home', function () {
 })->name('home');
 
 // ==============================================================
+// 1a. OTP VERIFIKASI (guest, sebelum akun dibuat)
+// ==============================================================
+Route::get('/verify-otp',   [OtpVerificationController::class, 'show'])   ->name('otp.verify');
+Route::post('/verify-otp',  [OtpVerificationController::class, 'check'])  ->name('otp.check');
+Route::post('/otp/resend',  [OtpVerificationController::class, 'resend']) ->name('otp.resend');
+
+// ==============================================================
 // 2. ZONA GENERAL AUTH (Bisa diakses siapa saja yang sudah login)
 // ==============================================================
 Route::middleware('auth')->group(function () {
@@ -113,8 +120,8 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () 
     Route::post('/onboarding/parse-cv',  [TutorOnboardingController::class, 'parseCv'])->name('onboarding.parse-cv');
 });
 
-// --- FITUR TUTOR: Butuh login + sudah punya role tutor ---
-Route::prefix('tutor')->name('tutor.')->middleware(['auth', 'role:tutor'])->group(function () {
+// --- FITUR TUTOR: Butuh login + punya tutor profile ---
+Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () {
 
     // Area A: Pendaftaran & Status
     Route::get('/apply-tutor', [TutorRegistrationController::class, 'create'])->name('register');
@@ -122,8 +129,8 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth', 'role:tutor'])->grou
     Route::view('/waiting-approval', 'tutor.waiting')->name('waiting');
     Route::view('/rejected', 'tutor.rejected')->name('rejected');
 
-    // Core Tutor Features
-    Route::middleware(['tutor.registered'])->group(function () {
+    // Area B: Fitur Inti Tutor (butuh profil tutor approved)
+    Route::middleware(['is.tutor'])->group(function () {
         Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('dashboard');
         Route::get('/reviews', [TutorReviewController::class, 'index'])->name('reviews');
 
