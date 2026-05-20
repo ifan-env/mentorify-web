@@ -8,9 +8,7 @@ use App\Http\Controllers\Api\CheckoutController;
 use App\Http\Controllers\Api\tutor\ProfileController;
 use App\Http\Controllers\Api\tutor\WalletController;
 use App\Http\Controllers\Api\EbookController;
-use App\Http\Controllers\Api\ChatController;
-use Illuminate\Support\Facades\Broadcast;
-
+use App\Http\Controllers\Api\BookingController;
 
 
 // ══════════════════════════════════════════
@@ -22,8 +20,14 @@ Route::prefix('auth')->group(function () {
 
 // Backward compatibility (old non-prefixed routes)
 Route::post('/login', [AuthController::class, 'login']);
-Route::post('/register', [AuthController::class, 'register']);
-Route::post('/verify-otp', [AuthController::class, 'verifyOtp']);
+Route::post('/register', [AuthController::class, 'register']); // <-- Rute baru
+Route::post('/verify-otp', [AuthController::class, 'verifyOtp']); // <-- Rute baru
+Route::post('/bookings', [BookingController::class, 'store']);
+
+Route::get('/my-schedules/{studentId}', [
+    BookingController::class,
+    'mySchedules'
+]);
 
 Route::get('/tutors', [TutorController::class, 'index']);
 Route::get('/tutors/{id}', [TutorController::class, 'show']);
