@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Schedule Management - {{ config('app.name', 'Mentorify') }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    @vite(['resources/js/app.js'])
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
     <style>
@@ -98,7 +98,7 @@
     </style>
 </head>
 
-<body class="bg-[#F3E8FF] h-screen w-full overflow-hidden font-['Plus_Jakarta_Sans'] text-gray-900" x-data="{ showAddModal: false, showEditModal: false, showDeleteModal: false, editData: {}, deleteUrl: '' }">
+<body class="bg-[#F3E8FF] h-screen w-full overflow-hidden font-['Plus_Jakarta_Sans'] text-gray-900" x-data="{ showAddModal: {{ request('action') == 'add' ? 'true' : 'false' }}, showEditModal: false, showDeleteModal: false, editData: {}, deleteUrl: '' }">
 
     <div class="grid grid-cols-[260px_1fr] h-full w-full">
 

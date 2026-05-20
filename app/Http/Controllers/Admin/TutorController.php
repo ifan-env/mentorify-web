@@ -4,15 +4,16 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 
-use App\Models\TutorRegistration;
+use App\Models\TutorProfile;
 use App\Models\User;
+use App\Models\Role;
 use Illuminate\Http\Request;
 
 class TutorController extends Controller
 {
     public function index()
     {
-        $tutors = TutorRegistration::with('user')
+        $tutors = TutorProfile::with('user')
             ->where('status', 'pending')
             ->paginate(10);
 
@@ -23,7 +24,8 @@ class TutorController extends Controller
     {
         $cvPath = null;
         if ($request->hasFile('cv')) {
-            $cvPath = $request->file('cv')->store('cv', 'public');
+            // Note: TutorOnboardingController stores CVs in 'tutor-cvs'
+            $cvPath = $request->file('cv')->store('tutor-cvs', 'public');
         }
 
         $user = User::firstOrCreate(
@@ -35,38 +37,46 @@ class TutorController extends Controller
             ]
         );
 
-        $data = TutorRegistration::create([
+        $data = TutorProfile::create([
             'user_id' => $user->id,
             'status' => 'pending',
-            'cv' => $cvPath,
-            'keahlian' => $request->keahlian
+            'cv_file' => $cvPath,
+            'title' => $request->keahlian
         ]);
 
         return back()->with('success', 'Data berhasil ditambahkan');
     }
 
-        public function approve($id)
+    public function approve($id)
     {
-        $registration = TutorRegistration::findOrFail($id);
+        $profile = TutorProfile::findOrFail($id);
 
         // ubah status jadi approved
-        $registration->update([
+        $profile->update([
             'status' => 'approved'
         ]);
 
         // ubah role user jadi tutor
-        $registration->user->update([
-            'role_id' => 3 // sesuaikan dengan role tutor di DB kamu
-        ]);
+        $tutorRole = Role::where('name', 'tutor')->first();
+        if ($tutorRole) {
+            $profile->user->update([
+                'role_id' => $tutorRole->id
+            ]);
+        } else {
+            // fallback if role tutor not found by name
+            $profile->user->update([
+                'role_id' => 3 
+            ]);
+        }
 
         return back()->with('success', 'Tutor berhasil di-approve');
     }
 
     public function reject($id)
     {
-        $registration = TutorRegistration::findOrFail($id);
+        $profile = TutorProfile::findOrFail($id);
 
-        $registration->update([
+        $profile->update([
             'status' => 'rejected'
         ]);
 

@@ -6,10 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Transaction;
 use App\Models\Schedule;
+use App\Models\User;
+use App\Models\Wallet;
 use Illuminate\Http\Request;
 use Midtrans\Config;
 use Midtrans\Snap;
 use Illuminate\Support\Facades\Log;
+use App\Notifications\NewBookingNotification;
 
 class CheckoutController extends Controller
 {
@@ -18,48 +21,63 @@ class CheckoutController extends Controller
      */
     public function process(Request $request)
     {
-        // 1. Validasi kiriman dari Flutter
         $request->validate([
             'schedule_id' => 'required|exists:schedules,id',
-            'amount' => 'required|numeric',
         ]);
 
         $student = $request->user();
-        $schedule = Schedule::findOrFail($request->schedule_id);
+        $schedule = Schedule::with('tutor.tutorProfile')->findOrFail($request->schedule_id);
+
+        $profile = $schedule->tutor?->tutorProfile;
+        if (!$profile || $profile->status !== 'approved') {
+            return response()->json([
+                'message' => 'Mentor belum tersedia untuk dibooking.',
+            ], 422);
+        }
+
+        $alreadyBooked = Booking::where('schedule_id', $schedule->id)
+            ->whereIn('status', ['confirmed', 'pending'])
+            ->exists();
+
+        if ($alreadyBooked) {
+            return response()->json([
+                'message' => 'Jadwal ini sudah dipesan orang lain.',
+            ], 422);
+        }
+
+        $amount = (int) ($profile->price_per_session ?? 0);
+        if ($amount <= 0) {
+            return response()->json([
+                'message' => 'Harga sesi mentor belum diatur.',
+            ], 422);
+        }
 
         try {
-            // 2. Simpan ke tabel bookings (Status: pending)
             $booking = Booking::create([
                 'schedule_id' => $schedule->id,
                 'student_id' => $student->id,
                 'status' => 'pending',
             ]);
 
-            // 3. Simpan ke tabel transactions
-            // Kita tidak menyimpan order_id di sini karena kolomnya tidak ada di DB
             $transaction = Transaction::create([
                 'booking_id' => $booking->id,
                 'tutor_id' => $schedule->tutor_id,
-                'amount' => $request->amount,
+                'amount' => $amount,
                 'status' => 'pending',
                 'type' => 'payment',
             ]);
 
-            // 4. Buat Order ID khusus untuk Midtrans menggunakan ID Transaksi
-            // Contoh: Jika ID transaksi adalah 10, maka order_id di Midtrans adalah TRX-10
             $midtransOrderId = 'TRX-' . $transaction->id;
 
-            // 5. Konfigurasi Midtrans (Ambil Server Key dari .env)
             Config::$serverKey = env('MIDTRANS_SERVER_KEY');
             Config::$isProduction = false;
             Config::$isSanitized = true;
             Config::$is3ds = true;
 
-            // 6. Susun Parameter untuk Midtrans
             $params = [
                 'transaction_details' => [
                     'order_id' => $midtransOrderId,
-                    'gross_amount' => (int) $transaction->amount,
+                    'gross_amount' => $amount,
                 ],
                 'customer_details' => [
                     'first_name' => $student->name,
@@ -67,27 +85,29 @@ class CheckoutController extends Controller
                 ],
                 'item_details' => [[
                     'id' => $schedule->id,
-                    'price' => (int) $transaction->amount,
+                    'price' => $amount,
                     'quantity' => 1,
                     'name' => 'Sesi Mentor: ' . ($schedule->title ?? 'Bimbingan'),
                 ]],
                 'callbacks' => [
-                    'finish' => env('MIDTRANS_FINISH_URL', 'https://brenna-nonimbricate-randall.ngrok-free.dev/api/payment/redirect')
-                ]
+                    'finish' => env('MIDTRANS_FINISH_URL', url('/api/payment/redirect')),
+                ],
             ];
 
-            // 7. Dapatkan URL Pembayaran
             $paymentUrl = Snap::createTransaction($params)->redirect_url;
 
             return response()->json([
                 'status' => 'success',
                 'message' => 'Silakan lanjutkan pembayaran',
                 'payment_url' => $paymentUrl,
-                'transaction_id' => $transaction->id // Mengirim ID asli untuk pengecekan di Flutter
+                'transaction_id' => $transaction->id,
+                'amount' => $amount,
             ]);
         } catch (\Exception $e) {
             Log::error('Checkout Error: ' . $e->getMessage());
-            return response()->json(['error' => 'Gagal memproses transaksi: ' . $e->getMessage()], 500);
+            return response()->json([
+                'message' => 'Gagal memproses transaksi: ' . $e->getMessage(),
+            ], 500);
         }
     }
 
@@ -97,7 +117,7 @@ class CheckoutController extends Controller
     public function notificationHandler(Request $request)
     {
         $payload = $request->all();
-        $orderId = $payload['order_id']; // Contoh: TRX-10
+        $orderId = $payload['order_id'];
         $statusCode = $payload['status_code'];
         $grossAmount = $payload['gross_amount'];
         $signatureKey = $payload['signature_key'];
@@ -105,34 +125,47 @@ class CheckoutController extends Controller
 
         $serverKey = env('MIDTRANS_SERVER_KEY');
 
-        // 1. Verifikasi Signature Key
         $mySignatureKey = hash('sha512', $orderId . $statusCode . $grossAmount . $serverKey);
 
         if ($signatureKey !== $mySignatureKey) {
             return response()->json(['status' => 'error', 'message' => 'Invalid signature!'], 403);
         }
 
-        // 2. Ambil ID Transaksi asli dengan membuang "TRX-"
         $transactionId = str_replace('TRX-', '', $orderId);
-
-        // Cari Transaksi di database berdasarkan Primary Key (id)
         $transaction = Transaction::find($transactionId);
 
         if (!$transaction) {
             return response()->json(['status' => 'error', 'message' => 'Transaction not found'], 404);
         }
 
-        // 3. Update Status Transaksi & Booking
         $booking = Booking::find($transaction->booking_id);
 
         if ($transactionStatus == 'capture' || $transactionStatus == 'settlement') {
-            $transaction->update(['status' => 'paid', 'paid_at' => now()]);
-            if ($booking) $booking->update(['status' => 'confirmed']);
-        } else if ($transactionStatus == 'pending') {
+            if ($transaction->status !== 'paid') {
+                $transaction->update(['status' => 'paid', 'paid_at' => now()]);
+                if ($booking) {
+                    $booking->update(['status' => 'confirmed']);
+                }
+
+                $wallet = Wallet::firstOrCreate(
+                    ['user_id' => $transaction->tutor_id],
+                    ['balance' => 0]
+                );
+                $wallet->increment('balance', $transaction->amount);
+
+                $tutor = User::find($transaction->tutor_id);
+                if ($tutor && $booking) {
+                    $booking->load(['student', 'schedule']);
+                    $tutor->notify(new NewBookingNotification($booking));
+                }
+            }
+        } elseif ($transactionStatus == 'pending') {
             $transaction->update(['status' => 'pending']);
-        } else if (in_array($transactionStatus, ['deny', 'expire', 'cancel'])) {
+        } elseif (in_array($transactionStatus, ['deny', 'expire', 'cancel'])) {
             $transaction->update(['status' => 'failed']);
-            if ($booking) $booking->update(['status' => 'canceled']);
+            if ($booking) {
+                $booking->update(['status' => 'canceled']);
+            }
         }
 
         return response()->json(['status' => 'success']);
@@ -143,48 +176,23 @@ class CheckoutController extends Controller
      */
     public function getStatus($schedule_id)
     {
-        $serverKey = config('midtrans.server_key');
-        $hashed = hash("sha512", $request->order_id . $request->status_code . $request->gross_amount . $serverKey);
+        $user = auth()->user();
 
-        if ($hashed === $request->signature_key) {
-            // Ambil ID transaksi dari order_id (Format: TRX-{id}-{time})
-            $parts = explode('-', $request->order_id);
-            if (count($parts) >= 2) {
-                $transactionId = $parts[1];
-                $transaction = Transaction::find($transactionId);
-                
-                if ($transaction) {
-                    $booking = Booking::find($transaction->booking_id);
+        $transaction = Transaction::whereHas('booking', function ($query) use ($schedule_id, $user) {
+            $query->where('schedule_id', $schedule_id)
+                ->where('student_id', $user->id);
+        })
+            ->latest()
+            ->first();
 
-                    if ($request->transaction_status == 'capture' || $request->transaction_status == 'settlement') {
-                        // Pembayaran Sukses
-                        if ($transaction->status !== 'paid') {
-                            $transaction->update(['status' => 'paid', 'paid_at' => now()]);
-                            if ($booking) {
-                                $booking->update(['status' => 'confirmed']);
-                            }
-
-                            // Tambah saldo wallet tutor
-                            $wallet = \App\Models\Wallet::firstOrCreate(
-                                ['user_id' => $transaction->tutor_id],
-                                ['balance' => 0]
-                            );
-                            $wallet->increment('balance', $transaction->amount);
-                        }
-                    } elseif (in_array($request->transaction_status, ['cancel', 'deny', 'expire'])) {
-                        // Pembayaran Gagal atau Kadaluarsa
-                        $transaction->update(['status' => 'failed']);
-                        if ($booking) {
-                            $booking->update(['status' => 'canceled']);
-                        }
-                    }
-                }
-            }
+        if (!$transaction) {
+            return response()->json(['status' => 'not_found'], 404);
         }
 
         return response()->json([
-            'status' => $transaction->status, // Mengembalikan 'paid', 'pending', atau 'failed'
-            'transaction_id' => $transaction->id
+            'status' => $transaction->status,
+            'transaction_id' => $transaction->id,
+            'amount' => $transaction->amount,
         ]);
     }
 }

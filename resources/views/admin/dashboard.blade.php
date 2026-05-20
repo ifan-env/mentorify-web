@@ -9,7 +9,7 @@
     </h1>
 
     <p class="text-gray-600">
-        Selamat datang, Admin Nufi 👋
+        Selamat datang, {{ $namaAdmin }} 👋
     </p>
 </div>
 
