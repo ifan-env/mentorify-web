@@ -2,138 +2,124 @@
 
 @section('content')
 
-<!-- Header -->
-<div class="bg-white rounded-2xl shadow p-6 mb-6">
-    <h1 class="text-3xl font-bold text-purple-400 mb-2">
-        Manajemen Pemesanan
-    </h1>
-
-    <p class="text-gray-600">
-        Kelola seluruh data pemesanan Mentorify.
-    </p>
+{{-- Header --}}
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6 flex items-center justify-between">
+    <div>
+        <h1 class="text-2xl font-bold text-gray-800">Manajemen Pemesanan</h1>
+        <p class="text-gray-400 text-sm mt-0.5">Kelola seluruh data pemesanan Mentorify</p>
+    </div>
+    <div class="bg-purple-50 rounded-2xl px-6 py-3 text-center">
+        <p class="text-3xl font-bold text-purple-600">{{ $bookings->total() }}</p>
+        <p class="text-xs text-purple-400 font-medium tracking-wide uppercase mt-0.5">Total Pemesanan</p>
+    </div>
 </div>
 
-<!-- Panel -->
-<div class="bg-purple-100 rounded-2xl p-6">
+{{-- Main Card --}}
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
 
-    <!-- Top -->
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+    {{-- Toolbar --}}
+    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+        <form method="GET" class="relative">
+            <span class="absolute inset-y-0 left-3 flex items-center pointer-events-none text-gray-400">
+                <i data-lucide="search" class="w-4 h-4"></i>
+            </span>
+            <input type="text" name="search" value="{{ request('search') }}"
+                placeholder="Cari nama siswa..."
+                class="pl-9 pr-4 py-2 text-sm border border-gray-200 rounded-lg w-64
+                       focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-400 transition">
+        </form>
 
-        <h2 class="text-2xl font-bold text-purple-600">
-            Daftar Pemesanan
-        </h2>
-
-        <div class="relative w-full sm:w-72">
-
-        <input
-        type="text"
-        placeholder="Cari pemesanan..."
-        class="w-full pl-11 pr-4 py-3 rounded-xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition focus:outline-none focus:ring-2 focus:ring-purple-300">
-
-            <i data-lucide="search"
-            class="w-5 h-5 absolute left-4 top-3.5 text-gray-500"></i>
-
-        </div>
-
+        {{-- Filter status --}}
+        <form method="GET" class="flex items-center gap-2">
+            @if(request('search'))
+                <input type="hidden" name="search" value="{{ request('search') }}">
+            @endif
+            <select name="status" onchange="this.form.submit()"
+                class="text-sm border border-gray-200 rounded-lg px-3 py-2 bg-white
+                       focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-400 transition text-gray-600">
+                <option value="">Semua Status</option>
+                <option value="pending"   {{ request('status') === 'pending'    ? 'selected' : '' }}>Pending</option>
+                <option value="confirmed" {{ request('status') === 'confirmed'  ? 'selected' : '' }}>Dikonfirmasi</option>
+                <option value="completed" {{ request('status') === 'completed'  ? 'selected' : '' }}>Selesai</option>
+                <option value="cancelled" {{ request('status') === 'cancelled'  ? 'selected' : '' }}>Dibatalkan</option>
+            </select>
+        </form>
     </div>
 
-    <!-- Table -->
-    <div class="bg-white rounded-xl shadow overflow-hidden">
-
-        <table class="w-full text-left">
-
-            <thead class="bg-purple-50 text-gray-700">
-                <tr>
-                    <th class="p-4">ID</th>
-                    <th class="p-4">Siswa</th>
-                    <th class="p-4">Pengajar</th>
-                    <th class="p-4">Tanggal</th>
-                    <th class="p-4">Status</th>
-                    <th class="p-4">Aksi</th>
+    {{-- Table --}}
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+            <thead>
+                <tr class="bg-gray-50 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                    <th class="px-6 py-3 text-left">ID</th>
+                    <th class="px-6 py-3 text-left">Siswa</th>
+                    <th class="px-6 py-3 text-left">Tanggal Sesi</th>
+                    <th class="px-6 py-3 text-left">Dibuat</th>
+                    <th class="px-6 py-3 text-left">Status</th>
                 </tr>
             </thead>
+            <tbody class="divide-y divide-gray-50">
+                @forelse($bookings as $booking)
+                <tr class="hover:bg-gray-50/70 transition">
+                    <td class="px-6 py-4 font-mono text-gray-400 text-xs">#{{ $booking->id }}</td>
 
-            <tbody>
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-purple-100 text-purple-600 font-bold text-xs
+                                        flex items-center justify-center flex-shrink-0">
+                                {{ strtoupper(substr($booking->student->name ?? 'U', 0, 1)) }}
+                            </div>
+                            <span class="font-medium text-gray-800">{{ $booking->student->name ?? '-' }}</span>
+                        </div>
+                    </td>
 
-            @forelse($bookings as $booking)
+                    <td class="px-6 py-4 text-gray-600">
+                        @if($booking->schedule?->date)
+                            <div class="flex items-center gap-1.5">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5 text-gray-400"></i>
+                                {{ \Carbon\Carbon::parse($booking->schedule->date)->format('d M Y') }}
+                            </div>
+                        @else
+                            <span class="text-gray-400">-</span>
+                        @endif
+                    </td>
 
-            <tr class="border-t">
+                    <td class="px-6 py-4 text-gray-400 text-xs">
+                        {{ $booking->created_at->format('d M Y') }}
+                    </td>
 
-                <td class="p-4">#{{ $booking->id }}</td>
-
-                <td class="p-4">
-                    {{ $booking->student->name ?? '-' }}
-                </td>
-
-                <td class="p-4">
-                    {{ $booking->schedule->date ?? '-' }}
-                </td>
-
-                <td class="p-4">
-
-                    @if($booking->status == 'pending')
-                        <span class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full text-sm font-semibold">
-                            Pending
+                    <td class="px-6 py-4">
+                        @php
+                            $statusMap = [
+                                'pending'   => ['bg-amber-50 text-amber-600 ring-amber-200',   'Pending'],
+                                'confirmed' => ['bg-blue-50 text-blue-600 ring-blue-200',       'Dikonfirmasi'],
+                                'completed' => ['bg-emerald-50 text-emerald-600 ring-emerald-200', 'Selesai'],
+                            ];
+                            [$cls, $label] = $statusMap[$booking->status] ?? ['bg-red-50 text-red-500 ring-red-200', 'Dibatalkan'];
+                        @endphp
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ring-1 {{ $cls }}">
+                            {{ $label }}
                         </span>
-
-                    @elseif($booking->status == 'confirmed')
-                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-semibold">
-                            Dikonfirmasi
-                        </span>
-
-                    @elseif($booking->status == 'completed')
-                        <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-semibold">
-                            Selesai
-                        </span>
-
-                    @else
-                        <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm font-semibold">
-                            Dibatalkan
-                        </span>
-                    @endif
-
-                </td>
-
-            </tr>
-
-            @empty
-
-            <tr>
-            <td colspan="6" class="p-10">
-
-                <div class="text-center">
-
-                    <div class="flex justify-center mb-3">
-                        <i data-lucide="calendar-x-2"
-                        class="w-10 h-10 text-purple-300"></i>
-                    </div>
-
-                    <p class="text-gray-400 text-lg font-medium">
-                        Belum ada data pemesanan.
-                    </p>
-
-                    <p class="text-gray-300 text-sm mt-1">
-                        Data booking pengguna akan tampil di sini.
-                    </p>
-
-                </div>
-
-            </td>
-            </tr>
-
-            @endforelse
-
+                    </td>
+                </tr>
+                @empty
+                <tr>
+                    <td colspan="5" class="py-20 text-center">
+                        <div class="flex flex-col items-center gap-3 text-gray-300">
+                            <i data-lucide="calendar-x-2" class="w-14 h-14"></i>
+                            <p class="text-base font-semibold text-gray-400">Belum ada data pemesanan</p>
+                            @if(request('search') || request('status'))
+                                <p class="text-sm text-gray-400">Coba ubah filter pencarian</p>
+                            @endif
+                        </div>
+                    </td>
+                </tr>
+                @endforelse
             </tbody>
-
         </table>
-
     </div>
 
-</div>
-
-<div class="mt-6">
-    {{ $bookings->links() }}
-</div>
+    @include('admin.partials.pagination', ['paginator' => $bookings, 'label' => 'pemesanan'])
 
 </div>
 

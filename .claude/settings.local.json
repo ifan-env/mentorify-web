@@ -9,6 +9,7 @@
       "Bash(Out-String)",
       "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\" -Recurse -Directory -Filter \"*lang*\")",
       "Bash(Select-Object FullName)",
+      "Bash(git pull *)",
       "Bash(git push *)",
       "Bash(ls \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-mobile\" 2>&1 | head -30)",
       "Read(//c/Users/Mr.Bill/mentorify-mobile/**)",
@@ -28,7 +29,11 @@
       "Bash(findstr \"IPv4\")",
       "Bash(findstr /s \"init\" \"c:\\\\Users\\\\Mr.Bill\\\\flutter\\\\.pub-cache\\\\hosted\\\\pub.dev\\\\pusher_channels_flutter-2.1.0\\\\lib\\\\pusher_channels_flutter.dart\")",
       "Bash(findstr broadcast *)",
-      "Bash(netsh advfirewall *)"
+      "Bash(netsh advfirewall *)",
+      "Bash(cd \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\" && rm .claude/settings.local.json.bak)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\Mr.Bill\\mentorify-web\\.claude"
     ]
   }
 }

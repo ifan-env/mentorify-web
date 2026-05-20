@@ -19,7 +19,8 @@ class UserController extends Controller
                   ->orWhere('email', 'like', '%' . $request->search . '%');
             })
             ->latest()
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
         return view('admin.pengguna', compact('users'));
     }
