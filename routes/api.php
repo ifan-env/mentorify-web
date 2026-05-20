@@ -71,7 +71,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Backward compatibility (old non-prefixed routes)
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/update-avatar', [AuthController::class, 'updateAvatar']);
-    
+
     // User
     Route::get('/user', function (Request $request) {
         return $request->user();
