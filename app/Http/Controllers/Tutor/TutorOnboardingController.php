@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Services\CvParserService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\Role;
 use App\Models\TutorProfile;
 
 class TutorOnboardingController extends Controller
@@ -16,6 +15,11 @@ class TutorOnboardingController extends Controller
      */
     public function start()
     {
+        $profile = TutorProfile::where('user_id', auth()->id())->first();
+        if ($profile && $profile->status === 'approved') {
+            return redirect()->route('tutor.dashboard');
+        }
+
         return view('landing.start');
     }
 
@@ -121,7 +125,7 @@ class TutorOnboardingController extends Controller
             'education'       => $education,
             'certifications'  => $certifications,
             'portfolio_links' => $portfolioLinks,
-            'status'          => 'pending',
+            'status'          => 'approved',
         ];
 
         // Hanya update avatar jika user mengunggah file baru
@@ -131,15 +135,8 @@ class TutorOnboardingController extends Controller
 
         TutorProfile::updateOrCreate(['user_id' => $user->id], $data);
 
-        // ── Assign role tutor ────────────────────────────────────
-        $tutorRole = Role::where('name', 'tutor')->first();
-        if ($tutorRole && $user->role_id !== $tutorRole->id) {
-            $user->role_id = $tutorRole->id;
-            $user->save();
-        }
-
-        return redirect()->route('tutor.waiting')
-            ->with('success', 'Profil pengajarmu berhasil dibuat! Menunggu persetujuan admin.');
+        return redirect()->route('tutor.dashboard')
+            ->with('success', 'Profil pengajarmu berhasil dibuat! Selamat datang di dashboard.');
     }
 
     /**
@@ -229,13 +226,6 @@ class TutorOnboardingController extends Controller
             ['user_id' => $user->id],
             ['cv_file'  => $cvPath]
         );
-
-        // Assign role tutor ke user setelah upload CV
-        $tutorRole = Role::where('name', 'tutor')->first();
-        if ($tutorRole && $user->role_id !== $tutorRole->id) {
-            $user->role_id = $tutorRole->id;
-            $user->save();
-        }
 
         return redirect()->route('tutor.onboarding.start')
             ->with('success', 'CV berhasil diupload! Silakan lengkapi profil pengajarmu.');

@@ -12,13 +12,7 @@ class CheckTutorRegistration
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $user = Auth::user();
-
-        if (!$user->role || strtolower($user->role->name) !== 'tutor') {
-            return $next($request);
-        }
-
-        $profile = TutorProfile::where('user_id', $user->id)->first();
+        $profile = TutorProfile::where('user_id', Auth::id())->first();
 
         if (!$profile) {
             if (!$request->routeIs('tutor.onboarding.*')) {
