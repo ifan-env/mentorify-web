@@ -3,54 +3,78 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Redirect;
-use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\BookingController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
+use App\Http\Controllers\Admin\EbookController;
+use App\Http\Controllers\Admin\LandingController;
+use App\Http\Controllers\Admin\ReviewController;
+use App\Http\Controllers\Admin\TutorController;
+use App\Http\Controllers\Admin\TutorRegistrationController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\WalletController;
+use App\Http\Controllers\Auth\GoogleAuthController;
+use App\Http\Controllers\Auth\OtpVerificationController;
+use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
+use App\Http\Controllers\Tutor\ProfileController as TutorProfileController;
+use App\Http\Controllers\Tutor\ReviewController as TutorReviewController;
+use App\Http\Controllers\Tutor\ScheduleController as TutorScheduleController;
+use App\Http\Controllers\Tutor\TutorOnboardingController;
+use App\Http\Controllers\NotificationController;
 
-// Import Controllers
-use App\Http\Controllers\Admin\{
-    LandingController,
-    ProfileController,
-    AdminController,
-    UserController,
-    TutorController,
-    ReviewController,
-    EbookController,
-    BookingController,
-    WalletController,
-    TutorRegistrationController,
-    DashboardController as AdminDashboard
-};
-use App\Http\Controllers\Auth\{OtpVerificationController, RoleSelectionController, GoogleAuthController};
-use App\Http\Controllers\Tutor\{
-    DashboardController as TutorDashboard,
-    ReviewController as TutorReviewController,
-    TutorOnboardingController,
-    ProfileController as TutorProfileController,
-    ScheduleController as TutorScheduleController
-};
-
-/*
-|--------------------------------------------------------------------------
-| 1. PUBLIC ROUTES & AUTHENTICATION
-|--------------------------------------------------------------------------
-*/
-
+// ==============================================================
+// 1. ZONA PUBLIK (Bisa diakses siapa saja tanpa login)
+// ==============================================================
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::get('/jadi-pengajar', [LandingController::class, 'tutorLanding'])->name('pengajar');
+Route::view('/tentang-kami', 'landing.tentang-kami')->name('tentang-kami');
+Route::view('/karier', 'landing.karier')->name('karier');
+Route::view('/blog', 'landing.blog')->name('blog');
+Route::view('/kebijakan-privasi', 'landing.kebijakan-privasi')->name('kebijakan-privasi');
+Route::view('/syarat-ketentuan', 'landing.syarat-ketentuan')->name('syarat-ketentuan');
 
-// Redirector cerdas setelah login
+// Rute sementara untuk melihat UI Login Modern
+Route::get('/login-modern', function () {
+    return view('auth.login-modern');
+})->name('login.modern');
+
 Route::get('/home', function () {
-    if (Auth::check()) {
-        return Auth::user()->role_id == 1
-            ? redirect()->route('admin.dashboard')
-            : redirect()->route('landing');
+    if (Illuminate\Support\Facades\Auth::check()) {
+        $user = Illuminate\Support\Facades\Auth::user();
+
+        // Jika dia Admin, lempar ke Dashboard Admin
+        if ($user->role_id == 1) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        // Selain Admin (Murid atau Tutor), lempar ke halaman depan/Landing Page
+        return redirect()->route('landing');
     }
     return redirect()->route('login');
 })->name('home');
 
+// ==============================================================
+// 1a. OTP VERIFIKASI (guest, sebelum akun dibuat)
+// ==============================================================
+Route::get('/verify-otp',   [OtpVerificationController::class, 'show'])   ->name('otp.verify');
+Route::post('/verify-otp',  [OtpVerificationController::class, 'check'])  ->name('otp.check');
+Route::post('/otp/resend',  [OtpVerificationController::class, 'resend']) ->name('otp.resend');
+
+// ==============================================================
+// 2. ZONA GENERAL AUTH (Bisa diakses siapa saja yang sudah login)
+// ==============================================================
+Route::middleware('auth')->group(function () {
+
+    // Default Dashboard (untuk Student)
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->middleware('verified')->name('dashboard');
+});
+
 // Social Auth (Google)
 Route::controller(GoogleAuthController::class)->group(function () {
-    Route::get('/auth/google', 'redirect')->name('google.redirect');
-    Route::get('/auth/google/callback', 'callback')->name('google.callback');
+    Route::get('/auth/google', 'redirect')->name('auth.google');
+    Route::get('/auth/google/callback', 'callback')->name('auth.google.callback');
 });
 
 // OTP Verification
@@ -102,11 +126,15 @@ Route::get('/admin/dompet', [WalletController::class, 'index'])->name('admin.wal
 | 2. AUTHENTICATED ROUTES (GENERAL)
 |--------------------------------------------------------------------------
 */
+// Route::middleware('auth')->group(function () {
+//     // Rute Profile (Perbaikan untuk error "profile.edit not defined")
+//     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+//     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+//     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+// });
+
 Route::middleware('auth')->group(function () {
-    // Rute Profile (Perbaikan untuk error "profile.edit not defined")
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
 });
 
 
@@ -117,13 +145,13 @@ Route::middleware('auth')->group(function () {
 */
 Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () {
     Route::get('/onboarding',            [TutorOnboardingController::class, 'start'])->name('onboarding.start');
-    Route::get('/onboarding/manual',     [TutorOnboardingController::class, 'manual'])->name('onboarding.manual');
     Route::post('/onboarding/manual',    [TutorOnboardingController::class, 'manualStore'])->name('onboarding.manual.store');
     Route::post('/onboarding/upload-cv', [TutorOnboardingController::class, 'uploadCv'])->name('onboarding.upload-cv');
+    Route::post('/onboarding/parse-cv',  [TutorOnboardingController::class, 'parseCv'])->name('onboarding.parse-cv');
 });
 
-// --- FITUR TUTOR: Butuh login + sudah punya role tutor ---
-Route::prefix('tutor')->name('tutor.')->middleware(['auth', 'role:tutor'])->group(function () {
+// --- FITUR TUTOR: Butuh login + punya tutor profile ---
+Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () {
 
     // Area A: Pendaftaran & Status
     Route::get('/apply-tutor', [TutorRegistrationController::class, 'create'])->name('register');
@@ -131,8 +159,8 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth', 'role:tutor'])->grou
     Route::view('/waiting-approval', 'tutor.waiting')->name('waiting');
     Route::view('/rejected', 'tutor.rejected')->name('rejected');
 
-    // Core Tutor Features
-    Route::middleware(['tutor.registered'])->group(function () {
+    // Area B: Fitur Inti Tutor (butuh profil tutor approved)
+    Route::middleware(['is.tutor'])->group(function () {
         Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('dashboard');
         Route::get('/reviews', [TutorReviewController::class, 'index'])->name('reviews');
 
@@ -158,7 +186,7 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth', 'role:tutor'])->grou
 */
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('index');
-    Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('dashboard');
+    Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
 
     // CRUD Management (Resources)
     Route::resource('pengguna', UserController::class)->except(['create', 'show', 'edit']);
