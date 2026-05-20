@@ -62,7 +62,7 @@ class DashboardController extends Controller
     {
         $profile = DB::table('tutor_profiles')
             ->where('user_id', $userId)
-            
+
             ->first();
 
         return $profile ? number_format($profile->rating, 1) : 0.0;
@@ -107,7 +107,7 @@ class DashboardController extends Controller
             ->join('bookings', 'schedules.id', '=', 'bookings.schedule_id')
             ->join('users as students', 'bookings.student_id', '=', 'students.id')
             ->where('schedules.tutor_id', $userId)
-            ->whereIn('bookings.status', ['completed', 'canceled'])
+            ->whereIn('bookings.status', ['completed'])
             ->orderByDesc('schedules.date')
             ->select(
                 'schedules.*',

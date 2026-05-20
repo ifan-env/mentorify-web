@@ -20,6 +20,7 @@ use App\Http\Controllers\Tutor\ProfileController as TutorProfileController;
 use App\Http\Controllers\Tutor\ReviewController as TutorReviewController;
 use App\Http\Controllers\Tutor\ScheduleController as TutorScheduleController;
 use App\Http\Controllers\Tutor\TutorOnboardingController;
+use App\Http\Controllers\NotificationController;
 
 // ==============================================================
 // 1. ZONA PUBLIK (Bisa diakses siapa saja tanpa login)
@@ -37,6 +38,20 @@ Route::get('/login-modern', function () {
     return view('auth.login-modern');
 })->name('login.modern');
 
+Route::get('/home', function () {
+    if (Illuminate\Support\Facades\Auth::check()) {
+        $user = Illuminate\Support\Facades\Auth::user();
+
+        // Jika dia Admin, lempar ke Dashboard Admin
+        if ($user->role_id == 1) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        // Selain Admin (Murid atau Tutor), lempar ke halaman depan/Landing Page
+        return redirect()->route('landing');
+    }
+    return redirect()->route('login');
+})->name('home');
 
 // ==============================================================
 // 2. ZONA GENERAL AUTH (Bisa diakses siapa saja yang sudah login)
@@ -67,38 +82,6 @@ Route::get('lang/{locale}', function ($locale) {
     if (in_array($locale, ['id', 'en'])) Session::put('locale', $locale);
     return Redirect::back();
 })->name('lang.switch');
-=======
-/*
-|--------------------------------------------------------------------------
-| Admin Pages
-|--------------------------------------------------------------------------
-*/
-Route::get('/admin', [AdminController::class, 'index'])->name('admin.dashboard');
-
-// USER
-Route::get('/admin/pengguna', [UserController::class, 'index'])->name('admin.pengguna');
-Route::post('/admin/pengguna', [UserController::class, 'store'])->name('admin.pengguna.store');
-Route::put('/admin/pengguna/{id}', [UserController::class, 'update'])->name('admin.pengguna.update');
-Route::delete('/admin/pengguna/{id}', [UserController::class, 'destroy'])->name('admin.pengguna.delete');
-
-// TUTOR
-Route::get('/admin/tutor', [TutorController::class, 'index'])->name('admin.tutor');
-Route::post('/admin/tutor', [TutorController::class, 'store'])->name('admin.tutor.store');
-Route::put('/admin/tutor/{id}', [TutorController::class, 'update'])->name('admin.tutor.update');
-Route::delete('/admin/tutor/{id}', [TutorController::class, 'destroy'])->name('admin.tutor.delete');
-Route::post('/admin/tutor/{id}/approve', [TutorController::class, 'approve'])->name('admin.tutor.approve');
-Route::post('/admin/tutor/{id}/reject', [TutorController::class, 'reject'])->name('admin.tutor.reject');
-
-
-// RATING
-Route::get('/admin/rating', [ReviewController::class, 'index'])->name('admin.rating');
-Route::delete('/admin/rating/{id}', [ReviewController::class, 'destroy'])->name('admin.rating.delete');
-
-// FITUR LAIN
-Route::get('/admin/ebook', [EbookController::class, 'index'])->name('admin.ebook');
-Route::get('/admin/pemesanan', [BookingController::class, 'index'])->name('admin.booking');
-Route::get('/admin/dompet', [WalletController::class, 'index'])->name('admin.wallet');
->>>>>>> 4cb2357 (fix tutor management + CV upload + approve flow)
 
 
 /*
@@ -113,6 +96,10 @@ Route::get('/admin/dompet', [WalletController::class, 'index'])->name('admin.wal
 //     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 // });
 
+Route::middleware('auth')->group(function () {
+    Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
+});
+
 
 /*
 |--------------------------------------------------------------------------
@@ -120,9 +107,10 @@ Route::get('/admin/dompet', [WalletController::class, 'index'])->name('admin.wal
 |--------------------------------------------------------------------------
 */
 Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () {
-    Route::get('/onboarding',            [TutorOnboardingController::class, 'start'])       ->name('onboarding.start');
-    Route::post('/onboarding/manual',    [TutorOnboardingController::class, 'manualStore']) ->name('onboarding.manual.store');
-    Route::post('/onboarding/upload-cv', [TutorOnboardingController::class, 'uploadCv'])    ->name('onboarding.upload-cv');
+    Route::get('/onboarding',            [TutorOnboardingController::class, 'start'])->name('onboarding.start');
+    Route::post('/onboarding/manual',    [TutorOnboardingController::class, 'manualStore'])->name('onboarding.manual.store');
+    Route::post('/onboarding/upload-cv', [TutorOnboardingController::class, 'uploadCv'])->name('onboarding.upload-cv');
+    Route::post('/onboarding/parse-cv',  [TutorOnboardingController::class, 'parseCv'])->name('onboarding.parse-cv');
 });
 
 // --- FITUR TUTOR: Butuh login + sudah punya role tutor ---
@@ -149,7 +137,7 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth', 'role:tutor'])->grou
         Route::put('/settings', [TutorProfileController::class, 'updateTutorSettings'])->name('settings.update');
 
         // Profile & Settings
-        
+
     });
 });
 
@@ -161,7 +149,7 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth', 'role:tutor'])->grou
 */
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('index');
-    Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('dashboard');
+    Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
 
     // CRUD Management (Resources)
     Route::resource('pengguna', UserController::class)->except(['create', 'show', 'edit']);
