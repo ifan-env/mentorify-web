@@ -23,8 +23,14 @@ class WalletController extends Controller
 
         // Ambil data transaksi terbaru + relasi tutor
         $transactions = Transaction::with('tutor')
+            ->when(request('search'), function ($q) {
+                $q->whereHas('tutor', fn($t) =>
+                    $t->where('name', 'like', '%' . request('search') . '%')
+                );
+            })
             ->latest('created_at')
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
         return view('admin.wallet', compact(
             'totalSaldo',
