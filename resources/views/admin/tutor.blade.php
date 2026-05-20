@@ -13,170 +13,81 @@
 
 <div class="bg-purple-100 rounded-2xl p-6">
 
-    <!-- Header -->
     <div class="flex justify-between mb-6">
         <h2 class="text-2xl font-bold text-purple-600">
             Daftar Pengajar
         </h2>
 
         <div class="flex gap-3">
-
-            <!-- Search -->
             <form method="GET" class="relative">
                 <input type="text" name="search" value="{{ request('search') }}"
                     placeholder="Cari pengajar..."
                     class="pl-10 pr-4 py-2 rounded-xl border">
             </form>
 
-            <!-- Button -->
             <button onclick="openModalTutor()"
-                class="bg-purple-500 text-white px-4 py-2 rounded-xl">
+                class="bg-purple-500 hover:bg-purple-600 transition text-white px-4 py-2 rounded-xl">
                 + Tambah
             </button>
-
         </div>
     </div>
 
-    <!-- Table -->
     <div class="bg-white rounded-xl shadow overflow-hidden">
-
-        <table class="w-full text-left">
-            <thead class="bg-purple-50">
+        <table class="w-full text-left border-collapse">
+            <thead class="bg-purple-50 border-b">
                 <tr>
-                    <th class="p-4">Nama</th>
-                    <th class="p-4">Keahlian</th>
-                    <th class="p-4">Email</th>
-                    <th class="p-4">CV</th>
-                    <th class="p-4">Status</th>
-                    <th class="p-4">Rating</th>
-                    <th class="p-4">CV</th>
-                    <th class="p-4">Aksi</th>
+                    <th class="p-4 font-semibold text-gray-700">Nama</th>
+                    <th class="p-4 font-semibold text-gray-700">Keahlian</th>
+                    <th class="p-4 font-semibold text-gray-700">Email</th>
+                    <th class="p-4 font-semibold text-gray-700">CV</th>
+                    <th class="p-4 font-semibold text-gray-700 text-center">Aksi</th>
                 </tr>
             </thead>
-
             <tbody>
 
-
             @forelse($tutors as $tutor)
-            <tr class="border-b">
-
-                <!-- Nama -->
-                <td class="p-4">{{ $tutor->user->name }}</td>
-
-                <!-- Email -->
-                <td class="p-4">{{ $tutor->user->email }}</td>
-
-                <!-- Status -->
-                <td class="p-4">
-                    <span class="px-3 py-1 bg-yellow-100 text-yellow-600 rounded-full text-sm">
-                        Pending
-                    </span>
-                </td>
-
-                <td class="p-4">
-                    @if($tutor->cv)
-                        <a href="{{ asset('storage/' . $tutor->cv) }}"
-                        target="_blank"
-                        class="text-purple-600 underline">
-                            Lihat CV
-                        </a>
-                    @else
-                        -
-                    @endif
-                </td>
-
-                <!-- Aksi -->
-                <td class="p-4">
-                    <div class="flex justify-center gap-2">
-
-                        <!-- TERIMA -->
-                        <form action="{{ route('admin.tutor.approve', $tutor->id) }}" method="POST">
-                            @csrf
-                            <button class="bg-green-500 text-white px-3 py-1 rounded">
-                                Terima
-                            </button>
-                        </form>
-
-                        <!-- TOLAK -->
-                        <form action="{{ route('admin.tutor.reject', $tutor->id) }}" method="POST">
-                            @csrf
-                            <button class="bg-red-500 text-white px-3 py-1 rounded">
-                                Tolak
-                            </button>
-                        </form>
-
-                    </div>
-                </td>
-
-            </tr>
-            @empty
-            <tr>
-                <td colspan="4" class="text-center p-6 text-gray-400">
-                    Tidak ada pengajuan tutor
-                </td>
-            </tr>
-            @endforelse
-                @forelse($tutors as $tutor)
-                <tr class="border-b">
-                    <td class="p-4">{{ $tutor->name }}</td>
-                    <td class="p-4">{{ $tutor->keahlian ?? '-' }}</td>
-                    <td class="p-4">{{ $tutor->email }}</td>
-            @forelse($tutors as $tutor)
-            <tr class="border-b">
-
-                <!-- Nama -->
+            <tr class="border-b hover:bg-gray-50 transition">
                 <td class="p-4">{{ $tutor->user->name ?? 'Tanpa Nama' }}</td>
 
-                <!-- Keahlian -->
                 <td class="p-4">{{ $tutor->title ?? '-' }}</td>
 
-                <!-- Email -->
                 <td class="p-4">{{ $tutor->user->email ?? '-' }}</td>
 
-                <!-- CV -->
                 <td class="p-4">
                     @if($tutor->cv_file)
                         <a href="{{ asset('storage/' . $tutor->cv_file) }}"
                         target="_blank"
-                        class="text-purple-600 underline">
+                        class="text-purple-600 hover:text-purple-800 underline">
                             Lihat CV
                         </a>
                     @else
-                        -
+                        <span class="text-gray-400">-</span>
                     @endif
                 </td>
 
-                <!-- Aksi -->
                 <td class="p-4">
                     <div class="flex justify-center gap-2">
-
-                        <!-- DETAIL -->
                         <button type="button" onclick="openModalDetail({{ $tutor->id }})" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded transition">
                             Detail
                         </button>
 
-                        <!-- TERIMA -->
                         <form action="{{ route('admin.tutor.approve', $tutor->id) }}" method="POST">
                             @csrf
-                            <button class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded transition">
+                            <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded transition">
                                 Terima
                             </button>
                         </form>
 
-                        <!-- TOLAK -->
                         <form action="{{ route('admin.tutor.reject', $tutor->id) }}" method="POST">
                             @csrf
-                            <button class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded transition">
+                            <button type="submit" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded transition">
                                 Tolak
                             </button>
                         </form>
-
                     </div>
                 </td>
-
             </tr>
 
-            <!-- Modal Detail Tutor -->
             <div id="modalDetail{{ $tutor->id }}" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[100] p-4 backdrop-blur-sm transition-opacity">
                 <div class="bg-white rounded-[24px] w-full max-w-4xl max-h-[85vh] overflow-y-auto p-[32px] shadow-2xl relative">
                     <button onclick="closeModalDetail({{ $tutor->id }})" class="absolute top-[24px] right-[24px] w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200 hover:text-gray-700 transition-colors">
@@ -190,24 +101,25 @@
                             @if($tutor->avatar)
                                 <img src="{{ asset('storage/' . $tutor->avatar) }}" alt="Avatar" class="w-full h-full object-cover">
                             @else
-                                <span class="text-3xl font-bold text-[#3B4AD0]">{{ substr($tutor->user->name, 0, 1) }}</span>
+                                <span class="text-3xl font-bold text-[#3B4AD0]">{{ substr($tutor->user->name ?? 'A', 0, 1) }}</span>
                             @endif
                         </div>
-                        <div class="flex-1 min-w-0"> <h3 class="text-[20px] font-bold text-gray-900 truncate">{{ $tutor->display_name ?? $tutor->user->name }}</h3>
+                        <div class="flex-1 min-w-0"> 
+                            <h3 class="text-[20px] font-bold text-gray-900 truncate">{{ $tutor->display_name ?? $tutor->user->name ?? '-' }}</h3>
                             <p class="text-[#3B4AD0] font-semibold text-[15px] mt-[4px] truncate">{{ $tutor->title ?? 'Belum ada keahlian' }}</p>
-                            <p class="text-gray-500 text-[14px] mt-[4px] truncate">{{ $tutor->user->email }}</p>
+                            <p class="text-gray-500 text-[14px] mt-[4px] truncate">{{ $tutor->user->email ?? '-' }}</p>
                         </div>
                         <div class="flex flex-col gap-[12px] min-w-[140px] shrink-0">
                             <form action="{{ route('admin.tutor.approve', $tutor->id) }}" method="POST">
                                 @csrf
-                                <button class="w-full bg-green-500 hover:bg-green-600 text-white px-[20px] py-[10px] rounded-[12px] font-medium transition-colors shadow-sm text-[14px] flex justify-center items-center gap-2">
+                                <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white px-[20px] py-[10px] rounded-[12px] font-medium transition-colors shadow-sm text-[14px] flex justify-center items-center gap-2">
                                     <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                                     Terima
                                 </button>
                             </form>
                             <form action="{{ route('admin.tutor.reject', $tutor->id) }}" method="POST">
                                 @csrf
-                                <button class="w-full bg-red-500 hover:bg-red-600 text-white px-[20px] py-[10px] rounded-[12px] font-medium transition-colors shadow-sm text-[14px] flex justify-center items-center gap-2">
+                                <button type="submit" class="w-full bg-red-500 hover:bg-red-600 text-white px-[20px] py-[10px] rounded-[12px] font-medium transition-colors shadow-sm text-[14px] flex justify-center items-center gap-2">
                                     <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                                     Tolak
                                 </button>
@@ -338,49 +250,25 @@
 
             @empty
             <tr>
-                <td colspan="4" class="text-center p-6 text-gray-400">
-                    Tidak ada pengajuan tutor
+                <td colspan="5" class="text-center p-8 text-gray-400">
+                    Belum ada pengajuan tutor.
                 </td>
             </tr>
             @endforelse
+
             </tbody>
         </table>
-
     </div>
 
-    <!-- Pagination -->
     <div class="mt-6 flex justify-center">
         {{ $tutors->links() }}
     </div>
 
 </div>
 
-<!-- Modal -->
-
-<div id="modalTutor"
-     class="fixed inset-0 bg-black/40 hidden flex items-center justify-center z-50">
-
+<div id="modalTutor" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50 transition-opacity">
     <div class="bg-white rounded-2xl w-[420px] p-6 shadow-xl relative">
-
-        <button onclick="closeModalTutor()" 
-            class="absolute top-4 right-4 text-gray-400 text-xl">
-            ✕
-        </button>
-
-        <h2 class="text-2xl font-bold text-purple-500 mb-6">
-            Tambah Pengajar
-        </h2>
-
-        <form method="POST" action="{{ route('admin.tutor.store') }}" enctype="multipart/form-data">
-
-<div id="modalTutor" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
-<div id="modalTutor"
-     class="fixed inset-0 bg-black/40 hidden flex items-center justify-center z-50">
-
-    <div class="bg-white rounded-2xl w-[420px] p-6 shadow-xl relative">
-
-        <button onclick="closeModalTutor()" 
-            class="absolute top-4 right-4 text-gray-400 text-xl">
+        <button type="button" onclick="closeModalTutor()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
             ✕
         </button>
 
@@ -390,43 +278,47 @@
 
         <form method="POST" action="{{ route('admin.tutor.store') }}" enctype="multipart/form-data">
             @csrf
-
-            <input type="text" name="name" placeholder="Nama" class="w-full border p-2 rounded">
-            <input type="email" name="email" placeholder="Email" class="w-full border p-2 rounded">
-            <input type="text" name="keahlian" placeholder="Keahlian" class="w-full border p-2 rounded">
-
-
-            <input type="file" name="cv"
-                class="w-full border p-2 rounded"
-                accept=".pdf,.doc,.docx">
-            
-
-
-            <button class="w-full bg-purple-500 text-white py-2 rounded">
-                Simpan
-            </button>
-
+            <div class="space-y-4">
+                <input type="text" name="name" placeholder="Nama" class="w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-purple-300" required>
+                <input type="email" name="email" placeholder="Email" class="w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-purple-300" required>
+                <input type="text" name="keahlian" placeholder="Keahlian" class="w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-purple-300">
+                <input type="file" name="cv" class="w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-purple-300" accept=".pdf,.doc,.docx">
+                
+                <button type="submit" class="w-full bg-purple-500 hover:bg-purple-600 transition text-white py-2 mt-2 rounded font-semibold">
+                    Simpan
+                </button>
+            </div>
         </form>
-
     </div>
 </div>
 
 <script>
 function openModalTutor() {
-    document.getElementById('modalTutor').classList.remove('hidden');
-}
-function closeModalTutor() {
-    document.getElementById('modalTutor').classList.add('hidden');
-}
-function openModalDetail(id) {
-    const modal = document.getElementById('modalDetail' + id);
+    const modal = document.getElementById('modalTutor');
     modal.classList.remove('hidden');
     modal.classList.add('flex');
 }
-function closeModalDetail(id) {
-    const modal = document.getElementById('modalDetail' + id);
+
+function closeModalTutor() {
+    const modal = document.getElementById('modalTutor');
     modal.classList.add('hidden');
     modal.classList.remove('flex');
+}
+
+function openModalDetail(id) {
+    const modal = document.getElementById('modalDetail' + id);
+    if(modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+}
+
+function closeModalDetail(id) {
+    const modal = document.getElementById('modalDetail' + id);
+    if(modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
 }
 </script>
 
