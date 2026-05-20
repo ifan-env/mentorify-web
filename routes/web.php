@@ -65,7 +65,6 @@ Route::get('lang/{locale}', function ($locale) {
     if (in_array($locale, ['id', 'en'])) Session::put('locale', $locale);
     return Redirect::back();
 })->name('lang.switch');
-=======
 /*
 |--------------------------------------------------------------------------
 | Admin Pages
@@ -96,7 +95,6 @@ Route::delete('/admin/rating/{id}', [ReviewController::class, 'destroy'])->name(
 Route::get('/admin/ebook', [EbookController::class, 'index'])->name('admin.ebook');
 Route::get('/admin/pemesanan', [BookingController::class, 'index'])->name('admin.booking');
 Route::get('/admin/dompet', [WalletController::class, 'index'])->name('admin.wallet');
->>>>>>> 4cb2357 (fix tutor management + CV upload + approve flow)
 
 
 /*
