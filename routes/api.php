@@ -11,8 +11,14 @@ use App\Http\Controllers\Api\EbookController;
 use App\Http\Controllers\Api\BookingController;
 
 
+// ══════════════════════════════════════════
+// PUBLIC — tidak butuh login
+// ══════════════════════════════════════════
+Route::prefix('auth')->group(function () {
+    Route::post('/login', [AuthController::class, 'login']);
+});
 
-// Route Terbuka
+// Backward compatibility (old non-prefixed routes)
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/register', [AuthController::class, 'register']); // <-- Rute baru
 Route::post('/verify-otp', [AuthController::class, 'verifyOtp']); // <-- Rute baru
@@ -27,39 +33,7 @@ Route::get('/tutors', [TutorController::class, 'index']);
 Route::get('/tutors/{id}', [TutorController::class, 'show']);
 Route::get('/ebooks', [EbookController::class, 'index']);
 
-// Route pake token
-// Route Tertutup (Butuh Token)
-Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout']);
-    Route::post('/update-avatar', [AuthController::class, 'updateAvatar']);
-    Route::get('/profile', [ProfileController::class, 'show']);
-    Route::post('/profile/update', [ProfileController::class, 'update']);
-    Route::get('/tutor/balance', [WalletController::class, 'getBalance']);
-    Route::get('/tutor/schedule', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'getSchedules']);
-    Route::post('/tutor/schedule', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'store']);
-    Route::delete('/tutor/schedule/{id}', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'destroy']);
-
-    Route::get('/checkout/status/{schedule_id}', [CheckoutController::class, 'getStatus']);
-
-
-    Route::get('/user', function (Request $request) {
-        return $request->user();
-    });
-    Route::post('/checkout', [CheckoutController::class, 'process']);
-
-    // Withdrawal Routes
-    Route::get('/withdrawals', [\App\Http\Controllers\Api\WithdrawalController::class, 'index']);
-    Route::post('/withdrawals', [\App\Http\Controllers\Api\WithdrawalController::class, 'store']);
-});
-
-// RUTE WEBHOOK MIDTRANS (Harus publik!)
-Route::post('/payment/notification', [CheckoutController::class, 'notificationHandler']);
-
-
-// Webhook Midtrans dihapus (duplikat yang salah method)
-
 // Jembatan (Bridge) untuk Redirect Midtrans ke Deep Link Aplikasi Mobile
-// Midtrans hanya menerima http/https, jadi kita arahkan ke sini dulu, lalu lempar ke aplikasi
 Route::get('/payment/redirect', function () {
     return response("
         <html>
@@ -80,19 +54,9 @@ Route::get('/payment/redirect', function () {
         </html>
     ");
 });
-<?php
 
-use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\Api\ChatController;
-use Illuminate\Support\Facades\Broadcast;
-use Illuminate\Support\Facades\Route;
-
-// ══════════════════════════════════════════
-// PUBLIC — tidak butuh login
-// ══════════════════════════════════════════
-Route::prefix('auth')->group(function () {
-    Route::post('/login', [AuthController::class, 'login']);
-});
+// RUTE WEBHOOK MIDTRANS (Harus publik!)
+Route::post('/payment/notification', [CheckoutController::class, 'notificationHandler']);
 
 // Broadcasting channel auth (butuh Sanctum)
 Broadcast::routes(['middleware' => ['auth:sanctum']]);
@@ -102,11 +66,36 @@ Broadcast::routes(['middleware' => ['auth:sanctum']]);
 // ══════════════════════════════════════════
 Route::middleware('auth:sanctum')->group(function () {
 
-    // Auth
+    // Auth (Prefixed)
     Route::prefix('auth')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout']);
         Route::get('/me',      [AuthController::class, 'me']);
     });
+
+    // Backward compatibility (old non-prefixed routes)
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::post('/update-avatar', [AuthController::class, 'updateAvatar']);
+    
+    // User
+    Route::get('/user', function (Request $request) {
+        return $request->user();
+    });
+
+    // Profile & Tutor
+    Route::get('/profile', [ProfileController::class, 'show']);
+    Route::post('/profile/update', [ProfileController::class, 'update']);
+    Route::get('/tutor/balance', [WalletController::class, 'getBalance']);
+    Route::get('/tutor/schedule', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'getSchedules']);
+    Route::post('/tutor/schedule', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'store']);
+    Route::delete('/tutor/schedule/{id}', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'destroy']);
+
+    // Checkout
+    Route::get('/checkout/status/{schedule_id}', [CheckoutController::class, 'getStatus']);
+    Route::post('/checkout', [CheckoutController::class, 'process']);
+
+    // Withdrawal Routes
+    Route::get('/withdrawals', [\App\Http\Controllers\Api\WithdrawalController::class, 'index']);
+    Route::post('/withdrawals', [\App\Http\Controllers\Api\WithdrawalController::class, 'store']);
 
     // Chat
     Route::prefix('conversations')->group(function () {
