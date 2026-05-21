@@ -42,7 +42,7 @@ class EbookController extends Controller
         Ebook::create([
             'title'       => $request->title,
             'author'      => $request->author,
-            'file_path'   => $filePath,
+            'file_path'   => 'storage/' . $filePath,
             'uploaded_by' => Auth::id(),
         ]);
 
@@ -67,14 +67,19 @@ class EbookController extends Controller
     if ($request->hasFile('file')) {
 
         // hapus file lama
-        if ($ebook->file_path && Storage::disk('public')->exists($ebook->file_path)) {
-            Storage::disk('public')->delete($ebook->file_path);
+        if ($ebook->file_path) {
+
+            $path = str_replace('storage/', '', $ebook->file_path);
+
+            if (Storage::disk('public')->exists($path)) {
+                Storage::disk('public')->delete($path);
+            }
         }
 
         // upload file baru
         $filePath = $request->file('file')->store('ebooks', 'public');
 
-        $data['file_path'] = $filePath;
+        $data['file_path'] = 'storage/' . $filePath;
     }
 
     $ebook->update($data);
@@ -87,7 +92,12 @@ class EbookController extends Controller
         $ebook = Ebook::findOrFail($id);
 
         if ($ebook->file_path) {
-            Storage::disk('public')->delete($ebook->file_path);
+
+            $path = str_replace('storage/', '', $ebook->file_path);
+
+            if (Storage::disk('public')->exists($path)) {
+                Storage::disk('public')->delete($path);
+            }
         }
 
         $ebook->delete();
