@@ -2,9 +2,9 @@
 
 namespace App\Notifications;
 
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Notifications\Messages\BroadcastMessage; // Wajib import
+use Carbon\Carbon;
+use Illuminate\Bus\Queueable; // Wajib import
+use Illuminate\Notifications\Messages\BroadcastMessage;
 use Illuminate\Notifications\Notification;
 
 class NewBookingNotification extends Notification
@@ -31,13 +31,13 @@ class NewBookingNotification extends Notification
 
         return [
             'title' => 'Pesanan Baru!',
-            'message' => 'Siswa ' . $this->booking->student->name . ' memesan jadwal Anda.',
+            'message' => 'Siswa '.$this->booking->student->name.' memesan jadwal Anda.',
             'url' => route('tutor.schedule'),
             'schedule_title' => $schedule?->title ?? 'Sesi Bimbingan',
             'student_name' => $this->booking->student->name,
-            'date' => $schedule?->date ? \Carbon\Carbon::parse($schedule->date)->format('d M Y') : '-',
+            'date' => $schedule?->date ? Carbon::parse($schedule->date)->format('d M Y') : '-',
             'time' => $schedule
-                ? \Carbon\Carbon::parse($schedule->start_time)->format('H:i') . ' - ' . \Carbon\Carbon::parse($schedule->end_time)->format('H:i')
+                ? Carbon::parse($schedule->start_time)->format('H:i').' - '.Carbon::parse($schedule->end_time)->format('H:i')
                 : '-',
         ];
     }

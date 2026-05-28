@@ -28,7 +28,7 @@ class ReviewController extends Controller
             'stats' => $stats,
             'subjects' => $subjects,
             'reviews' => $reviews,
-            'selectedSubject' => $selectedSubject
+            'selectedSubject' => $selectedSubject,
         ]);
     }
 
@@ -64,7 +64,7 @@ class ReviewController extends Controller
         return [
             'total' => $totalReviews,
             'average' => number_format($averageRating, 1),
-            'percentages' => $percentages
+            'percentages' => $percentages,
         ];
     }
 
