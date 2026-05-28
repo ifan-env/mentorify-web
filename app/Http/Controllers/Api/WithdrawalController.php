@@ -17,7 +17,7 @@ class WithdrawalController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Daftar penarikan berhasil diambil',
-            'data' => $withdrawals
+            'data' => $withdrawals,
         ]);
     }
 
@@ -34,7 +34,7 @@ class WithdrawalController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Validasi gagal',
-                'errors' => $validator->errors()
+                'errors' => $validator->errors(),
             ], 422);
         }
 
@@ -45,10 +45,10 @@ class WithdrawalController extends Controller
 
         // Cek saldo
         $wallet = $user->wallet;
-        if (!$wallet || $wallet->balance < $amount) {
+        if (! $wallet || $wallet->balance < $amount) {
             return response()->json([
                 'success' => false,
-                'message' => 'Saldo tidak mencukupi'
+                'message' => 'Saldo tidak mencukupi',
             ], 400);
         }
 
@@ -76,15 +76,16 @@ class WithdrawalController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Permintaan penarikan berhasil diajukan',
-                'data' => $withdrawal
+                'data' => $withdrawal,
             ], 201);
 
         } catch (\Exception $e) {
             DB::rollBack();
+
             return response()->json([
                 'success' => false,
                 'message' => 'Terjadi kesalahan saat memproses penarikan',
-                'error' => $e->getMessage()
+                'error' => $e->getMessage(),
             ], 500);
         }
     }

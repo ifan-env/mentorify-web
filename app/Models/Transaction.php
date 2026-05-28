@@ -13,7 +13,7 @@ class Transaction extends Model
         'amount',
         'status',
         'type',
-        'paid_at'
+        'paid_at',
     ];
 
     public function booking()

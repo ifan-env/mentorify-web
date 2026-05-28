@@ -1,17 +1,18 @@
 <?php
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\Api\TutorController;
-use App\Http\Controllers\Api\CheckoutController;
-use App\Http\Controllers\Api\tutor\ProfileController;
-use App\Http\Controllers\Api\tutor\WalletController;
-use App\Http\Controllers\Api\EbookController;
 use App\Http\Controllers\Api\ChatController;
+use App\Http\Controllers\Api\CheckoutController;
+use App\Http\Controllers\Api\EbookController;
+use App\Http\Controllers\Api\tutor\ProfileController;
+use App\Http\Controllers\Api\tutor\ScheduleController;
+use App\Http\Controllers\Api\tutor\WalletController;
+use App\Http\Controllers\Api\TutorController;
+use App\Http\Controllers\Api\BookingController;
+use App\Http\Controllers\Api\WithdrawalController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Broadcast;
-
-
+use Illuminate\Support\Facades\Route;
 
 // ══════════════════════════════════════════
 // PUBLIC — tidak butuh login
@@ -65,7 +66,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Auth (Prefixed)
     Route::prefix('auth')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout']);
-        Route::get('/me',      [AuthController::class, 'me']);
+        Route::get('/me', [AuthController::class, 'me']);
     });
 
     // Backward compatibility (old non-prefixed routes)
@@ -76,31 +77,38 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', function (Request $request) {
         return $request->user();
     });
+    Route::post('/user/fcm-token', [App\Http\Controllers\Api\AuthController::class, 'updateFcmToken']);
 
     // Profile & Tutor
     Route::get('/profile', [ProfileController::class, 'show']);
     Route::post('/profile/update', [ProfileController::class, 'update']);
     Route::get('/tutor/balance', [WalletController::class, 'getBalance']);
-    Route::get('/tutor/schedule', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'getSchedules']);
-    Route::post('/tutor/schedule', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'store']);
-    Route::delete('/tutor/schedule/{id}', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'destroy']);
+    Route::get('/tutor/schedule', [ScheduleController::class, 'getSchedules']);
+    Route::post('/tutor/schedule', [ScheduleController::class, 'store']);
+    Route::delete('/tutor/schedule/{id}', [ScheduleController::class, 'destroy']);
 
     // Checkout
     Route::get('/checkout/status/{schedule_id}', [CheckoutController::class, 'getStatus']);
     Route::post('/checkout', [CheckoutController::class, 'process']);
+    Route::get('/bookings/{booking}', [BookingController::class, 'show']);
+    Route::post('/bookings/{booking}/complete', [BookingController::class, 'complete']);
+    Route::post('/bookings/{booking}/review', [BookingController::class, 'review']);
+
+    // Schedules
+    Route::get('/my-schedules/{studentId}', [BookingController::class, 'mySchedules']);
 
     // Withdrawal Routes
-    Route::get('/withdrawals', [\App\Http\Controllers\Api\WithdrawalController::class, 'index']);
-    Route::post('/withdrawals', [\App\Http\Controllers\Api\WithdrawalController::class, 'store']);
+    Route::get('/withdrawals', [WithdrawalController::class, 'index']);
+    Route::post('/withdrawals', [WithdrawalController::class, 'store']);
 
     // Chat
     Route::prefix('conversations')->group(function () {
-        Route::get('/',                         [ChatController::class, 'index']);
-        Route::post('/',                        [ChatController::class, 'store']);
-        Route::get('/{conversation}',           [ChatController::class, 'show']);
-        Route::get('/{conversation}/messages',  [ChatController::class, 'messages']);
+        Route::get('/', [ChatController::class, 'index']);
+        Route::post('/', [ChatController::class, 'store']);
+        Route::get('/{conversation}', [ChatController::class, 'show']);
+        Route::get('/{conversation}/messages', [ChatController::class, 'messages']);
         Route::post('/{conversation}/messages', [ChatController::class, 'sendMessage']);
-        Route::post('/{conversation}/read',     [ChatController::class, 'markAsRead']);
+        Route::post('/{conversation}/read', [ChatController::class, 'markAsRead']);
     });
 
     Route::get('/unread-count', [ChatController::class, 'unreadCount']);
