@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Tutor;
 
 use App\Http\Controllers\Controller;
-
 use App\Http\Requests\ProfileUpdateRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -60,6 +59,7 @@ class ProfileController extends Controller
 
         return Redirect::to('/');
     }
+
     public function showTutorProfile(Request $request): View
     {
         $user = $request->user()->load('tutorProfile');
@@ -73,6 +73,7 @@ class ProfileController extends Controller
     public function editTutorSettings(Request $request): View
     {
         $user = $request->user()->load('tutorProfile');
+
         return view('tutor.settings', [
             'user' => $user,
             'tutorProfile' => $user->tutorProfile,
@@ -85,7 +86,7 @@ class ProfileController extends Controller
 
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email,' . $user->id],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email,'.$user->id],
             'phone' => ['nullable', 'string', 'max:20'],
             'address' => ['nullable', 'string', 'max:255'],
             'bio' => ['nullable', 'string'],

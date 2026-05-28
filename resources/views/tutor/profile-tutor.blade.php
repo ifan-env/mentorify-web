@@ -90,15 +90,16 @@
                 <div class="grid grid-cols-[1fr_320px] gap-[24px]">
                     
                     {{-- About Me Card --}}
-                    <div class="bg-white rounded-[24px] p-[32px] shadow-sm border border-gray-100 relative">
-                        <a href="{{ route('tutor.settings') }}" class="absolute top-[32px] right-[32px] text-[#6D28D9]">
+                    <div class="bg-white rounded-[24px] p-[32px] shadow-sm border border-gray-100 relative overflow-hidden">
+                        <a href="{{ route('tutor.settings') }}" class="absolute top-[32px] right-[32px] text-[#6D28D9] hover:scale-110 transition-transform">
                             <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
                                 <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
                             </svg>
                         </a>
                         <h3 class="font-bold text-[20px] text-gray-900 mb-[16px]">About Me</h3>
-                        <p class="text-gray-600 leading-relaxed text-[15px] font-medium">
+                        
+                        <p class="text-gray-600 leading-relaxed text-[15px] font-medium break-words whitespace-pre-wrap">
                             {{ $tutorProfile->bio ?? 'No description provided.' }}
                         </p>
                     </div>

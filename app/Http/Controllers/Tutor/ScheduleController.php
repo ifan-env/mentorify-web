@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Tutor;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Schedule;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class ScheduleController extends Controller
@@ -25,6 +25,7 @@ class ScheduleController extends Controller
         }
 
         $schedules = $query->orderBy('date', 'asc')->orderBy('start_time', 'asc')->get();
+
         return view('tutor.schedule', compact('schedules'));
     }
 
