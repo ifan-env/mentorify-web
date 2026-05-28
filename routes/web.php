@@ -1,11 +1,7 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Session;
-use Illuminate\Support\Facades\Redirect;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\BookingController;
-use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
 use App\Http\Controllers\Admin\EbookController;
 use App\Http\Controllers\Admin\LandingController;
 use App\Http\Controllers\Admin\ReviewController;
@@ -15,12 +11,16 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WalletController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Auth\OtpVerificationController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
 use App\Http\Controllers\Tutor\ProfileController as TutorProfileController;
 use App\Http\Controllers\Tutor\ReviewController as TutorReviewController;
 use App\Http\Controllers\Tutor\ScheduleController as TutorScheduleController;
 use App\Http\Controllers\Tutor\TutorOnboardingController;
-use App\Http\Controllers\NotificationController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
 
 // ==============================================================
 // 1. ZONA PUBLIK (Bisa diakses siapa saja tanpa login)
@@ -39,8 +39,8 @@ Route::get('/login-modern', function () {
 })->name('login.modern');
 
 Route::get('/home', function () {
-    if (Illuminate\Support\Facades\Auth::check()) {
-        $user = Illuminate\Support\Facades\Auth::user();
+    if (Auth::check()) {
+        $user = Auth::user();
 
         // Jika dia Admin, lempar ke Dashboard Admin
         if ($user->role_id == 1) {
@@ -50,15 +50,16 @@ Route::get('/home', function () {
         // Selain Admin (Murid atau Tutor), lempar ke halaman depan/Landing Page
         return redirect()->route('landing');
     }
+
     return redirect()->route('login');
 })->name('home');
 
 // ==============================================================
 // 1a. OTP VERIFIKASI (guest, sebelum akun dibuat)
 // ==============================================================
-Route::get('/verify-otp',   [OtpVerificationController::class, 'show'])   ->name('otp.verify');
-Route::post('/verify-otp',  [OtpVerificationController::class, 'check'])  ->name('otp.check');
-Route::post('/otp/resend',  [OtpVerificationController::class, 'resend']) ->name('otp.resend');
+Route::get('/verify-otp', [OtpVerificationController::class, 'show'])->name('otp.verify');
+Route::post('/verify-otp', [OtpVerificationController::class, 'check'])->name('otp.check');
+Route::post('/otp/resend', [OtpVerificationController::class, 'resend'])->name('otp.resend');
 
 // ==============================================================
 // 2. ZONA GENERAL AUTH (Bisa diakses siapa saja yang sudah login)
@@ -83,10 +84,12 @@ Route::controller(OtpVerificationController::class)->group(function () {
     Route::post('/verify-otp', 'check')->name('otp.check');
 });
 
-
 // Localization
 Route::get('lang/{locale}', function ($locale) {
-    if (in_array($locale, ['id', 'en'])) Session::put('locale', $locale);
+    if (in_array($locale, ['id', 'en'])) {
+        Session::put('locale', $locale);
+    }
+
     return Redirect::back();
 })->name('lang.switch');
 /*
@@ -110,7 +113,6 @@ Route::delete('/admin/tutor/{id}', [TutorController::class, 'destroy'])->name('a
 Route::post('/admin/tutor/{id}/approve', [TutorController::class, 'approve'])->name('admin.tutor.approve');
 Route::post('/admin/tutor/{id}/reject', [TutorController::class, 'reject'])->name('admin.tutor.reject');
 
-
 // RATING
 Route::get('/admin/rating', [ReviewController::class, 'index'])->name('admin.rating');
 Route::delete('/admin/rating/{id}', [ReviewController::class, 'destroy'])->name('admin.rating.delete');
@@ -119,7 +121,6 @@ Route::delete('/admin/rating/{id}', [ReviewController::class, 'destroy'])->name(
 Route::get('/admin/ebook', [EbookController::class, 'index'])->name('admin.ebook');
 Route::get('/admin/pemesanan', [BookingController::class, 'index'])->name('admin.booking');
 Route::get('/admin/dompet', [WalletController::class, 'index'])->name('admin.wallet');
-
 
 /*
 |--------------------------------------------------------------------------
@@ -137,17 +138,16 @@ Route::middleware('auth')->group(function () {
     Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
 });
 
-
 /*
 |--------------------------------------------------------------------------
 | 3. TUTOR ROUTES (ROLE: TUTOR)
 |--------------------------------------------------------------------------
 */
 Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () {
-    Route::get('/onboarding',            [TutorOnboardingController::class, 'start'])->name('onboarding.start');
-    Route::post('/onboarding/manual',    [TutorOnboardingController::class, 'manualStore'])->name('onboarding.manual.store');
+    Route::get('/onboarding', [TutorOnboardingController::class, 'start'])->name('onboarding.start');
+    Route::post('/onboarding/manual', [TutorOnboardingController::class, 'manualStore'])->name('onboarding.manual.store');
     Route::post('/onboarding/upload-cv', [TutorOnboardingController::class, 'uploadCv'])->name('onboarding.upload-cv');
-    Route::post('/onboarding/parse-cv',  [TutorOnboardingController::class, 'parseCv'])->name('onboarding.parse-cv');
+    Route::post('/onboarding/parse-cv', [TutorOnboardingController::class, 'parseCv'])->name('onboarding.parse-cv');
 });
 
 // --- FITUR TUTOR: Butuh login + punya tutor profile ---
@@ -178,7 +178,6 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () 
     });
 });
 
-
 /*
 |--------------------------------------------------------------------------
 | 4. ADMIN ROUTES (ROLE: ADMIN)
@@ -204,4 +203,4 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::get('/dompet', [WalletController::class, 'index'])->name('wallet');
 });
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

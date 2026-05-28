@@ -3,10 +3,9 @@
 namespace App\Http\Controllers\Api\tutor;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-
 use App\Models\Transaction;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 
 class WalletController extends Controller
 {
@@ -17,10 +16,10 @@ class WalletController extends Controller
     public function getBalance(Request $request)
     {
         $user = $request->user();
-        
+
         // Mengambil data wallet terkait user
         $wallet = $user->wallet;
-        
+
         // Jika wallet belum ada, anggap saldo 0
         $balance = $wallet ? $wallet->balance : 0;
 
@@ -35,8 +34,8 @@ class WalletController extends Controller
             'message' => 'Data saldo tutor berhasil diambil',
             'data' => [
                 'balance' => (int) $balance,
-                'today_balance' => (int) $todayBalance
-            ]
+                'today_balance' => (int) $todayBalance,
+            ],
         ]);
     }
 }
