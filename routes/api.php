@@ -15,9 +15,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\Facades\Route;
 
-// ══════════════════════════════════════════
-// PUBLIC — tidak butuh login
-// ══════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// PUBLIC â€” tidak butuh login
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 Route::prefix('auth')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
 });
@@ -60,9 +60,9 @@ Route::post('/payment/notification', [CheckoutController::class, 'notificationHa
 // Broadcasting channel auth (butuh Sanctum)
 Broadcast::routes(['middleware' => ['auth:sanctum']]);
 
-// ══════════════════════════════════════════
-// PROTECTED — butuh Sanctum token
-// ══════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// PROTECTED â€” butuh Sanctum token
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/notifications', [NotificationController::class, 'index']);
@@ -89,9 +89,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/profile', [ProfileController::class, 'show']);
     Route::post('/profile/update', [ProfileController::class, 'update']);
     Route::get('/tutor/balance', [WalletController::class, 'getBalance']);
-    Route::get('/tutor/schedule', [ScheduleController::class, 'getSchedules']);
-    Route::post('/tutor/schedule', [ScheduleController::class, 'store']);
-    Route::delete('/tutor/schedule/{id}', [ScheduleController::class, 'destroy']);
+    Route::get('/tutor/dashboard', [\App\Http\Controllers\Api\tutor\DashboardController::class, 'getStats']);
+    Route::get('/tutor/schedule', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'getSchedules']);
+    Route::post('/tutor/schedule', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'store']);
+    Route::delete('/tutor/schedule/{id}', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'destroy']);
 
     // Checkout
     Route::get('/checkout/status/{schedule_id}', [CheckoutController::class, 'getStatus']);
@@ -104,8 +105,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/my-schedules/{studentId}', [BookingController::class, 'mySchedules']);
 
     // Withdrawal Routes
-    Route::get('/withdrawals', [WithdrawalController::class, 'index']);
-    Route::post('/withdrawals', [WithdrawalController::class, 'store']);
+    Route::get('/withdrawals', [\App\Http\Controllers\Api\WithdrawalController::class, 'index']);
+    Route::post('/withdrawals', [\App\Http\Controllers\Api\WithdrawalController::class, 'store']);
+    Route::post('/tutor/withdraw', [\App\Http\Controllers\Api\WithdrawalController::class, 'store']);
 
     // Chat
     Route::prefix('conversations')->group(function () {
@@ -119,3 +121,4 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/unread-count', [ChatController::class, 'unreadCount']);
 });
+
