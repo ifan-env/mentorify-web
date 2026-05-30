@@ -13,7 +13,7 @@ class ProfileController extends Controller
     {
         return response()->json([
             'status' => 'success',
-            'data' => $request->user(),
+            'data' => $request->user()->load('tutorProfile'),
         ]);
     }
 
@@ -25,7 +25,7 @@ class ProfileController extends Controller
 
         $request->validate([
             'name' => 'sometimes|string|max:255',
-            'email' => 'sometimes|email|unique:users,email,'.$user->id,
+            'email' => 'sometimes|email|unique:users,email,' . $user->id,
             'avatar' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
 

@@ -67,6 +67,7 @@ class ProfileController extends Controller
         return view('tutor.profile-tutor', [
             'user' => $user,
             'tutorProfile' => $user->tutorProfile,
+
         ]);
     }
 
@@ -86,7 +87,7 @@ class ProfileController extends Controller
 
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email,'.$user->id],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email,' . $user->id],
             'phone' => ['nullable', 'string', 'max:20'],
             'address' => ['nullable', 'string', 'max:255'],
             'bio' => ['nullable', 'string'],

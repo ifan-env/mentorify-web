@@ -17,10 +17,14 @@ use App\Http\Controllers\Tutor\ProfileController as TutorProfileController;
 use App\Http\Controllers\Tutor\ReviewController as TutorReviewController;
 use App\Http\Controllers\Tutor\ScheduleController as TutorScheduleController;
 use App\Http\Controllers\Tutor\TutorOnboardingController;
+use App\Http\Controllers\WebviewTutorController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Http\Request;
+use Laravel\Sanctum\PersonalAccessToken;
+
 
 // ==============================================================
 // 1. ZONA PUBLIK (Bisa diakses siapa saja tanpa login)
@@ -53,6 +57,46 @@ Route::get('/home', function () {
 
     return redirect()->route('login');
 })->name('home');
+
+
+Route::get('/webview/gateway', function (Request $request) {
+    $token = $request->query('token');
+
+    if ($token) {
+        // Cari user berdasarkan token API-nya
+        $accessToken = PersonalAccessToken::findToken($token);
+
+        if ($accessToken) {
+            // 1. Login-kan user ke Sesi Web
+            Auth::login($accessToken->tokenable);
+
+            // 2. Tinggalkan jejak bahwa ini dari aplikasi mobile
+            session(['is_webview' => true]);
+
+            // 3. Arahkan masuk ke halaman form aslimu!
+            return redirect('/tutor/onboarding');
+        }
+    }
+
+    // Kalau token salah/kosong, tampilkan pesan error ini di layar HP
+    return "Akses Ditolak: Token tidak valid atau sesi kadaluarsa.";
+});
+
+// URL Pancingan untuk menutup layar Flutter (tetap biarkan ada)
+Route::get('/webview/success', function () {
+    return "Sukses";
+});
+
+// URL untuk membuka form pendaftaran (Membawa token dari Flutter)
+Route::get('/webview/tutor-register', [WebviewTutorController::class, 'webviewRegister']);
+
+// URL saat tombol submit ditekan di dalam form
+Route::post('/webview/tutor-register', [WebviewTutorController::class, 'storeRegistration'])->name('webview.tutor.store');
+
+// URL pancingan sukses (Bisa halaman kosong biasa, karena Flutter akan langsung menutup layarnya sepersekian detik setelah URL ini terpanggil)
+Route::get('/webview/success', function () {
+    return "Pendaftaran berhasil! Silakan kembali ke aplikasi.";
+});
 
 // ==============================================================
 // 1a. OTP VERIFIKASI (guest, sebelum akun dibuat)
@@ -148,10 +192,9 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () 
     Route::post('/onboarding/manual', [TutorOnboardingController::class, 'manualStore'])->name('onboarding.manual.store');
     Route::post('/onboarding/upload-cv', [TutorOnboardingController::class, 'uploadCv'])->name('onboarding.upload-cv');
     Route::post('/onboarding/parse-cv', [TutorOnboardingController::class, 'parseCv'])->name('onboarding.parse-cv');
-});
 
-// --- FITUR TUTOR: Butuh login + punya tutor profile ---
-Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () {
+
+
 
     // Area A: Pendaftaran & Status
     Route::get('/apply-tutor', [TutorRegistrationController::class, 'create'])->name('register');
@@ -203,4 +246,4 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::get('/dompet', [WalletController::class, 'index'])->name('wallet');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

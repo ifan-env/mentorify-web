@@ -116,7 +116,7 @@ class TutorOnboardingController extends Controller
 
         // ── Portfolio links ──────────────────────────────────────
         $portfolioLinks = collect($request->portfolio_links ?? [])
-            ->filter(fn ($l) => ! empty($l))
+            ->filter(fn($l) => ! empty($l))
             ->values()
             ->toArray();
 
@@ -164,7 +164,7 @@ class TutorOnboardingController extends Controller
         ]);
 
         $links = collect($request->portfolio_links ?? [])
-            ->filter(fn ($l) => ! empty($l))
+            ->filter(fn($l) => ! empty($l))
             ->values()
             ->toArray();
 
@@ -172,6 +172,10 @@ class TutorOnboardingController extends Controller
             ['user_id' => auth()->id()],
             ['portfolio_links' => $links]
         );
+
+        if (session()->pull('is_webview', false)) {
+            return redirect('/webview/success');
+        }
 
         return redirect()->route('tutor.waiting')
             ->with('success', 'Profil pengajarmu berhasil dibuat!');
