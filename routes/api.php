@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\tutor\WalletController;
 use App\Http\Controllers\Api\TutorController;
 use App\Http\Controllers\Api\BookingController;
 use App\Http\Controllers\Api\WithdrawalController;
+use App\Http\Controllers\Api\NotificationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\Facades\Route;
@@ -29,6 +30,7 @@ Route::post('/verify-otp', [AuthController::class, 'verifyOtp']);
 Route::get('/tutors', [TutorController::class, 'index']);
 Route::get('/tutors/{id}', [TutorController::class, 'show']);
 Route::get('/ebooks', [EbookController::class, 'index']);
+// Notifikasi
 
 // Jembatan (Bridge) untuk Redirect Midtrans ke Deep Link Aplikasi Mobile
 Route::get('/payment/redirect', function () {
@@ -62,6 +64,10 @@ Broadcast::routes(['middleware' => ['auth:sanctum']]);
 // PROTECTED — butuh Sanctum token
 // ══════════════════════════════════════════
 Route::middleware('auth:sanctum')->group(function () {
+
+    Route::get('/notifications', [NotificationController::class, 'index']);
+
+
 
     // Auth (Prefixed)
     Route::prefix('auth')->group(function () {
