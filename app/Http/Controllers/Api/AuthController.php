@@ -16,7 +16,7 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $request->validate([
-            'email' => 'required|email',
+            'email'    => 'required|email',
             'password' => 'required|string',
         ]);
 
@@ -26,12 +26,15 @@ class AuthController extends Controller
             ]);
         }
 
-        $user = Auth::user();
+        $user  = Auth::user();
         $token = $user->createToken('mobile')->plainTextToken;
+
+        $formattedUser = $this->formatUser($user);
 
         return response()->json([
             'token' => $token,
-            'user' => $this->formatUser($user),
+            'role'  => $formattedUser['role'], // dibaca Flutter di root level
+            'user'  => $formattedUser,
         ]);
     }
 
@@ -53,38 +56,50 @@ class AuthController extends Controller
         return response()->json(['user' => $this->formatUser($request->user())]);
     }
 
+    /**
+     * Update FCM token untuk push notification.
+     */
+    public function updateFcmToken(Request $request)
+    {
+        $request->validate([
+            'fcm_token' => 'required|string',
+        ]);
+
+        $user            = $request->user();
+        $user->fcm_token = $request->fcm_token;
+        $user->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'FCM Token berhasil diperbarui.',
+        ]);
+    }
+
     // ── Helper ───────────────────────────────────────────────────────────────
 
     private function formatUser(User $user): array
     {
         $user->load('role', 'tutorProfile');
 
+        $dbRole      = $user->role?->name ?? 'student';
+        $tutorStatus = $user->tutorProfile?->status;
+
+        // Jika role DB-nya 'student' tapi tutor_profile-nya 'approved',
+        // anggap sebagai 'tutor' di sisi Flutter (tidak ada halaman admin di mobile).
+        $appRole = ($dbRole === 'student' && $tutorStatus === 'approved')
+            ? 'tutor'
+            : $dbRole;
+
         return [
-            'id' => $user->id,
-            'name' => $user->name,
-            'email' => $user->email,
-            'role' => $user->role?->name,
-            'is_tutor' => $user->tutorProfile?->status === 'approved',
-            'avatar' => $user->tutorProfile?->avatar
-                ? asset('storage/' . $user->tutorProfile->avatar)
+            'id'           => $user->id,
+            'name'         => $user->name,
+            'email'        => $user->email,
+            'role'         => $appRole,
+            'role_id'      => $user->role_id,                          // FIX: dibutuhkan UserModel.fromJson
+            'tutor_status' => $tutorStatus,
+            'avatar_url'   => $user->avatar                            // FIX: key seragam dengan UserModel
+                ? asset('storage/' . $user->avatar)
                 : null,
         ];
-    }
-
-    public function updateFcmToken(Request $request)
-    {
-        $request->validate([
-            'fcm_token' => 'required|string'
-        ]);
-
-        // Mengambil user yang sedang login via Sanctum
-        $user = $request->user();
-        $user->fcm_token = $request->fcm_token;
-        $user->save();
-
-        return response()->json([
-            'success' => true,
-            'message' => 'FCM Token berhasil diperbarui.'
-        ]);
     }
 }

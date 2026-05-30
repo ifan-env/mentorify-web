@@ -31,14 +31,15 @@ class NewBookingNotification extends Notification
 
         return [
             'title' => 'Pesanan Baru!',
-            'message' => 'Siswa '.$this->booking->student->name.' memesan jadwal Anda.',
+            'message' => 'Siswa ' . $this->booking->student->name . ' memesan jadwal Anda.',
             'url' => route('tutor.schedule'),
             'schedule_title' => $schedule?->title ?? 'Sesi Bimbingan',
             'student_name' => $this->booking->student->name,
             'date' => $schedule?->date ? Carbon::parse($schedule->date)->format('d M Y') : '-',
             'time' => $schedule
-                ? Carbon::parse($schedule->start_time)->format('H:i').' - '.Carbon::parse($schedule->end_time)->format('H:i')
+                ? Carbon::parse($schedule->start_time)->format('H:i') . ' - ' . Carbon::parse($schedule->end_time)->format('H:i')
                 : '-',
+            'target_role' => 'tutor',
         ];
     }
 
