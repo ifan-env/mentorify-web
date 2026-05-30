@@ -24,8 +24,10 @@ class WithdrawalController extends Controller
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'account_name' => 'required|string',
-            'account_number' => 'required|string',
+            'account_name' => 'nullable|string',
+            'recipient_name' => 'nullable|string',
+            'account_number' => 'nullable|string',
+            'account' => 'nullable|string',
             'method' => 'required|string',
             'amount' => 'required|numeric|min:10000',
         ]);
@@ -38,9 +40,19 @@ class WithdrawalController extends Controller
             ], 422);
         }
 
+        $accountName = $request->account_name ?? $request->recipient_name;
+        $accountNumber = $request->account_number ?? $request->account;
+
+        if (empty($accountName) || empty($accountNumber)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validasi gagal: Nama akun dan nomor rekening wajib diisi.'
+            ], 422);
+        }
+
         $user = $request->user();
         $amount = $request->amount;
-        $fee = 0; // Bisa disesuaikan jika ada biaya admin
+        $fee = 2500.00; // Biaya admin penarikan flat Rp 2.500 sesuai Gambar 2
         $finalAmount = $amount - $fee;
 
         // Cek saldo
@@ -58,8 +70,8 @@ class WithdrawalController extends Controller
             // Buat record withdrawal
             $withdrawal = Withdrawal::create([
                 'user_id' => $user->id,
-                'account_name' => $request->account_name,
-                'account_number' => $request->account_number,
+                'account_name' => $accountName,
+                'account_number' => $accountNumber,
                 'method' => $request->method,
                 'amount' => $amount,
                 'fee' => $fee,

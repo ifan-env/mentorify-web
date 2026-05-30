@@ -60,6 +60,10 @@ class ScheduleController extends Controller
     {
         $schedule = Schedule::where('tutor_id', Auth::id())->findOrFail($id);
 
+        if (\App\Models\Booking::where('schedule_id', $id)->exists()) {
+            return redirect()->route('tutor.schedule')->with('error', 'Jadwal tidak bisa diedit karena sudah di-booking oleh student.');
+        }
+
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
@@ -85,6 +89,11 @@ class ScheduleController extends Controller
     public function destroy(string $id)
     {
         $schedule = Schedule::where('tutor_id', Auth::id())->findOrFail($id);
+        
+        if (\App\Models\Booking::where('schedule_id', $id)->exists()) {
+            return redirect()->route('tutor.schedule')->with('error', 'Jadwal tidak bisa dihapus karena sudah di-booking oleh student.');
+        }
+
         $schedule->delete();
 
         return redirect()->route('tutor.schedule')->with('success', 'Schedule deleted successfully.');

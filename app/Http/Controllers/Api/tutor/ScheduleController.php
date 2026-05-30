@@ -92,6 +92,14 @@ class ScheduleController extends Controller
     public function destroy(Request $request, $id)
     {
         $schedule = Schedule::where('tutor_id', $request->user()->id)->findOrFail($id);
+
+        if (\App\Models\Booking::where('schedule_id', $id)->exists()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Jadwal tidak bisa dihapus karena sudah di-booking oleh student.'
+            ], 400);
+        }
+
         $schedule->delete();
 
         return response()->json([
