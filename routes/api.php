@@ -65,6 +65,7 @@ Broadcast::routes(['middleware' => ['auth:sanctum']]);
 Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/notifications', [NotificationController::class, 'index']);
+    Route::post('/change-password', [AuthController::class, 'changePassword']);
 
 
 

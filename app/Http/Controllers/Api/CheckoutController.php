@@ -8,6 +8,7 @@ use App\Models\Schedule;
 use App\Models\Transaction;
 use App\Models\User;
 use App\Models\Wallet;
+use App\Models\Conversation;
 use App\Notifications\NewBookingNotification;
 use App\Services\TutorPushNotificationService;
 use Illuminate\Http\Request;
@@ -171,13 +172,40 @@ class CheckoutController extends Controller
                                 'status' => 'confirmed',
                                 'meeting_link' => $meetLink,
                             ]);
+                            Conversation::firstOrCreate(
+                                ['booking_id' => $booking->id],
+                                [
+                                    'student_id' => $booking->student_id,
+                                    'tutor_id' => $transaction->tutor_id,
+                                    'last_message_at' => now(),
+                                ]
+                            );
                         } catch (\Exception $e) {
                             Log::error('Google Meet Creation Error in Webhook: ' . $e->getMessage());
                             $booking->update(['status' => 'confirmed']);
+
+                            Conversation::firstOrCreate(
+                                    ['booking_id' => $booking->id],
+                                    [
+                                        'student_id' => $booking->student_id,
+                                        'tutor_id' => $transaction->tutor_id,
+                                        'last_message_at' => now(),
+                                    ]
+                                );
+                            }
                         }
                     } else {
                         $booking->update(['status' => 'confirmed']);
-                    }
+
+                        Conversation::firstOrCreate(
+                                ['booking_id' => $booking->id],
+                                [
+                                    'student_id' => $booking->student_id,
+                                    'tutor_id' => $transaction->tutor_id,
+                                    'last_message_at' => now(),
+                                ]
+                            );
+                        }
                 }
 
                 $wallet = Wallet::firstOrCreate(
@@ -229,5 +257,5 @@ class CheckoutController extends Controller
             'amount' => $transaction->amount,
         ]);
     }
-    
+
 }
