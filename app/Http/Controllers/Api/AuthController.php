@@ -49,9 +49,27 @@ class AuthController extends Controller
     /**
      * Data user yang sedang login.
      */
+
     public function me(Request $request)
     {
         return response()->json(['user' => $this->formatUser($request->user())]);
+    }
+
+    public function saveFcmToken(Request $request)
+    {
+        $request->validate([
+            'fcm_token' => 'required|string'
+        ]);
+
+        $user = $request->user();
+
+        $user->update([
+            'fcm_token' => $request->fcm_token
+        ]);
+
+        return response()->json([
+            'message' => 'FCM token saved',
+        ]);
     }
 
     // ── Helper ───────────────────────────────────────────────────────────────
