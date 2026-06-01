@@ -81,6 +81,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/profile', [ProfileController::class, 'show']);
     Route::post('/profile/update', [ProfileController::class, 'update']);
     Route::get('/tutor/balance', [WalletController::class, 'getBalance']);
+    Route::get('/tutor/transactions', [WalletController::class, 'getTransactions']);
     Route::get('/tutor/dashboard', [\App\Http\Controllers\Api\tutor\DashboardController::class, 'getStats']);
     Route::get('/tutor/schedule', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'getSchedules']);
     Route::post('/tutor/schedule', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'store']);

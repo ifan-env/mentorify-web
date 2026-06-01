@@ -79,10 +79,26 @@ class ScheduleController extends Controller
             'end_time' => $request->end_time,
         ]);
 
+        // Format response sama seperti getSchedules() agar ClassModel.fromJson() di Flutter bisa parse
+        $startDateTime = Carbon::parse($schedule->date . ' ' . $schedule->start_time)->toIso8601String();
+        $endDateTime   = Carbon::parse($schedule->date . ' ' . $schedule->end_time)->toIso8601String();
+
         return response()->json([
             'status' => 'success',
             'message' => 'Schedule created successfully',
-            'data' => $schedule
+            'data' => [
+                'id'         => $schedule->id,
+                'title'      => $schedule->title,
+                'desc'       => $schedule->description,
+                'date'       => $schedule->date,
+                'start_time' => Carbon::parse($schedule->start_time)->format('H:i'),
+                'end_time'   => Carbon::parse($schedule->end_time)->format('H:i'),
+                'start'      => $startDateTime,
+                'end'        => $endDateTime,
+                'is_booked'  => false,
+                'is_active'  => $schedule->is_active ?? true,
+                'repeat_days' => [],
+            ]
         ], 201);
     }
 

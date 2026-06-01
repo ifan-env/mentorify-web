@@ -39,4 +39,35 @@ class WalletController extends Controller
             ]
         ]);
     }
+
+    /**
+     * Mengambil riwayat transaksi saldo masuk (dari booking kelas).
+     */
+    public function getTransactions(Request $request)
+    {
+        $user = $request->user();
+        
+        $transactions = Transaction::with(['booking.student', 'booking.schedule'])
+            ->where('tutor_id', $user->id)
+            ->where('status', 'paid')
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->map(function ($trx) {
+                return [
+                    'id' => $trx->id,
+                    'amount' => $trx->amount,
+                    'status' => $trx->status,
+                    'student_name' => $trx->booking && $trx->booking->student ? $trx->booking->student->name : 'Siswa',
+                    'description' => $trx->booking && $trx->booking->schedule ? 'Kelas: ' . $trx->booking->schedule->title : 'Pembayaran Kelas',
+                    'created_at' => $trx->created_at,
+                    'paid_at' => $trx->paid_at,
+                ];
+            });
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Data transaksi berhasil diambil',
+            'data' => $transactions
+        ]);
+    }
 }
