@@ -105,3 +105,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/unread-count', [ChatController::class, 'unreadCount']);
 });
+
+Route::middleware('auth:sanctum')->post(
+    '/save-fcm-token',
+    [AuthController::class, 'saveFcmToken']
+);
