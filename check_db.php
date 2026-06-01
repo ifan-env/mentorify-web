@@ -2,21 +2,22 @@
 
 require __DIR__.'/vendor/autoload.php';
 $app = require_once __DIR__.'/bootstrap/app.php';
-$kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
+$kernel = $app->make(Kernel::class);
 $kernel->bootstrap();
 
+use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\DB;
 
 $tables = [
-    'users', 'tutor_profiles', 'bookings', 'transactions', 'schedules', 'roles', 'wallets', 'reviews'
+    'users', 'tutor_profiles', 'bookings', 'transactions', 'schedules', 'roles', 'wallets', 'reviews',
 ];
 
 $results = [];
 foreach ($tables as $table) {
     try {
         $results[$table] = DB::table($table)->count();
-    } catch (\Exception $e) {
-        $results[$table] = 'Error: ' . $e->getMessage();
+    } catch (Exception $e) {
+        $results[$table] = 'Error: '.$e->getMessage();
     }
 }
 

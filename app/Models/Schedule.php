@@ -12,7 +12,7 @@ class Schedule extends Model
         'description',
         'date',
         'start_time',
-        'end_time'
+        'end_time',
     ];
 
     public function tutor()
