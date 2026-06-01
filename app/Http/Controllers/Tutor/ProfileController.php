@@ -94,6 +94,7 @@ class ProfileController extends Controller
             'price_per_session' => ['nullable', 'numeric', 'min:0'],
             'education' => ['nullable', 'string'],
             'experience' => ['nullable', 'string'],
+            'avatar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
         ]);
 
         if ($request->filled('password')) {
@@ -108,6 +109,14 @@ class ProfileController extends Controller
         }
 
         $user->fill($request->only(['name', 'email', 'phone', 'address']));
+
+        if ($request->hasFile('avatar')) {
+            if ($user->avatar) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($user->avatar);
+            }
+            $path = $request->file('avatar')->store('avatars', 'public');
+            $user->avatar = $path;
+        }
 
         if ($user->isDirty('email')) {
             $user->email_verified_at = null;
