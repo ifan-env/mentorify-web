@@ -24,6 +24,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Http\Request;
 use Laravel\Sanctum\PersonalAccessToken;
+use App\Services\GoogleMeetService;
 
 
 // ==============================================================
@@ -171,12 +172,12 @@ Route::get('/admin/dompet', [WalletController::class, 'index'])->name('admin.wal
 | 2. AUTHENTICATED ROUTES (GENERAL)
 |--------------------------------------------------------------------------
 */
-// Route::middleware('auth')->group(function () {
-//     // Rute Profile (Perbaikan untuk error "profile.edit not defined")
-//     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-//     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-//     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-// });
+Route::middleware('auth')->group(function () {
+    // Rute Profile (Perbaikan untuk error "profile.edit not defined")
+    // Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    // Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    // Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
 Route::middleware('auth')->group(function () {
     Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
@@ -212,11 +213,11 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () 
         Route::put('/schedule/{id}', [TutorScheduleController::class, 'update'])->name('schedule.update');
         Route::delete('/schedule/{id}', [TutorScheduleController::class, 'destroy'])->name('schedule.destroy');
 
-        Route::get('/profile', [TutorProfileController::class, 'showTutorProfile'])->name('profile');
-        Route::get('/settings', [TutorProfileController::class, 'editTutorSettings'])->name('settings');
-        Route::put('/settings', [TutorProfileController::class, 'updateTutorSettings'])->name('settings.update');
+        // Route::get('/profile', [TutorProfileController::class, 'showTutorProfile'])->name('profile');
+        // Route::get('/settings', [TutorProfileController::class, 'editTutorSettings'])->name('settings');
+        // Route::put('/settings', [TutorProfileController::class, 'updateTutorSettings'])->name('settings.update');
 
-        // Profile & Settings
+        //Profile & Settings
 
     });
 });
@@ -244,6 +245,42 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::delete('/rating/{id}', [ReviewController::class, 'destroy'])->name('rating.delete');
     Route::get('/pemesanan', [BookingController::class, 'index'])->name('booking');
     Route::get('/dompet', [WalletController::class, 'index'])->name('wallet');
+});
+
+Route::get('/test-meet', function (
+    GoogleMeetService $meetService
+) {
+
+    $link = $meetService->createMeeting(
+        'Testing Mentorify',
+        '2026-06-05',
+        '19:00:00',
+        '20:00:00'
+    );
+
+    dd($link);
+});
+
+Route::get('/test-booking-meet/{id}', function ($id) {
+
+    $booking = \App\Models\Booking::findOrFail($id);
+
+    $schedule = $booking->schedule;
+
+    $meetLink = app(\App\Services\GoogleMeetService::class)
+        ->createMeeting(
+            $schedule->title,
+            $schedule->date,
+            $schedule->start_time,
+            $schedule->end_time
+        );
+
+    $booking->update([
+        'meeting_link' => $meetLink,
+        'status' => 'confirmed'
+    ]);
+
+    return $meetLink;
 });
 
 require __DIR__ . '/auth.php';

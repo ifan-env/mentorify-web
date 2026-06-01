@@ -14,14 +14,31 @@ class GoogleAuthController extends Controller
     // Mengarahkan user ke halaman login Google
     public function redirect()
     {
-        return Socialite::driver('google')->redirect();
+        return Socialite::driver('google')
+            ->scopes([
+                'openid',
+                'profile',
+                'email',
+                'https://www.googleapis.com/auth/calendar'
+            ])
+            ->with([
+                'access_type' => 'offline',
+                'prompt' => 'consent'
+            ])
+            ->redirect();
     }
 
     // Menangani kembalian data dari Google setelah user login
     public function callback()
     {
         try {
-            $googleUser = Socialite::driver('google')->user();
+            $googleUser = Socialite::driver('google')->stateless()->user();
+
+            dd([
+    'email' => $googleUser->getEmail(),
+    'token' => $googleUser->token,
+    'refreshToken' => $googleUser->refreshToken,
+]);
 
             // Cek apakah email ini sudah pernah terdaftar sebelumnya
             $user = User::where('email', $googleUser->getEmail())->first();
