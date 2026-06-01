@@ -55,17 +55,19 @@
                     {{-- Profile Card --}}
                     <div class="bg-white rounded-[24px] p-[32px] flex items-center gap-[32px] shadow-sm border border-gray-100 w-full">
                         <div class="relative">
-                            <div class="w-[140px] h-[140px] rounded-full overflow-hidden border-4 border-[#F3E8FF] bg-gray-50 flex items-center justify-center">
-                                <svg class="w-[60px] h-[60px] text-gray-200" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-                                </svg>
+                            <div class="w-[140px] h-[140px] rounded-full overflow-hidden border-4 border-[#F3E8FF] flex items-center justify-center shadow-inner {{ $user->avatar ? 'bg-gray-50' : 'bg-gradient-to-br from-[#7C3AED] to-[#4F46E5]' }}">
+                                @if($user->avatar)
+                                    <img src="{{ asset('storage/' . $user->avatar) }}" alt="{{ $user->name }}" class="w-full h-full object-cover">
+                                @else
+                                    <span class="font-['Sora'] text-[48px] font-bold text-white uppercase select-none">{{ strtoupper(substr($user->name, 0, 1)) }}</span>
+                                @endif
                             </div>
-                            <button class="absolute bottom-[4px] right-[4px] w-[36px] h-[36px] bg-[#6D28D9] rounded-full flex items-center justify-center text-white border-4 border-white shadow-md">
+                            <a href="{{ route('tutor.settings') }}" class="absolute bottom-[4px] right-[4px] w-[36px] h-[36px] bg-[#6D28D9] rounded-full flex items-center justify-center text-white border-4 border-white shadow-md hover:bg-[#5B21B6] hover:scale-105 transition-all">
                                 <svg class="w-[16px] h-[16px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                                     <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
                                     <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
                                 </svg>
-                            </button>
+                            </a>
                         </div>
                         <div class="flex-1">
                             <div class="flex items-center justify-between mb-[8px]">
