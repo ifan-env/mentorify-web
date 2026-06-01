@@ -9,6 +9,7 @@ use App\Models\Schedule;
 use Illuminate\Http\Request;
 use Midtrans\Config;
 use Midtrans\Snap;
+use App\Services\GoogleMeetService;
 
 class CheckoutController extends Controller
 {
@@ -96,16 +97,49 @@ class CheckoutController extends Controller
                     $booking = Booking::find($transaction->booking_id);
 
                     if ($request->transaction_status == 'capture' || $request->transaction_status == 'settlement') {
-                        // Pembayaran Sukses
-                        $transaction->update(['status' => 'paid', 'paid_at' => now()]);
+
+                        $transaction->update([
+                            'status' => 'paid',
+                            'paid_at' => now()
+                        ]);
+
                         if ($booking) {
-                            $booking->update(['status' => 'confirmed']);
+
+                            if (!$booking->meeting_link) {
+
+                                $schedule = $booking->schedule;
+
+                                $meetLink = app(\App\Services\GoogleMeetService::class)
+                                    ->createMeeting(
+                                        $schedule->title,
+                                        $schedule->date,
+                                        $schedule->start_time,
+                                        $schedule->end_time
+                                    );
+
+                                $booking->update([
+                                    'status' => 'confirmed',
+                                    'meeting_link' => $meetLink,
+                                ]);
+
+                            } else {
+
+                                $booking->update([
+                                    'status' => 'confirmed'
+                                ]);
+                            }
                         }
+
                     } elseif (in_array($request->transaction_status, ['cancel', 'deny', 'expire'])) {
-                        // Pembayaran Gagal atau Kadaluarsa
-                        $transaction->update(['status' => 'failed']);
+
+                        $transaction->update([
+                            'status' => 'failed'
+                        ]);
+
                         if ($booking) {
-                            $booking->update(['status' => 'canceled']);
+                            $booking->update([
+                                'status' => 'canceled'
+                            ]);
                         }
                     }
                 }
