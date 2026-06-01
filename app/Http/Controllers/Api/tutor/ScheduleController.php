@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Api\tutor;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Schedule;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 
 class ScheduleController extends Controller
 {
@@ -16,15 +16,15 @@ class ScheduleController extends Controller
     public function getSchedules(Request $request)
     {
         $user = $request->user();
-        
+
         $query = Schedule::where('tutor_id', $user->id);
 
         // Filter berdasarkan tanggal spesifik jika ada
         if ($request->filled('date')) {
             $query->whereDate('date', $request->date);
-        } 
+        }
         // Filter berdasarkan bulan dan tahun jika ada (Berguna untuk TableCalendar di Flutter)
-        else if ($request->filled('month')) {
+        elseif ($request->filled('month')) {
             $query->whereMonth('date', $request->month);
             if ($request->filled('year')) {
                 $query->whereYear('date', $request->year);
@@ -36,8 +36,8 @@ class ScheduleController extends Controller
         // Format data sesuai struktur yang lebih fleksibel di Flutter
         $formatted = $schedules->map(function ($s) {
             // Menggabungkan tanggal dan jam mulai/selesai untuk di-parse menjadi DateTime di Dart
-            $startDateTime = Carbon::parse($s->date . ' ' . $s->start_time)->toIso8601String();
-            $endDateTime = Carbon::parse($s->date . ' ' . $s->end_time)->toIso8601String();
+            $startDateTime = Carbon::parse($s->date.' '.$s->start_time)->toIso8601String();
+            $endDateTime = Carbon::parse($s->date.' '.$s->end_time)->toIso8601String();
 
             return [
                 'id' => $s->id,
@@ -53,7 +53,7 @@ class ScheduleController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'data' => $formatted
+            'data' => $formatted,
         ]);
     }
 
@@ -120,7 +120,7 @@ class ScheduleController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Schedule deleted successfully'
+            'message' => 'Schedule deleted successfully',
         ]);
     }
 }
