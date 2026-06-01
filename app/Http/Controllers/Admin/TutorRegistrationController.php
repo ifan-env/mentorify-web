@@ -3,10 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-
+use App\Models\TutorProfile;
 use App\Models\TutorRegistration;
 use Illuminate\Http\Request;
-use App\Models\TutorProfile;
 use Illuminate\Support\Facades\Auth;
 
 class TutorRegistrationController extends Controller
@@ -27,9 +26,9 @@ class TutorRegistrationController extends Controller
     {
         // 1. Validasi 4 form inputan
         $request->validate([
-            'phone'      => 'required|string|max:20',
-            'bio'        => 'required|string|min:10',
-            'education'  => 'required|string|max:255',
+            'phone' => 'required|string|max:20',
+            'bio' => 'required|string|min:10',
+            'education' => 'required|string|max:255',
             'experience' => 'required|string|min:10',
         ]);
 
@@ -44,8 +43,8 @@ class TutorRegistrationController extends Controller
         TutorProfile::updateOrCreate(
             ['user_id' => $user->id],
             [
-                'bio'        => $request->bio,
-                'education'  => $request->education,
+                'bio' => $request->bio,
+                'education' => $request->education,
                 'experience' => $request->experience,
                 'experience' => $request->experience,
                 'price_per_session' => 0,   // <-- Kita set nilai default 0
@@ -57,8 +56,8 @@ class TutorRegistrationController extends Controller
         TutorRegistration::updateOrCreate(
             ['user_id' => $user->id],
             [
-                'status'     => 'pending',
-                'rejection_reason' => null
+                'status' => 'pending',
+                'rejection_reason' => null,
             ]
         );
 

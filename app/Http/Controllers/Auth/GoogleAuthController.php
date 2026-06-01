@@ -27,9 +27,9 @@ class GoogleAuthController extends Controller
             $user = User::where('email', $googleUser->getEmail())->first();
 
             if ($user) {
-                // Jika user sudah ada (misal sebelumnya daftar manual), 
+                // Jika user sudah ada (misal sebelumnya daftar manual),
                 // update google_id-nya agar akunnya terhubung
-                if (!$user->google_id) {
+                if (! $user->google_id) {
                     $user->update(['google_id' => $googleUser->getId()]);
                 }
                 Auth::login($user);
