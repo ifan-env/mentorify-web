@@ -16,7 +16,7 @@ use Midtrans\Config;
 use Midtrans\Snap;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-
+use App\Services\GoogleMeetService;
 
 class CheckoutController extends Controller
 {
@@ -156,10 +156,28 @@ class CheckoutController extends Controller
             if ($transaction->status !== 'paid') {
                 $transaction->update(['status' => 'paid', 'paid_at' => now()]);
                 if ($booking) {
-                    $booking->update(['status' => 'confirmed']);
+                    if (!$booking->meeting_link) {
+                        try {
+                            $schedule = $booking->schedule;
+                            $meetLink = app(GoogleMeetService::class)
+                                ->createMeeting(
+                                    $schedule->title,
+                                    $schedule->date,
+                                    $schedule->start_time,
+                                    $schedule->end_time
+                                );
 
-                    // Reminder "tandai kelas selesai" dikirim via scheduler
-                    // (bookings:send-completion-reminders) setelah jam kelas berakhir.
+                            $booking->update([
+                                'status' => 'confirmed',
+                                'meeting_link' => $meetLink,
+                            ]);
+                        } catch (\Exception $e) {
+                            Log::error('Google Meet Creation Error in Webhook: ' . $e->getMessage());
+                            $booking->update(['status' => 'confirmed']);
+                        }
+                    } else {
+                        $booking->update(['status' => 'confirmed']);
+                    }
                 }
 
                 $wallet = Wallet::firstOrCreate(
