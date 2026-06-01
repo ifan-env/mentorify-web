@@ -135,7 +135,6 @@
         .drop-zone-text { font-size: 14px; color: #6b7280; margin-bottom: 10px; }
         .btn-select-file { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid #1a1a1a; border-radius: 8px; padding: 8px 18px; font-size: 13px; font-weight: 500; color: #1a1a1a; background: #fff; cursor: pointer; font-family: inherit; transition: background 0.18s; }
         .btn-select-file:hover { background: #f5f5f5; }
-        #cv-file-input { display: none; }
         /* CV file card (after selection) */
         .cv-file-card { display: none; align-items: center; gap: 14px; padding: 14px 16px; background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; margin-bottom: 10px; }
         .cv-file-card.visible { display: flex; }
@@ -767,8 +766,8 @@
         @media (max-width: 600px) {
             .manual-outer-card { padding: 12px 12px 16px; }
             .section-block { margin-bottom: 10px; }
-            .section-two-col { grid-template-columns: 1fr; }
-            .section-two-col .section-card-new:first-child { border-right: none; border-bottom: 1px solid #f0f0f0; }
+            .section-two-blocks { grid-template-columns: 1fr; }
+            .section-two-blocks .section-card-new:first-child { border-right: none; border-bottom: 1px solid #f0f0f0; }
             .lang-popover { width: calc(100vw - 32px); left: -50px; }
             .skill-form-grid { grid-template-columns: 1fr; }
             .onb-footer { padding: 12px 16px; }
@@ -841,7 +840,6 @@
                     </div>
                     <form method="POST" action="{{ route('tutor.onboarding.upload-cv') }}" enctype="multipart/form-data" id="cv-upload-form">
                         @csrf
-                        <input type="file" id="cv-file-input" name="cv_file" accept=".pdf">
                         <div class="cv-file-card" id="cv-file-card">
                             <div class="cv-file-card-icon">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B088DE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
@@ -855,15 +853,21 @@
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                             </button>
                         </div>
-                        <div class="drop-zone" id="drop-zone" onclick="document.getElementById('cv-file-input').click()">
-                            <p class="drop-zone-text">Seret dan jatuhkan file atau</p>
-                            <button type="button" class="btn-select-file">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                                Pilih file
-                            </button>
+                        <div style="position: relative; overflow: hidden; border-radius: 10px; margin-bottom: 10px; display: block; width: 100%;">
+                            <div class="drop-zone" id="drop-zone" style="margin-bottom: 0;">
+                                <p class="drop-zone-text">Seret dan jatuhkan file atau</p>
+                                <span class="btn-select-file">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                    Pilih file
+                                </span>
+                            </div>
+                            <input type="file" id="cv-file-input" name="cv_file" accept=".pdf" style="display: block; position: absolute; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 999; margin: 0; padding: 0;">
                         </div>
-                        <div class="no-linkedin-box" onclick="document.getElementById('cv-file-input').click()">
-                            <strong>Tidak punya LinkedIn?</strong> Upload CV kamu langsung.
+                        <div style="position: relative; overflow: hidden; border-radius: 8px; display: block; width: 100%;">
+                            <div class="no-linkedin-box" id="no-linkedin-box">
+                                <strong>Tidak punya LinkedIn?</strong> Upload CV kamu langsung.
+                            </div>
+                            <input type="file" id="cv-file-input-2" accept=".pdf" style="display: block; position: absolute; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 999; margin: 0; padding: 0;">
                         </div>
                     </form>
                 </div>
@@ -2186,28 +2190,59 @@ function syncCertHidden() {
    CV DRAG & DROP
 ════════════════════════════════════════ */
 (function() {
-    const dropZone  = document.getElementById('drop-zone');
-    const fileInput = document.getElementById('cv-file-input');
-    fileInput.addEventListener('change', function() {
+    var dropZone    = document.getElementById('drop-zone');
+    var fileInput   = document.getElementById('cv-file-input');
+    var fileInput2  = document.getElementById('cv-file-input-2');
+
+    // Stop bubbling so tapping the file inputs doesn't collapse the panel
+    var bodyInner = dropZone ? dropZone.closest('.option-body-inner') : null;
+    if (bodyInner) {
+        ['click', 'touchend'].forEach(function(evt) {
+            bodyInner.addEventListener(evt, function(e) {
+                if (e.target.closest('#cv-file-input') || e.target.closest('#cv-file-input-2') || e.target.closest('#cv-file-card') || e.target.closest('.cv-file-card-remove')) {
+                    e.stopPropagation();
+                }
+            }, { passive: false });
+        });
+    }
+
+    function handleFileChange() {
         if (this.files.length > 0) showCvFile(this.files[0]);
-    });
-    dropZone.addEventListener('dragover',  e => { e.preventDefault(); dropZone.classList.add('dragover'); });
-    dropZone.addEventListener('dragleave', ()  => dropZone.classList.remove('dragover'));
-    dropZone.addEventListener('drop', e => {
-        e.preventDefault(); dropZone.classList.remove('dragover');
-        const files = e.dataTransfer.files;
-        if (files.length > 0 && files[0].type === 'application/pdf') {
-            const dt = new DataTransfer(); dt.items.add(files[0]); fileInput.files = dt.files;
-            showCvFile(files[0]);
+    }
+
+    if (fileInput) fileInput.addEventListener('change', handleFileChange);
+    if (fileInput2) fileInput2.addEventListener('change', function() {
+        if (this.files.length > 0) {
+            // sync with the main form input
+            if (fileInput) {
+                var dt = new DataTransfer();
+                dt.items.add(this.files[0]);
+                fileInput.files = dt.files;
+            }
+            showCvFile(this.files[0]);
         }
     });
+
+    if (dropZone) {
+        dropZone.addEventListener('dragover',  function(e) { e.preventDefault(); dropZone.parentElement.classList.add('dragover'); });
+        dropZone.addEventListener('dragleave', function()  { dropZone.parentElement.classList.remove('dragover'); });
+        dropZone.addEventListener('drop', function(e) {
+            e.preventDefault(); dropZone.parentElement.classList.remove('dragover');
+            var files = e.dataTransfer.files;
+            if (files.length > 0 && files[0].type === 'application/pdf') {
+                var dt = new DataTransfer(); dt.items.add(files[0]);
+                if (fileInput) fileInput.files = dt.files;
+                showCvFile(files[0]);
+            }
+        });
+    }
 })();
 
 function showCvFile(file) {
     const name     = file.name;
     const sizeKb   = Math.round(file.size / 1024);
     const sizeText = sizeKb >= 1024 ? (sizeKb / 1024).toFixed(1) + ' MB' : sizeKb + ' KB';
-    document.getElementById('drop-zone').style.display        = 'none';
+    document.getElementById('drop-zone').parentElement.style.display = 'none';
     document.getElementById('cv-file-card-name').textContent  = name;
     document.getElementById('cv-file-card-size').textContent  = sizeText;
     document.getElementById('cv-file-card').classList.add('visible');
@@ -2217,9 +2252,13 @@ function showCvFile(file) {
 }
 
 function removeFile() {
-    document.getElementById('cv-file-input').value = '';
+    var fileInput = document.getElementById('cv-file-input');
+    var fileInput2 = document.getElementById('cv-file-input-2');
+    if (fileInput) fileInput.value = '';
+    if (fileInput2) fileInput2.value = '';
+    
     document.getElementById('cv-file-card').classList.remove('visible');
-    document.getElementById('drop-zone').style.display = '';
+    document.getElementById('drop-zone').parentElement.style.display = '';
     document.getElementById('option-upload').classList.remove('selected');
     selectedOption = null;
     updateStartContinue();

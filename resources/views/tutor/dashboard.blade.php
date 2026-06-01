@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -206,9 +206,13 @@
 
         <aside class="h-full overflow-hidden bg-white py-[24px] px-[20px] flex flex-col items-center border-l border-black/5 shadow-[-4px_0_15px_rgba(0,0,0,0.02)]">
 
-            <div class="w-[72px] h-[72px] bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] rounded-full flex items-center justify-center font-['Sora'] text-[28px] font-bold text-white mb-[12px] relative shadow-md">
-                <div class="absolute -inset-[3px] rounded-full border-2 border-[#DDD6FE]"></div>
-                {{ strtoupper(substr($tutorName, 0, 1)) }}
+            <div class="w-[72px] h-[72px] rounded-full flex items-center justify-center mb-[12px] relative shadow-md overflow-hidden bg-gradient-to-br from-[#7C3AED] to-[#4F46E5]">
+                <div class="absolute -inset-[3px] rounded-full border-2 border-[#DDD6FE] z-10 pointer-events-none"></div>
+                @if(auth()->user()->avatar)
+                    <img src="{{ auth()->user()->avatar_url }}" alt="Profile Picture" class="w-full h-full object-cover">
+                @else
+                    <span class="font-['Sora'] text-[28px] font-bold text-white uppercase">{{ strtoupper(substr($tutorName, 0, 1)) }}</span>
+                @endif
             </div>
 
             <h4 class="font-['Sora'] text-[15px] font-bold text-[#1E1B4B] mb-[3px]">{{ $tutorName }}</h4>
