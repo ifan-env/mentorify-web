@@ -54,7 +54,7 @@ class OtpVerificationController extends Controller
         }
 
         // OTP benar — baru buat akun di database
-        $defaultRole = Role::where('name', 'user')->value('id');
+        $defaultRole = Role::where('name', 'student')->value('id');
 
         User::create([
             'name' => $pending['name'],

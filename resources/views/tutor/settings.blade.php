@@ -42,7 +42,7 @@
                         <p class="text-[15px] text-gray-500 font-medium">Manage your account</p>    
                     </div>
 
-                    <form action="{{ route('tutor.settings.update') }}" method="POST" class="flex flex-col gap-[32px]">
+                    <form action="{{ route('tutor.settings.update') }}" method="POST" enctype="multipart/form-data" class="flex flex-col gap-[32px]">
                         @csrf
                         @method('PUT')
                         
@@ -55,6 +55,32 @@
                                     </svg>
                                 </div>
                                 <h2 class="font-['Sora'] text-[22px] font-bold text-gray-900">Account Settings</h2>
+                            </div>
+
+                            {{-- Avatar Upload Section --}}
+                            <div class="flex items-center gap-[24px] mb-[32px] pb-[32px] border-b border-gray-100">
+                                <div class="relative group">
+                                    <div id="avatar-container" class="w-[100px] h-[100px] rounded-full overflow-hidden border-4 border-[#F3E8FF] flex items-center justify-center shadow-inner relative {{ $user->avatar ? 'bg-gray-50' : 'bg-gradient-to-br from-[#7C3AED] to-[#4F46E5]' }}">
+                                        @if($user->avatar)
+                                            <img id="avatar-preview" src="{{ asset('storage/' . $user->avatar) }}" alt="Avatar Preview" class="w-full h-full object-cover">
+                                        @else
+                                            <span id="avatar-initials" class="font-['Sora'] text-[36px] font-bold text-white uppercase select-none">{{ strtoupper(substr($user->name, 0, 1)) }}</span>
+                                            <img id="avatar-preview" src="" alt="Avatar Preview" class="w-full h-full object-cover absolute inset-0 hidden">
+                                        @endif
+                                    </div>
+                                    <label for="avatar-input" class="absolute bottom-0 right-0 w-[32px] h-[32px] bg-[#6D28D9] rounded-full flex items-center justify-center text-white border-2 border-white shadow-md cursor-pointer hover:bg-[#5B21B6] hover:scale-105 transition-all">
+                                        <svg class="w-[14px] h-[14px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z" />
+                                        </svg>
+                                    </label>
+                                    <input type="file" id="avatar-input" name="avatar" accept="image/*" class="hidden">
+                                </div>
+                                <div>
+                                    <h4 class="font-['Sora'] text-[15px] font-bold text-gray-900 mb-[4px]">Profile Picture</h4>
+                                    <p class="text-[12px] text-gray-500 font-medium mb-[8px]">Upload a clear photo. Formats: JPG, PNG, WEBP. Max 2MB.</p>
+                                    @error('avatar') <p class="text-red-500 text-[12px] font-medium mt-[4px]">{{ $message }}</p> @enderror
+                                </div>
                             </div>
 
                             <div class="grid grid-cols-2 gap-x-[32px] gap-y-[24px]">
@@ -165,5 +191,30 @@
 
     </div>
 
+    <script>
+        document.getElementById('avatar-input').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const preview = document.getElementById('avatar-preview');
+                    const initials = document.getElementById('avatar-initials');
+                    const container = document.getElementById('avatar-container');
+
+                    preview.src = event.target.result;
+                    preview.classList.remove('hidden');
+
+                    if (initials) {
+                        initials.classList.add('hidden');
+                    }
+
+                    // Switch background from gradient to neutral
+                    container.classList.remove('from-[#7C3AED]', 'to-[#4F46E5]', 'bg-gradient-to-br');
+                    container.classList.add('bg-gray-50');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
 </body>
 </html>
