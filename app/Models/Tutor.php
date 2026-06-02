@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Schedule;
 
 class Tutor extends Model
 {
@@ -10,7 +11,7 @@ class Tutor extends Model
         'name',
         'email',
         'keahlian',
-        'rating',
+        'rating'
     ];
 
     public function schedules()

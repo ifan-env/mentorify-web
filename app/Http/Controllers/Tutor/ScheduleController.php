@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Tutor;
 
 use App\Http\Controllers\Controller;
-use App\Models\Schedule;
 use Illuminate\Http\Request;
+use App\Models\Schedule;
 use Illuminate\Support\Facades\Auth;
 
 class ScheduleController extends Controller
@@ -24,7 +24,7 @@ class ScheduleController extends Controller
             $query->whereDate('date', $request->date);
         }
 
-        $schedules = $query->with('booking')->orderBy('date', 'asc')->orderBy('start_time', 'asc')->get();
+        $schedules = $query->orderBy('date', 'asc')->orderBy('start_time', 'asc')->get();
         return view('tutor.schedule', compact('schedules'));
     }
 
@@ -60,10 +60,6 @@ class ScheduleController extends Controller
     {
         $schedule = Schedule::where('tutor_id', Auth::id())->findOrFail($id);
 
-        if (\App\Models\Booking::where('schedule_id', $id)->exists()) {
-            return redirect()->route('tutor.schedule')->with('error', 'Jadwal tidak bisa diedit karena sudah di-booking oleh student.');
-        }
-
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
@@ -89,11 +85,6 @@ class ScheduleController extends Controller
     public function destroy(string $id)
     {
         $schedule = Schedule::where('tutor_id', Auth::id())->findOrFail($id);
-        
-        if (\App\Models\Booking::where('schedule_id', $id)->exists()) {
-            return redirect()->route('tutor.schedule')->with('error', 'Jadwal tidak bisa dihapus karena sudah di-booking oleh student.');
-        }
-
         $schedule->delete();
 
         return redirect()->route('tutor.schedule')->with('success', 'Schedule deleted successfully.');

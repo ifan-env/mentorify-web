@@ -8,25 +8,25 @@ class CvParserService
 {
     // Ordered so longer/more-specific phrases are matched before shorter ones
     private const SECTION_HEADERS = [
-        'summary' => [
+        'summary'        => [
             'Professional Summary', 'Career Objective', 'Personal Statement',
             'Summary', 'About', 'Profile', 'Objective', 'Ringkasan', 'Profil',
         ],
-        'experience' => [
+        'experience'     => [
             'Professional Experience', 'Work Experience', 'Employment History',
             'Career History', 'Work History', 'Experience',
             'Pengalaman Kerja', 'Pengalaman',
         ],
-        'education' => [
+        'education'      => [
             'Educational Background', 'Academic Background', 'Academic Qualifications',
             'Education', 'Pendidikan',
         ],
-        'skills' => [
+        'skills'         => [
             'Technical Skills', 'Core Competencies', 'Core Skills', 'Key Skills',
             'Top Skills', 'Skills', 'Competencies',
             'Keahlian', 'Kemampuan', 'Kompetensi',
         ],
-        'languages' => ['Language Skills', 'Language Proficiency', 'Languages', 'Bahasa'],
+        'languages'      => ['Language Skills', 'Language Proficiency', 'Languages', 'Bahasa'],
         'certifications' => [
             'Licenses & Certifications', 'Professional Certifications',
             'Certifications', 'Certificates', 'Credentials',
@@ -35,23 +35,23 @@ class CvParserService
     ];
 
     private const LEVEL_MAP = [
-        'native or bilingual' => 'native',
-        'full professional' => 'fluent',
+        'native or bilingual'  => 'native',
+        'full professional'    => 'fluent',
         'professional working' => 'fluent',
-        'limited working' => 'conversational',
-        'elementary' => 'basic',
-        'bilingual' => 'native',
-        'native' => 'native',
-        'fluent' => 'fluent',
-        'advanced' => 'fluent',
-        'intermediate' => 'conversational',
-        'conversational' => 'conversational',
-        'basic' => 'basic',
-        'beginner' => 'basic',
-        'penutur asli' => 'native',
-        'fasih' => 'fluent',
-        'percakapan' => 'conversational',
-        'dasar' => 'basic',
+        'limited working'      => 'conversational',
+        'elementary'           => 'basic',
+        'bilingual'            => 'native',
+        'native'               => 'native',
+        'fluent'               => 'fluent',
+        'advanced'             => 'fluent',
+        'intermediate'         => 'conversational',
+        'conversational'       => 'conversational',
+        'basic'                => 'basic',
+        'beginner'             => 'basic',
+        'penutur asli'         => 'native',
+        'fasih'                => 'fluent',
+        'percakapan'           => 'conversational',
+        'dasar'                => 'basic',
     ];
 
     // ─── Public ──────────────────────────────────────────────────────────────
@@ -59,7 +59,7 @@ class CvParserService
     public function parseFile(string $filePath): array
     {
         try {
-            $pdf = (new Parser)->parseFile($filePath);
+            $pdf  = (new Parser())->parseFile($filePath);
             $text = $pdf->getText();
         } catch (\Throwable) {
             return $this->emptyResult();
@@ -71,7 +71,7 @@ class CvParserService
     public function getRawText(string $filePath): string
     {
         try {
-            return (new Parser)->parseFile($filePath)->getText();
+            return (new Parser())->parseFile($filePath)->getText();
         } catch (\Throwable) {
             return '';
         }
@@ -81,18 +81,18 @@ class CvParserService
 
     private function extract(string $raw): array
     {
-        $text = $this->normalize($raw);
-        $lines = $this->getLines($text);
+        $text     = $this->normalize($raw);
+        $lines    = $this->getLines($text);
         $sections = $this->splitIntoSections($text);
 
         return [
-            'display_name' => $this->extractName($lines),
-            'title' => $this->extractTitle($lines),
-            'bio' => $this->cleanBio($sections['summary'] ?? ''),
-            'experience' => $this->parseExperience($sections),
-            'education' => $this->parseEducation($sections),
-            'skills' => $this->parseSkills($sections),
-            'languages' => $this->parseLanguages($sections),
+            'display_name'   => $this->extractName($lines),
+            'title'          => $this->extractTitle($lines),
+            'bio'            => $this->cleanBio($sections['summary'] ?? ''),
+            'experience'     => $this->parseExperience($sections),
+            'education'      => $this->parseEducation($sections),
+            'skills'         => $this->parseSkills($sections),
+            'languages'      => $this->parseLanguages($sections),
             'certifications' => $this->parseCertifications($sections),
         ];
     }
@@ -105,7 +105,6 @@ class CvParserService
         $text = preg_replace('/^[\x{2022}\x{25AA}\x{25CF}\x{25E6}▪•\-–]\s*/um', '', $text);
         // Collapse 3+ blank lines to 2
         $text = preg_replace('/\n{3,}/', "\n\n", $text);
-
         return $text;
     }
 
@@ -113,7 +112,7 @@ class CvParserService
     {
         return array_values(array_filter(
             array_map('trim', explode("\n", $text)),
-            fn ($l) => strlen($l) > 0
+            fn($l) => strlen($l) > 0
         ));
     }
 
@@ -127,32 +126,19 @@ class CvParserService
             // LinkedIn starts with "Contact" block — skip it
             if (strtolower($line) === 'contact') {
                 $inContactBlock = true;
-
                 continue;
             }
 
             if ($inContactBlock) {
                 // Contact block ends when we hit a known section or a name-like line
-                if ($this->isSectionHeader($line)) {
-                    $inContactBlock = false;
-
-                    continue;
-                }
-                if ($this->looksLikeContactInfo($line)) {
-                    continue;
-                }
+                if ($this->isSectionHeader($line)) { $inContactBlock = false; continue; }
+                if ($this->looksLikeContactInfo($line)) continue;
                 $inContactBlock = false;
             }
 
-            if ($this->isSectionHeader($line)) {
-                continue;
-            }
-            if ($this->looksLikeContactInfo($line)) {
-                continue;
-            }
-            if ($this->looksLikeMetaLine($line)) {
-                continue;
-            }
+            if ($this->isSectionHeader($line)) continue;
+            if ($this->looksLikeContactInfo($line)) continue;
+            if ($this->looksLikeMetaLine($line)) continue;
 
             // A name: letters + spaces/hyphens/apostrophes, 2–60 chars
             if (preg_match('/^[\p{L}\s\'\-\.]{2,60}$/u', $line)) {
@@ -169,27 +155,20 @@ class CvParserService
 
         foreach ($lines as $line) {
             // Skip the "Contact" block entirely
-            if (strtolower($line) === 'contact') {
-                continue;
-            }
-            if ($this->looksLikeContactInfo($line)) {
-                continue;
-            }
+            if (strtolower($line) === 'contact') continue;
+            if ($this->looksLikeContactInfo($line)) continue;
 
-            if ($this->isSectionHeader($line)) {
-                break;
-            }
+            if ($this->isSectionHeader($line)) break;
 
-            if (! $nameFound) {
+            if (!$nameFound) {
                 if (preg_match('/^[\p{L}\s\'\-\.]{2,60}$/u', $line)) {
                     $nameFound = true;
                 }
-
                 continue;
             }
 
             // Title: not contact info, not too long
-            if (! $this->looksLikeContactInfo($line) && strlen($line) > 3 && strlen($line) < 200) {
+            if (!$this->looksLikeContactInfo($line) && strlen($line) > 3 && strlen($line) < 200) {
                 // Remove trailing location like "Software Engineer | Jakarta"
                 return preg_replace('/\s*\|\s*.+$/', '', $line);
             }
@@ -219,12 +198,9 @@ class CvParserService
         $t = trim($line);
         foreach (self::SECTION_HEADERS as $headers) {
             foreach ($headers as $h) {
-                if (strcasecmp($t, $h) === 0) {
-                    return true;
-                }
+                if (strcasecmp($t, $h) === 0) return true;
             }
         }
-
         return false;
     }
 
@@ -233,12 +209,9 @@ class CvParserService
         $t = trim($header);
         foreach (self::SECTION_HEADERS as $type => $headers) {
             foreach ($headers as $h) {
-                if (strcasecmp($t, $h) === 0) {
-                    return $type;
-                }
+                if (strcasecmp($t, $h) === 0) return $type;
             }
         }
-
         return null;
     }
 
@@ -252,9 +225,9 @@ class CvParserService
             }
         }
         // Sort by length descending so "Licenses & Certifications" beats "Certifications"
-        usort($allPhrases, fn ($a, $b) => strlen($b) - strlen($a));
+        usort($allPhrases, fn($a, $b) => strlen($b) - strlen($a));
 
-        $pattern = '/^\s*('.implode('|', $allPhrases).')\s*$/im';
+        $pattern = '/^\s*(' . implode('|', $allPhrases) . ')\s*$/im';
         preg_match_all($pattern, $text, $matches, PREG_OFFSET_CAPTURE | PREG_SET_ORDER);
 
         $sectionOffsets = [];
@@ -263,7 +236,7 @@ class CvParserService
             $matchText = trim($match[1][0]);
             $endOfLine = $match[0][1] + strlen($matchFull);
             $type = $this->getTypeForHeader($matchText);
-            if ($type && ! isset($sectionOffsets[$type])) {
+            if ($type && !isset($sectionOffsets[$type])) {
                 $sectionOffsets[$type] = $endOfLine;
             }
         }
@@ -291,10 +264,9 @@ class CvParserService
     {
         // Remove the first line if it just repeats the section name
         $lines = $this->getLines($raw);
-        if (! empty($lines) && $this->isSectionHeader($lines[0])) {
+        if (!empty($lines) && $this->isSectionHeader($lines[0])) {
             array_shift($lines);
         }
-
         return implode("\n", $lines);
     }
 
@@ -302,11 +274,9 @@ class CvParserService
 
     private function parseExperience(array $sections): array
     {
-        if (empty($sections['experience'])) {
-            return [];
-        }
+        if (empty($sections['experience'])) return [];
 
-        $lines = $this->getLines($sections['experience']);
+        $lines   = $this->getLines($sections['experience']);
         $entries = [];
         $current = null;
         $descBuf = [];
@@ -326,60 +296,50 @@ class CvParserService
                 if ($current) {
                     [$start, $end] = $this->parseDateRange($line);
                     $current['start'] = $start;
-                    $current['end'] = $end;
+                    $current['end']   = $end;
                 }
-
                 continue;
             }
 
             // "Company · Employment Type" pattern
             if (str_contains($line, '·') && $current) {
                 $parts = array_map('trim', explode('·', $line));
-                if (empty($current['company'])) {
-                    $current['company'] = $parts[0];
-                }
-
+                if (empty($current['company'])) $current['company'] = $parts[0];
                 continue;
             }
 
             // Duration line like "3 yrs 5 mos" — skip
-            if (preg_match('/^\d+\s+(yr|year|mo|month|mos|tahun|bulan)/i', $line)) {
-                continue;
-            }
+            if (preg_match('/^\d+\s+(yr|year|mo|month|mos|tahun|bulan)/i', $line)) continue;
 
             // Location line (short, no digits, follows date or company)
             // We don't store location, just skip
-            if ($current && empty($current['start']) && preg_match('/^[A-Z][a-z]+,\s+[A-Z]/', $line)) {
-                continue;
-            }
+            if ($current && empty($current['start']) && preg_match('/^[A-Z][a-z]+,\s+[A-Z]/', $line)) continue;
 
             // New title: short, starts uppercase/letter, not a sentence
             if (
                 strlen($line) < 120 &&
                 preg_match('/^\p{Lu}/u', $line) &&
-                ! preg_match('/[.!?]$/', $line) &&
-                ! $this->looksLikeContactInfo($line)
+                !preg_match('/[.!?]$/', $line) &&
+                !$this->looksLikeContactInfo($line)
             ) {
                 $flushCurrent();
                 $current = ['title' => $line, 'company' => '', 'start' => '', 'end' => '', 'description' => ''];
             } else {
                 // Descriptive text
-                if ($current) {
-                    $descBuf[] = $line;
-                }
+                if ($current) $descBuf[] = $line;
             }
         }
         $flushCurrent();
 
         return array_values(array_filter(
-            array_map(fn ($e) => [
-                'title' => $e['title'] ?? '',
-                'company' => $e['company'] ?? '',
-                'start_year' => $e['start'] ?? '',
-                'end_year' => $e['end'] ?? '',
-                'description' => $e['description'] ?? '',
+            array_map(fn($e) => [
+                'title'       => $e['title']       ?? '',
+                'company'     => $e['company']      ?? '',
+                'start_year'  => $e['start']        ?? '',
+                'end_year'    => $e['end']          ?? '',
+                'description' => $e['description']  ?? '',
             ], $entries),
-            fn ($e) => ! empty($e['title'])
+            fn($e) => !empty($e['title'])
         ));
     }
 
@@ -396,7 +356,7 @@ class CvParserService
         // Extract years
         preg_match_all('/\b(\d{4})\b/', $line, $years);
         $start = $years[1][0] ?? '';
-        $end = $years[1][1] ?? '';
+        $end   = $years[1][1] ?? '';
 
         if (preg_match('/present|now|current|sekarang/i', $line)) {
             $end = 'Sekarang';
@@ -415,11 +375,9 @@ class CvParserService
 
     private function parseEducation(array $sections): array
     {
-        if (empty($sections['education'])) {
-            return [];
-        }
+        if (empty($sections['education'])) return [];
 
-        $lines = $this->getLines($sections['education']);
+        $lines   = $this->getLines($sections['education']);
         $entries = [];
         $current = null;
 
@@ -430,33 +388,27 @@ class CvParserService
                     preg_match_all('/\b(\d{4})\b/', $line, $years);
                     $current['year'] = end($years[1]);
                 }
-
                 continue;
             }
 
             // Field / degree line (comes after institution)
             if ($current && empty($current['field'])) {
                 $current['field'] = $line;
-
                 continue;
             }
 
-            if ($current) {
-                $entries[] = $current;
-            }
+            if ($current) $entries[] = $current;
             $current = ['institution' => $line, 'field' => '', 'year' => ''];
         }
-        if ($current) {
-            $entries[] = $current;
-        }
+        if ($current) $entries[] = $current;
 
         return array_values(array_filter(
-            array_map(fn ($e) => [
-                'institution' => $e['institution'] ?? '',
-                'field' => $e['field'] ?? '',
-                'graduation_year' => $e['year'] ?? '',
+            array_map(fn($e) => [
+                'institution'     => $e['institution'] ?? '',
+                'field'           => $e['field']        ?? '',
+                'graduation_year' => $e['year']         ?? '',
             ], $entries),
-            fn ($e) => ! empty($e['institution'])
+            fn($e) => !empty($e['institution'])
         ));
     }
 
@@ -464,31 +416,21 @@ class CvParserService
 
     private function parseSkills(array $sections): array
     {
-        if (empty($sections['skills'])) {
-            return [];
-        }
+        if (empty($sections['skills'])) return [];
 
-        $lines = $this->getLines($sections['skills']);
+        $lines  = $this->getLines($sections['skills']);
         $skills = [];
 
         foreach ($lines as $line) {
-            if ($this->isSectionHeader($line)) {
-                continue;
-            }
+            if ($this->isSectionHeader($line)) continue;
             // Sub-headers like "Technical Skills:" — skip
-            if (preg_match('/^[\w\s]+:$/', $line)) {
-                continue;
-            }
-            if (strlen($line) > 80) {
-                continue;
-            }
+            if (preg_match('/^[\w\s]+:$/', $line)) continue;
+            if (strlen($line) > 80) continue;
 
             // Comma-separated list
             if (str_contains($line, ',')) {
                 foreach (array_map('trim', explode(',', $line)) as $part) {
-                    if ($part !== '') {
-                        $skills[] = ['name' => $part, 'level' => 'Menengah'];
-                    }
+                    if ($part !== '') $skills[] = ['name' => $part, 'level' => 'Menengah'];
                 }
             } elseif (strlen($line) >= 2) {
                 $skills[] = ['name' => $line, 'level' => 'Menengah'];
@@ -497,13 +439,9 @@ class CvParserService
 
         // Deduplicate
         $seen = [];
-
         return array_values(array_filter($skills, function ($s) use (&$seen) {
             $key = strtolower($s['name']);
-            if (isset($seen[$key])) {
-                return false;
-            }
-
+            if (isset($seen[$key])) return false;
             return $seen[$key] = true;
         }));
     }
@@ -512,13 +450,11 @@ class CvParserService
 
     private function parseLanguages(array $sections): array
     {
-        if (empty($sections['languages'])) {
-            return [];
-        }
+        if (empty($sections['languages'])) return [];
 
-        $lines = $this->getLines($sections['languages']);
+        $lines     = $this->getLines($sections['languages']);
         $languages = [];
-        $current = null;
+        $current   = null;
 
         foreach ($lines as $line) {
             $level = $this->detectLevel($line);
@@ -538,9 +474,7 @@ class CvParserService
                 $current = $line;
             }
         }
-        if ($current) {
-            $languages[] = ['lang' => $current, 'level' => 'conversational'];
-        }
+        if ($current) $languages[] = ['lang' => $current, 'level' => 'conversational'];
 
         return $languages;
     }
@@ -550,22 +484,17 @@ class CvParserService
         $lower = strtolower($line);
         // Match longer phrases first
         $sorted = self::LEVEL_MAP;
-        uksort($sorted, fn ($a, $b) => strlen($b) - strlen($a));
+        uksort($sorted, fn($a, $b) => strlen($b) - strlen($a));
         foreach ($sorted as $pattern => $level) {
-            if (str_contains($lower, $pattern)) {
-                return $level;
-            }
+            if (str_contains($lower, $pattern)) return $level;
         }
         // LinkedIn wraps level in parentheses: "English (Native or Bilingual)"
         if (preg_match('/\(([^)]+)\)/i', $line, $m)) {
             $inner = strtolower($m[1]);
             foreach ($sorted as $pattern => $level) {
-                if (str_contains($inner, $pattern)) {
-                    return $level;
-                }
+                if (str_contains($inner, $pattern)) return $level;
             }
         }
-
         return null;
     }
 
@@ -573,11 +502,9 @@ class CvParserService
 
     private function parseCertifications(array $sections): array
     {
-        if (empty($sections['certifications'])) {
-            return [];
-        }
+        if (empty($sections['certifications'])) return [];
 
-        $lines = $this->getLines($sections['certifications']);
+        $lines   = $this->getLines($sections['certifications']);
         $entries = [];
         $current = null;
 
@@ -594,20 +521,15 @@ class CvParserService
                         $current['year'] = $m[1] ?? '';
                     }
                 }
-
                 continue;
             }
 
-            if ($current) {
-                $entries[] = $current;
-            }
+            if ($current) $entries[] = $current;
             $current = ['name' => $line, 'issuer' => '', 'year' => ''];
         }
-        if ($current) {
-            $entries[] = $current;
-        }
+        if ($current) $entries[] = $current;
 
-        return array_values(array_filter($entries, fn ($e) => ! empty($e['name'])));
+        return array_values(array_filter($entries, fn($e) => !empty($e['name'])));
     }
 
     // ─── Helpers ─────────────────────────────────────────────────────────────
@@ -615,13 +537,13 @@ class CvParserService
     private function emptyResult(): array
     {
         return [
-            'display_name' => '',
-            'title' => '',
-            'bio' => '',
-            'experience' => [],
-            'education' => [],
-            'skills' => [],
-            'languages' => [],
+            'display_name'   => '',
+            'title'          => '',
+            'bio'            => '',
+            'experience'     => [],
+            'education'      => [],
+            'skills'         => [],
+            'languages'      => [],
             'certifications' => [],
         ];
     }

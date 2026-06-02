@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Tutor - {{ config('app.name', 'Mentorify') }}</title>
     @vite(['resources/js/app.js'])
@@ -104,7 +105,7 @@
 
             <div class="flex items-center justify-between mt-2 shrink-0">
                 <h3 class="font-['Sora'] text-[14px] font-bold text-[#1E1B4B]">Today's schedule</h3>
-                
+                <span class="text-[12px] text-[#7C3AED] font-semibold cursor-pointer hover:underline">See all &rarr;</span>
             </div>
 
             <div class="grid grid-cols-4 gap-[16px] shrink-0 mb-[6px]">
@@ -145,6 +146,7 @@
 
             <div class="flex items-center justify-between mt-2 shrink-0">
                 <h3 class="font-['Sora'] text-[14px] font-bold text-[#1E1B4B]">Session history</h3>
+                <span class="text-[12px] text-[#7C3AED] font-semibold cursor-pointer hover:underline">Export &rarr;</span>
             </div>
 
             <div class="flex-1 bg-white rounded-[16px] p-[18px] shadow-sm shrink-0 pb-10 mb-8">
@@ -205,13 +207,9 @@
 
         <aside class="h-full overflow-hidden bg-white py-[24px] px-[20px] flex flex-col items-center border-l border-black/5 shadow-[-4px_0_15px_rgba(0,0,0,0.02)]">
 
-            <div class="w-[72px] h-[72px] rounded-full flex items-center justify-center mb-[12px] relative shadow-md overflow-hidden bg-gradient-to-br from-[#7C3AED] to-[#4F46E5]">
-                <div class="absolute -inset-[3px] rounded-full border-2 border-[#DDD6FE] z-10 pointer-events-none"></div>
-                @if(auth()->user()->avatar)
-                    <img src="{{ auth()->user()->avatar_url }}" alt="Profile Picture" class="w-full h-full object-cover">
-                @else
-                    <span class="font-['Sora'] text-[28px] font-bold text-white uppercase">{{ strtoupper(substr($tutorName, 0, 1)) }}</span>
-                @endif
+            <div class="w-[72px] h-[72px] bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] rounded-full flex items-center justify-center font-['Sora'] text-[28px] font-bold text-white mb-[12px] relative shadow-md">
+                <div class="absolute -inset-[3px] rounded-full border-2 border-[#DDD6FE]"></div>
+                {{ strtoupper(substr($tutorName, 0, 1)) }}
             </div>
 
             <h4 class="font-['Sora'] text-[15px] font-bold text-[#1E1B4B] mb-[3px]">{{ $tutorName }}</h4>
