@@ -129,6 +129,7 @@ class CheckoutController extends Controller
     public function notificationHandler(Request $request)
     {
         $payload = $request->all();
+
         $orderId = $payload['order_id'];
         $statusCode = $payload['status_code'];
         $grossAmount = $payload['gross_amount'];
@@ -137,29 +138,52 @@ class CheckoutController extends Controller
 
         $serverKey = env('MIDTRANS_SERVER_KEY');
 
-        $mySignatureKey = hash('sha512', $orderId . $statusCode . $grossAmount . $serverKey);
+        $mySignatureKey = hash(
+            'sha512',
+            $orderId . $statusCode . $grossAmount . $serverKey
+        );
 
         if ($signatureKey !== $mySignatureKey) {
-            return response()->json(['status' => 'error', 'message' => 'Invalid signature!'], 403);
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Invalid signature!'
+            ], 403);
         }
 
         $parts = explode('-', $orderId);
-        $transactionId = $parts[1] ?? str_replace('TRX-', '', $orderId); // Support old and new format
+        $transactionId = $parts[1] ?? str_replace('TRX-', '', $orderId);
+
         $transaction = Transaction::find($transactionId);
 
-        if (! $transaction) {
-            return response()->json(['status' => 'error', 'message' => 'Transaction not found'], 404);
+        if (!$transaction) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Transaction not found'
+            ], 404);
         }
 
         $booking = Booking::find($transaction->booking_id);
 
-        if ($transactionStatus == 'capture' || $transactionStatus == 'settlement') {
+        if (
+            $transactionStatus == 'capture' ||
+            $transactionStatus == 'settlement'
+        ) {
+
             if ($transaction->status !== 'paid') {
-                $transaction->update(['status' => 'paid', 'paid_at' => now()]);
+
+                $transaction->update([
+                    'status' => 'paid',
+                    'paid_at' => now(),
+                ]);
+
                 if ($booking) {
+
                     if (!$booking->meeting_link) {
+
                         try {
+
                             $schedule = $booking->schedule;
+
                             $meetLink = app(GoogleMeetService::class)
                                 ->createMeeting(
                                     $schedule->title,
@@ -172,65 +196,96 @@ class CheckoutController extends Controller
                                 'status' => 'confirmed',
                                 'meeting_link' => $meetLink,
                             ]);
-                            Conversation::firstOrCreate(
-                                ['booking_id' => $booking->id],
-                                [
-                                    'student_id' => $booking->student_id,
-                                    'tutor_id' => $transaction->tutor_id,
-                                    'last_message_at' => now(),
-                                ]
-                            );
+
                         } catch (\Exception $e) {
-                            Log::error('Google Meet Creation Error in Webhook: ' . $e->getMessage());
-                            $booking->update(['status' => 'confirmed']);
 
-                            Conversation::firstOrCreate(
-                                    ['booking_id' => $booking->id],
-                                    [
-                                        'student_id' => $booking->student_id,
-                                        'tutor_id' => $transaction->tutor_id,
-                                        'last_message_at' => now(),
-                                    ]
-                                );
-                            }
-                        }
-                    } else {
-                        $booking->update(['status' => 'confirmed']);
-
-                        Conversation::firstOrCreate(
-                                ['booking_id' => $booking->id],
-                                [
-                                    'student_id' => $booking->student_id,
-                                    'tutor_id' => $transaction->tutor_id,
-                                    'last_message_at' => now(),
-                                ]
+                            Log::error(
+                                'Google Meet Creation Error in Webhook: '
+                                . $e->getMessage()
                             );
+
+                            $booking->update([
+                                'status' => 'confirmed'
+                            ]);
                         }
+
+                    } else {
+
+                        $booking->update([
+                            'status' => 'confirmed'
+                        ]);
+                    }
+
+                    Conversation::firstOrCreate(
+                        [
+                            'booking_id' => $booking->id
+                        ],
+                        [
+                            'student_id' => $booking->student_id,
+                            'tutor_id' => $transaction->tutor_id,
+                            'last_message_at' => now(),
+                        ]
+                    );
                 }
 
                 $wallet = Wallet::firstOrCreate(
                     ['user_id' => $transaction->tutor_id],
                     ['balance' => 0]
                 );
-                $wallet->increment('balance', $transaction->amount);
 
-                $tutor = User::find($transaction->tutor_id);
+                $wallet->increment(
+                    'balance',
+                    $transaction->amount
+                );
+
+                $tutor = User::find(
+                    $transaction->tutor_id
+                );
+
                 if ($tutor && $booking) {
-                    $booking->load(['student', 'schedule']);
-                    $tutor->notify(new NewBookingNotification($booking));
-                    TutorPushNotificationService::notifyNewBooking($booking);
+
+                    $booking->load([
+                        'student',
+                        'schedule'
+                    ]);
+
+                    $tutor->notify(
+                        new NewBookingNotification($booking)
+                    );
+
+                    TutorPushNotificationService::notifyNewBooking(
+                        $booking
+                    );
                 }
             }
+
         } elseif ($transactionStatus == 'pending') {
-            $transaction->update(['status' => 'pending']);
-        } elseif (in_array($transactionStatus, ['deny', 'expire', 'cancel'])) {
-            $transaction->update(['status' => 'failed']);
+
+            $transaction->update([
+                'status' => 'pending'
+            ]);
+
+        } elseif (
+            in_array(
+                $transactionStatus,
+                ['deny', 'expire', 'cancel']
+            )
+        ) {
+
+            $transaction->update([
+                'status' => 'failed'
+            ]);
+
             if ($booking) {
-                $booking->update(['status' => 'canceled']);
+                $booking->update([
+                    'status' => 'canceled'
+                ]);
             }
         }
 
-        return response()->json(['status' => 'success']);
+        return response()->json([
+            'status' => 'success'
+        ]);
     }
 
     /**
