@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Mentorify | Temukan Pengajar Terbaikmu</title>
@@ -1620,90 +1621,199 @@
         .dd-item.danger:hover { background: #fef2f2; }
 
         /* â”€â”€ HERO REDESIGN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        /* ── Hero wrapper ── */
         .hero-wrapper {
-            background: linear-gradient(150deg, #2d1f47 0%, #1e1230 55%, #251642 100%);
+            background: linear-gradient(150deg, #160d2e 0%, #1a0e38 40%, #0f0920 100%);
             position: relative;
             overflow: hidden;
             padding-top: 56px;
         }
 
+        /* Dot grid */
         .hero-dot-pattern {
             position: absolute;
             inset: 0;
-            background-image: radial-gradient(rgba(255,255,255,0.055) 1px, transparent 1px);
-            background-size: 26px 26px;
+            background-image: radial-gradient(rgba(176,136,222,0.07) 1px, transparent 1px);
+            background-size: 28px 28px;
             pointer-events: none;
         }
 
-        .hero-blob {
+        /* Aurora beams */
+        .hero-aurora {
+            position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+        }
+        .hero-aurora::before {
+            content: '';
             position: absolute;
-            border-radius: 50%;
-            filter: blur(90px);
-            pointer-events: none;
+            width: 140%; height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(176,136,222,0.5), rgba(100,60,200,0.8), rgba(176,136,222,0.5), transparent);
+            top: 30%; left: -20%;
+            animation: aurora-sweep 8s ease-in-out infinite;
+            filter: blur(2px);
+        }
+        .hero-aurora::after {
+            content: '';
+            position: absolute;
+            width: 140%; height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(120,80,255,0.3), rgba(200,140,255,0.6), rgba(120,80,255,0.3), transparent);
+            top: 60%; left: -20%;
+            animation: aurora-sweep 11s ease-in-out infinite 3s reverse;
+            filter: blur(1px);
+        }
+        @keyframes aurora-sweep {
+            0%   { transform: translateX(-10%) skewY(-1deg); opacity: 0; }
+            20%  { opacity: 1; }
+            80%  { opacity: 1; }
+            100% { transform: translateX(20%) skewY(1deg); opacity: 0; }
         }
 
+        /* Blobs */
+        .hero-blob { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
         .hero-blob-1 {
-            width: 520px; height: 520px;
-            background: radial-gradient(circle, rgba(176,136,222,0.22) 0%, transparent 70%);
-            top: -140px; left: -120px;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(124,58,237,0.3) 0%, transparent 70%);
+            top: -180px; left: -150px;
+            animation: blob-drift 14s ease-in-out infinite;
         }
-
         .hero-blob-2 {
-            width: 420px; height: 420px;
-            background: radial-gradient(circle, rgba(176,136,222,0.14) 0%, transparent 70%);
-            bottom: -100px; right: -80px;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(176,136,222,0.2) 0%, transparent 70%);
+            bottom: -120px; right: -100px;
+            animation: blob-drift 18s ease-in-out infinite reverse 2s;
+        }
+        .hero-blob-3 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(99,102,241,0.2) 0%, transparent 70%);
+            top: 40%; left: 60%;
+            animation: blob-drift 10s ease-in-out infinite 4s;
+        }
+        @keyframes blob-drift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33%  { transform: translate(30px, -20px) scale(1.05); }
+            66%  { transform: translate(-20px, 15px) scale(0.95); }
         }
 
+        /* Particles */
+        .hero-particles { position: absolute; inset: 0; pointer-events: none; }
+        .particle {
+            position: absolute; border-radius: 50%;
+            background: rgba(176,136,222,0.6);
+            animation: particle-float linear infinite;
+        }
+        @keyframes particle-float {
+            0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 0.6; }
+            100% { transform: translateY(-100px) scale(1); opacity: 0; }
+        }
+
+        /* Main hero content */
         .hero {
-            padding: 80px 24px 72px;
+            padding: 90px 24px 80px;
             text-align: center;
-            max-width: 720px;
+            max-width: 760px;
             margin: 0 auto;
             position: relative;
-            z-index: 1;
+            z-index: 2;
+        }
+
+        /* Badge above title */
+        .hero-badge-top {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(176,136,222,0.12);
+            border: 1px solid rgba(176,136,222,0.3);
+            border-radius: 999px;
+            padding: 6px 16px;
+            font-size: 12.5px; font-weight: 600;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 0.6s 0s ease forwards;
+            backdrop-filter: blur(8px);
+        }
+        .hero-badge-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: #a78bfa;
+            box-shadow: 0 0 8px rgba(167,139,250,0.8);
+            animation: pulse-dot 2s ease infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 8px rgba(167,139,250,0.8); }
+            50% { transform: scale(1.3); box-shadow: 0 0 16px rgba(167,139,250,1); }
         }
 
         .hero h1 {
-            font-size: clamp(38px, 6vw, 62px);
-            font-weight: 800;
-            letter-spacing: -0.035em;
-            line-height: 1.1;
+            font-size: clamp(40px, 6.5vw, 68px);
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 1.05;
             color: #fff;
-            margin-bottom: 16px;
+            margin-bottom: 20px;
             opacity: 0;
-            animation: fadeUp 0.7s 0.1s ease forwards;
+            animation: fadeUp 0.7s 0.15s ease forwards;
         }
 
         .hero h1 em {
             font-style: normal;
-            color: #B088DE;
+            background: linear-gradient(135deg, #c084fc, #a78bfa, #818cf8, #c084fc);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer-text 3s linear infinite;
         }
+        @keyframes shimmer-text {
+            0%   { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Typewriter line */
+        .hero-typewriter {
+            font-size: 15px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 6px;
+            height: 20px;
+            opacity: 0;
+            animation: fadeIn 0.5s 0.3s ease forwards;
+        }
+        .typewriter-word {
+            color: #c084fc;
+            font-weight: 700;
+            border-right: 2px solid #c084fc;
+            animation: blink-cursor 0.8s step-end infinite;
+        }
+        @keyframes blink-cursor { 0%, 100% { border-color: #c084fc; } 50% { border-color: transparent; } }
 
         .hero-sub {
-            font-size: 16px;
-            color: rgba(255,255,255,0.62);
-            max-width: 480px;
-            margin: 0 auto 32px;
-            line-height: 1.65;
+            font-size: 17px;
+            color: rgba(255,255,255,0.65);
+            max-width: 500px;
+            margin: 0 auto 36px;
+            line-height: 1.7;
             opacity: 0;
-            animation: fadeUp 0.7s 0.22s ease forwards;
+            animation: fadeUp 0.7s 0.28s ease forwards;
         }
 
+        /* Search bar */
         .hero-search {
             display: flex;
             align-items: center;
-            background: #fff;
-            border-radius: 10px;
-            max-width: 580px;
-            margin: 0 auto 16px;
-            box-shadow: 0 12px 48px rgba(0,0,0,0.32);
+            background: rgba(255,255,255,0.97);
+            border-radius: 14px;
+            max-width: 600px;
+            margin: 0 auto 0;
+            box-shadow: 0 0 0 1px rgba(176,136,222,0.3), 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(124,58,237,0.2);
             overflow: hidden;
             opacity: 0;
-            animation: fadeUp 0.7s 0.32s ease forwards;
+            animation: fadeUp 0.7s 0.38s ease forwards;
+            transition: box-shadow 0.3s;
+        }
+        .hero-search:focus-within {
+            box-shadow: 0 0 0 2px rgba(167,139,250,0.8), 0 20px 60px rgba(0,0,0,0.4), 0 0 60px rgba(124,58,237,0.35);
         }
 
         .hero-search-icon {
-            padding: 0 4px 0 18px;
+            padding: 0 4px 0 20px;
             color: #9ca3af;
             flex-shrink: 0;
             display: flex;
@@ -1714,95 +1824,164 @@
             flex: 1;
             border: none;
             outline: none;
-            padding: 16px 12px;
+            padding: 18px 14px;
             font-size: 15px;
             font-family: inherit;
             color: #1a1a1a;
             background: transparent;
         }
 
-        .hero-search input::placeholder { color: #b0b0b0; }
+        .hero-search input::placeholder { color: #c0c0c0; }
 
         .hero-search-btn {
-            background: #B088DE;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
             border: none;
-            height: 54px;
-            padding: 0 26px;
+            height: 58px;
+            padding: 0 28px;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 8px;
             font-size: 14px;
             font-weight: 700;
             color: #fff;
             font-family: inherit;
-            transition: background 0.18s;
+            transition: all 0.22s;
             flex-shrink: 0;
             white-space: nowrap;
+            position: relative;
+            overflow: hidden;
         }
+        .hero-search-btn::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: rgba(255,255,255,0.15);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        .hero-search-btn:hover::before { transform: translateX(0); }
+        .hero-search-btn:hover { transform: none; box-shadow: none; }
 
-        .hero-search-btn:hover { background: #9B6FCC; }
-
+        /* Popular tags */
         .hero-popular {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             flex-wrap: wrap;
-            margin-bottom: 48px;
+            margin: 20px 0 48px;
             opacity: 0;
-            animation: fadeUp 0.7s 0.42s ease forwards;
+            animation: fadeUp 0.7s 0.48s ease forwards;
         }
 
         .hero-popular-label {
             font-size: 13px;
-            color: rgba(255,255,255,0.5);
+            color: rgba(255,255,255,0.4);
             font-weight: 500;
         }
 
         .hero-popular-tag {
             display: inline-flex;
             padding: 5px 14px;
-            border: 1px solid rgba(255,255,255,0.26);
+            border: 1px solid rgba(255,255,255,0.18);
             border-radius: 999px;
             font-size: 13px;
-            color: rgba(255,255,255,0.78);
+            color: rgba(255,255,255,0.72);
             text-decoration: none;
-            background: rgba(255,255,255,0.05);
-            transition: all 0.18s;
+            background: rgba(255,255,255,0.04);
+            transition: all 0.22s;
+            backdrop-filter: blur(4px);
         }
 
         .hero-popular-tag:hover {
-            border-color: rgba(255,255,255,0.6);
-            background: rgba(255,255,255,0.12);
-            color: #fff;
+            border-color: rgba(167,139,250,0.7);
+            background: rgba(167,139,250,0.12);
+            color: #e9d5ff;
+            transform: translateY(-1px);
         }
 
+        /* Stats */
         .hero-stats {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 44px;
+            gap: 0;
             flex-wrap: wrap;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 32px;
             opacity: 0;
-            animation: fadeUp 0.7s 0.52s ease forwards;
+            animation: fadeUp 0.7s 0.58s ease forwards;
+        }
+        .hero-stat {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+        .hero-stat:not(:last-child)::after {
+            content: '';
+            position: absolute; right: 0; top: 10%; height: 80%;
+            width: 1px; background: rgba(255,255,255,0.1);
         }
 
         .hero-stat-num {
             display: block;
-            font-size: 26px;
-            font-weight: 800;
+            font-size: 28px;
+            font-weight: 900;
             color: #fff;
-            letter-spacing: -0.03em;
+            letter-spacing: -0.04em;
+            line-height: 1;
         }
+        .hero-stat-num-purple { color: #c084fc; }
 
         .hero-stat-label {
             font-size: 12px;
-            color: rgba(255,255,255,0.48);
-            margin-top: 3px;
+            color: rgba(255,255,255,0.4);
+            margin-top: 5px;
             display: block;
+            font-weight: 500;
+        }
+
+        /* Floating cards */
+        .hero-float-card {
+            position: absolute;
+            background: rgba(255,255,255,0.07);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 16px;
+            padding: 14px 18px;
+            z-index: 3;
+            pointer-events: none;
+        }
+        .hero-float-left  { left: 3%;  top: 22%; animation: float-card 7s ease-in-out infinite; }
+        .hero-float-right { right: 3%; top: 30%; animation: float-card 9s ease-in-out infinite 1.5s; }
+        @keyframes float-card {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(-14px); }
+        }
+        .float-card-inner { display: flex; align-items: center; gap: 10px; }
+        .float-avatar {
+            width: 38px; height: 38px; border-radius: 10px;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; color: #fff; font-size: 15px; flex-shrink: 0;
+        }
+        .float-name  { font-size: 13px; font-weight: 700; color: #fff; }
+        .float-sub   { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+        .float-stars { color: #fbbf24; font-size: 11px; letter-spacing: 1px; }
+        .float-badge {
+            display: inline-flex; align-items: center; gap: 5px;
+            background: rgba(167,139,250,0.2); border-radius: 8px;
+            padding: 4px 10px; margin-top: 6px;
+            font-size: 11px; font-weight: 600; color: #e9d5ff;
+        }
+
+        /* Wave divider */
+        .hero-wave { display: block; width: 100%; height: 80px; margin-top: -2px; }
+
+        @media (max-width: 900px) {
+            .hero-float-left, .hero-float-right { display: none; }
         }
 
         /* â”€â”€ TRUSTED / WAVE DIVIDER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
@@ -2090,11 +2269,7 @@
 <nav id="main-nav">
     <div class="nav-inner">
         <a href="/" class="nav-logo">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-                <rect width="22" height="22" rx="6" fill="#0a0a0a"/>
-                <circle cx="11" cy="11" r="5" stroke="#fff" stroke-width="1.8"/>
-                <circle cx="11" cy="11" r="2" fill="#fff"/>
-            </svg>
+            <img src="{{ asset('images/logo_mentorify.png') }}" alt="Mentorify" style="height:30px; width:30px; object-fit:contain;">
             Mentorify
         </a>
 
@@ -2251,52 +2426,103 @@
 <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• HERO â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <div class="hero-wrapper">
     <div class="hero-dot-pattern"></div>
+    <div class="hero-aurora"></div>
     <div class="hero-blob hero-blob-1"></div>
     <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-blob hero-blob-3"></div>
+    <div class="hero-particles" id="hero-particles"></div>
+
+    {{-- Floating card kiri --}}
+    <div class="hero-float-card hero-float-left">
+        <div class="float-card-inner">
+            <div class="float-avatar">A</div>
+            <div>
+                <div class="float-name">Ahmad R.</div>
+                <div class="float-stars">★★★★★</div>
+                <div class="float-sub">Matematika · 320 sesi</div>
+            </div>
+        </div>
+        <div class="float-badge">
+            <svg width="10" height="10" fill="#a78bfa" viewBox="0 0 20 20"><path d="M10 18l-1.45-1.32C4.4 12.36 2 10.28 2 7.5A5.5 5.5 0 0 1 10 3.09 5.5 5.5 0 0 1 18 7.5c0 2.78-2.4 4.86-6.55 9.18L10 18z"/></svg>
+            Tutor Terpilih
+        </div>
+    </div>
+
+    {{-- Floating card kanan --}}
+    <div class="hero-float-card hero-float-right">
+        <div class="float-card-inner">
+            <div class="float-avatar" style="background:linear-gradient(135deg,#0891b2,#06b6d4);">S</div>
+            <div>
+                <div class="float-name">Sesi baru dimulai</div>
+                <div class="float-sub" style="margin-top:3px;">Fisika Modern · Online</div>
+            </div>
+        </div>
+        <div class="float-badge" style="background:rgba(16,185,129,0.2); color:#6ee7b7;">
+            <span style="width:6px;height:6px;border-radius:50%;background:#10b981;display:inline-block;animation:pulse-dot 1.5s infinite;"></span>
+            Live sekarang
+        </div>
+    </div>
 
     <div class="hero">
+        <div class="hero-badge-top">
+            <span class="hero-badge-dot"></span>
+            Platform Belajar #1 di Indonesia
+        </div>
+
         <h1>Temukan <em>Pengajar</em><br>Terbaikmu</h1>
+
+        <div class="hero-typewriter">
+            Mulai belajar <span class="typewriter-word" id="typewriter-el">Matematika</span>
+        </div>
 
         <p class="hero-sub">Lebih dari 1.000 pengajar berpengalaman siap membantumu berkembang dan mencapai tujuanmu.</p>
 
-        <div class="hero-search">
-            <span class="hero-search-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                </svg>
-            </span>
-            <input type="text" placeholder="Cari materi atau pengajar...">
-            <button class="hero-search-btn">Cari Sekarang</button>
+        <div style="position:relative; max-width:600px; margin:0 auto;" class="hero-search-wrapper">
+            <div class="hero-search">
+                <span class="hero-search-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                </span>
+                <input id="hero-search-input" type="text" placeholder="Cari materi, misal: Matematika, Fisika..." autocomplete="off">
+                <button id="hero-search-btn" class="hero-search-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    Cari Sekarang
+                </button>
+            </div>
+            <div id="search-dropdown" style="display:none; position:absolute; top:calc(100% + 8px); left:0; right:0; background:#fff; border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,.25), 0 0 0 1px rgba(124,58,237,.15); overflow:hidden; z-index:100;"></div>
         </div>
 
         <div class="hero-popular">
             <span class="hero-popular-label">Populer:</span>
-            <a href="#" class="hero-popular-tag">UI/UX Design</a>
-            <a href="#" class="hero-popular-tag">Web Development</a>
-            <a href="#" class="hero-popular-tag">Data Science</a>
-            <a href="#" class="hero-popular-tag">Bahasa Inggris</a>
-            <a href="#" class="hero-popular-tag">Digital Marketing</a>
+            @foreach($popularMateris as $pm)
+            <a href="{{ route('materi.show', $pm->slug) }}" class="hero-popular-tag">{{ $pm->name }}</a>
+            @endforeach
         </div>
 
         <div class="hero-stats">
             <div class="hero-stat">
-                <span class="hero-stat-num">1.000+</span>
+                <span class="hero-stat-num" data-target="1000" data-suffix="+">0</span>
                 <span class="hero-stat-label">Pengajar Aktif</span>
             </div>
             <div class="hero-stat">
-                <span class="hero-stat-num">50+</span>
+                <span class="hero-stat-num" data-target="23" data-suffix="+">0</span>
                 <span class="hero-stat-label">Kategori Materi</span>
             </div>
             <div class="hero-stat">
-                <span class="hero-stat-num">4.9</span>
+                <span class="hero-stat-num hero-stat-num-purple" data-target="49" data-decimal="true">0</span>
                 <span class="hero-stat-label">Rating Rata-rata</span>
             </div>
             <div class="hero-stat">
-                <span class="hero-stat-num">10K+</span>
+                <span class="hero-stat-num" data-target="10" data-suffix="K+">0</span>
                 <span class="hero-stat-label">Sesi Terlaksana</span>
             </div>
         </div>
     </div>
+
+    <svg class="hero-wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path fill="#ffffff" d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"/>
+    </svg>
 </div>
 
 <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• TRUSTED â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
@@ -2577,11 +2803,7 @@
     <div class="container">
         <div class="footer-inner">
             <a href="{{ route('landing') }}" class="footer-logo">
-                <svg width="22" height="22" viewBox="0 0 40 40" fill="none">
-                    <rect width="40" height="40" rx="10" fill="#B088DE"/>
-                    <path d="M12 28 L20 12 L28 28" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M15 22 H25" stroke="white" stroke-width="3" stroke-linecap="round"/>
-                </svg>
+                <img src="{{ asset('images/logo_mentorify.png') }}" alt="Mentorify" style="height:32px; width:32px; object-fit:contain;">
                 Mentorify
             </a>
             <div class="footer-links">
@@ -3090,6 +3312,182 @@
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') closeAuthModal();
     });
+</script>
+
+<script>
+(function () {
+    const input    = document.getElementById('hero-search-input');
+    const dropdown = document.getElementById('search-dropdown');
+    const btn      = document.getElementById('hero-search-btn');
+    let debounce, activeIdx = -1;
+
+    function navigate(slug) { window.location.href = '/materi/' + slug; }
+
+    function getItems() { return dropdown.querySelectorAll('.search-item'); }
+
+    function setActive(idx) {
+        const items = getItems();
+        items.forEach(el => {
+            el.style.background = 'transparent';
+            el.removeAttribute('aria-selected');
+        });
+        if (idx < 0 || idx >= items.length) { activeIdx = -1; return; }
+        activeIdx = idx;
+        items[idx].style.background = '#f5f3ff';
+        items[idx].setAttribute('aria-selected', 'true');
+        items[idx].scrollIntoView({ block: 'nearest' });
+    }
+
+    function renderDropdown(items) {
+        activeIdx = -1;
+        if (!items.length) {
+            dropdown.innerHTML = '<div style="padding:16px 18px; color:#9ca3af; font-size:13px;">Tidak ada hasil ditemukan</div>';
+            dropdown.style.display = 'block';
+            return;
+        }
+        dropdown.innerHTML = items.map(item => `
+            <div class="search-item" data-slug="${item.slug}" role="option"
+                 style="display:flex; align-items:center; gap:12px; padding:12px 18px; cursor:pointer; transition:background .12s;">
+                <span style="font-size:22px; line-height:1;">${item.emoji}</span>
+                <div>
+                    <div style="font-size:14px; font-weight:600; color:#111;">${item.name}</div>
+                    ${item.category ? `<div style="font-size:11px; color:#9ca3af;">${item.category}</div>` : ''}
+                </div>
+                <svg style="margin-left:auto; color:#c4b5fd;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+        `).join('');
+        dropdown.style.display = 'block';
+
+        getItems().forEach(el => {
+            el.addEventListener('click', () => navigate(el.dataset.slug));
+            el.addEventListener('mouseenter', () => {
+                activeIdx = Array.from(getItems()).indexOf(el);
+                setActive(activeIdx);
+            });
+        });
+    }
+
+    function doSearch(q) {
+        if (!q.trim()) { dropdown.style.display = 'none'; activeIdx = -1; return; }
+        fetch('/materi/search?q=' + encodeURIComponent(q))
+            .then(r => r.json())
+            .then(renderDropdown)
+            .catch(() => { dropdown.style.display = 'none'; });
+    }
+
+    input.addEventListener('input', function () {
+        clearTimeout(debounce);
+        activeIdx = -1;
+        debounce = setTimeout(() => doSearch(this.value), 250);
+    });
+
+    input.addEventListener('keydown', function (e) {
+        const items = getItems();
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            setActive(activeIdx < items.length - 1 ? activeIdx + 1 : 0);
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            setActive(activeIdx > 0 ? activeIdx - 1 : items.length - 1);
+        } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (activeIdx >= 0 && items[activeIdx]) {
+                navigate(items[activeIdx].dataset.slug);
+            } else if (items.length) {
+                navigate(items[0].dataset.slug);
+            } else if (this.value.trim()) {
+                doSearch(this.value);
+            }
+        } else if (e.key === 'Escape') {
+            dropdown.style.display = 'none';
+            activeIdx = -1;
+        }
+    });
+
+    btn.addEventListener('click', function () {
+        const items = getItems();
+        if (activeIdx >= 0 && items[activeIdx]) { navigate(items[activeIdx].dataset.slug); return; }
+        if (items.length) { navigate(items[0].dataset.slug); return; }
+        if (input.value.trim()) doSearch(input.value);
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.hero-search-wrapper')) { dropdown.style.display = 'none'; activeIdx = -1; }
+    });
+})();
+</script>
+
+<script>
+// ── Floating particles ──────────────────────────────────
+(function () {
+    const container = document.getElementById('hero-particles');
+    if (!container) return;
+    for (let i = 0; i < 28; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 3 + 1.5;
+        p.style.cssText = `
+            width:${size}px; height:${size}px;
+            left:${Math.random() * 100}%;
+            animation-duration:${Math.random() * 15 + 10}s;
+            animation-delay:${Math.random() * 12}s;
+            opacity:${Math.random() * 0.5 + 0.2};
+        `;
+        container.appendChild(p);
+    }
+})();
+
+// ── Typewriter effect ───────────────────────────────────
+(function () {
+    const el = document.getElementById('typewriter-el');
+    if (!el) return;
+    const words = ['Matematika', 'Fisika', 'Python', 'Bahasa Inggris', 'Kalkulus', 'Flutter', 'Kimia', 'Biologi', 'UI/UX Design', 'Akuntansi'];
+    let wi = 0, ci = 0, deleting = false;
+
+    function tick() {
+        const word = words[wi];
+        if (!deleting) {
+            el.textContent = word.slice(0, ++ci);
+            if (ci === word.length) { deleting = true; setTimeout(tick, 1800); return; }
+        } else {
+            el.textContent = word.slice(0, --ci);
+            if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; setTimeout(tick, 400); return; }
+        }
+        setTimeout(tick, deleting ? 60 : 90);
+    }
+    setTimeout(tick, 1200);
+})();
+
+// ── Counter animation ───────────────────────────────────
+(function () {
+    const els = document.querySelectorAll('.hero-stat-num[data-target]');
+    if (!els.length) return;
+
+    const run = (el) => {
+        const target   = parseInt(el.dataset.target);
+        const suffix   = el.dataset.suffix || '';
+        const decimal  = el.dataset.decimal === 'true';
+        const dur      = 1800;
+        const start    = performance.now();
+
+        function step(now) {
+            const t   = Math.min((now - start) / dur, 1);
+            const ease = 1 - Math.pow(1 - t, 3);
+            const val  = target * ease;
+            el.textContent = decimal
+                ? (val / 10).toFixed(1) + suffix
+                : Math.floor(val).toLocaleString('id') + suffix;
+            if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    };
+
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { run(e.target); obs.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+
+    els.forEach(el => obs.observe(el));
+})();
 </script>
 
 </body>

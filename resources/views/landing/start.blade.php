@@ -1,7 +1,8 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buat Profil Pengajar | Mentorify</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -782,8 +783,9 @@
 
 <!-- NAV -->
 <nav class="onb-nav">
-    <a href="{{ route('landing') }}" class="onb-logo">
-        Mentorify<span style="width:7px;height:7px;border-radius:50%;background:#B088DE;display:inline-block;margin-left:3px;"></span>
+    <a href="{{ route('landing') }}" class="onb-logo" style="display:flex; align-items:center; gap:8px;">
+        <img src="{{ asset('images/logo_mentorify.png') }}" alt="Mentorify" style="height:28px; width:28px; object-fit:contain;">
+        Mentorify
     </a>
     <a href="{{ route('landing') }}" class="onb-exit">Keluar</a>
 </nav>

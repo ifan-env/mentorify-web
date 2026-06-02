@@ -2,7 +2,6 @@
 
 @section('content')
 
-{{-- Header --}}
 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6 flex items-center justify-between">
     <div>
         <h1 class="text-2xl font-bold text-gray-800">Manajemen Pemesanan</h1>
@@ -14,10 +13,8 @@
     </div>
 </div>
 
-{{-- Main Card --}}
 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
 
-    {{-- Toolbar --}}
     <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
         <form method="GET" class="relative">
             <span class="absolute inset-y-0 left-3 flex items-center pointer-events-none text-gray-400">
@@ -29,7 +26,6 @@
                        focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-400 transition">
         </form>
 
-        {{-- Filter status --}}
         <form method="GET" class="flex items-center gap-2">
             @if(request('search'))
                 <input type="hidden" name="search" value="{{ request('search') }}">
@@ -46,13 +42,13 @@
         </form>
     </div>
 
-    {{-- Table --}}
     <div class="overflow-x-auto">
         <table class="w-full text-sm">
             <thead>
                 <tr class="bg-gray-50 text-xs font-semibold text-gray-400 uppercase tracking-wider">
                     <th class="px-6 py-3 text-left">ID</th>
                     <th class="px-6 py-3 text-left">Siswa</th>
+                    <th class="px-6 py-3 text-left">Tutor</th>
                     <th class="px-6 py-3 text-left">Tanggal Sesi</th>
                     <th class="px-6 py-3 text-left">Dibuat</th>
                     <th class="px-6 py-3 text-left">Status</th>
@@ -70,6 +66,15 @@
                                 {{ strtoupper(substr($booking->student->name ?? 'U', 0, 1)) }}
                             </div>
                             <span class="font-medium text-gray-800">{{ $booking->student->name ?? '-' }}</span>
+                        </div>
+                    </td>
+
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                                {{ strtoupper(substr($booking->schedule->tutor->name ?? 'T', 0, 1)) }}
+                            </div>
+                            <span class="text-gray-700">{{ $booking->schedule->tutor->name ?? '-' }}</span>
                         </div>
                     </td>
 
@@ -104,7 +109,7 @@
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="5" class="py-20 text-center">
+                    <td colspan="6" class="py-20 text-center">
                         <div class="flex flex-col items-center gap-3 text-gray-300">
                             <i data-lucide="calendar-x-2" class="w-14 h-14"></i>
                             <p class="text-base font-semibold text-gray-400">Belum ada data pemesanan</p>
@@ -119,7 +124,14 @@
         </table>
     </div>
 
-    @include('admin.partials.pagination', ['paginator' => $bookings, 'label' => 'pemesanan'])
+    @if($bookings->hasPages())
+    <div class="px-6 py-4 border-t border-gray-100 flex items-center justify-between">
+        <p class="text-xs text-gray-400">
+            Menampilkan {{ $bookings->firstItem() }}–{{ $bookings->lastItem() }} dari {{ $bookings->total() }} pemesanan
+        </p>
+        {{ $bookings->links() }}
+    </div>
+    @endif
 
 </div>
 

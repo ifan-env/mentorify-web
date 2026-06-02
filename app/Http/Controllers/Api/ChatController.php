@@ -33,7 +33,7 @@ class ChatController extends Controller
                         'id'     => $other->id,
                         'name'   => $other->name,
                         'avatar' => $other->tutorProfile?->avatar
-                            ? asset('storage/' . $other->tutorProfile->avatar)
+                            ? $this->storageUrl($other->tutorProfile->avatar)
                             : null,
                     ],
                     'last_message'   => $conv->latestMessage?->message,
@@ -148,14 +148,19 @@ class ChatController extends Controller
             'message'         => $request->message,
             'message_type'    => $messageType,
             'attachment_url'  => $attachmentUrl
-                ? asset('storage/' . $attachmentUrl)
+                ? $this->storageUrl($attachmentUrl)
                 : null,
             'is_read'         => false,
         ]);
 
         $conversation->update(['last_message_at' => now()]);
 
-        broadcast(new MessageSent($message));
+        try {
+            broadcast(new MessageSent($message));
+        } catch (\Exception $e) {
+            // Reverb/broadcast gagal tidak boleh membatalkan pengiriman pesan
+            \Log::warning('Broadcast failed: ' . $e->getMessage());
+        }
 
         return response()->json(['data' => $message->load('sender:id,name')], 201);
     }
@@ -215,7 +220,7 @@ class ChatController extends Controller
                 'id'     => $other->id,
                 'name'   => $other->name,
                 'avatar' => $other->tutorProfile?->avatar
-                    ? asset('storage/' . $other->tutorProfile->avatar)
+                    ? $this->storageUrl($other->tutorProfile->avatar)
                     : null,
                 'title'  => $other->tutorProfile?->title,
             ],
@@ -223,5 +228,10 @@ class ChatController extends Controller
             'last_message_at' => $conversation->last_message_at?->toIso8601String(),
             'unread_count'    => $conversation->unreadCount($userId),
         ];
+    }
+
+    private function storageUrl(string $path): string
+    {
+        return request()->getSchemeAndHttpHost() . '/storage/' . $path;
     }
 }

@@ -2,7 +2,6 @@
 
 @section('content')
 
-{{-- Header --}}
 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6 flex items-center justify-between">
     <div>
         <h1 class="text-2xl font-bold text-gray-800">Manajemen Pengguna</h1>
@@ -14,10 +13,8 @@
     </div>
 </div>
 
-{{-- Main Card --}}
 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
 
-    {{-- Toolbar --}}
     <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
         <form method="GET" class="relative">
             <span class="absolute inset-y-0 left-3 flex items-center pointer-events-none text-gray-400">
@@ -37,7 +34,6 @@
         </button>
     </div>
 
-    {{-- Table --}}
     <div class="overflow-x-auto">
         <table class="w-full text-sm">
             <thead>
@@ -52,7 +48,6 @@
             <tbody class="divide-y divide-gray-50">
                 @forelse($users as $user)
                 <tr class="hover:bg-gray-50/70 transition">
-                    {{-- Name + Avatar --}}
                     <td class="px-6 py-4">
                         <div class="flex items-center gap-3">
                             <div class="w-9 h-9 rounded-full bg-purple-100 text-purple-600 font-bold text-sm
@@ -63,10 +58,8 @@
                         </div>
                     </td>
 
-                    {{-- Email --}}
                     <td class="px-6 py-4 text-gray-500 truncate max-w-[200px]">{{ $user->email }}</td>
 
-                    {{-- Role badge --}}
                     <td class="px-6 py-4">
                         @php
                             $roleName = $user->role->name ?? '-';
@@ -82,7 +75,6 @@
                         </span>
                     </td>
 
-                    {{-- Status --}}
                     <td class="px-6 py-4">
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold
                                      bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200">
@@ -91,7 +83,6 @@
                         </span>
                     </td>
 
-                    {{-- Actions --}}
                     <td class="px-6 py-4">
                         <div class="flex items-center justify-center gap-2">
                             <button onclick='openEditModal(@json($user))'
@@ -129,10 +120,8 @@
         </table>
     </div>
 
-    {{-- Pagination --}}
-    <div class="flex items-center justify-between px-6 py-4 border-t border-gray-100">
-
-        {{-- Info text --}}
+    @if($users->hasPages())
+    <div class="px-6 py-4 border-t border-gray-100 flex items-center justify-between">
         <p class="text-sm text-gray-400">
             @if($users->total() > 0)
                 Menampilkan
@@ -142,81 +131,13 @@
                 Tidak ada data
             @endif
         </p>
-
-        {{-- Page controls --}}
-        @if($users->hasPages())
-        @php
-            $current = $users->currentPage();
-            $last    = $users->lastPage();
-            $pages   = [];
-            for ($i = 1; $i <= $last; $i++) {
-                if ($i === 1 || $i === $last || abs($i - $current) <= 1) {
-                    $pages[] = $i;
-                }
-            }
-            $pages = array_unique($pages);
-            sort($pages);
-        @endphp
-
-        <div class="flex items-center gap-1">
-
-            {{-- Prev button --}}
-            @if($users->onFirstPage())
-                <span class="w-9 h-9 flex items-center justify-center rounded-lg text-gray-300 cursor-not-allowed">
-                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                </span>
-            @else
-                <a href="{{ $users->previousPageUrl() }}&{{ http_build_query(request()->except('page')) }}"
-                   class="w-9 h-9 flex items-center justify-center rounded-lg text-gray-500
-                          hover:bg-purple-50 hover:text-purple-600 transition">
-                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                </a>
-            @endif
-
-            {{-- Page numbers --}}
-            @php $prev = null; @endphp
-            @foreach($pages as $page)
-                @if($prev !== null && $page - $prev > 1)
-                    <span class="w-9 h-9 flex items-center justify-center text-sm text-gray-400 select-none">…</span>
-                @endif
-
-                @if($page === $current)
-                    <span class="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-bold
-                                 bg-purple-600 text-white shadow-sm shadow-purple-300">
-                        {{ $page }}
-                    </span>
-                @else
-                    <a href="{{ $users->url($page) }}&{{ http_build_query(request()->except('page')) }}"
-                       class="w-9 h-9 flex items-center justify-center rounded-lg text-sm text-gray-600
-                              hover:bg-purple-50 hover:text-purple-600 transition">
-                        {{ $page }}
-                    </a>
-                @endif
-
-                @php $prev = $page; @endphp
-            @endforeach
-
-            {{-- Next button --}}
-            @if($users->hasMorePages())
-                <a href="{{ $users->nextPageUrl() }}&{{ http_build_query(request()->except('page')) }}"
-                   class="w-9 h-9 flex items-center justify-center rounded-lg text-gray-500
-                          hover:bg-purple-50 hover:text-purple-600 transition">
-                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                </a>
-            @else
-                <span class="w-9 h-9 flex items-center justify-center rounded-lg text-gray-300 cursor-not-allowed">
-                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                </span>
-            @endif
-
-        </div>
-        @endif
-
+        {{ $users->links() }}
     </div>
+    @endif
+
 </div>
 
 
-{{-- ─── Modal: Tambah Pengguna ─────────────────────────── --}}
 <div id="modalUser" class="fixed inset-0 bg-black/40 backdrop-blur-sm hidden items-center justify-center z-50">
     <div class="bg-white rounded-2xl w-full max-w-md mx-4 shadow-2xl">
 
@@ -260,8 +181,8 @@
                 <select name="role_id"
                     class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm bg-white
                            focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-400 transition">
-                    <option value="admin">Admin</option>
                     <option value="user" selected>User</option>
+                    <option value="admin">Admin</option>
                 </select>
             </div>
 
@@ -274,7 +195,6 @@
 </div>
 
 
-{{-- ─── Modal: Edit Pengguna ───────────────────────────── --}}
 <div id="modalEditUser" class="fixed inset-0 bg-black/40 backdrop-blur-sm hidden items-center justify-center z-50">
     <div class="bg-white rounded-2xl w-full max-w-md mx-4 shadow-2xl">
 
@@ -319,8 +239,8 @@
                 <select id="editRole" name="role_id"
                     class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm bg-white
                            focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-400 transition">
-                    <option value="1">Admin</option>
                     <option value="2">User</option>
+                    <option value="1">Admin</option>
                 </select>
             </div>
 
@@ -331,7 +251,6 @@
         </form>
     </div>
 </div>
-
 
 <script>
 function openModal() {
@@ -360,7 +279,6 @@ function closeEditModal() {
     m.classList.remove('flex');
 }
 
-// Close modal on backdrop click
 ['modalUser', 'modalEditUser'].forEach(id => {
     document.getElementById(id).addEventListener('click', function(e) {
         if (e.target === this) {

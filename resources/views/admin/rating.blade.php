@@ -2,7 +2,6 @@
 
 @section('content')
 
-{{-- Header --}}
 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6 flex items-center justify-between">
     <div>
         <h1 class="text-2xl font-bold text-gray-800">Manajemen Penilaian</h1>
@@ -14,10 +13,8 @@
     </div>
 </div>
 
-{{-- Main Card --}}
 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
 
-    {{-- Toolbar --}}
     <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
         <form method="GET" class="relative">
             <span class="absolute inset-y-0 left-3 flex items-center pointer-events-none text-gray-400">
@@ -29,7 +26,6 @@
                        focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-400 transition">
         </form>
 
-        {{-- Filter rating --}}
         <form method="GET" class="flex items-center gap-2">
             @if(request('search'))
                 <input type="hidden" name="search" value="{{ request('search') }}">
@@ -47,7 +43,6 @@
         </form>
     </div>
 
-    {{-- Table --}}
     <div class="overflow-x-auto">
         <table class="w-full text-sm">
             <thead>
@@ -64,7 +59,6 @@
                 @forelse($reviews as $review)
                 <tr class="hover:bg-gray-50/70 transition">
 
-                    {{-- Siswa --}}
                     <td class="px-6 py-4">
                         <div class="flex items-center gap-2.5">
                             <div class="w-8 h-8 rounded-full bg-purple-100 text-purple-600 font-bold text-xs
@@ -75,7 +69,6 @@
                         </div>
                     </td>
 
-                    {{-- Tutor --}}
                     <td class="px-6 py-4">
                         <div class="flex items-center gap-2.5">
                             <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 font-bold text-xs
@@ -86,7 +79,6 @@
                         </div>
                     </td>
 
-                    {{-- Rating bintang --}}
                     <td class="px-6 py-4">
                         <div class="flex items-center gap-0.5">
                             @for($i = 1; $i <= 5; $i++)
@@ -104,17 +96,14 @@
                         </div>
                     </td>
 
-                    {{-- Komentar --}}
                     <td class="px-6 py-4 text-gray-500 max-w-xs">
                         <p class="truncate">{{ $review->comment ?? '-' }}</p>
                     </td>
 
-                    {{-- Tanggal --}}
                     <td class="px-6 py-4 text-gray-400 text-xs whitespace-nowrap">
                         {{ \Carbon\Carbon::parse($review->created_at)->format('d M Y') }}
                     </td>
 
-                    {{-- Aksi --}}
                     <td class="px-6 py-4">
                         <div class="flex justify-center">
                             <button onclick="confirmDelete({{ $review->id }})"
@@ -129,7 +118,6 @@
                             @method('DELETE')
                         </form>
                     </td>
-
                 </tr>
                 @empty
                 <tr>
@@ -148,7 +136,14 @@
         </table>
     </div>
 
-    @include('admin.partials.pagination', ['paginator' => $reviews, 'label' => 'penilaian'])
+    @if($reviews->hasPages())
+    <div class="px-6 py-4 border-t border-gray-100 flex items-center justify-between">
+        <p class="text-xs text-gray-400">
+            Menampilkan {{ $reviews->firstItem() }}–{{ $reviews->lastItem() }} dari {{ $reviews->total() }} penilaian
+        </p>
+        {{ $reviews->links() }}
+    </div>
+    @endif
 
 </div>
 
