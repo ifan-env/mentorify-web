@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
 class TutorRegistration extends Model
@@ -12,7 +11,7 @@ class TutorRegistration extends Model
         'status',
         'rejection_reason',
         'cv',
-        'keahlian'
+        'keahlian',
     ];
 
     protected $attributes = [

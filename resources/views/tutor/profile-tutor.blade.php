@@ -55,25 +55,27 @@
                     {{-- Profile Card --}}
                     <div class="bg-white rounded-[24px] p-[32px] flex items-center gap-[32px] shadow-sm border border-gray-100 w-full">
                         <div class="relative">
-                            <div class="w-[140px] h-[140px] rounded-full overflow-hidden border-4 border-[#F3E8FF] bg-gray-50 flex items-center justify-center">
-                                <svg class="w-[60px] h-[60px] text-gray-200" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-                                </svg>
+                            <div class="w-[140px] h-[140px] rounded-full overflow-hidden border-4 border-[#F3E8FF] flex items-center justify-center shadow-inner {{ $user->avatar ? 'bg-gray-50' : 'bg-gradient-to-br from-[#7C3AED] to-[#4F46E5]' }}">
+                                @if($user->avatar)
+                                    <img src="{{ asset('storage/' . $user->avatar) }}" alt="{{ $user->name }}" class="w-full h-full object-cover">
+                                @else
+                                    <span class="font-['Sora'] text-[48px] font-bold text-white uppercase select-none">{{ strtoupper(substr($user->name, 0, 1)) }}</span>
+                                @endif
                             </div>
-                            <button class="absolute bottom-[4px] right-[4px] w-[36px] h-[36px] bg-[#6D28D9] rounded-full flex items-center justify-center text-white border-4 border-white shadow-md">
+                            <a href="{{ route('tutor.settings') }}" class="absolute bottom-[4px] right-[4px] w-[36px] h-[36px] bg-[#6D28D9] rounded-full flex items-center justify-center text-white border-4 border-white shadow-md hover:bg-[#5B21B6] hover:scale-105 transition-all">
                                 <svg class="w-[16px] h-[16px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                                     <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
                                     <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
                                 </svg>
-                            </button>
+                            </a>
                         </div>
                         <div class="flex-1">
                             <div class="flex items-center justify-between mb-[8px]">
                                 <h2 class="font-['Sora'] text-[28px] font-bold text-gray-900">{{ $user->name }}</h2>
                                 <div class="flex items-center gap-[6px]">
                                     <span class="text-yellow-400 text-[20px]">★</span>
-                                    <span class="font-bold text-gray-900 text-[18px]">{{ number_format($tutorProfile->rating ?? 0, 1) }}</span>
-                                    <span class="text-gray-400 text-[14px] font-medium">(0 reviews)</span>
+                                    <span class="font-bold text-gray-900 text-[18px]">{{ number_format($rating ?? 0, 1) }}</span>
+                                    <span class="text-gray-400 text-[14px] font-medium">({{ $reviewCount ?? 0 }} reviews)</span>
                                 </div>
                             </div>
                             <div class="flex items-center gap-[8px] text-gray-500 mb-[24px] font-medium">
@@ -90,15 +92,16 @@
                 <div class="grid grid-cols-[1fr_320px] gap-[24px]">
                     
                     {{-- About Me Card --}}
-                    <div class="bg-white rounded-[24px] p-[32px] shadow-sm border border-gray-100 relative">
-                        <a href="{{ route('tutor.settings') }}" class="absolute top-[32px] right-[32px] text-[#6D28D9]">
+                    <div class="bg-white rounded-[24px] p-[32px] shadow-sm border border-gray-100 relative overflow-hidden">
+                        <a href="{{ route('tutor.settings') }}" class="absolute top-[32px] right-[32px] text-[#6D28D9] hover:scale-110 transition-transform">
                             <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
                                 <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
                             </svg>
                         </a>
                         <h3 class="font-bold text-[20px] text-gray-900 mb-[16px]">About Me</h3>
-                        <p class="text-gray-600 leading-relaxed text-[15px] font-medium">
+                        
+                        <p class="text-gray-600 leading-relaxed text-[15px] font-medium break-words whitespace-pre-wrap">
                             {{ $tutorProfile->bio ?? 'No description provided.' }}
                         </p>
                     </div>
@@ -108,19 +111,12 @@
                         <div class="text-[12px] font-bold text-gray-400 uppercase tracking-[1px] mb-[8px]">Price per lesson</div>
                         <div class="font-['Sora'] text-[42px] font-bold text-[#6D28D9] mb-[4px]">Rp{{ number_format($tutorProfile->price_per_session ?? 0, 0, ',', '.') }}</div>
                         <div class="text-[13px] text-gray-400 font-medium mb-[20px]">per lesson</div>
-                        <div class="bg-gray-100 text-gray-400 px-[20px] py-[8px] rounded-full text-[12px] font-bold flex items-center gap-[6px]">
-                            <svg class="w-[14px] h-[14px]" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                            </svg>
-                            Not Verified
-                        </div>
                     </div>
 
                 </div>
 
                 {{-- Bottom Section: Education, Experience, Contact --}}
                 <div class="grid grid-cols-3 gap-[24px]">
-                    
                     {{-- Education --}}
                     <div class="bg-white rounded-[24px] p-[32px] shadow-sm border border-gray-100">
                         <div class="flex items-center gap-[12px] mb-[24px]">
@@ -132,8 +128,16 @@
                             </div>
                             <h3 class="font-bold text-[18px] text-gray-900">Education</h3>
                         </div>
-                        <div class="flex flex-col gap-[20px]">
-                            <p class="text-[13px] text-gray-600 font-medium">{{ $tutorProfile->education ?? 'No education history added.' }}</p>
+                        <div class="flex flex-col gap-[8px]">
+                            @forelse($tutorProfile->education ?? [] as $edu)
+                                <p class="text-[13px] text-gray-600 font-medium">
+                                    {{ $edu['institution'] ?? '-' }}
+                                </p>
+                            @empty
+                                <p class="text-[13px] text-gray-600 font-medium">
+                                    No education history added.
+                                </p>
+                            @endforelse
                         </div>
                     </div>
 
@@ -148,8 +152,19 @@
                             </div>
                             <h3 class="font-bold text-[18px] text-gray-900">Experience</h3>
                         </div>
-                        <div class="flex flex-col gap-[20px]">
-                            <p class="text-[13px] text-gray-600 font-medium">{{ $tutorProfile->experience ?? 'No experience history added.' }}</p>
+                        <div class="flex flex-col gap-[8px]">
+                            @forelse($tutorProfile->experience ?? [] as $exp)
+                                <p class="text-[13px] text-gray-600 font-medium">
+                                    {{ $exp['position'] ?? '' }}
+                                    @if(!empty($exp['company']))
+                                        - {{ $exp['company'] }}
+                                    @endif
+                                </p>
+                            @empty
+                                <p class="text-[13px] text-gray-600 font-medium">
+                                    No experience history added.
+                                </p>
+                            @endforelse
                         </div>
                     </div>
 
