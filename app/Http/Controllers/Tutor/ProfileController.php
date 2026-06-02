@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Tutor;
 
 use App\Http\Controllers\Controller;
+
 use App\Http\Requests\ProfileUpdateRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -59,34 +60,19 @@ class ProfileController extends Controller
 
         return Redirect::to('/');
     }
-
     public function showTutorProfile(Request $request): View
     {
         $user = $request->user()->load('tutorProfile');
 
-        // Fetch review statistics
-        $reviewStats = \Illuminate\Support\Facades\DB::table('reviews')
-            ->join('bookings', 'reviews.booking_id', '=', 'bookings.id')
-            ->join('schedules', 'bookings.schedule_id', '=', 'schedules.id')
-            ->where('schedules.tutor_id', $user->id)
-            ->select(\Illuminate\Support\Facades\DB::raw('count(reviews.id) as review_count, avg(reviews.rating) as average_rating'))
-            ->first();
-
-        $rating = $reviewStats->average_rating ?? 0;
-        $reviewCount = $reviewStats->review_count ?? 0;
-
         return view('tutor.profile-tutor', [
             'user' => $user,
             'tutorProfile' => $user->tutorProfile,
-            'rating' => $rating,
-            'reviewCount' => $reviewCount,
         ]);
     }
 
     public function editTutorSettings(Request $request): View
     {
         $user = $request->user()->load('tutorProfile');
-
         return view('tutor.settings', [
             'user' => $user,
             'tutorProfile' => $user->tutorProfile,
@@ -106,7 +92,6 @@ class ProfileController extends Controller
             'price_per_session' => ['nullable', 'numeric', 'min:0'],
             'education' => ['nullable', 'string'],
             'experience' => ['nullable', 'string'],
-            'avatar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
         ]);
 
         if ($request->filled('password')) {
@@ -121,14 +106,6 @@ class ProfileController extends Controller
         }
 
         $user->fill($request->only(['name', 'email', 'phone', 'address']));
-
-        if ($request->hasFile('avatar')) {
-            if ($user->avatar) {
-                \Illuminate\Support\Facades\Storage::disk('public')->delete($user->avatar);
-            }
-            $path = $request->file('avatar')->store('avatars', 'public');
-            $user->avatar = $path;
-        }
 
         if ($user->isDirty('email')) {
             $user->email_verified_at = null;

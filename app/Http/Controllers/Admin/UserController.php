@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -14,8 +15,8 @@ class UserController extends Controller
     {
         $users = User::with('role')
             ->when($request->search, function ($q) use ($request) {
-                $q->where('name', 'like', '%'.$request->search.'%')
-                    ->orWhere('email', 'like', '%'.$request->search.'%');
+                $q->where('name', 'like', '%' . $request->search . '%')
+                  ->orWhere('email', 'like', '%' . $request->search . '%');
             })
             ->latest()
             ->paginate(10)
@@ -27,7 +28,7 @@ class UserController extends Controller
     //  SIMPAN DATA (CREATE)
     public function store(Request $request)
     {
-        $roleId = match ($request->role_id) {
+        $roleId = match($request->role_id) {
             'admin' => 1,
             'user' => 2,
             default => (int) $request->role_id
@@ -37,7 +38,7 @@ class UserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role_id' => $roleId,
+            'role_id' => $roleId
         ]);
 
         return redirect()->route('admin.pengguna.index');
@@ -47,7 +48,6 @@ class UserController extends Controller
     public function edit($id)
     {
         $user = User::findOrFail($id);
-
         return view('admin.edit', compact('user'));
     }
 
@@ -59,7 +59,7 @@ class UserController extends Controller
         $user->update([
             'name' => $request->name,
             'email' => $request->email,
-            'role_id' => (int) $request->role_id,
+            'role_id' => (int) $request->role_id
         ]);
 
         return redirect()->route('admin.pengguna.index');

@@ -93,43 +93,21 @@
         align-items: center;
     }
     .story-visual {
+        background: linear-gradient(135deg, var(--accent-light), rgba(176,136,222,0.06));
+        border: 1px solid rgba(176,136,222,0.2);
         border-radius: 24px;
         aspect-ratio: 4/3;
-        overflow: hidden;
-        position: relative;
-        box-shadow: 0 24px 64px rgba(0,0,0,0.14);
-    }
-    .story-visual img {
-        width: 100%; height: 100%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
-    }
-    .story-visual:hover img { transform: scale(1.04); }
-    .story-visual-overlay {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(to top, rgba(26,10,46,0.55) 0%, transparent 55%);
-        pointer-events: none;
-    }
-    .story-visual-caption {
-        position: absolute;
-        bottom: 20px; left: 20px;
-        display: flex; align-items: center; gap: 10px;
-        background: rgba(255,255,255,0.12);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(255,255,255,0.2);
-        border-radius: 12px;
-        padding: 10px 16px;
-    }
-    .story-visual-caption-icon {
-        width: 32px; height: 32px;
-        background: var(--accent); border-radius: 8px;
         display: flex; align-items: center; justify-content: center;
-        flex-shrink: 0;
+        flex-direction: column; gap: 16px;
     }
-    .story-visual-caption span {
-        font-size: 13px; font-weight: 600; color: #fff;
+    .story-visual-icon {
+        width: 72px; height: 72px;
+        background: var(--accent); border-radius: 20px;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .story-visual span {
+        font-size: 14px; color: var(--text-muted);
+        font-weight: 500;
     }
     .story-text p {
         font-size: 16px; color: var(--text-muted);
@@ -166,7 +144,7 @@
     /* ── TEAM ── */
     .team-grid {
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 28px;
         margin-top: 48px;
     }
@@ -224,12 +202,10 @@
         .stat-item:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
         .story-grid { grid-template-columns: 1fr; gap: 40px; }
         .story-visual { aspect-ratio: 16/7; }
-        .values-grid { grid-template-columns: repeat(2, 1fr); }
-        .team-grid { grid-template-columns: repeat(3, 1fr); }
+        .values-grid, .team-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 480px) {
-        .values-grid { grid-template-columns: 1fr; }
-        .team-grid { grid-template-columns: repeat(2, 1fr); }
+        .values-grid, .team-grid { grid-template-columns: 1fr; }
         .stats-inner { grid-template-columns: repeat(2, 1fr); }
     }
 </style>
@@ -275,20 +251,12 @@
     <div class="container">
         <div class="story-grid">
             <div class="story-visual">
-                <img
-                    src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=720&q=80"
-                    alt="Tim Mentorify belajar bersama"
-                    loading="lazy"
-                >
-                <div class="story-visual-overlay"></div>
-                <div class="story-visual-caption">
-                    <div class="story-visual-caption-icon">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-                        </svg>
-                    </div>
-                    <span>Lahir dari semangat belajar</span>
+                <div class="story-visual-icon">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                    </svg>
                 </div>
+                <span>Lahir dari semangat belajar</span>
             </div>
             <div class="story-text">
                 <p class="section-eyebrow">Cerita Kami</p>
@@ -350,28 +318,23 @@
         </div>
         <div class="team-grid">
             <div class="team-card">
-                <div class="team-avatar" style="background: linear-gradient(135deg, #B088DE, #9B6FCC);">N</div>
-                <h4>Nurul Hidayah</h4>
+                <div class="team-avatar" style="background: linear-gradient(135deg, #B088DE, #9B6FCC);">R</div>
+                <h4>Rizky Aditya</h4>
                 <p>Co-Founder & CEO</p>
             </div>
             <div class="team-card">
-                <div class="team-avatar" style="background: linear-gradient(135deg, #60a5fa, #3b82f6);">N</div>
-                <h4>Nur Romadhani</h4>
+                <div class="team-avatar" style="background: linear-gradient(135deg, #60a5fa, #3b82f6);">S</div>
+                <h4>Sari Dewi</h4>
                 <p>Co-Founder & CTO</p>
             </div>
             <div class="team-card">
-                <div class="team-avatar" style="background: linear-gradient(135deg, #f472b6, #ec4899);">A</div>
-                <h4>Achmad Ivan</h4>
+                <div class="team-avatar" style="background: linear-gradient(135deg, #f472b6, #ec4899);">M</div>
+                <h4>Muhammad Fajar</h4>
                 <p>Head of Product</p>
             </div>
             <div class="team-card">
-                <div class="team-avatar" style="background: linear-gradient(135deg, #34d399, #10b981);">I</div>
-                <h4>Iqdabil Gynasti</h4>
-                <p>Head of Engineering</p>
-            </div>
-            <div class="team-card">
-                <div class="team-avatar" style="background: linear-gradient(135deg, #fb923c, #f97316);">H</div>
-                <h4>Hafiz Fikri</h4>
+                <div class="team-avatar" style="background: linear-gradient(135deg, #34d399, #10b981);">A</div>
+                <h4>Anisa Pratiwi</h4>
                 <p>Head of Tutor Quality</p>
             </div>
         </div>

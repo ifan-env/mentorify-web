@@ -285,45 +285,18 @@
         html.dark .carousel-btn:hover { background: rgba(176,136,222,0.18); border-color: rgba(176,136,222,0.35); color: #e9d5ff; }
 
         /* How section */
-        html.dark .how-step { background: var(--surface); border-color: var(--border); }
-        html.dark .how-step:hover { box-shadow: 0 24px 60px rgba(176,136,222,0.12); border-color: rgba(176,136,222,0.3); }
-        html.dark .how-step-icon { background: linear-gradient(135deg, rgba(176,136,222,0.2), rgba(176,136,222,0.08)); border-color: rgba(176,136,222,0.2); }
-        html.dark .how-step-link { color: #c084fc; }
+        html.dark .how-step { background: var(--surface); }
+        html.dark .how-step:hover { box-shadow: 0 16px 40px rgba(0,0,0,0.35); }
+        html.dark .how-step-num { background: rgba(176,136,222,0.15); color: #c084fc; }
 
         /* Why section */
-        html.dark .why-card { background: var(--surface); border-color: var(--border); }
-        html.dark .why-card:hover { box-shadow: 0 16px 48px rgba(0,0,0,0.35); }
-        html.dark .why-card:nth-child(1) { --why-icon-bg: rgba(176,136,222,0.15); }
-        html.dark .why-card:nth-child(2) { --why-icon-bg: rgba(96,165,250,0.15); }
-        html.dark .why-card:nth-child(3) { --why-icon-bg: rgba(52,211,153,0.15); }
-        html.dark .why-card:nth-child(4) { --why-icon-bg: rgba(245,158,11,0.15); }
-        html.dark .why-header-desc { color: var(--text-muted); }
-
-        /* Tutor CTA */
-        html.dark .tutor-cta-note { color: rgba(255,255,255,0.28); }
+        html.dark .why-card { background: var(--surface2); }
+        html.dark .why-card-icon { background: rgba(176,136,222,0.15); }
+        html.dark .why-card:hover { box-shadow: 0 12px 32px rgba(0,0,0,0.35); }
 
         /* FAQ & Pricing (jika ada) */
         html.dark .faq-item { background: var(--surface); border-color: var(--border); }
         html.dark .pricing-card { background: var(--surface); border-color: var(--border); }
-
-        /* ── Light mode: dropdown eksplisit ── */
-        html:not(.dark) .nav-avatar { color: #7c3aed; background: rgba(176,136,222,0.12); border-color: rgba(176,136,222,0.3); }
-        html:not(.dark) .profile-dropdown { background: #ffffff !important; border-color: rgba(0,0,0,0.08) !important; box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 12px 40px rgba(0,0,0,0.12); }
-        html:not(.dark) .dd-user-name { color: #1a1a1a !important; }
-        html:not(.dark) .dd-user-email { color: #9ca3af !important; }
-        html:not(.dark) .dd-avatar-inner { background: #e8e8e8 !important; color: #555 !important; }
-        html:not(.dark) .dd-item { color: #1a1a1a !important; }
-        html:not(.dark) .dd-item:hover { background: #f3f4f6 !important; }
-        html:not(.dark) .dd-item-icon { color: #374151 !important; }
-        html:not(.dark) .dd-item.danger { color: #dc2626 !important; }
-        html:not(.dark) .dd-item.danger:hover { background: #fef2f2 !important; }
-        html:not(.dark) .dd-item.danger .dd-item-icon { color: #dc2626 !important; }
-        html:not(.dark) .dd-divider { background: #f0f0f0 !important; }
-        html:not(.dark) .dd-item-badge.gray { background: #f3f4f6 !important; color: #6b7280 !important; border-color: #e5e7eb !important; }
-        html:not(.dark) .dd-item-badge.green { background: rgba(176,136,222,0.15) !important; color: #9B6FCC !important; }
-        html:not(.dark) .nav-lang-dropdown { background: #ffffff !important; border-color: rgba(0,0,0,0.08) !important; box-shadow: 0 8px 28px rgba(0,0,0,0.12); }
-        html:not(.dark) .nav-lang-option { color: #0a0a0a !important; }
-        html:not(.dark) .nav-lang-option:hover { background: rgba(0,0,0,0.04) !important; }
 
         /* â”€â”€ HERO â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .hero-wrapper {
@@ -2171,180 +2144,90 @@
         .trusted-logo:hover { opacity: 0.9; }
 
         /* â”€â”€ HOW IT WORKS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-        /* ── CARA KERJA ── */
         .how-section {
-            padding: 96px 0;
+            padding: 80px 0;
             background: var(--bg);
-            position: relative;
-            overflow: hidden;
         }
 
         .how-inner {
             max-width: 1100px;
             margin: 0 auto;
             padding: 0 24px;
-            position: relative;
-            z-index: 1;
         }
 
         .how-header {
             text-align: center;
-            margin-bottom: 64px;
+            margin-bottom: 52px;
         }
 
         .how-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
             font-size: 12px;
             font-weight: 700;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
             color: #B088DE;
-            margin-bottom: 14px;
-        }
-
-        .how-eyebrow::before, .how-eyebrow::after {
-            content: '';
-            width: 24px;
-            height: 1px;
-            background: rgba(176,136,222,0.5);
+            margin-bottom: 10px;
         }
 
         .how-title {
-            font-size: clamp(28px, 4vw, 40px);
+            font-size: clamp(26px, 4vw, 36px);
             font-weight: 800;
-            letter-spacing: -0.035em;
+            letter-spacing: -0.03em;
             color: var(--text);
-            line-height: 1.1;
+            line-height: 1.15;
         }
 
         .how-steps {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            position: relative;
-        }
-
-        .how-steps::before {
-            content: '';
-            position: absolute;
-            top: 50px;
-            left: calc(33.33% - 28px);
-            right: calc(33.33% - 28px);
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(176,136,222,0.4) 20%, rgba(176,136,222,0.4) 80%, transparent);
-            z-index: 0;
-            pointer-events: none;
+            gap: 20px;
         }
 
         .how-step {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 22px;
-            padding: 36px 28px 32px;
-            position: relative;
-            z-index: 1;
-            overflow: hidden;
-            transition: transform 0.3s cubic-bezier(0.22,1,0.36,1),
-                        box-shadow 0.3s, border-color 0.3s;
-        }
-
-        .how-step::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 22px;
-            opacity: 0;
-            background: linear-gradient(135deg, rgba(176,136,222,0.06) 0%, transparent 60%);
-            transition: opacity 0.3s;
+            border-radius: 20px;
+            padding: 32px 26px;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .how-step:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 24px 60px rgba(176,136,222,0.18);
-            border-color: rgba(176,136,222,0.35);
+            transform: translateY(-5px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.07);
         }
 
-        .how-step:hover::after { opacity: 1; }
-
-        .how-step-bg-num {
-            position: absolute;
-            top: -12px;
-            right: 18px;
-            font-size: 96px;
-            font-weight: 900;
-            letter-spacing: -0.05em;
-            line-height: 1;
-            background: linear-gradient(135deg, rgba(176,136,222,0.14), rgba(176,136,222,0.03));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            pointer-events: none;
-            user-select: none;
-            transition: opacity 0.3s;
-        }
-
-        .how-step:hover .how-step-bg-num { opacity: 0.6; }
-
-        .how-step-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 15px;
-            background: linear-gradient(135deg, rgba(176,136,222,0.2), rgba(176,136,222,0.08));
-            border: 1px solid rgba(176,136,222,0.2);
+        .how-step-num {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(176,136,222,0.12);
+            color: #B088DE;
+            font-size: 17px;
+            font-weight: 800;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #B088DE;
-            margin-bottom: 22px;
-            position: relative;
-            z-index: 1;
-            transition: background 0.3s, transform 0.3s;
-        }
-
-        .how-step:hover .how-step-icon {
-            background: linear-gradient(135deg, rgba(176,136,222,0.35), rgba(176,136,222,0.15));
-            transform: scale(1.08);
+            margin-bottom: 20px;
         }
 
         .how-step h3 {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
             color: var(--text);
             margin-bottom: 10px;
             letter-spacing: -0.02em;
-            position: relative; z-index: 1;
         }
 
         .how-step p {
             font-size: 14px;
             color: var(--text-muted);
-            line-height: 1.7;
-            position: relative; z-index: 1;
+            line-height: 1.65;
         }
 
-        .how-step-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            margin-top: 18px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #B088DE;
-            opacity: 0;
-            transform: translateY(6px);
-            transition: opacity 0.3s, transform 0.3s;
-            position: relative; z-index: 1;
-        }
-
-        .how-step:hover .how-step-link { opacity: 1; transform: none; }
-
-        /* ── MENGAPA MENTORIFY ── */
+        /* â”€â”€ WHY MENTORIFY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .why-section {
-            padding: 96px 0;
+            padding: 80px 0;
             background: var(--surface);
-            position: relative;
         }
 
         .why-inner {
@@ -2354,21 +2237,8 @@
         }
 
         .why-header {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 24px;
+            text-align: center;
             margin-bottom: 48px;
-            flex-wrap: wrap;
-        }
-
-        .why-header-left {}
-
-        .why-header-desc {
-            font-size: 15px;
-            color: var(--text-muted);
-            max-width: 320px;
-            line-height: 1.6;
         }
 
         .why-grid {
@@ -2380,103 +2250,46 @@
         .why-card {
             background: var(--bg);
             border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 28px 28px;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s cubic-bezier(0.22,1,0.36,1),
-                        box-shadow 0.3s, border-color 0.3s;
-        }
-
-        .why-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            border-radius: 20px 20px 0 0;
-            background: var(--why-accent, rgba(176,136,222,0.5));
-            opacity: 0;
-            transition: opacity 0.3s;
+            border-radius: 18px;
+            padding: 26px 26px;
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .why-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 16px 48px rgba(0,0,0,0.09);
-            border-color: var(--why-accent-border, rgba(176,136,222,0.3));
-        }
-
-        .why-card:hover::before { opacity: 1; }
-
-        .why-card-top {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            margin-bottom: 16px;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.07);
         }
 
         .why-card-icon {
-            width: 50px;
-            height: 50px;
-            border-radius: 14px;
-            background: var(--why-icon-bg, rgba(176,136,222,0.12));
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(176,136,222,0.12);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            color: var(--why-icon-color, #B088DE);
-            transition: transform 0.3s;
-        }
-
-        .why-card:hover .why-card-icon { transform: scale(1.1) rotate(-3deg); }
-
-        .why-card-num {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--why-accent-border, rgba(176,136,222,0.6));
-            letter-spacing: 0.04em;
+            color: #B088DE;
         }
 
         .why-card h3 {
-            font-size: 17px;
+            font-size: 15.5px;
             font-weight: 700;
             color: var(--text);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             letter-spacing: -0.02em;
         }
 
         .why-card p {
-            font-size: 14px;
+            font-size: 13.5px;
             color: var(--text-muted);
-            line-height: 1.65;
+            line-height: 1.6;
         }
 
-        /* Card accent colors */
-        .why-card:nth-child(1) {
-            --why-accent: linear-gradient(90deg, #B088DE, #9B6FCC);
-            --why-accent-border: rgba(176,136,222,0.4);
-            --why-icon-bg: rgba(176,136,222,0.12);
-            --why-icon-color: #B088DE;
-        }
-        .why-card:nth-child(2) {
-            --why-accent: linear-gradient(90deg, #60a5fa, #3b82f6);
-            --why-accent-border: rgba(96,165,250,0.4);
-            --why-icon-bg: rgba(96,165,250,0.12);
-            --why-icon-color: #60a5fa;
-        }
-        .why-card:nth-child(3) {
-            --why-accent: linear-gradient(90deg, #34d399, #10b981);
-            --why-accent-border: rgba(52,211,153,0.4);
-            --why-icon-bg: rgba(52,211,153,0.12);
-            --why-icon-color: #34d399;
-        }
-        .why-card:nth-child(4) {
-            --why-accent: linear-gradient(90deg, #f59e0b, #d97706);
-            --why-accent-border: rgba(245,158,11,0.4);
-            --why-icon-bg: rgba(245,158,11,0.12);
-            --why-icon-color: #f59e0b;
-        }
-
-        /* ── TUTOR CTA ── */
+        /* â”€â”€ TUTOR CTA â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .tutor-cta-section {
             padding: 80px 0;
             background: var(--bg);
@@ -2489,192 +2302,67 @@
         }
 
         .tutor-cta-card {
-            background: linear-gradient(135deg, #1a0f2e 0%, #2d1f47 50%, #1a0f2e 100%);
-            border-radius: 28px;
-            padding: 60px 56px;
-            display: grid;
-            grid-template-columns: 1fr auto;
+            background: linear-gradient(140deg, #2d1f47 0%, #1e1230 100%);
+            border-radius: 24px;
+            padding: 56px 52px;
+            display: flex;
             align-items: center;
-            gap: 48px;
+            justify-content: space-between;
+            gap: 32px;
             position: relative;
             overflow: hidden;
-            border: 1px solid rgba(176,136,222,0.15);
-            box-shadow: 0 0 0 1px rgba(176,136,222,0.08), 0 32px 80px rgba(0,0,0,0.3);
         }
 
-        /* Dot grid */
         .tutor-cta-card::before {
             content: '';
             position: absolute;
             inset: 0;
-            background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
-            background-size: 24px 24px;
+            background-image: radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px);
+            background-size: 22px 22px;
             pointer-events: none;
         }
 
-        /* Aurora orbs inside card */
-        .tutor-cta-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(60px);
-            pointer-events: none;
-        }
+        .tutor-cta-text { position: relative; }
 
-        .tutor-cta-orb-1 {
-            width: 300px; height: 300px;
-            background: radial-gradient(circle, rgba(176,136,222,0.28) 0%, transparent 70%);
-            top: -80px; left: -60px;
-            animation: ctaOrb1 8s ease-in-out infinite alternate;
-        }
-
-        .tutor-cta-orb-2 {
-            width: 200px; height: 200px;
-            background: radial-gradient(circle, rgba(99,102,241,0.22) 0%, transparent 70%);
-            bottom: -60px; right: 200px;
-            animation: ctaOrb2 10s ease-in-out infinite alternate;
-        }
-
-        @keyframes ctaOrb1 {
-            from { transform: translate(0,0) scale(1); }
-            to   { transform: translate(30px,20px) scale(1.1); }
-        }
-        @keyframes ctaOrb2 {
-            from { transform: translate(0,0); }
-            to   { transform: translate(-20px,-15px); }
-        }
-
-        .tutor-cta-content { position: relative; z-index: 1; }
-
-        .tutor-cta-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: rgba(176,136,222,0.9);
-            margin-bottom: 16px;
-        }
-
-        .tutor-cta-eyebrow-dot {
-            width: 6px; height: 6px;
-            border-radius: 50%;
-            background: #B088DE;
-            box-shadow: 0 0 8px rgba(176,136,222,0.7);
-            animation: badgePulse 2s ease-in-out infinite;
-        }
-
-        .tutor-cta-content h2 {
-            font-size: clamp(24px, 3.5vw, 38px);
-            font-weight: 800;
-            color: #fff;
-            letter-spacing: -0.04em;
-            line-height: 1.1;
-            margin-bottom: 14px;
-        }
-
-        .tutor-cta-content p {
-            font-size: 15px;
-            color: rgba(255,255,255,0.52);
-            max-width: 420px;
-            line-height: 1.7;
-            margin-bottom: 28px;
-        }
-
-        .tutor-cta-stats {
-            display: flex;
-            gap: 28px;
-            flex-wrap: wrap;
-        }
-
-        .tutor-cta-stat {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .tutor-cta-stat-num {
-            font-size: 22px;
+        .tutor-cta-text h2 {
+            font-size: clamp(22px, 3.5vw, 32px);
             font-weight: 800;
             color: #fff;
             letter-spacing: -0.03em;
-            line-height: 1;
+            margin-bottom: 10px;
         }
 
-        .tutor-cta-stat-label {
-            font-size: 12px;
-            color: rgba(255,255,255,0.45);
-            font-weight: 500;
+        .tutor-cta-text p {
+            font-size: 15px;
+            color: rgba(255,255,255,0.58);
+            max-width: 380px;
+            line-height: 1.6;
         }
 
-        .tutor-cta-stat-divider {
-            width: 1px;
-            height: 36px;
-            background: rgba(255,255,255,0.1);
-            align-self: center;
-        }
-
-        .tutor-cta-right {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
-            flex-shrink: 0;
-        }
+        .tutor-cta-action { flex-shrink: 0; position: relative; }
 
         .tutor-cta-btn {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            background: linear-gradient(135deg, #B088DE, #9166cc);
+            gap: 8px;
+            background: #B088DE;
             color: #fff;
-            padding: 16px 32px;
-            border-radius: 14px;
+            padding: 14px 28px;
+            border-radius: 12px;
             font-size: 15px;
             font-weight: 700;
             text-decoration: none;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: background 0.18s, transform 0.15s;
             white-space: nowrap;
-            position: relative;
-            overflow: hidden;
         }
 
-        .tutor-cta-btn::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
-            opacity: 0;
-            transition: opacity 0.2s;
-        }
+        .tutor-cta-btn:hover { background: #9B6FCC; transform: translateY(-2px); }
 
-        .tutor-cta-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 36px rgba(176,136,222,0.5);
-        }
-
-        .tutor-cta-btn:hover::before { opacity: 1; }
-
-        .tutor-cta-note {
-            font-size: 12px;
-            color: rgba(255,255,255,0.32);
-            text-align: center;
-        }
-
-        /* ── RESPONSIVE ADDITIONS ── */
-        @media (max-width: 900px) {
-            .how-steps::before { display: none; }
-            .tutor-cta-card { grid-template-columns: 1fr; gap: 32px; padding: 44px 36px; }
-            .why-header { flex-direction: column; align-items: flex-start; }
-        }
+        /* â”€â”€ RESPONSIVE ADDITIONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         @media (max-width: 680px) {
             .how-steps { grid-template-columns: 1fr; }
             .why-grid  { grid-template-columns: 1fr; }
-            .tutor-cta-card { padding: 36px 26px; }
-            .tutor-cta-stats { gap: 20px; }
+            .tutor-cta-card { flex-direction: column; padding: 36px 26px; }
             .hero-stats { gap: 24px; }
         }
     </style>
@@ -2726,22 +2414,6 @@
             @endguest
 
         @auth
-        <div style="position:relative;" id="nav-lang-wrap-auth">
-            <button class="nav-lang-btn" onclick="toggleLangMenu(event)">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                {{ strtoupper(app()->getLocale()) }}
-            </button>
-            <div class="nav-lang-dropdown" id="nav-lang-dropdown">
-                <a href="{{ route('lang.switch', 'id') }}" class="nav-lang-option">
-                    <span>🇮🇩</span> {{ __('Indonesian') }}
-                    @if(app()->getLocale() === 'id') <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> @endif
-                </a>
-                <a href="{{ route('lang.switch', 'en') }}" class="nav-lang-option">
-                    <span>🇬🇧</span> {{ __('English') }}
-                    @if(app()->getLocale() === 'en') <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> @endif
-                </a>
-            </div>
-        </div>
         <div class="nav-avatar-wrap">
             {{-- Tombol avatar --}}
             <div class="nav-avatar"
@@ -2787,7 +2459,7 @@
                     </a>
         
                     {{-- Pengaturan --}}
-                    <a href="{{ route('profile.edit') }}" class="dd-item">
+                    <a href="{{ route('tutor.settings') }}" class="dd-item">
                         <span class="dd-item-icon">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="3"/>
@@ -3145,121 +2817,79 @@
             <h2 class="how-title">Mulai belajar dalam 3 langkah mudah</h2>
         </div>
         <div class="how-steps reveal-stagger">
-
             <div class="how-step">
-                <span class="how-step-bg-num">01</span>
-                <div class="how-step-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                    </svg>
-                </div>
+                <div class="how-step-num">1</div>
                 <h3>Temukan Pengajar</h3>
                 <p>Cari pengajar berdasarkan keahlian, harga, dan ulasan dari pelajar lainnya yang telah berpengalaman.</p>
-                <span class="how-step-link">
-                    Lihat pengajar
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </span>
             </div>
-
             <div class="how-step">
-                <span class="how-step-bg-num">02</span>
-                <div class="how-step-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-                    </svg>
-                </div>
+                <div class="how-step-num">2</div>
                 <h3>Booking Sesi</h3>
                 <p>Pilih waktu yang sesuai dengan jadwalmu dan lakukan pembayaran dengan aman dan terpercaya.</p>
-                <span class="how-step-link">
-                    Cara booking
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </span>
             </div>
-
             <div class="how-step">
-                <span class="how-step-bg-num">03</span>
-                <div class="how-step-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="5 3 19 12 5 21 5 3"/>
-                    </svg>
-                </div>
+                <div class="how-step-num">3</div>
                 <h3>Mulai Belajar</h3>
                 <p>Ikuti sesi belajar langsung bersama pengajar pilihanmu dan raih target belajarmu lebih cepat.</p>
-                <span class="how-step-link">
-                    Mulai sekarang
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </span>
             </div>
-
         </div>
     </div>
+
 </div>
 
 <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• WHY MENTORIFY â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <div class="why-section">
     <div class="why-inner">
         <div class="why-header reveal reveal-up">
-            <div class="why-header-left">
-                <p class="how-eyebrow">Mengapa Mentorify</p>
-                <h2 class="how-title">Kenapa harus memilih kami</h2>
-            </div>
-            <p class="why-header-desc">Platform belajar modern dengan pengajar terbaik, proses aman, dan fleksibel sesuai hidupmu.</p>
+            <p class="how-eyebrow">Mengapa Mentorify</p>
+            <h2 class="how-title">Kenapa harus memilih kami</h2>
         </div>
         <div class="why-grid reveal-stagger">
-
             <div class="why-card">
-                <div class="why-card-top">
-                    <div class="why-card-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-                        </svg>
-                    </div>
-                    <span class="why-card-num">500+</span>
+                <div class="why-card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
                 </div>
-                <h3>Pengajar Terverifikasi</h3>
-                <p>Setiap pengajar melewati proses seleksi ketat untuk memastikan kualitas pembelajaran terbaik bagimu.</p>
+                <div>
+                    <h3>Pengajar Terverifikasi</h3>
+                    <p>Setiap pengajar melewati proses seleksi ketat untuk memastikan kualitas pembelajaran terbaik bagimu.</p>
+                </div>
             </div>
-
             <div class="why-card">
-                <div class="why-card-top">
-                    <div class="why-card-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                        </svg>
-                    </div>
-                    <span class="why-card-num">100%</span>
+                <div class="why-card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
                 </div>
-                <h3>Pembayaran Aman</h3>
-                <p>Uangmu terlindungi sepenuhnya. Dana baru diteruskan ke pengajar setelah sesi belajar selesai.</p>
+                <div>
+                    <h3>Pembayaran Aman</h3>
+                    <p>Uangmu terlindungi sepenuhnya. Dana baru diteruskan ke pengajar setelah sesi belajar selesai.</p>
+                </div>
             </div>
-
             <div class="why-card">
-                <div class="why-card-top">
-                    <div class="why-card-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-                        </svg>
-                    </div>
-                    <span class="why-card-num">24/7</span>
+                <div class="why-card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
                 </div>
-                <h3>Jadwal Fleksibel</h3>
-                <p>Belajar kapan saja sesuai jadwalmu. Pengajar kami tersedia di berbagai waktu dan zona.</p>
+                <div>
+                    <h3>Jadwal Fleksibel</h3>
+                    <p>Belajar kapan saja sesuai jadwalmu. Pengajar kami tersedia di berbagai waktu dan zona.</p>
+                </div>
             </div>
-
             <div class="why-card">
-                <div class="why-card-top">
-                    <div class="why-card-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                        </svg>
-                    </div>
-                    <span class="why-card-num">10K+</span>
+                <div class="why-card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
                 </div>
-                <h3>Komunitas Aktif</h3>
-                <p>Bergabung dengan ribuan pelajar aktif dan bangun koneksi bersama sesama pebelajar Indonesia.</p>
+                <div>
+                    <h3>Komunitas Aktif</h3>
+                    <p>Bergabung dengan ribuan pelajar aktif dan bangun koneksi bersama sesama pebelajar Indonesia.</p>
+                </div>
             </div>
-
         </div>
     </div>
 </div>
@@ -3268,42 +2898,17 @@
 <div class="tutor-cta-section reveal reveal-up">
     <div class="tutor-cta-inner">
         <div class="tutor-cta-card">
-            <div class="tutor-cta-orb tutor-cta-orb-1"></div>
-            <div class="tutor-cta-orb tutor-cta-orb-2"></div>
-
-            <div class="tutor-cta-content">
-                <div class="tutor-cta-eyebrow">
-                    <span class="tutor-cta-eyebrow-dot"></span>
-                    Untuk Para Pengajar
-                </div>
+            <div class="tutor-cta-text">
                 <h2>Punya keahlian yang ingin kamu bagikan?</h2>
                 <p>Bergabunglah sebagai pengajar di Mentorify dan mulai hasilkan pendapatan dari ilmu yang kamu miliki.</p>
-                <div class="tutor-cta-stats">
-                    <div class="tutor-cta-stat">
-                        <span class="tutor-cta-stat-num">Rp 5jt+</span>
-                        <span class="tutor-cta-stat-label">Rata-rata/Bulan</span>
-                    </div>
-                    <div class="tutor-cta-stat-divider"></div>
-                    <div class="tutor-cta-stat">
-                        <span class="tutor-cta-stat-num">500+</span>
-                        <span class="tutor-cta-stat-label">Pengajar Aktif</span>
-                    </div>
-                    <div class="tutor-cta-stat-divider"></div>
-                    <div class="tutor-cta-stat">
-                        <span class="tutor-cta-stat-num">4.9 ★</span>
-                        <span class="tutor-cta-stat-label">Rating Rata-rata</span>
-                    </div>
-                </div>
             </div>
-
-            <div class="tutor-cta-right">
+            <div class="tutor-cta-action">
                 <a href="{{ route('pengajar') }}" class="tutor-cta-btn">
-                    Mulai Mengajar
+                    Jadi Pengajar
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
                     </svg>
                 </a>
-                <p class="tutor-cta-note">Gratis bergabung · Tanpa biaya awal</p>
             </div>
         </div>
     </div>

@@ -14,39 +14,22 @@ class GoogleAuthController extends Controller
     // Mengarahkan user ke halaman login Google
     public function redirect()
     {
-        return Socialite::driver('google')
-            ->scopes([
-                'openid',
-                'profile',
-                'email',
-                'https://www.googleapis.com/auth/calendar'
-            ])
-            ->with([
-                'access_type' => 'offline',
-                'prompt' => 'consent'
-            ])
-            ->redirect();
+        return Socialite::driver('google')->redirect();
     }
 
     // Menangani kembalian data dari Google setelah user login
     public function callback()
     {
         try {
-            $googleUser = Socialite::driver('google')->stateless()->user();
-
-            dd([
-    'email' => $googleUser->getEmail(),
-    'token' => $googleUser->token,
-    'refreshToken' => $googleUser->refreshToken,
-]);
+            $googleUser = Socialite::driver('google')->user();
 
             // Cek apakah email ini sudah pernah terdaftar sebelumnya
             $user = User::where('email', $googleUser->getEmail())->first();
 
             if ($user) {
-                // Jika user sudah ada (misal sebelumnya daftar manual),
+                // Jika user sudah ada (misal sebelumnya daftar manual), 
                 // update google_id-nya agar akunnya terhubung
-                if (! $user->google_id) {
+                if (!$user->google_id) {
                     $user->update(['google_id' => $googleUser->getId()]);
                 }
                 Auth::login($user);
@@ -63,11 +46,8 @@ class GoogleAuthController extends Controller
                 Auth::login($user);
             }
 
-            if ($user->role_id == 1) {
-                return redirect()->route('admin.dashboard');
-            }
-
-            return redirect()->route('landing');
+            // Arahkan ke rute 'home' yang sudah punya "Polisi Lalu Lintas"
+            return redirect()->route('home');
         } catch (\Exception $e) {
             return redirect()->route('login')->with('error', 'Gagal terhubung dengan Google.');
         }

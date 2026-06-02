@@ -83,7 +83,7 @@
                 <td class="p-4">{{ $ebook->author ?? '-' }}</td>
 
                 <td class="p-4">
-                    <a href="{{ asset($ebook->file_path) }}"
+                    <a href="{{ asset('storage/' . $ebook->file_path) }}"
                     target="_blank"
                     class="text-purple-500 hover:underline">
                         Lihat File
@@ -106,7 +106,7 @@
                     </button>
 
                     <!-- Hapus -->
-                    <form id="deleteForm{{ $ebook->id }}" action="{{ route('admin.ebook.destroy', $ebook->id) }}" method="POST">
+                    <<form id="deleteForm{{ $ebook->id }}" action="{{ route('admin.ebook.destroy', $ebook->id) }}" method="POST">
 
                         @csrf
                         @method('DELETE')
