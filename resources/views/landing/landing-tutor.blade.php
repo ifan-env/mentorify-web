@@ -111,24 +111,6 @@
         html:not(.dark) .btn-outline { background:rgba(0,0,0,0.05); color:rgba(0,0,0,0.72); border-color:rgba(0,0,0,0.14); }
         html:not(.dark) .btn-outline:hover { background:rgba(0,0,0,0.09); color:#0a0a0a; }
 
-        /* ── Light mode: dropdown & nav eksplisit ── */
-        html:not(.dark) .nav-avatar { color: #7c3aed; background: rgba(176,136,222,0.12); border-color: rgba(176,136,222,0.3); }
-        html:not(.dark) .profile-dropdown { background: #ffffff !important; border-color: rgba(0,0,0,0.08) !important; box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 12px 40px rgba(0,0,0,0.12); }
-        html:not(.dark) .dd-user-name { color: #1a1a1a !important; }
-        html:not(.dark) .dd-user-email { color: #9ca3af !important; }
-        html:not(.dark) .dd-avatar-inner { background: #e8e8e8 !important; color: #555 !important; }
-        html:not(.dark) .dd-item { color: #1a1a1a !important; }
-        html:not(.dark) .dd-item:hover { background: #f3f4f6 !important; }
-        html:not(.dark) .dd-item-icon { color: #374151 !important; }
-        html:not(.dark) .dd-item.danger { color: #dc2626 !important; }
-        html:not(.dark) .dd-item.danger:hover { background: #fef2f2 !important; }
-        html:not(.dark) .dd-item.danger .dd-item-icon { color: #dc2626 !important; }
-        html:not(.dark) .dd-divider { background: #f0f0f0 !important; }
-        html:not(.dark) .dd-item-badge.gray { background: #f3f4f6 !important; color: #6b7280 !important; }
-        html:not(.dark) .nav-lang-dropdown { background: #ffffff !important; border-color: rgba(0,0,0,0.08) !important; box-shadow: 0 8px 28px rgba(0,0,0,0.12); }
-        html:not(.dark) .nav-lang-option { color: #0a0a0a !important; }
-        html:not(.dark) .nav-lang-option:hover { background: rgba(0,0,0,0.04) !important; }
-
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
 
@@ -527,7 +509,7 @@
         /* â”€â”€ FEATURES GRID â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .features-section {
             padding: 80px 0;
-            background: var(--bg);
+            background: #fff;
         }
 
         .features-heading {
@@ -639,7 +621,7 @@
 
         /* Inline UI illustrations */
         .ui-chat {
-            background: var(--bg);
+            background: #fff;
             border-radius: 12px;
             padding: 14px;
             width: 100%;
@@ -686,7 +668,7 @@
 
         /* Toggle UI for CONTROL */
         .ui-toggle-card {
-            background: var(--bg);
+            background: #fff;
             border-radius: 14px;
             padding: 16px;
             width: 100%;
@@ -837,7 +819,7 @@
         }
 
         .opp-card {
-            background: var(--bg);
+            background: #fff;
             border: 1px solid var(--border);
             border-radius: 14px;
             padding: 18px 20px;
@@ -910,7 +892,7 @@
         /* â”€â”€ TESTIMONIAL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .testi-section {
             padding: 80px 0;
-            background: var(--bg);
+            background: #fff;
         }
 
         .testi-heading {
@@ -1022,7 +1004,7 @@
             width: 40px; height: 40px;
             border-radius: 50%;
             border: 1.5px solid var(--border-strong);
-            background: var(--bg);
+            background: #fff;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -1220,7 +1202,7 @@
             border: 1px solid var(--border);
             border-radius: 14px;
             padding: 22px 24px;
-            background: var(--bg);
+            background: #fff;
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -1266,7 +1248,7 @@
         footer {
             border-top: 1px solid var(--border);
             padding: 40px 0 24px;
-            background: var(--bg);
+            background: #fff;
         }
 
         .footer-grid {
@@ -1421,58 +1403,6 @@
         .icon-moon { display:block; }
         html.dark .icon-sun { display:block; }
         html.dark .icon-moon { display:none; }
-
-        /* ── Dark mode: section & card overrides ── */
-
-        /* Bento cards */
-        html.dark .bento-card { background: var(--surface); border-color: var(--border); }
-        html.dark .bento-card:hover { box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
-        html.dark .bento-media-ui { background: var(--surface2); }
-        html.dark .ui-chat { background: var(--surface2); border-color: var(--border-strong); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
-        html.dark .ui-bubble.recv { background: var(--surface); color: var(--text); }
-        html.dark .ui-toggle-card { background: var(--surface2); border-color: var(--border-strong); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
-        html.dark .ui-toggle-label { color: var(--text-muted); }
-        html.dark .bento-title { color: var(--text); }
-        html.dark .bento-desc { color: var(--text-muted); }
-
-        /* Peluang (Opportunities) */
-        html.dark .opp-card { background: var(--surface); border-color: var(--border); }
-        html.dark .opp-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.35); border-color: var(--border-strong); }
-        html.dark .opp-avatars img { border-color: var(--surface); }
-
-        /* Testimonial */
-        html.dark .testi-card { background: var(--surface); border-color: var(--border); }
-        html.dark .testi-btn { background: var(--surface2); border-color: var(--border-strong); color: var(--text); }
-        html.dark .testi-btn:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
-        html.dark .testi-dot { background: var(--border-strong); }
-        html.dark .testi-dot.active { background: var(--text); }
-        html.dark .testi-quote { color: var(--text-muted); }
-        html.dark .testi-name { color: var(--text); }
-
-        /* Tab peluang */
-        html.dark .tab-btn { color: var(--text-muted); }
-        html.dark .tab-btn:hover { color: var(--text); }
-        html.dark .tab-btn.active { color: var(--text); border-bottom-color: var(--text); }
-        html.dark .tabs-wrapper { border-color: var(--border); }
-
-        /* Footer promo */
-        html.dark .promo-card { background: var(--surface); border-color: var(--border); }
-        html.dark .promo-icon { background: rgba(176,136,222,0.15); }
-        html.dark .promo-card h4 { color: var(--text); }
-        html.dark .promo-card p { color: var(--text-muted); }
-
-        /* Footer utama */
-        html.dark .footer-brand p { color: var(--text-muted); }
-        html.dark .footer-col h5 { color: var(--text); }
-        html.dark .footer-col ul li a { color: var(--text-muted); }
-        html.dark .footer-col ul li a:hover { color: var(--text); }
-        html.dark .footer-bottom p { color: var(--text-dim); }
-        html.dark .footer-social a { color: var(--text-dim); }
-        html.dark .footer-social a:hover { color: var(--text-muted); }
-
-        /* Smooth transition antar section: sembunyikan separator yg terlalu kontras */
-        html.dark .community-section { border-top-color: var(--border); }
-        html.dark .footer-promo { border-top-color: var(--border); }
 
         /* â”€â”€ PROFILE DROPDOWN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
@@ -1826,22 +1756,6 @@
             @endguest
 
         @auth
-        <div style="position:relative;" id="nav-lang-wrap-auth">
-            <button class="nav-lang-btn" onclick="toggleLangMenu(event)">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                {{ strtoupper(app()->getLocale()) }}
-            </button>
-            <div class="nav-lang-dropdown" id="nav-lang-dropdown">
-                <a href="{{ route('lang.switch', 'id') }}" class="nav-lang-option">
-                    <span>🇮🇩</span> {{ __('Indonesian') }}
-                    @if(app()->getLocale() === 'id') <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> @endif
-                </a>
-                <a href="{{ route('lang.switch', 'en') }}" class="nav-lang-option">
-                    <span>🇬🇧</span> {{ __('English') }}
-                    @if(app()->getLocale() === 'en') <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> @endif
-                </a>
-            </div>
-        </div>
         <div class="nav-avatar-wrap">
             {{-- Tombol avatar --}}
             <div class="nav-avatar"
@@ -1887,7 +1801,7 @@
                     </a>
         
                     {{-- Pengaturan --}}
-                    <a href="{{ route('profile.edit') }}" class="dd-item">
+                    <a href="{{ route('tutor.settings') }}" class="dd-item">
                         <span class="dd-item-icon">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="3"/>
@@ -2072,7 +1986,7 @@
 /* â”€â”€ FEATURES CARA KERJA â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .features-section {
     padding: 80px 0;
-    background: var(--bg);
+    background: #fff;
 }
 
 .features-heading {
