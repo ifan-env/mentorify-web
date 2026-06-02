@@ -85,6 +85,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/tutor/dashboard', [\App\Http\Controllers\Api\tutor\DashboardController::class, 'getStats']);
     Route::get('/tutor/schedule', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'getSchedules']);
     Route::post('/tutor/schedule', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'store']);
+    Route::put('/tutor/schedule/{id}', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'update']);
     Route::delete('/tutor/schedule/{id}', [\App\Http\Controllers\Api\tutor\ScheduleController::class, 'destroy']);
 
     // Checkout
