@@ -3,7 +3,9 @@
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\EbookController;
-use App\Http\Controllers\Admin\LandingController;
+use App\Http\Controllers\Admin\LandingController as AdminLandingController;
+use App\Http\Controllers\LandingController;
+use App\Http\Controllers\MateriController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\TutorController;
 use App\Http\Controllers\Admin\TutorRegistrationController;
@@ -33,6 +35,11 @@ use App\Services\GoogleMeetService;
 // 1. ZONA PUBLIK (Bisa diakses siapa saja tanpa login)
 // ==============================================================
 Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::get('/materi/search', [MateriController::class, 'search'])->name('materi.search');
+Route::get('/materi/search-page', function(\Illuminate\Http\Request $r) {
+    return redirect()->route('materi.search', ['q' => $r->get('q')]);
+})->name('materi.search.page');
+Route::get('/materi/{slug}', [MateriController::class, 'show'])->name('materi.show');
 Route::get('/jadi-pengajar', [LandingController::class, 'tutorLanding'])->name('pengajar');
 Route::view('/tentang-kami', 'landing.tentang-kami')->name('tentang-kami');
 Route::view('/karier', 'landing.karier')->name('karier');
@@ -173,7 +180,6 @@ Route::get('/admin/dompet', [WalletController::class, 'index'])->name('admin.wal
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth')->group(function () {
-    // Rute Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
