@@ -41,8 +41,8 @@
             <tbody>
                 @forelse($reviews as $review)
                 <tr class="border-b">
-                    <td class="p-4">{{ $review->user->name ?? '-' }}</td>
-                    <td class="p-4">{{ $review->tutor->name ?? '-' }}</td>
+                    <td class="p-4">{{ $review->booking->student->name ?? '-' }}</td>
+                    <td class="p-4">{{ $review->booking->schedule->tutor->name ?? '-' }}</td>
                     <td class="p-4 text-yellow-500">
                         {{ str_repeat('⭐', $review->rating) }}
                     </td>
@@ -51,9 +51,21 @@
                         {{ \Carbon\Carbon::parse($review->created_at)->format('d M Y') }}
                     </td>
                     <td class="p-4">
-                        <button class="bg-red-500 text-white px-3 py-1 rounded">
-                            Hapus
-                        </button>
+                        <form
+                            action="{{ route('admin.rating.delete', $review->id) }}"
+                            method="POST"
+                            onsubmit="return confirm('Yakin ingin menghapus review ini?')"
+                        >
+                            @csrf
+                            @method('DELETE')
+
+                            <button
+                                type="submit"
+                                class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
+                            >
+                                Hapus
+                            </button>
+                        </form>
                     </td>
                 </tr>
                 @empty

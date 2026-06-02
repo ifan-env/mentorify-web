@@ -39,7 +39,7 @@ class UserController extends Controller
             'role_id' => $roleId,
         ]);
 
-        return redirect()->route('admin.pengguna');
+        return redirect()->route('admin.pengguna.index');
     }
 
     //  AMBIL DATA UNTUK EDIT
@@ -61,7 +61,7 @@ class UserController extends Controller
             'role_id' => (int) $request->role_id,
         ]);
 
-        return redirect()->route('admin.pengguna');
+        return redirect()->route('admin.pengguna.index');
     }
 
     //  HAPUS DATA
@@ -69,6 +69,6 @@ class UserController extends Controller
     {
         User::findOrFail($id)->delete();
 
-        return redirect()->route('admin.pengguna');
+        return redirect()->route('admin.pengguna.index');
     }
 }
