@@ -131,7 +131,7 @@ class TutorOnboardingController extends Controller
             'education' => $education,
             'certifications' => $certifications,
             'portfolio_links' => $portfolioLinks,
-            'status' => 'pending',
+            'status' => 'approved',
         ];
 
         // Hanya update avatar jika user mengunggah file baru
