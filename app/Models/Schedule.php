@@ -19,4 +19,9 @@ class Schedule extends Model
     {
         return $this->belongsTo(User::class, 'tutor_id');
     }
+
+    public function booking()
+    {
+        return $this->hasOne(Booking::class);
+    }
 }
