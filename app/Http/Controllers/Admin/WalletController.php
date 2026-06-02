@@ -20,16 +20,22 @@ class WalletController extends Controller
         // Hanya transaksi sukses / paid
         $totalTransaksi = Transaction::where('status', 'paid')->count();
 
-        // Ambil data transaksi terbaru + relasi tutor
+        // Data transaksi
         $transactions = Transaction::with('tutor')
             ->latest('created_at')
+            ->paginate(10);
+
+        // Data withdrawal
+        $withdrawals = Withdrawal::with('user')
+            ->latest()
             ->paginate(10);
 
         return view('admin.wallet', compact(
             'totalSaldo',
             'pending',
             'totalTransaksi',
-            'transactions'
+            'transactions',
+            'withdrawals'
         ));
     }
 }

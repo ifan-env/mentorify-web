@@ -190,6 +190,115 @@
         {{ $transactions->links() }}
     </div>
 
+    <!-- Daftar Withdrawal -->
+    <div class="mt-8">
+
+        <h2 class="text-2xl font-bold text-purple-600 mb-4">
+            Daftar Penarikan Dana
+        </h2>
+
+        <div class="bg-white rounded-xl shadow overflow-hidden">
+
+            <table class="w-full text-left">
+
+                <thead class="bg-purple-50 text-gray-700">
+                    <tr>
+                        <th class="p-4">Pengajar</th>
+                        <th class="p-4">Rekening</th>
+                        <th class="p-4">Metode</th>
+                        <th class="p-4">Nominal</th>
+                        <th class="p-4">Status</th>
+                        <th class="p-4">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                @forelse($withdrawals as $withdrawal)
+
+                    <tr class="border-t">
+
+                        <td class="p-4">
+                            {{ $withdrawal->user->name ?? '-' }}
+                        </td>
+
+                        <td class="p-4">
+                            {{ $withdrawal->account_number }}
+                        </td>
+
+                        <td class="p-4">
+                            {{ $withdrawal->method }}
+                        </td>
+
+                        <td class="p-4">
+                            Rp {{ number_format($withdrawal->final_amount,0,',','.') }}
+                        </td>
+
+                        <td class="p-4">
+
+                            @if($withdrawal->status == 'pending')
+                                <span class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full text-sm font-semibold">
+                                    Menunggu
+                                </span>
+
+                                @elseif($withdrawal->status == 'approved')
+                                <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-semibold">
+                                    Dibayar
+                                </span>
+
+                            @else
+                                <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm font-semibold">
+                                    Ditolak
+                                </span>
+                            @endif
+
+                        </td>
+
+                        <td class="p-4">
+
+                            <a href="{{ route('admin.withdrawals.show', $withdrawal->id) }}"
+                            class="bg-purple-500 text-white px-3 py-2 rounded-lg text-sm">
+                                Detail
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                @empty
+
+                <tr>
+                <td colspan="7" class="p-10">
+
+                    <div class="text-center">
+
+                        <div class="flex justify-center mb-3">
+                            <i data-lucide="wallet"
+                            class="w-10 h-10 text-purple-300"></i>
+                        </div>
+
+                        <p class="text-gray-400 text-lg font-medium">
+                            Belum ada penarikan dana.
+                        </p>
+
+                        <p class="text-gray-300 text-sm mt-1">
+                            Data penarikan dana akan tampil di sini.
+                        </p>
+
+                    </div>
+
+                </td>
+                </tr>
+
+                @endforelse
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
 </div>
 
 @endsection
