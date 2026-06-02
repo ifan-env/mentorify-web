@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Jadi Pengajar | Mentorify</title>
@@ -1479,11 +1480,7 @@
 <nav id="main-nav">
     <div class="nav-inner">
         <a href="{{ route('landing') }}" class="nav-logo">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-                <rect width="22" height="22" rx="6" fill="#0a0a0a"/>
-                <circle cx="11" cy="11" r="5" stroke="#fff" stroke-width="1.8"/>
-                <circle cx="11" cy="11" r="2" fill="#fff"/>
-            </svg>
+            <img src="{{ asset('images/logo_mentorify.png') }}" alt="Mentorify" style="height:30px; width:30px; object-fit:contain;">
             Mentorify
         </a>
 
@@ -2782,11 +2779,7 @@
         <div class="footer-grid">
             <div class="footer-brand">
                 <a href="{{ route('landing') }}" class="logo">
-                    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-                        <rect width="22" height="22" rx="6" fill="#0a0a0a"/>
-                        <circle cx="11" cy="11" r="5" stroke="#fff" stroke-width="1.8"/>
-                        <circle cx="11" cy="11" r="2" fill="#fff"/>
-                    </svg>
+                    <img src="{{ asset('images/logo_mentorify.png') }}" alt="Mentorify" style="height:30px; width:30px; object-fit:contain;">
                     Mentorify
                 </a>
                 <p>Platform belajar online yang menghubungkan para ahli dengan pelajar dari seluruh Indonesia.</p>

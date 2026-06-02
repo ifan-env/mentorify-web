@@ -67,8 +67,13 @@ class AuthController extends Controller
             'role'     => $user->role?->name,
             'is_tutor' => $user->tutorProfile?->status === 'approved',
             'avatar'   => $user->tutorProfile?->avatar
-                ? asset('storage/' . $user->tutorProfile->avatar)
+                ? $this->storageUrl($user->tutorProfile->avatar)
                 : null,
         ];
+    }
+
+    private function storageUrl(string $path): string
+    {
+        return request()->getSchemeAndHttpHost() . '/storage/' . $path;
     }
 }
