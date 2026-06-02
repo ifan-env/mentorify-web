@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Mail\OtpMail;
 use App\Models\Role;
 use App\Models\User;
-use App\Mail\OtpMail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 
@@ -16,6 +16,7 @@ class OtpVerificationController extends Controller
         if (! session('pending_registration')) {
             return redirect()->route('register');
         }
+
         return view('auth.verify-otp');
     }
 
@@ -29,6 +30,7 @@ class OtpVerificationController extends Controller
 
         if (! $pending) {
             $msg = 'Sesi registrasi tidak ditemukan. Silakan daftar ulang.';
+
             return $request->expectsJson()
                 ? response()->json(['message' => $msg], 422)
                 : back()->withErrors(['otp_code' => $msg]);
@@ -37,6 +39,7 @@ class OtpVerificationController extends Controller
         if (now()->timestamp > $pending['expires_at']) {
             session()->forget('pending_registration');
             $msg = 'Kode OTP sudah kadaluarsa. Silakan daftar ulang.';
+
             return $request->expectsJson()
                 ? response()->json(['message' => $msg], 422)
                 : back()->withErrors(['otp_code' => $msg]);
@@ -44,19 +47,20 @@ class OtpVerificationController extends Controller
 
         if ((string) $pending['otp_code'] !== (string) $request->otp_code) {
             $msg = 'Kode OTP salah.';
+
             return $request->expectsJson()
                 ? response()->json(['message' => $msg], 422)
                 : back()->withErrors(['otp_code' => $msg]);
         }
 
         // OTP benar — baru buat akun di database
-        $defaultRole = Role::where('name', 'user')->value('id');
+        $defaultRole = Role::where('name', 'student')->value('id');
 
         User::create([
-            'name'              => $pending['name'],
-            'email'             => $pending['email'],
-            'password'          => $pending['password'],
-            'role_id'           => $defaultRole,
+            'name' => $pending['name'],
+            'email' => $pending['email'],
+            'password' => $pending['password'],
+            'role_id' => $defaultRole,
             'email_verified_at' => now(),
         ]);
 
@@ -79,7 +83,7 @@ class OtpVerificationController extends Controller
 
         session([
             'pending_registration' => array_merge($pending, [
-                'otp_code'   => $otpCode,
+                'otp_code' => $otpCode,
                 'expires_at' => now()->addMinutes(10)->timestamp,
             ]),
         ]);

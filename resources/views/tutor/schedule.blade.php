@@ -5,9 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Schedule Management - {{ config('app.name', 'Mentorify') }}</title>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    @vite(['resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
     <style>
@@ -99,7 +97,11 @@
     </style>
 </head>
 
-<body class="bg-[#F3E8FF] h-screen w-full overflow-hidden font-['Plus_Jakarta_Sans'] text-gray-900" x-data="{ showAddModal: {{ request('action') == 'add' ? 'true' : 'false' }}, showEditModal: false, showDeleteModal: false, showDetailModal: false, editData: {}, detailData: {}, deleteUrl: '' }">
+<body class="bg-[#E4D1FB] h-screen w-full overflow-hidden font-['Plus_Jakarta_Sans'] text-gray-900"
+    x-data="{ showAddModal: {{ request('action') == 'add' ? 'true' : 'false' }}, showEditModal: false, showDeleteModal: false, showDetailModal: false, editData: {}, detailData: {}, deleteUrl: '' }"
+    @open-detail.window="detailData = $event.detail; showDetailModal = true"
+    @open-edit.window="editData = $event.detail; showEditModal = true"
+    @open-delete.window="deleteUrl = $event.detail; showDeleteModal = true">
 
     <div class="grid grid-cols-[260px_1fr] h-full w-full">
 
@@ -116,15 +118,22 @@
                 @endif
 
                 {{-- Header with Add Button --}}
-                <div class="flex items-center justify-end gap-[20px]">
+                {{-- <div class="flex items-center justify-end gap-[20px]">
+                    <button @click="showAddModal = true" class="bg-[#3B4AD0] border border-transparent rounded-[12px] px-[24px] py-[12px] text-[14px] font-medium text-white shadow-sm hover:bg-[#2e3ba3] transition-colors">
+                        Add Schedule
+                    </button>
+                </div> --}}
+
+                {{-- Title Section --}}
+                <div>
+                    <div class="flex justify-between">
+                        <h1 class="font-['Sora'] text-[32px] font-bold text-[#3B4AD0] mb-[8px]">Schedule Management</h1>
+                    <div class="flex items-center justify-end gap-[20px]">
                     <button @click="showAddModal = true" class="bg-[#3B4AD0] border border-transparent rounded-[12px] px-[24px] py-[12px] text-[14px] font-medium text-white shadow-sm hover:bg-[#2e3ba3] transition-colors">
                         Add Schedule
                     </button>
                 </div>
-
-                {{-- Title Section --}}
-                <div>
-                    <h1 class="font-['Sora'] text-[32px] font-bold text-[#3B4AD0] mb-[8px]">Schedule Management</h1>
+                    </div>
                     <p class="text-[16px] text-[#3B4AD0]/70 font-medium">manage your teaching schedule with ease</p>
                 </div>
 
@@ -167,9 +176,9 @@
                                 <td>{{ \Carbon\Carbon::parse($schedule->end_time)->format('H:i') }}</td>
                                 <td>
                                     <div class="flex gap-4">
-                                        <button @click="detailData = {{ $schedule->toJson() }}; showDetailModal = true" class="text-blue-500 hover:text-blue-700 text-[14px] font-semibold transition-colors">Detail</button>
-                                        <button @click="editData = {{ $schedule->toJson() }}; showEditModal = true" class="text-[#3B4AD0] hover:text-[#2e3ba3] text-[14px] font-semibold transition-colors">Edit</button>
-                                        <button @click="deleteUrl = '{{ route('tutor.schedule.destroy', $schedule->id) }}'; showDeleteModal = true" class="text-red-500 hover:text-red-700 text-[14px] font-semibold transition-colors">Delete</button>
+                                        <button type="button" data-schedule='@json($schedule)' onclick="window.dispatchEvent(new CustomEvent('open-detail', {detail: JSON.parse(this.dataset.schedule)}))" class="text-blue-500 hover:text-blue-700 text-[14px] font-semibold transition-colors">Detail</button>
+                                        <button type="button" data-schedule='@json($schedule)' onclick="window.dispatchEvent(new CustomEvent('open-edit', {detail: JSON.parse(this.dataset.schedule)}))" class="text-[#3B4AD0] hover:text-[#2e3ba3] text-[14px] font-semibold transition-colors">Edit</button>
+                                        <button type="button" onclick="window.dispatchEvent(new CustomEvent('open-delete', {detail: '{{ route('tutor.schedule.destroy', $schedule->id) }}'}))" class="text-red-500 hover:text-red-700 text-[14px] font-semibold transition-colors">Delete</button>
                                     </div>
                                 </td>
                             </tr>
