@@ -10,7 +10,14 @@ class Booking extends Model
         'schedule_id',
         'student_id',
         'status',
-        'meeting_link'
+        'meeting_link',
+        'completed_at',
+        'completion_reminder_sent_at',
+    ];
+
+    protected $casts = [
+        'completed_at' => 'datetime',
+        'completion_reminder_sent_at' => 'datetime',
     ];
 
     public function schedule()
@@ -21,6 +28,11 @@ class Booking extends Model
     public function student()
     {
         return $this->belongsTo(User::class, 'student_id');
+    }
+
+    public function review()
+    {
+        return $this->hasOne(Review::class);
     }
 
     public function transaction()
