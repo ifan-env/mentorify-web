@@ -121,9 +121,7 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () 
     // Area B: Fitur Inti Tutor (butuh profil tutor approved)
     Route::middleware(['is.tutor'])->group(function () {
         Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('dashboard');
-        Route::get('/reviews', function () {
-            return view('tutor.reviews');
-        })->name('reviews');
+        Route::get('/reviews', [TutorReviewController::class, 'index'])->name('reviews');
         Route::get('/schedule', [TutorScheduleController::class, 'index'])->name('schedule');
         Route::post('/schedule', [TutorScheduleController::class, 'store'])->name('schedule.store');
         Route::put('/schedule/{id}', [TutorScheduleController::class, 'update'])->name('schedule.update');
