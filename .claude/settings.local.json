@@ -28,7 +28,17 @@
       "Bash(findstr \"IPv4\")",
       "Bash(findstr /s \"init\" \"c:\\\\Users\\\\Mr.Bill\\\\flutter\\\\.pub-cache\\\\hosted\\\\pub.dev\\\\pusher_channels_flutter-2.1.0\\\\lib\\\\pusher_channels_flutter.dart\")",
       "Bash(findstr broadcast *)",
-      "Bash(netsh advfirewall *)"
+      "Bash(netsh advfirewall *)",
+      "PowerShell(New-Item -ItemType Directory -Force \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\\\\resources\\\\views\\\\admin\")",
+      "PowerShell(Invoke-WebRequest -Uri \"https://brenna-nonimbricate-randall.ngrok-free.dev/api/auth/me\" -Method GET -TimeoutSec 5 -ErrorAction SilentlyContinue)",
+      "Bash(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -X POST https://uninstall-acorn-duchess.ngrok-free.dev/api/auth/login -H 'Content-Type: application/json' -H 'Accept: application/json' -H 'ngrok-skip-browser-warning: true' -d '{\"email\":\"omcabul49@gmail.com\",\"password\":\"password123\"}')",
+      "Bash(curl -s -o /dev/null -w '%{http_code}' --max-time 8 https://uninstall-acorn-duchess.ngrok-free.dev/api/auth/login -X POST -H 'Content-Type: application/json' -H 'Accept: application/json' -H 'ngrok-skip-browser-warning: true' -d '{\"email\":\"omcabul49@gmail.com\",\"password\":\"password123\"}')",
+      "Bash(curl -s -X POST https://uninstall-acorn-duchess.ngrok-free.dev/api/auth/login -H 'Content-Type: application/json' -H 'Accept: application/json' -H 'ngrok-skip-browser-warning: true' -d '{\"email\":\"omcabul49@gmail.com\",\"password\":\"password123\"}')",
+      "Bash(curl -s -X POST http://localhost:8000/api/auth/login -H 'Content-Type: application/json' -H 'Accept: application/json' -d '{\"email\":\"omcabul49@gmail.com\",\"password\":\"password123\"}')",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" --max-time 5 \"http://192.168.1.19:8080\")",
+      "Bash(find /c/Users/Mr.Bill -name \"*.png\" -newer /c/Users/Mr.Bill/mentorify-web/composer.json 2>/dev/null | grep -v node_modules | grep -v vendor | head -20)",
+      "Read(//c/Users/Mr.Bill/**)",
+      "PowerShell(Copy-Item \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\\\\public\\\\images\\\\logo_mentorify.png\" \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\\\\public\\\\favicon.png\" -Force)"
     ]
   }
 }

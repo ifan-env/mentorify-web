@@ -1,7 +1,8 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pendaftaran Ditolak | Mentorify</title>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -12,11 +13,7 @@
 
     <!-- Logo -->
     <a href="{{ route('landing') }}" class="mb-10 flex items-center gap-2 text-xl font-bold text-gray-900">
-        <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="40" height="40" rx="10" fill="#1dbf73"/>
-            <path d="M12 28 L20 12 L28 28" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M15 22 H25" stroke="white" stroke-width="3" stroke-linecap="round"/>
-        </svg>
+        <img src="{{ asset('images/logo_mentorify.png') }}" alt="Mentorify" style="height:32px; width:32px; object-fit:contain;">
         Mentorify
     </a>
 

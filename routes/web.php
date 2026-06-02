@@ -6,7 +6,16 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Auth\OtpVerificationController;
 use App\Http\Controllers\Auth\RoleSelectionController;
 use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
+use App\Http\Controllers\Admin\EbookController;
+use App\Http\Controllers\Admin\LandingController as AdminLandingController;
+use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
+use App\Http\Controllers\Admin\TutorController as AdminTutorController;
+use App\Http\Controllers\Admin\TutorRegistrationController as AdminTutorRegistrationController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Admin\WalletController as AdminWalletController;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Redirect;
 use App\Http\Controllers\Auth\GoogleAuthController;
@@ -17,6 +26,11 @@ use App\Http\Controllers\Tutor\TutorOnboardingController;
 // 1. ZONA PUBLIK (Bisa diakses siapa saja tanpa login)
 // ==============================================================
 Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::get('/materi/search', [\App\Http\Controllers\MateriController::class, 'search'])->name('materi.search');
+Route::get('/materi/search-page', function(\Illuminate\Http\Request $r) {
+    return redirect()->route('materi.search', ['q' => $r->get('q')]);
+})->name('materi.search.page');
+Route::get('/materi/{slug}', [\App\Http\Controllers\MateriController::class, 'show'])->name('materi.show');
 Route::get('/jadi-pengajar', [LandingController::class, 'tutorLanding'])->name('pengajar');
 Route::view('/tentang-kami', 'landing.tentang-kami')->name('tentang-kami');
 Route::view('/karier', 'landing.karier')->name('karier');
@@ -99,7 +113,23 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () 
 // 4. ZONA KHUSUS ADMIN
 // ==============================================================
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
-    Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('dashboard');
+    Route::get('/', [AdminController::class, 'index'])->name('index');
+    Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
+
+    // CRUD Management
+    Route::resource('pengguna', AdminUserController::class)->except(['create', 'show', 'edit']);
+    Route::resource('tutor', AdminTutorController::class)->except(['create', 'show', 'edit']);
+    Route::resource('ebook', EbookController::class)->except(['create', 'show', 'edit']);
+
+    // Tutor Approvals
+    Route::post('/tutor/{id}/approve', [AdminTutorController::class, 'approve'])->name('tutor.approve');
+    Route::post('/tutor/{id}/reject',  [AdminTutorController::class, 'reject'])->name('tutor.reject');
+
+    // Reviews & Others
+    Route::get('/rating',          [AdminReviewController::class, 'index'])  ->name('rating');
+    Route::delete('/rating/{id}',  [AdminReviewController::class, 'destroy'])->name('rating.delete');
+    Route::get('/pemesanan',       [AdminBookingController::class, 'index']) ->name('booking');
+    Route::get('/dompet',          [AdminWalletController::class, 'index'])  ->name('wallet');
 });
 
 
