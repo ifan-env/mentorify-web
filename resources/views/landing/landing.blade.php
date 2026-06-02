@@ -7,6 +7,14 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Mentorify | Temukan Pengajar Terbaikmu</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script>
+        (function(){
+            var t = localStorage.getItem('mentorify-theme');
+            if(t==='dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)){
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&display=swap');
 
@@ -23,6 +31,63 @@
             --accent-warm: #e05a1e;
             --green: #B088DE;
             --radius: 12px;
+            --nav-bg: rgba(255,255,255,0.85);
+            --nav-bg-scrolled: rgba(255,255,255,0.95);
+            --nav-border: rgba(0,0,0,0.09);
+            --nav-border-scrolled: rgba(0,0,0,0.13);
+            --nav-logo-color: #0a0a0a;
+            --nav-link: rgba(0,0,0,0.52);
+            --nav-link-hover: #0a0a0a;
+            --nav-link-hover-bg: rgba(0,0,0,0.05);
+            --lang-btn-bg: rgba(0,0,0,0.04);
+            --lang-btn-border: rgba(0,0,0,0.1);
+            --lang-btn-color: rgba(0,0,0,0.55);
+            --lang-dropdown-bg: #ffffff;
+            --lang-dropdown-border: rgba(0,0,0,0.08);
+            --lang-option-color: #0a0a0a;
+            --lang-option-hover: rgba(0,0,0,0.04);
+            --dd-bg: #ffffff;
+            --dd-border: rgba(0,0,0,0.06);
+            --dd-name: #1a1a1a;
+            --dd-email: #9ca3af;
+            --dd-avatar-inner: #e8e8e8;
+            --dd-item-color: #1a1a1a;
+            --dd-item-hover: #f3f4f6;
+            --dd-divider: #f0f0f0;
+        }
+
+        html.dark {
+            --bg: #09090b;
+            --surface: #18181b;
+            --surface2: #27272a;
+            --border: rgba(255,255,255,0.08);
+            --border-strong: rgba(255,255,255,0.13);
+            --text: #f4f4f5;
+            --text-muted: rgba(255,255,255,0.55);
+            --text-dim: rgba(255,255,255,0.35);
+            --nav-bg: rgba(9,9,11,0.78);
+            --nav-bg-scrolled: rgba(9,9,11,0.92);
+            --nav-border: rgba(255,255,255,0.09);
+            --nav-border-scrolled: rgba(176,136,222,0.12);
+            --nav-logo-color: #ffffff;
+            --nav-link: rgba(255,255,255,0.52);
+            --nav-link-hover: rgba(255,255,255,0.9);
+            --nav-link-hover-bg: rgba(255,255,255,0.07);
+            --lang-btn-bg: rgba(255,255,255,0.06);
+            --lang-btn-border: rgba(255,255,255,0.12);
+            --lang-btn-color: rgba(255,255,255,0.6);
+            --lang-dropdown-bg: #18181b;
+            --lang-dropdown-border: rgba(255,255,255,0.1);
+            --lang-option-color: rgba(255,255,255,0.72);
+            --lang-option-hover: rgba(255,255,255,0.08);
+            --dd-bg: #18181b;
+            --dd-border: rgba(255,255,255,0.1);
+            --dd-name: #f4f4f5;
+            --dd-email: rgba(255,255,255,0.38);
+            --dd-avatar-inner: #27272a;
+            --dd-item-color: rgba(255,255,255,0.78);
+            --dd-item-hover: rgba(255,255,255,0.07);
+            --dd-divider: rgba(255,255,255,0.07);
         }
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -83,24 +148,32 @@
         /* â”€â”€ NAV â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         nav {
             position: fixed;
-            top: 0; left: 0; right: 0;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
             z-index: 100;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            background: rgba(255,255,255,0.88);
-            border-bottom: 1px solid var(--border);
-            transition: box-shadow 0.3s;
+            width: calc(100% - 48px);
+            max-width: 1080px;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            background: var(--nav-bg);
+            border: 1px solid var(--nav-border);
+            border-radius: 16px;
+            box-shadow: 0 4px 28px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.06);
+            transition: background 0.3s, box-shadow 0.3s, border-color 0.3s;
         }
 
         nav.scrolled {
-            box-shadow: 0 1px 24px rgba(0,0,0,0.07);
+            background: var(--nav-bg-scrolled);
+            border-color: var(--nav-border-scrolled);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.07);
         }
 
         .nav-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 24px;
-            height: 56px;
+            max-width: 100%;
+            margin: 0;
+            padding: 0 20px;
+            height: 54px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -112,59 +185,118 @@
             gap: 8px;
             font-weight: 700;
             font-size: 15px;
-            color: var(--text);
+            color: var(--nav-logo-color);
             text-decoration: none;
+            letter-spacing: -0.01em;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 24px;
+            gap: 2px;
         }
 
         .nav-links a {
-            font-size: 14px;
-            color: var(--text-muted);
+            font-size: 13.5px;
+            color: var(--nav-link);
             text-decoration: none;
-            transition: color 0.2s;
+            padding: 6px 12px;
+            border-radius: 9px;
+            transition: color 0.18s, background 0.18s;
         }
 
-        .nav-links a:hover { color: var(--text); }
+        .nav-links a:hover {
+            color: var(--nav-link-hover);
+            background: var(--nav-link-hover-bg);
+        }
 
         .nav-cta {
-            background: var(--text) !important;
+            background: linear-gradient(135deg, #B088DE, #9166cc) !important;
             color: #fff !important;
-            padding: 7px 16px;
-            border-radius: 8px;
+            padding: 7px 18px !important;
+            border-radius: 9px;
             font-size: 13px !important;
             font-weight: 600;
-            transition: opacity 0.2s !important;
+            transition: box-shadow 0.2s, transform 0.15s !important;
+            border: none;
         }
 
-        .nav-cta:hover { opacity: 0.80 !important; }
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 18px rgba(176,136,222,0.45) !important;
+        }
 
         .nav-avatar {
             width: 32px;
             height: 32px;
             border-radius: 50%;
-            overflow: hidden;
-            border: 2px solid var(--border-strong);
+            border: 1.5px solid rgba(176,136,222,0.35);
             flex-shrink: 0;
             cursor: pointer;
-            transition: transform 0.2s, border-color 0.2s;
-            background: var(--surface2);
             display: flex;
             align-items: center;
             justify-content: center;
+            background: rgba(176,136,222,0.14);
+            font-size: 13px;
+            font-weight: 700;
+            color: #e9d5ff;
+            transition: transform 0.2s, border-color 0.2s;
         }
 
         .nav-avatar:hover {
             transform: scale(1.08);
-            border-color: var(--text);
+            border-color: rgba(176,136,222,0.65);
         }
 
-        .nav-avatar svg { color: var(--text-dim); }
-        .nav-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .theme-btn { width:34px; height:34px; border-radius:9px; background:var(--lang-btn-bg); border:1px solid var(--lang-btn-border); cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--lang-btn-color); transition:background 0.2s, color 0.2s; padding:0; flex-shrink:0; }
+        .theme-btn:hover { background:var(--nav-link-hover-bg); color:var(--nav-link-hover); }
+        .icon-sun { display:none; }
+        .icon-moon { display:block; }
+        html.dark .icon-sun { display:block; }
+        html.dark .icon-moon { display:none; }
+
+        /* ── Dark mode overrides ── */
+        html.dark body { background: var(--bg); color: var(--text); }
+        html.dark #page-loader { background: #09090b; }
+        html.dark .loader-logo span { color: #f4f4f5; }
+        html.dark .hero-wrapper { background: #09090b; }
+        html.dark .hero-section { background: #09090b !important; }
+        html.dark .hero-heading { color: #ffffff !important; }
+        html.dark .hero-sub { color: rgba(255,255,255,0.5) !important; }
+        html.dark .hero-tag { background: rgba(176,136,222,0.1) !important; border-color: rgba(176,136,222,0.25) !important; color: #c4a0f0 !important; }
+
+        /* Wave SVG: fill ikut tema */
+        .hero-wave path { fill: var(--bg); }
+
+        /* Teks kurang kontras di dark */
+        html.dark .section-label { color: rgba(255,255,255,0.38); }
+        html.dark .trusted-label { color: rgba(255,255,255,0.38); }
+        html.dark .trusted-logo { color: rgba(255,255,255,0.45); }
+        html.dark .hero-badge { background: rgba(176,136,222,0.12); border-color: rgba(176,136,222,0.25); color: #c4a0f0; }
+        html.dark .hero-badge .dot { background: #B088DE; box-shadow: 0 0 8px rgba(176,136,222,0.5); }
+        html.dark .hero-popular-label { color: rgba(255,255,255,0.38); }
+        html.dark .hero-popular-tag { background: var(--surface2); color: rgba(255,255,255,0.7); border-color: var(--border); }
+        html.dark .hero-stat-label { color: rgba(255,255,255,0.4); }
+        html.dark .hero-note { color: rgba(255,255,255,0.35); }
+        html.dark #search-dropdown { background: var(--surface) !important; box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(176,136,222,.2) !important; }
+
+        /* Carousel */
+        html.dark .carousel-btn { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+        html.dark .carousel-btn:hover { background: rgba(176,136,222,0.18); border-color: rgba(176,136,222,0.35); color: #e9d5ff; }
+
+        /* How section */
+        html.dark .how-step { background: var(--surface); }
+        html.dark .how-step:hover { box-shadow: 0 16px 40px rgba(0,0,0,0.35); }
+        html.dark .how-step-num { background: rgba(176,136,222,0.15); color: #c084fc; }
+
+        /* Why section */
+        html.dark .why-card { background: var(--surface2); }
+        html.dark .why-card-icon { background: rgba(176,136,222,0.15); }
+        html.dark .why-card:hover { box-shadow: 0 12px 32px rgba(0,0,0,0.35); }
+
+        /* FAQ & Pricing (jika ada) */
+        html.dark .faq-item { background: var(--surface); border-color: var(--border); }
+        html.dark .pricing-card { background: var(--surface); border-color: var(--border); }
 
         /* â”€â”€ HERO â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .hero-wrapper {
@@ -1391,13 +1523,13 @@
         .auth-panel.active { display: block; }
 
         /* ── Lang switcher (guest) ── */
-        .nav-lang-btn { display: flex; align-items: center; gap: 5px; background: none; border: 1.5px solid var(--border-strong); border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; font-family: inherit; transition: border-color 0.18s, color 0.18s; position: relative; }
-        .nav-lang-btn:hover { border-color: var(--text); color: var(--text); }
-        .nav-lang-dropdown { position: absolute; top: calc(100% + 8px); right: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.10); padding: 6px; min-width: 170px; z-index: 300; display: none; }
+        .nav-lang-btn { display: flex; align-items: center; gap: 5px; background: var(--lang-btn-bg); border: 1px solid var(--lang-btn-border); border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 600; color: var(--lang-btn-color); cursor: pointer; font-family: inherit; transition: border-color 0.18s, color 0.18s, background 0.18s; position: relative; }
+        .nav-lang-btn:hover { color: var(--nav-link-hover); background: var(--nav-link-hover-bg); }
+        .nav-lang-dropdown { position: absolute; top: calc(100% + 8px); right: 0; background: var(--lang-dropdown-bg); border: 1px solid var(--lang-dropdown-border); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,0.2); padding: 6px; min-width: 170px; z-index: 300; display: none; }
         .nav-lang-dropdown.open { display: block; }
-        .nav-lang-option { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; font-size: 13px; color: var(--text); transition: background 0.13s; text-decoration: none; }
-        .nav-lang-option:hover { background: var(--surface2); }
-        .nav-lang-option .check { margin-left: auto; color: var(--accent); }
+        .nav-lang-option { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; font-size: 13px; color: var(--lang-option-color); transition: background 0.13s; text-decoration: none; }
+        .nav-lang-option:hover { background: var(--lang-option-hover); }
+        .nav-lang-option .check { margin-left: auto; color: #B088DE; }
 
         /* â”€â”€ PROFILE DROPDOWN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
@@ -1406,29 +1538,30 @@
             position: relative;
         }
         
-        /* Tombol avatar (gantikan .nav-avatar yang sudah ada) */
+        /* Tombol avatar */
         .nav-avatar {
             width: 32px;
             height: 32px;
             border-radius: 50%;
-            border: 2px solid var(--border-strong);
+            border: 1.5px solid rgba(176,136,222,0.35);
             flex-shrink: 0;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--surface2);
+            background: rgba(176,136,222,0.14);
             font-size: 13px;
             font-weight: 700;
-            color: var(--text);
-            transition: transform 0.2s, border-color 0.2s;
+            color: #e9d5ff;
+            transition: transform 0.2s, border-color 0.2s, background 0.2s;
             user-select: none;
-            position: relative; /* untuk ring animasi */
+            position: relative;
         }
-        
+
         .nav-avatar:hover {
             transform: scale(1.08);
-            border-color: var(--text);
+            border-color: rgba(176,136,222,0.65);
+            background: rgba(176,136,222,0.22);
         }
         
         /* Ring animasi saat dropdown terbuka (seperti gambar) */
@@ -1450,22 +1583,17 @@
         
         /* â”€â”€ DROPDOWN CARD â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .profile-dropdown {
-            position: fixed; /* fixed agar bisa menempel persis di bawah navbar */
-            top: 60px;       /* tinggi navbar â€” sesuaikan jika nav kamu berbeda */
-            right: 16px;
-            z-index: 99;     /* di bawah nav (z-index: 100) tapi di atas konten */
-        
+            position: fixed;
+            top: 82px;
+            right: max(16px, calc((100% - min(1080px, 100% - 48px)) / 2 + 8px));
+            z-index: 99;
             width: 260px;
-            background: #fff;
+            background: var(--dd-bg);
+            border: 1px solid var(--dd-border);
             border-radius: 18px;
-            box-shadow:
-                0 0 0 1px rgba(0,0,0,0.06),
-                0 8px 32px rgba(0,0,0,0.12),
-                0 2px 8px rgba(0,0,0,0.06);
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 12px 40px rgba(0,0,0,0.18);
             padding: 8px;
             overflow: hidden;
-        
-            /* Animasi muncul */
             opacity: 0;
             transform: translateY(-6px) scale(0.97);
             pointer-events: none;
@@ -1474,7 +1602,7 @@
                 transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
             transform-origin: top right;
         }
-        
+
         .profile-dropdown.open {
             opacity: 1;
             transform: translateY(0) scale(1);
@@ -1496,16 +1624,16 @@
             font-size: 15px;
             font-weight: 700;
             letter-spacing: -0.01em;
-            color: #1a1a1a;
+            color: var(--dd-name);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
             line-height: 1.3;
         }
-        
+
         .dd-user-email {
             font-size: 12px;
-            color: #9ca3af;
+            color: var(--dd-email);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -1527,13 +1655,13 @@
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            background: #e8e8e8;
+            background: var(--dd-avatar-inner);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 16px;
             font-weight: 700;
-            color: #555;
+            color: var(--dd-item-color);
             overflow: hidden;
         }
         
@@ -1558,10 +1686,10 @@
             border-radius: 10px;
             font-size: 14px;
             font-weight: 500;
-            color: #1a1a1a;
+            color: var(--dd-item-color);
             text-decoration: none;
             cursor: pointer;
-            transition: background 0.13s;
+            transition: background 0.13s, color 0.13s;
             background: none;
             border: none;
             font-family: inherit;
@@ -1570,24 +1698,22 @@
             line-height: 1;
             position: relative;
         }
-        
-        .dd-item:hover { background: #f3f4f6; }
-        
-        .dd-item.active { background: #f3f4f6; }
-        
+
+        .dd-item:hover { background: var(--dd-item-hover); }
+        .dd-item.active { background: var(--dd-item-hover); }
+
         .dd-item-icon {
             width: 20px;
             height: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #374151;
+            color: var(--text-muted);
             flex-shrink: 0;
         }
-        
+
         .dd-item-label { flex: 1; }
-        
-        /* Badge di kanan item */
+
         .dd-item-badge {
             font-size: 11px;
             font-weight: 600;
@@ -1596,29 +1722,19 @@
             flex-shrink: 0;
             line-height: 1.4;
         }
-        
-        .dd-item-badge.green {
-            background: #B088DE;
-            color: #fff;
-        }
-        
-        .dd-item-badge.gray {
-            background: #f3f4f6;
-            border: 1px solid #e5e7eb;
-            color: #6b7280;
-        }
-        
-        /* â”€â”€ DIVIDER â”€â”€ */
+
+        .dd-item-badge.green { background: rgba(176,136,222,0.2); color: #9B6FCC; }
+        .dd-item-badge.gray { background: var(--surface2); border: 1px solid var(--border); color: var(--text-muted); }
+
         .dd-divider {
             height: 1px;
-            background: #f0f0f0;
+            background: var(--dd-divider);
             margin: 5px 4px;
         }
-        
-        /* Warna merah untuk logout */
-        .dd-item.danger { color: #dc2626; }
-        .dd-item.danger .dd-item-icon { color: #dc2626; }
-        .dd-item.danger:hover { background: #fef2f2; }
+
+        .dd-item.danger { color: #ef4444; }
+        .dd-item.danger .dd-item-icon { color: #ef4444; }
+        .dd-item.danger:hover { background: rgba(239,68,68,0.08); }
 
         /* â”€â”€ HERO REDESIGN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         /* ── Hero wrapper ── */
@@ -1988,7 +2104,7 @@
         .trusted-section {
             padding: 36px 0 32px;
             border-bottom: 1px solid var(--border);
-            background: #fff;
+            background: var(--bg);
         }
 
         .trusted-inner {
@@ -2030,7 +2146,7 @@
         /* â”€â”€ HOW IT WORKS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .how-section {
             padding: 80px 0;
-            background: #fff;
+            background: var(--bg);
         }
 
         .how-inner {
@@ -2084,7 +2200,7 @@
             width: 42px;
             height: 42px;
             border-radius: 12px;
-            background: #f0e8fa;
+            background: rgba(176,136,222,0.12);
             color: #B088DE;
             font-size: 17px;
             font-weight: 800;
@@ -2132,7 +2248,7 @@
         }
 
         .why-card {
-            background: #fff;
+            background: var(--bg);
             border: 1px solid var(--border);
             border-radius: 18px;
             padding: 26px 26px;
@@ -2151,7 +2267,7 @@
             width: 44px;
             height: 44px;
             border-radius: 12px;
-            background: #f0e8fa;
+            background: rgba(176,136,222,0.12);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -2176,7 +2292,7 @@
         /* â”€â”€ TUTOR CTA â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .tutor-cta-section {
             padding: 80px 0;
-            background: #fff;
+            background: var(--bg);
         }
 
         .tutor-cta-inner {
@@ -2256,11 +2372,7 @@
 <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• PAGE LOADER â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <div id="page-loader">
     <div class="loader-logo">
-        <svg width="24" height="24" viewBox="0 0 22 22" fill="none">
-            <rect width="22" height="22" rx="6" fill="#0a0a0a"/>
-            <circle cx="11" cy="11" r="5" stroke="#fff" stroke-width="1.8"/>
-            <circle cx="11" cy="11" r="2" fill="#fff"/>
-        </svg>
+        <img src="{{ asset('images/logo_mentorify.png') }}" alt="Mentorify" style="width:24px; height:24px; object-fit:contain;">
         <span>Mentorify</span>
     </div>
 </div>
@@ -2276,6 +2388,10 @@
         <div class="nav-links">
             <a href="#features" class="hide-mobile">{{ __('Content') }}</a>
             <a href="{{ route('pengajar') }}" class="hide-mobile">{{ __('Become a Tutor') }}</a>
+            <button id="theme-toggle" onclick="toggleTheme()" class="theme-btn" title="Ganti Tema">
+                <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </button>
             @guest
                 <div style="position:relative;" id="nav-lang-wrap">
                     <button class="nav-lang-btn" onclick="toggleLangMenu(event)">
@@ -3488,6 +3604,13 @@
 
     els.forEach(el => obs.observe(el));
 })();
+</script>
+
+<script>
+function toggleTheme() {
+    var isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('mentorify-theme', isDark ? 'dark' : 'light');
+}
 </script>
 
 </body>
