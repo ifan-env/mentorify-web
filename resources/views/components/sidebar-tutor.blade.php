@@ -1,7 +1,6 @@
 <nav class="bg-gradient-to-b from-[#EDE6FA] to-[#FDF2FE] pt-[28px] pb-[28px] px-[20px] flex flex-col gap-[6px] h-full font-['Plus_Jakarta_Sans']">
-    <div class="flex items-center gap-2 mb-[28px] pb-[20px] border-b border-purple-200/50">
-        <img src="{{ asset('images/logo_mentorify.png') }}" alt="Mentorify" class="w-9 h-9 object-contain">
-        <span class="text-purple-600 font-['Sora'] text-[18px] font-bold tracking-[-0.5px]">Mentorify</span>
+    <div class="text-white font-['Sora'] text-[18px] font-bold tracking-[-0.5px] mb-[28px] pb-[20px] border-b border-white/15">
+        ✦ <span class="text-purple-600">Mentorify</span>
     </div>
 
     <div class="text-[10px] font-semibold text-gray-600 tracking-[1px] uppercase pt-[16px] px-[14px] pb-[6px]">
