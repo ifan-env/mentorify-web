@@ -29,7 +29,7 @@ class TutorController extends Controller
             [
                 'name' => $request->name,
                 'password' => bcrypt('12345678'),
-                'role_id' => 2
+                'role_id' => 2,
             ]
         );
 
@@ -37,24 +37,24 @@ class TutorController extends Controller
             'user_id' => $user->id,
             'status' => 'pending',
             'cv' => $cvPath,
-            'keahlian' => $request->keahlian
+            'keahlian' => $request->keahlian,
         ]);
 
         return back()->with('success', 'Data berhasil ditambahkan');
     }
 
-        public function approve($id)
+    public function approve($id)
     {
         $registration = TutorRegistration::findOrFail($id);
 
         // ubah status jadi approved
         $registration->update([
-            'status' => 'approved'
+            'status' => 'approved',
         ]);
 
         // ubah role user jadi tutor
         $registration->user->update([
-            'role_id' => 3 // sesuaikan dengan role tutor di DB kamu
+            'role_id' => 3, // sesuaikan dengan role tutor di DB kamu
         ]);
 
         return back()->with('success', 'Tutor berhasil di-approve');
@@ -65,7 +65,7 @@ class TutorController extends Controller
         $registration = TutorRegistration::findOrFail($id);
 
         $registration->update([
-            'status' => 'rejected'
+            'status' => 'rejected',
         ]);
 
         return back()->with('success', 'Pengajuan tutor ditolak');
