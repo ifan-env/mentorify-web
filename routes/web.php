@@ -213,9 +213,9 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () 
         Route::put('/schedule/{id}', [TutorScheduleController::class, 'update'])->name('schedule.update');
         Route::delete('/schedule/{id}', [TutorScheduleController::class, 'destroy'])->name('schedule.destroy');
 
-        // Route::get('/profile', [TutorProfileController::class, 'showTutorProfile'])->name('profile');
-        // Route::get('/settings', [TutorProfileController::class, 'editTutorSettings'])->name('settings');
-        // Route::put('/settings', [TutorProfileController::class, 'updateTutorSettings'])->name('settings.update');
+        Route::get('/profile', [TutorProfileController::class, 'showTutorProfile'])->name('profile');
+        Route::get('/settings', [TutorProfileController::class, 'editTutorSettings'])->name('settings');
+        Route::put('/settings', [TutorProfileController::class, 'updateTutorSettings'])->name('settings.update');
 
         //Profile & Settings
 
