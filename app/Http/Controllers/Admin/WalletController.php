@@ -6,24 +6,30 @@ use App\Http\Controllers\Controller;
 use App\Models\Transaction;
 use App\Models\Wallet;
 use App\Models\Withdrawal;
-use Illuminate\Http\Request;
 
 class WalletController extends Controller
 {
-    public function index(Request $request)
+    public function index()
     {
-        $totalSaldo     = Wallet::sum('balance');
-        $pending        = Withdrawal::where('status', 'pending')->count();
+        // Total seluruh saldo user
+        $totalSaldo = Wallet::sum('balance');
+
+        // Jumlah penarikan yang masih pending
+        $pending = Withdrawal::where('status', 'pending')->count();
+
+        // Hanya transaksi sukses / paid
         $totalTransaksi = Transaction::where('status', 'paid')->count();
 
+        // Ambil data transaksi terbaru + relasi tutor
         $transactions = Transaction::with('tutor')
-            ->when($request->search, function ($q) use ($request) {
-                $q->whereHas('tutor', fn($s) => $s->where('name', 'like', '%' . $request->search . '%'));
-            })
-            ->latest()
-            ->paginate(10)
-            ->withQueryString();
+            ->latest('created_at')
+            ->paginate(10);
 
-        return view('admin.wallet', compact('totalSaldo', 'pending', 'totalTransaksi', 'transactions'));
+        return view('admin.wallet', compact(
+            'totalSaldo',
+            'pending',
+            'totalTransaksi',
+            'transactions'
+        ));
     }
 }
