@@ -13,7 +13,7 @@ class ProfileController extends Controller
     {
         return response()->json([
             'status' => 'success',
-            'data' => $request->user()
+            'data' => $request->user()->load('tutorProfile'),
         ]);
     }
 
@@ -30,13 +30,19 @@ class ProfileController extends Controller
         ]);
 
         // Update teks
-        if ($request->has('name')) $user->name = $request->name;
-        if ($request->has('email')) $user->email = $request->email;
+        if ($request->has('name')) {
+            $user->name = $request->name;
+        }
+        if ($request->has('email')) {
+            $user->email = $request->email;
+        }
 
         // Update Foto (Jika ada yang diupload)
         if ($request->hasFile('avatar')) {
             // Hapus foto lama
-            if ($user->avatar) Storage::disk('public')->delete($user->avatar);
+            if ($user->avatar) {
+                Storage::disk('public')->delete($user->avatar);
+            }
 
             // Simpan foto baru
             $path = $request->file('avatar')->store('avatars', 'public');
@@ -48,7 +54,7 @@ class ProfileController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Profile berhasil diupdate!',
-            'data' => $user
+            'data' => $user,
         ]);
     }
 }
