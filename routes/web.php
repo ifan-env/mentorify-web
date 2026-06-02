@@ -29,6 +29,7 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Http\Request;
 use Laravel\Sanctum\PersonalAccessToken;
 use App\Services\GoogleMeetService;
+use App\Http\Controllers\Admin\WithdrawalController;
 
 
 // ==============================================================
@@ -290,3 +291,21 @@ Route::get('/test-booking-meet/{id}', function ($id) {
 });
 
 require __DIR__ . '/auth.php';
+
+Route::prefix('admin')->group(function () {
+
+    Route::get(
+        '/withdrawals/{id}',
+        [WithdrawalController::class, 'show']
+    )->name('admin.withdrawals.show');
+
+    Route::post(
+        '/withdrawals/{id}/approve',
+        [WithdrawalController::class, 'approve']
+    )->name('admin.withdrawals.approve');
+
+    Route::post(
+        '/withdrawals/{id}/reject',
+        [WithdrawalController::class, 'reject']
+    )->name('admin.withdrawals.reject');
+});
