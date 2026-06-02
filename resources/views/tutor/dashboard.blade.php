@@ -58,7 +58,7 @@
                     <h2 class="font-['Sora'] text-[22px] font-bold text-[#1E1B4B] mb-[4px] tracking-[-0.5px]">Welcome back, {{ explode(' ', $tutorName)[0] }}! 👋</h2>
                     <p class="text-[13px] text-[#8B8FA8] font-medium">You have {{ $todaySessionsCount }} sessions scheduled today. Let's go!</p>
 
-                    <a href="{{ route('tutor.schedule', ['action' => 'add']) }}" class="mt-[16px] inline-flex items-center gap-[6px] bg-[#6D28D9] text-white text-[12px] font-semibold py-[9px] px-[16px] rounded-[10px] cursor-pointer hover:bg-[#5b21b6] transition shadow-md relative z-20">
+                    <a href="{{ route('tutor.dashboard') }}" class="mt-[16px] inline-flex items-center gap-[6px] bg-[#6D28D9] text-white text-[12px] font-semibold py-[9px] px-[16px] rounded-[10px] cursor-pointer hover:bg-[#5b21b6] transition shadow-md relative z-20">
                         <svg class="w-[14px] h-[14px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                             <line x1="12" y1="5" x2="12" y2="19" />
                             <line x1="5" y1="12" x2="19" y2="12" />
@@ -215,7 +215,7 @@
             <h4 class="font-['Sora'] text-[15px] font-bold text-[#1E1B4B] mb-[3px]">{{ $tutorName }}</h4>
             <p class="text-[12px] text-[#8B8FA8] mb-[20px] font-medium text-center">{{ $tutorEducation }}</p>
 
-            <a href="{{ route('tutor.settings') }}" class="w-full text-center block bg-[#EDE9FE] text-[#6D28D9] rounded-[10px] p-[10px] text-[13px] font-semibold cursor-pointer mb-[24px] transition-colors hover:bg-[#DDD6FE]">
+            <a href="{{ route('profile.edit') }}" class="w-full text-center block bg-[#EDE9FE] text-[#6D28D9] rounded-[10px] p-[10px] text-[13px] font-semibold cursor-pointer mb-[24px] transition-colors hover:bg-[#DDD6FE]">
                 Edit Profile
             </a>
 
