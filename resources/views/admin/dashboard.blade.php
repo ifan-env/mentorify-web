@@ -73,22 +73,20 @@
     <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
 
         <!-- Statistik Pemesanan -->
-        <div class="bg-white rounded-xl shadow min-h-[260px]">
+        <div class="bg-white rounded-xl shadow min-h-[320px] flex flex-col">
 
             <div class="border-b px-5 py-3 font-semibold text-gray-700">
                 Statistik Pemesanan
             </div>
 
-            <div class="p-5">
-                <canvas id="bookingChart" height="90"></canvas
+            <div class="p-5 flex-1">
+                <canvas id="bookingChart" class="w-full h-full"></canvas>
             </div>
 
         </div>
 
-    </div>
-
         <!-- Persetujuan Pengajar -->
-        <div class="bg-white rounded-xl shadow min-h-[260px]">
+        <div class="bg-white rounded-xl shadow min-h-[320px]">
 
             <div class="border-b px-5 py-3 font-semibold text-gray-700">
                 Persetujuan Pengajar
@@ -236,13 +234,13 @@
         </div>
 
         <!-- Penilaian -->
-        <div class="bg-white rounded-xl shadow min-h-[260px]">
+        <div class="bg-white rounded-xl shadow min-h-[320px] flex flex-col">
 
             <div class="border-b px-5 py-3 font-semibold text-gray-700">
                 Penilaian Terbaik
             </div>
 
-            <div class="space-y-3 p-5">
+            <div class="space-y-3 p-5 flex-1">
 
 @forelse($bestReviews as $review)
 
@@ -251,7 +249,7 @@
     <div class="flex items-center justify-between mb-2">
 
         <h4 class="font-semibold text-gray-800">
-            {{ $review->tutor->name ?? '-' }}
+            {{ $review->booking->schedule->tutor->name ?? '-' }}
         </h4>
 
         <span class="text-yellow-500 font-bold">
@@ -284,88 +282,96 @@
 
 <script>
 
-const ctx = document.getElementById('bookingChart').getContext('2d');
+document.addEventListener('DOMContentLoaded', function () {
 
-const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+    const canvas = document.getElementById('bookingChart');
 
-gradient.addColorStop(0, 'rgba(168, 85, 247, 1)');
-gradient.addColorStop(1, 'rgba(192, 132, 252, 0.7)');
+    if (!canvas) return;
 
-new Chart(ctx, {
+    const ctx = canvas.getContext('2d');
 
-    type: 'bar',
+    const gradient = ctx.createLinearGradient(0, 0, 0, 400);
 
-    data: {
+    gradient.addColorStop(0, 'rgba(168, 85, 247, 1)');
+    gradient.addColorStop(1, 'rgba(192, 132, 252, 0.7)');
 
-        labels: [
-            @foreach($bookingChart as $data)
-                'Bulan {{ $data->month }}',
-            @endforeach
-        ],
+    new Chart(ctx, {
 
-        datasets: [{
+        type: 'bar',
 
-            label: 'Pemesanan',
+        data: {
 
-            data: [
+            labels: [
                 @foreach($bookingChart as $data)
-                    {{ $data->total }},
+                    'Bulan {{ $data->month }}',
                 @endforeach
             ],
 
-            backgroundColor: gradient,
+            datasets: [{
 
-            borderRadius: 12,
+                label: 'Pemesanan',
 
-            borderSkipped: false,
+                data: [
+                    @foreach($bookingChart as $data)
+                        {{ $data->total }},
+                    @endforeach
+                ],
 
-            maxBarThickness: 40,
+                backgroundColor: gradient,
 
-            hoverBackgroundColor: '#9333ea'
-        }]
-    },
+                borderRadius: 12,
 
-    options: {
+                borderSkipped: false,
 
-        responsive: true,
+                maxBarThickness: 40,
 
-        maintainAspectRatio: false,
-
-        plugins: {
-
-            legend: {
-                display: false
-            }
-
+                hoverBackgroundColor: '#9333ea'
+            }]
         },
 
-        scales: {
+        options: {
 
-            y: {
+            responsive: true,
 
-                beginAtZero: true,
+            maintainAspectRatio: false,
 
-                ticks: {
-                    stepSize: 1
-                },
+            plugins: {
 
-                grid: {
-                    color: 'rgba(0,0,0,0.05)'
+                legend: {
+                    display: false
                 }
 
             },
 
-            x: {
+            scales: {
 
-                grid: {
-                    display: false
+                y: {
+
+                    beginAtZero: true,
+
+                    ticks: {
+                        stepSize: 1
+                    },
+
+                    grid: {
+                        color: 'rgba(0,0,0,0.05)'
+                    }
+
+                },
+
+                x: {
+
+                    grid: {
+                        display: false
+                    }
+
                 }
 
             }
 
         }
 
-    }
+    });
 
 });
 
