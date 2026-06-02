@@ -7,6 +7,7 @@ use App\Models\Role;
 use App\Models\TutorProfile;
 use App\Models\User;
 use Illuminate\Http\Request;
+use App\Models\TutorRegistration;
 
 class TutorController extends Controller
 {
@@ -50,25 +51,29 @@ class TutorController extends Controller
     {
         $profile = TutorProfile::findOrFail($id);
 
-        // ubah status jadi approved
+        // approve tutor profile
         $profile->update([
             'status' => 'approved',
         ]);
 
-        // ubah role user jadi tutor
-        $tutorRole = Role::where('name', 'tutor')->first();
-        if ($tutorRole) {
-            $profile->user->update([
-                'role_id' => $tutorRole->id,
-            ]);
-        } else {
-            // fallback if role tutor not found by name
-            $profile->user->update([
-                'role_id' => 3,
-            ]);
-        }
+        // approve tutor registration
+        TutorRegistration::where(
+            'user_id',
+            $profile->user_id
+        )->update([
+            'status' => 'approved',
+            'rejection_reason' => null,
+        ]);
 
-        return back()->with('success', 'Tutor berhasil di-approve');
+        // ubah role user menjadi tutor
+        $profile->user->update([
+            'role_id' => 3,
+        ]);
+
+        return back()->with(
+            'success',
+            'Tutor berhasil di-approve'
+        );
     }
 
     public function reject($id)
@@ -79,6 +84,16 @@ class TutorController extends Controller
             'status' => 'rejected',
         ]);
 
-        return back()->with('success', 'Pengajuan tutor ditolak');
+        TutorRegistration::where(
+            'user_id',
+            $profile->user_id
+        )->update([
+            'status' => 'rejected',
+        ]);
+
+        return back()->with(
+            'success',
+            'Pengajuan tutor ditolak'
+        );
     }
 }
