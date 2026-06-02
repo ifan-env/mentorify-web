@@ -24,7 +24,7 @@
     </style>
 </head>
 
-<body class="bg-[#F8F7FF] h-screen w-full overflow-hidden font-['Plus_Jakarta_Sans'] text-gray-900">
+<body class="bg-[#E4D1FB] h-screen w-full overflow-hidden font-['Plus_Jakarta_Sans'] text-gray-900">
 
     <div class="grid grid-cols-[260px_1fr] h-full w-full">
 

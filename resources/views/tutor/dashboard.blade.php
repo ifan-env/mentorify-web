@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -104,7 +104,7 @@
 
             <div class="flex items-center justify-between mt-2 shrink-0">
                 <h3 class="font-['Sora'] text-[14px] font-bold text-[#1E1B4B]">Today's schedule</h3>
-                <span class="text-[12px] text-[#7C3AED] font-semibold cursor-pointer hover:underline">See all &rarr;</span>
+                
             </div>
 
             <div class="grid grid-cols-4 gap-[16px] shrink-0 mb-[6px]">
@@ -145,7 +145,6 @@
 
             <div class="flex items-center justify-between mt-2 shrink-0">
                 <h3 class="font-['Sora'] text-[14px] font-bold text-[#1E1B4B]">Session history</h3>
-                <span class="text-[12px] text-[#7C3AED] font-semibold cursor-pointer hover:underline">Export &rarr;</span>
             </div>
 
             <div class="flex-1 bg-white rounded-[16px] p-[18px] shadow-sm shrink-0 pb-10 mb-8">

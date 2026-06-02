@@ -9,10 +9,24 @@ class ReviewController extends Controller
 {
     public function index()
     {
-        $reviews = Review::with(['user', 'tutor'])
-            ->latest()
-            ->paginate(10);
+        $reviews = Review::with([
+            'booking.student',
+            'booking.schedule.tutor'
+        ])
+        ->latest()
+        ->paginate(10);
 
         return view('admin.rating', compact('reviews'));
+    }
+
+    public function destroy($id)
+    {
+        $review = Review::findOrFail($id);
+
+        $review->delete();
+
+        return redirect()
+            ->back()
+            ->with('success', 'Review berhasil dihapus');
     }
 }
