@@ -17,17 +17,15 @@ class WithdrawalController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Daftar penarikan berhasil diambil',
-            'data' => $withdrawals,
+            'data' => $withdrawals
         ]);
     }
 
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'account_name' => 'nullable|string',
-            'recipient_name' => 'nullable|string',
-            'account_number' => 'nullable|string',
-            'account' => 'nullable|string',
+            'account_name' => 'required|string',
+            'account_number' => 'required|string',
             'method' => 'required|string',
             'amount' => 'required|numeric|min:10000',
         ]);
@@ -36,31 +34,21 @@ class WithdrawalController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Validasi gagal',
-                'errors' => $validator->errors(),
-            ], 422);
-        }
-
-        $accountName = $request->account_name ?? $request->recipient_name;
-        $accountNumber = $request->account_number ?? $request->account;
-
-        if (empty($accountName) || empty($accountNumber)) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Validasi gagal: Nama akun dan nomor rekening wajib diisi.'
+                'errors' => $validator->errors()
             ], 422);
         }
 
         $user = $request->user();
         $amount = $request->amount;
-        $fee = 2500.00; // Biaya admin penarikan flat Rp 2.500 sesuai Gambar 2
+        $fee = 0; // Bisa disesuaikan jika ada biaya admin
         $finalAmount = $amount - $fee;
 
         // Cek saldo
         $wallet = $user->wallet;
-        if (! $wallet || $wallet->balance < $amount) {
+        if (!$wallet || $wallet->balance < $amount) {
             return response()->json([
                 'success' => false,
-                'message' => 'Saldo tidak mencukupi',
+                'message' => 'Saldo tidak mencukupi'
             ], 400);
         }
 
@@ -70,8 +58,8 @@ class WithdrawalController extends Controller
             // Buat record withdrawal
             $withdrawal = Withdrawal::create([
                 'user_id' => $user->id,
-                'account_name' => $accountName,
-                'account_number' => $accountNumber,
+                'account_name' => $request->account_name,
+                'account_number' => $request->account_number,
                 'method' => $request->method,
                 'amount' => $amount,
                 'fee' => $fee,
@@ -88,16 +76,15 @@ class WithdrawalController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Permintaan penarikan berhasil diajukan',
-                'data' => $withdrawal,
+                'data' => $withdrawal
             ], 201);
 
         } catch (\Exception $e) {
             DB::rollBack();
-
             return response()->json([
                 'success' => false,
                 'message' => 'Terjadi kesalahan saat memproses penarikan',
-                'error' => $e->getMessage(),
+                'error' => $e->getMessage()
             ], 500);
         }
     }

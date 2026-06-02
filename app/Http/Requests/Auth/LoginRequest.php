@@ -2,12 +2,10 @@
 
 namespace App\Http\Requests\Auth;
 
-use App\Models\User;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -45,11 +43,11 @@ class LoginRequest extends FormRequest
         $this->ensureIsNotRateLimited();
 
         // 1. Cari user berdasarkan email terlebih dahulu
-        $user = User::where('email', $this->email)->first();
+        $user = \App\Models\User::where('email', $this->email)->first();
 
         // 2. Jika email tidak ditemukan sama sekali di database
         if (! $user) {
-            RateLimiter::hit($this->throttleKey());
+            \Illuminate\Support\Facades\RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
                 'email' => 'Alamat email belum terdaftar di Mentorify.',
@@ -57,8 +55,8 @@ class LoginRequest extends FormRequest
         }
 
         // 3. Jika email ditemukan, sekarang cocokan password-nya
-        if (! Hash::check($this->password, $user->password)) {
-            RateLimiter::hit($this->throttleKey());
+        if (! \Illuminate\Support\Facades\Hash::check($this->password, $user->password)) {
+            \Illuminate\Support\Facades\RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
                 'password' => 'Kata sandi yang Anda masukkan salah.',
@@ -66,9 +64,9 @@ class LoginRequest extends FormRequest
         }
 
         // 4. Jika email dan password keduanya benar, login user tersebut!
-        Auth::login($user, $this->boolean('remember'));
+        \Illuminate\Support\Facades\Auth::login($user, $this->boolean('remember'));
 
-        RateLimiter::clear($this->throttleKey());
+        \Illuminate\Support\Facades\RateLimiter::clear($this->throttleKey());
     }
 
     /**
@@ -93,7 +91,6 @@ class LoginRequest extends FormRequest
             ]),
         ]);
     }
-
     public function messages(): array
     {
         return [
@@ -108,6 +105,6 @@ class LoginRequest extends FormRequest
      */
     public function throttleKey(): string
     {
-        return Str::transliterate(Str::lower($this->string('email')).'|'.$this->ip());
+        return Str::transliterate(Str::lower($this->string('email')) . '|' . $this->ip());
     }
 }

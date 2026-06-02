@@ -17,7 +17,7 @@ class RoleSelectionController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'role_id' => 'required|numeric',
+            'role_id' => 'required|numeric'
         ]);
 
         $user = $request->user();

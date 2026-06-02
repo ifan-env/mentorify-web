@@ -15,17 +15,20 @@ class ReviewController extends Controller
     public function index(Request $request)
     {
         $user = Auth::user();
+
+        // Cek apakah user sedang mengklik filter mata pelajaran di URL (misal: ?subject=Mathematics)
         $selectedSubject = $request->query('subject');
 
+        // Panggil fungsi-fungsi terpisah
         $stats = $this->getOverviewStats($user->id);
-        $subjects = $this->getSubjectFilters($user->id); // sekarang return ['top' => [...], 'others' => [...]]
+        $subjects = $this->getSubjectFilters($user->id);
         $reviews = $this->getReviews($user->id, $selectedSubject);
 
         return view('tutor.reviews', [
             'stats' => $stats,
             'subjects' => $subjects,
             'reviews' => $reviews,
-            'selectedSubject' => $selectedSubject,
+            'selectedSubject' => $selectedSubject
         ]);
     }
 
@@ -61,7 +64,7 @@ class ReviewController extends Controller
         return [
             'total' => $totalReviews,
             'average' => number_format($averageRating, 1),
-            'percentages' => $percentages,
+            'percentages' => $percentages
         ];
     }
 
@@ -70,19 +73,14 @@ class ReviewController extends Controller
      */
     private function getSubjectFilters($tutorId)
     {
-        $all = DB::table('reviews')
+        return DB::table('reviews')
             ->join('bookings', 'reviews.booking_id', '=', 'bookings.id')
             ->join('schedules', 'bookings.schedule_id', '=', 'schedules.id')
             ->where('schedules.tutor_id', $tutorId)
+            // Kelompokkan berdasarkan title (mata pelajaran) dan hitung jumlah review-nya
             ->select('schedules.title', DB::raw('count(reviews.id) as review_count'))
             ->groupBy('schedules.title')
-            ->orderBy('review_count', 'desc')
             ->get();
-
-        return [
-            'top'    => $all->take(3),
-            'others' => $all->skip(3),
-        ];
     }
 
     /**

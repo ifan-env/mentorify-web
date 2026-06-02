@@ -28,18 +28,18 @@ class ChatController extends Controller
                 $other = $conv->student_id === $userId ? $conv->tutor : $conv->student;
 
                 return [
-                    'id' => $conv->id,
-                    'other_user' => [
-                        'id' => $other->id,
-                        'name' => $other->name,
+                    'id'             => $conv->id,
+                    'other_user'     => [
+                        'id'     => $other->id,
+                        'name'   => $other->name,
                         'avatar' => $other->tutorProfile?->avatar
-                            ? asset('storage/'.$other->tutorProfile->avatar)
+                            ? $this->storageUrl($other->tutorProfile->avatar)
                             : null,
                     ],
-                    'last_message' => $conv->latestMessage?->message,
+                    'last_message'   => $conv->latestMessage?->message,
                     'last_message_type' => $conv->latestMessage?->message_type,
                     'last_message_at' => $conv->last_message_at?->toIso8601String(),
-                    'unread_count' => $conv->unreadCount($userId),
+                    'unread_count'   => $conv->unreadCount($userId),
                 ];
             });
 
@@ -52,18 +52,18 @@ class ChatController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'tutor_id' => 'required|exists:users,id',
+            'tutor_id'   => 'required|exists:users,id',
             'booking_id' => 'nullable|exists:bookings,id',
         ]);
 
         $studentId = Auth::id();
-        $tutorId = $request->tutor_id;
+        $tutorId   = $request->tutor_id;
 
         if ($studentId === $tutorId) {
             return response()->json(['message' => 'Tidak bisa chat dengan diri sendiri.'], 422);
         }
 
-        $isTutor = TutorProfile::where('user_id', $tutorId)
+        $isTutor = \App\Models\TutorProfile::where('user_id', $tutorId)
             ->where('status', 'approved')
             ->exists();
 
@@ -105,9 +105,9 @@ class ChatController extends Controller
             'data' => $messages->items(),
             'meta' => [
                 'current_page' => $messages->currentPage(),
-                'last_page' => $messages->lastPage(),
-                'per_page' => $messages->perPage(),
-                'total' => $messages->total(),
+                'last_page'    => $messages->lastPage(),
+                'per_page'     => $messages->perPage(),
+                'total'        => $messages->total(),
             ],
         ]);
     }
@@ -120,12 +120,12 @@ class ChatController extends Controller
         $this->authorizeConversation($conversation);
 
         $request->validate([
-            'message' => 'nullable|string|max:5000',
-            'message_type' => 'in:text,image,file',
-            'attachment' => 'nullable|file|max:10240',
+            'message'        => 'nullable|string|max:5000',
+            'message_type'   => 'in:text,image,file',
+            'attachment'     => 'nullable|file|max:10240',
         ]);
 
-        $userId = Auth::id();
+        $userId     = Auth::id();
         $receiverId = $conversation->student_id === $userId
             ? $conversation->tutor_id
             : $conversation->student_id;
@@ -143,19 +143,24 @@ class ChatController extends Controller
 
         $message = Message::create([
             'conversation_id' => $conversation->id,
-            'sender_id' => $userId,
-            'receiver_id' => $receiverId,
-            'message' => $request->message,
-            'message_type' => $messageType,
-            'attachment_url' => $attachmentUrl
-                ? asset('storage/'.$attachmentUrl)
+            'sender_id'       => $userId,
+            'receiver_id'     => $receiverId,
+            'message'         => $request->message,
+            'message_type'    => $messageType,
+            'attachment_url'  => $attachmentUrl
+                ? $this->storageUrl($attachmentUrl)
                 : null,
-            'is_read' => false,
+            'is_read'         => false,
         ]);
 
         $conversation->update(['last_message_at' => now()]);
 
-        broadcast(new MessageSent($message));
+        try {
+            broadcast(new MessageSent($message));
+        } catch (\Exception $e) {
+            // Reverb/broadcast gagal tidak boleh membatalkan pengiriman pesan
+            \Log::warning('Broadcast failed: ' . $e->getMessage());
+        }
 
         return response()->json(['data' => $message->load('sender:id,name')], 201);
     }
@@ -209,19 +214,24 @@ class ChatController extends Controller
             : $conversation->student;
 
         return [
-            'id' => $conversation->id,
-            'booking_id' => $conversation->booking_id,
-            'other_user' => [
-                'id' => $other->id,
-                'name' => $other->name,
+            'id'          => $conversation->id,
+            'booking_id'  => $conversation->booking_id,
+            'other_user'  => [
+                'id'     => $other->id,
+                'name'   => $other->name,
                 'avatar' => $other->tutorProfile?->avatar
-                    ? asset('storage/'.$other->tutorProfile->avatar)
+                    ? $this->storageUrl($other->tutorProfile->avatar)
                     : null,
-                'title' => $other->tutorProfile?->title,
+                'title'  => $other->tutorProfile?->title,
             ],
-            'last_message' => $conversation->latestMessage?->message,
+            'last_message'    => $conversation->latestMessage?->message,
             'last_message_at' => $conversation->last_message_at?->toIso8601String(),
-            'unread_count' => $conversation->unreadCount($userId),
+            'unread_count'    => $conversation->unreadCount($userId),
         ];
+    }
+
+    private function storageUrl(string $path): string
+    {
+        return request()->getSchemeAndHttpHost() . '/storage/' . $path;
     }
 }
