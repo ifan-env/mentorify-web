@@ -278,7 +278,12 @@
         html.dark .hero-popular-tag { background: var(--surface2); color: rgba(255,255,255,0.7); border-color: var(--border); }
         html.dark .hero-stat-label { color: rgba(255,255,255,0.4); }
         html.dark .hero-note { color: rgba(255,255,255,0.35); }
+        #search-dropdown { background: #ffffff; }
         html.dark #search-dropdown { background: var(--surface) !important; box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(176,136,222,.2) !important; }
+        .search-item-name { font-size:14px; font-weight:600; color: var(--text); }
+        .search-item-cat { font-size:11px; color: rgba(0,0,0,0.45); }
+        html.dark .search-item-cat { color: rgba(255,255,255,0.4); }
+        html.dark .search-no-result { color: rgba(255,255,255,0.4); }
 
         /* Carousel */
         html.dark .carousel-btn { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
@@ -2934,7 +2939,7 @@
                     Cari Sekarang
                 </button>
             </div>
-            <div id="search-dropdown" style="display:none; position:absolute; top:calc(100% + 8px); left:0; right:0; background:#fff; border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,.25), 0 0 0 1px rgba(124,58,237,.15); overflow:hidden; z-index:100;"></div>
+            <div id="search-dropdown" style="display:none; position:absolute; top:calc(100% + 8px); left:0; right:0; border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,.25), 0 0 0 1px rgba(124,58,237,.15); overflow:hidden; z-index:100;"></div>
         </div>
 
         <div class="hero-popular">
@@ -3838,13 +3843,14 @@
 
     function setActive(idx) {
         const items = getItems();
+        const isDark = document.documentElement.classList.contains('dark');
         items.forEach(el => {
             el.style.background = 'transparent';
             el.removeAttribute('aria-selected');
         });
         if (idx < 0 || idx >= items.length) { activeIdx = -1; return; }
         activeIdx = idx;
-        items[idx].style.background = '#f5f3ff';
+        items[idx].style.background = isDark ? 'rgba(176,136,222,0.12)' : '#f5f3ff';
         items[idx].setAttribute('aria-selected', 'true');
         items[idx].scrollIntoView({ block: 'nearest' });
     }
@@ -3852,7 +3858,7 @@
     function renderDropdown(items) {
         activeIdx = -1;
         if (!items.length) {
-            dropdown.innerHTML = '<div style="padding:16px 18px; color:#9ca3af; font-size:13px;">Tidak ada hasil ditemukan</div>';
+            dropdown.innerHTML = '<div class="search-no-result" style="padding:16px 18px; color:#9ca3af; font-size:13px;">Tidak ada hasil ditemukan</div>';
             dropdown.style.display = 'block';
             return;
         }
@@ -3861,8 +3867,8 @@
                  style="display:flex; align-items:center; gap:12px; padding:12px 18px; cursor:pointer; transition:background .12s;">
                 <span style="font-size:22px; line-height:1;">${item.emoji}</span>
                 <div>
-                    <div style="font-size:14px; font-weight:600; color:#111;">${item.name}</div>
-                    ${item.category ? `<div style="font-size:11px; color:#9ca3af;">${item.category}</div>` : ''}
+                    <div class="search-item-name">${item.name}</div>
+                    ${item.category ? `<div class="search-item-cat">${item.category}</div>` : ''}
                 </div>
                 <svg style="margin-left:auto; color:#c4b5fd;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
             </div>
