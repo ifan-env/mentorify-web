@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\Conversation;
 use Illuminate\Support\Facades\Broadcast;
 
 Broadcast::channel('App.Models.User.{id}', function ($user, $id) {
@@ -8,10 +7,10 @@ Broadcast::channel('App.Models.User.{id}', function ($user, $id) {
 });
 
 Broadcast::channel('conversation.{conversationId}', function ($user, $conversationId) {
-    return Conversation::where('id', $conversationId)
+    return \App\Models\Conversation::where('id', $conversationId)
         ->where(function ($q) use ($user) {
             $q->where('student_id', $user->id)
-                ->orWhere('tutor_id', $user->id);
+              ->orWhere('tutor_id', $user->id);
         })
         ->exists();
 });

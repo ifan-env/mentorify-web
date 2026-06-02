@@ -3,9 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Booking;
-use App\Models\Review;
 use App\Models\User;
+use App\Models\Booking;
 
 class TutorController extends Controller
 {
@@ -43,27 +42,9 @@ class TutorController extends Controller
             return $schedule;
         });
 
-        $reviews = Review::query()
-            ->with(['booking.student'])
-            ->whereHas('booking.schedule', fn ($q) => $q->where('tutor_id', $id))
-            ->latest()
-            ->get()
-            ->map(fn ($review) => [
-                'id' => $review->id,
-                'rating' => $review->rating,
-                'comment' => $review->comment,
-                'created_at' => $review->created_at?->diffForHumans() ?? '',
-                'student_name' => $review->booking?->student?->name ?? 'Siswa',
-                'student_avatar' => $review->booking?->student?->avatar_url ?? '',
-            ])
-            ->values();
-
-        $data = $tutor->toArray();
-        $data['reviews'] = $reviews;
-
         return response()->json([
             'status' => 'success',
-            'data' => $data,
+            'data' => $tutor,
         ]);
     }
 }

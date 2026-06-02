@@ -2,16 +2,16 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+
 
 class CheckTutorProfile
 {
     public function handle(Request $request, Closure $next)
     {
-        /** @var User $user */
+        /** @var \App\Models\User $user */
         $user = Auth::user();
 
         // 1. Kalau dia Tutor resmi, silakan masuk ke Dasbor Tutor

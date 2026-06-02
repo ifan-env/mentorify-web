@@ -13,7 +13,7 @@ class EbookController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'data' => $ebooks,
+            'data' => $ebooks
         ]);
     }
 }

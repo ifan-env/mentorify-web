@@ -3,12 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Booking;
-use App\Models\Review;
-use App\Models\Transaction;
-use App\Models\TutorProfile;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+
+use App\Models\Booking;
+use App\Models\Transaction;
+use App\Models\TutorProfile;
+use App\Models\Review;
 use Illuminate\Support\Facades\DB;
 
 class AdminController extends Controller
@@ -18,6 +19,7 @@ class AdminController extends Controller
         $user = Auth::user();
 
         $namaAdmin = $user->name;
+
 
         $totalMahasiswa = User::where('role_id', 3)->count();
 
@@ -38,7 +40,7 @@ class AdminController extends Controller
             ->take(5)
             ->get();
 
-        $bestReviews = Review::with(['booking.schedule.tutor'])
+        $bestReviews = Review::with('tutor')
             ->orderBy('rating', 'desc')
             ->take(3)
             ->get();

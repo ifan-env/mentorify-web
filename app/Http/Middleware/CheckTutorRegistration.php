@@ -2,10 +2,10 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\TutorProfile;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\TutorProfile;
 use Symfony\Component\HttpFoundation\Response;
 
 class CheckTutorRegistration
@@ -14,27 +14,24 @@ class CheckTutorRegistration
     {
         $profile = TutorProfile::where('user_id', Auth::id())->first();
 
-        if (! $profile) {
-            if (! $request->routeIs('tutor.onboarding.*')) {
+        if (!$profile) {
+            if (!$request->routeIs('tutor.onboarding.*')) {
                 return redirect()->route('tutor.onboarding.start');
             }
-
             return $next($request);
         }
 
         if ($profile->status === 'pending') {
-            if (! $request->routeIs('tutor.waiting')) {
+            if (!$request->routeIs('tutor.waiting')) {
                 return redirect()->route('tutor.waiting');
             }
-
             return $next($request);
         }
 
         if ($profile->status === 'rejected') {
-            if (! $request->routeIs('tutor.rejected') && ! $request->routeIs('tutor.onboarding.*')) {
+            if (!$request->routeIs('tutor.rejected') && !$request->routeIs('tutor.onboarding.*')) {
                 return redirect()->route('tutor.rejected');
             }
-
             return $next($request);
         }
 
