@@ -123,6 +123,10 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () 
         Route::get('/reviews', function () {
             return view('tutor.reviews');
         })->name('reviews');
+        Route::get('/schedule', [TutorScheduleController::class, 'index'])->name('schedule');
+        Route::post('/schedule', [TutorScheduleController::class, 'store'])->name('schedule.store');
+        Route::put('/schedule/{id}', [TutorScheduleController::class, 'update'])->name('schedule.update');
+        Route::delete('/schedule/{id}', [TutorScheduleController::class, 'destroy'])->name('schedule.destroy');
     });
 });
 
