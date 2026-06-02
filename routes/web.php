@@ -13,6 +13,7 @@ use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Auth\OtpVerificationController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Tutor\ProfileController as TutorProfileController;
 use App\Http\Controllers\Tutor\ReviewController as TutorReviewController;
 use App\Http\Controllers\Tutor\ScheduleController as TutorScheduleController;
@@ -167,10 +168,10 @@ Route::get('/admin/dompet', [WalletController::class, 'index'])->name('admin.wal
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth')->group(function () {
-    // Rute Profile (Perbaikan untuk error "profile.edit not defined")
-    // Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    // Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    // Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    // Rute Profile
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 Route::middleware('auth')->group(function () {
