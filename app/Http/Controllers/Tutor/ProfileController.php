@@ -64,9 +64,22 @@ class ProfileController extends Controller
     {
         $user = $request->user()->load('tutorProfile');
 
+        // Fetch review statistics
+        $reviewStats = \Illuminate\Support\Facades\DB::table('reviews')
+            ->join('bookings', 'reviews.booking_id', '=', 'bookings.id')
+            ->join('schedules', 'bookings.schedule_id', '=', 'schedules.id')
+            ->where('schedules.tutor_id', $user->id)
+            ->select(\Illuminate\Support\Facades\DB::raw('count(reviews.id) as review_count, avg(reviews.rating) as average_rating'))
+            ->first();
+
+        $rating = $reviewStats->average_rating ?? 0;
+        $reviewCount = $reviewStats->review_count ?? 0;
+
         return view('tutor.profile-tutor', [
             'user' => $user,
             'tutorProfile' => $user->tutorProfile,
+            'rating' => $rating,
+            'reviewCount' => $reviewCount,
         ]);
     }
 
