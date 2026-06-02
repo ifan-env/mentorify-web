@@ -19,6 +19,13 @@ use App\Http\Controllers\Admin\WalletController as AdminWalletController;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Redirect;
 use App\Http\Controllers\Auth\GoogleAuthController;
+use App\Http\Controllers\Auth\OtpVerificationController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
+use App\Http\Controllers\Tutor\ProfileController as TutorProfileController;
+use App\Http\Controllers\Tutor\ReviewController as TutorReviewController;
+use App\Http\Controllers\Tutor\ScheduleController as TutorScheduleController;
 use App\Http\Controllers\Tutor\TutorOnboardingController;
 
 
@@ -78,9 +85,43 @@ Route::middleware('auth')->group(function () {
 });
 
 
-// ==============================================================
-// 3. ZONA KHUSUS TUTOR
-// ==============================================================
+    return Redirect::back();
+})->name('lang.switch');
+/*
+|--------------------------------------------------------------------------
+| Admin Pages
+|--------------------------------------------------------------------------
+*/
+Route::get('/admin', [AdminController::class, 'index'])->name('admin.dashboard');
+
+// TUTOR
+Route::get('/admin/tutor', [TutorController::class, 'index'])->name('admin.tutor');
+Route::post('/admin/tutor', [TutorController::class, 'store'])->name('admin.tutor.store');
+Route::put('/admin/tutor/{id}', [TutorController::class, 'update'])->name('admin.tutor.update');
+Route::delete('/admin/tutor/{id}', [TutorController::class, 'destroy'])->name('admin.tutor.delete');
+Route::post('/admin/tutor/{id}/approve', [TutorController::class, 'approve'])->name('admin.tutor.approve');
+Route::post('/admin/tutor/{id}/reject', [TutorController::class, 'reject'])->name('admin.tutor.reject');
+
+// RATING
+Route::get('/admin/rating', [ReviewController::class, 'index'])->name('admin.rating');
+Route::delete('/admin/rating/{id}', [ReviewController::class, 'destroy'])->name('admin.rating.delete');
+
+// FITUR LAIN
+Route::get('/admin/ebook', [EbookController::class, 'index'])->name('admin.ebook');
+Route::get('/admin/pemesanan', [BookingController::class, 'index'])->name('admin.booking');
+Route::get('/admin/dompet', [WalletController::class, 'index'])->name('admin.wallet');
+
+/*
+|--------------------------------------------------------------------------
+| 2. AUTHENTICATED ROUTES (GENERAL)
+|--------------------------------------------------------------------------
+*/
+Route::middleware('auth')->group(function () {
+    // Rute Profile (Perbaikan untuk error "profile.edit not defined")
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
 // --- ONBOARDING: Hanya butuh login, belum perlu role tutor ---
 Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () {
