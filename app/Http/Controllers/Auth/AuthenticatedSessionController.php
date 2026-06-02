@@ -16,7 +16,7 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): View
     {
-        // Sesuaikan dengan nama file blade login kamu, 
+        // Sesuaikan dengan nama file blade login kamu,
         // jika menggunakan login-modern, ubah menjadi view('auth.login-modern')
         return view('auth.login');
     }
@@ -32,7 +32,7 @@ class AuthenticatedSessionController extends Controller
         // 2. Cegah serangan session fixation
         $request->session()->regenerate();
 
-        // 3. Arahkan ke URL tujuan awal mereka sebelum login, 
+        // 3. Arahkan ke URL tujuan awal mereka sebelum login,
         // ATAU lempar ke "Polisi Lalu Lintas" kita di rute /home jika tidak ada tujuan awal.
         return redirect()->intended(route('home'));
     }
@@ -50,5 +50,19 @@ class AuthenticatedSessionController extends Controller
 
         // Setelah logout, kembali ke Landing Page
         return redirect('/');
+    }
+
+    public function updateFcmToken(Request $request)
+    {
+        $request->validate([
+            'fcm_token' => 'required|string',
+        ]);
+
+        $user = $request->user();
+        $user->update([
+            'fcm_token' => $request->fcm_token
+        ]);
+
+        return response()->json(['message' => 'FCM Token berhasil diperbarui']);
     }
 }

@@ -4,15 +4,19 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
-use App\Models\Transaction;
 use App\Models\Schedule;
+use App\Models\Transaction;
 use App\Models\User;
 use App\Models\Wallet;
+use App\Notifications\NewBookingNotification;
+use App\Services\TutorPushNotificationService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Midtrans\Config;
 use Midtrans\Snap;
-use Illuminate\Support\Facades\Log;
-use App\Notifications\NewBookingNotification;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use App\Services\GoogleMeetService;
 
 class CheckoutController extends Controller
 {
@@ -29,7 +33,7 @@ class CheckoutController extends Controller
         $schedule = Schedule::with('tutor.tutorProfile')->findOrFail($request->schedule_id);
 
         $profile = $schedule->tutor?->tutorProfile;
-        if (!$profile || $profile->status !== 'approved') {
+        if (! $profile || $profile->status !== 'approved') {
             return response()->json([
                 'message' => 'Mentor belum tersedia untuk dibooking.',
             ], 422);
@@ -53,6 +57,8 @@ class CheckoutController extends Controller
         }
 
         try {
+            DB::beginTransaction();
+
             $booking = Booking::create([
                 'schedule_id' => $schedule->id,
                 'student_id' => $student->id,
@@ -67,7 +73,7 @@ class CheckoutController extends Controller
                 'type' => 'payment',
             ]);
 
-            $midtransOrderId = 'TRX-' . $transaction->id;
+            $midtransOrderId = 'TRX-' . $transaction->id . '-' . time();
 
             Config::$serverKey = env('MIDTRANS_SERVER_KEY');
             Config::$isProduction = false;
@@ -96,6 +102,8 @@ class CheckoutController extends Controller
 
             $paymentUrl = Snap::createTransaction($params)->redirect_url;
 
+            DB::commit();
+
             return response()->json([
                 'status' => 'success',
                 'message' => 'Silakan lanjutkan pembayaran',
@@ -104,7 +112,10 @@ class CheckoutController extends Controller
                 'amount' => $amount,
             ]);
         } catch (\Exception $e) {
+            DB::rollBack();
+
             Log::error('Checkout Error: ' . $e->getMessage());
+
             return response()->json([
                 'message' => 'Gagal memproses transaksi: ' . $e->getMessage(),
             ], 500);
@@ -131,10 +142,11 @@ class CheckoutController extends Controller
             return response()->json(['status' => 'error', 'message' => 'Invalid signature!'], 403);
         }
 
-        $transactionId = str_replace('TRX-', '', $orderId);
+        $parts = explode('-', $orderId);
+        $transactionId = $parts[1] ?? str_replace('TRX-', '', $orderId); // Support old and new format
         $transaction = Transaction::find($transactionId);
 
-        if (!$transaction) {
+        if (! $transaction) {
             return response()->json(['status' => 'error', 'message' => 'Transaction not found'], 404);
         }
 
@@ -144,7 +156,28 @@ class CheckoutController extends Controller
             if ($transaction->status !== 'paid') {
                 $transaction->update(['status' => 'paid', 'paid_at' => now()]);
                 if ($booking) {
-                    $booking->update(['status' => 'confirmed']);
+                    if (!$booking->meeting_link) {
+                        try {
+                            $schedule = $booking->schedule;
+                            $meetLink = app(GoogleMeetService::class)
+                                ->createMeeting(
+                                    $schedule->title,
+                                    $schedule->date,
+                                    $schedule->start_time,
+                                    $schedule->end_time
+                                );
+
+                            $booking->update([
+                                'status' => 'confirmed',
+                                'meeting_link' => $meetLink,
+                            ]);
+                        } catch (\Exception $e) {
+                            Log::error('Google Meet Creation Error in Webhook: ' . $e->getMessage());
+                            $booking->update(['status' => 'confirmed']);
+                        }
+                    } else {
+                        $booking->update(['status' => 'confirmed']);
+                    }
                 }
 
                 $wallet = Wallet::firstOrCreate(
@@ -157,6 +190,7 @@ class CheckoutController extends Controller
                 if ($tutor && $booking) {
                     $booking->load(['student', 'schedule']);
                     $tutor->notify(new NewBookingNotification($booking));
+                    TutorPushNotificationService::notifyNewBooking($booking);
                 }
             }
         } elseif ($transactionStatus == 'pending') {
@@ -176,7 +210,7 @@ class CheckoutController extends Controller
      */
     public function getStatus($schedule_id)
     {
-        $user = auth()->user();
+        $user = Auth::user();
 
         $transaction = Transaction::whereHas('booking', function ($query) use ($schedule_id, $user) {
             $query->where('schedule_id', $schedule_id)
@@ -185,7 +219,7 @@ class CheckoutController extends Controller
             ->latest()
             ->first();
 
-        if (!$transaction) {
+        if (! $transaction) {
             return response()->json(['status' => 'not_found'], 404);
         }
 
@@ -195,4 +229,5 @@ class CheckoutController extends Controller
             'amount' => $transaction->amount,
         ]);
     }
+    
 }
