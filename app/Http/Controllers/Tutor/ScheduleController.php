@@ -24,7 +24,7 @@ class ScheduleController extends Controller
             $query->whereDate('date', $request->date);
         }
 
-        $schedules = $query->orderBy('date', 'asc')->orderBy('start_time', 'asc')->get();
+        $schedules = $query->with('booking')->orderBy('date', 'asc')->orderBy('start_time', 'asc')->get();
         return view('tutor.schedule', compact('schedules'));
     }
 
