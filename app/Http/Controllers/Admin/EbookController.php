@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-
 use App\Models\Ebook;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -12,37 +11,37 @@ use Illuminate\Support\Facades\Storage;
 class EbookController extends Controller
 {
     public function index(Request $request)
-{
-    $search = $request->search;
+    {
+        $search = $request->search;
 
-    $query = Ebook::query();
+        $query = Ebook::query();
 
-    if ($search) {
-        $query->where(function ($q) use ($search) {
-            $q->where('title', 'like', '%' . $search . '%')
-              ->orWhere('author', 'like', '%' . $search . '%');
-        });
-    }
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', '%' . $search . '%')
+                    ->orWhere('author', 'like', '%' . $search . '%');
+            });
+        }
 
-    $ebooks = $query->orderBy('id', 'desc')->paginate(10);
+        $ebooks = $query->orderBy('id', 'desc')->paginate(10);
 
-    return view('admin.ebook', compact('ebooks', 'search'));
+        return view('admin.ebook', compact('ebooks', 'search'));
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'title'  => 'required',
+            'title' => 'required',
             'author' => 'required',
-            'file'   => 'required|mimes:pdf|max:10000',
+            'file' => 'required|mimes:pdf|max:10000',
         ]);
 
         $filePath = $request->file('file')->store('ebooks', 'public');
 
         Ebook::create([
-            'title'       => $request->title,
-            'author'      => $request->author,
-            'file_path'   => $filePath,
+            'title' => $request->title,
+            'author' => $request->author,
+            'file_path' => 'storage/' . $filePath,
             'uploaded_by' => Auth::id(),
         ]);
 
@@ -50,36 +49,37 @@ class EbookController extends Controller
     }
 
     public function update(Request $request, $id)
-{
-    $request->validate([
-        'title' => 'required',
-        'author' => 'required',
-        'file' => 'nullable|mimes:pdf|max:10000',
-    ]);
+    {
+        $request->validate([
+            'title' => 'required',
+            'author' => 'required',
+            'file' => 'nullable|mimes:pdf|max:10000',
+        ]);
 
-    $ebook = Ebook::findOrFail($id);
+        $ebook = Ebook::findOrFail($id);
 
-    $data = [
-        'title' => $request->title,
-        'author' => $request->author,
-    ];
+        $data = [
+            'title' => $request->title,
+            'author' => $request->author,
+        ];
 
-    if ($request->hasFile('file')) {
+        if ($request->hasFile('file')) {
+            // hapus file lama
+            if ($ebook->file_path) {
+                $path = str_replace('storage/', '', $ebook->file_path);
+                if (Storage::disk('public')->exists($path)) {
+                    Storage::disk('public')->delete($path);
+                }
+            }
 
-        // hapus file lama
-        if ($ebook->file_path && Storage::disk('public')->exists($ebook->file_path)) {
-            Storage::disk('public')->delete($ebook->file_path);
+            // upload file baru
+            $filePath = $request->file('file')->store('ebooks', 'public');
+            $data['file_path'] = 'storage/' . $filePath;
         }
 
-        // upload file baru
-        $filePath = $request->file('file')->store('ebooks', 'public');
+        $ebook->update($data);
 
-        $data['file_path'] = $filePath;
-    }
-
-    $ebook->update($data);
-
-    return back()->with('success', 'Buku berhasil diperbarui');
+        return back()->with('success', 'Buku berhasil diperbarui');
     }
 
     public function destroy($id)
@@ -87,7 +87,10 @@ class EbookController extends Controller
         $ebook = Ebook::findOrFail($id);
 
         if ($ebook->file_path) {
-            Storage::disk('public')->delete($ebook->file_path);
+            $path = str_replace('storage/', '', $ebook->file_path);
+            if (Storage::disk('public')->exists($path)) {
+                Storage::disk('public')->delete($path);
+            }
         }
 
         $ebook->delete();

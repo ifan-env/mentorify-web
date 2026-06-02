@@ -3,7 +3,6 @@
 
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/png" href="/favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Tutor - {{ config('app.name', 'Mentorify') }}</title>
     @vite(['resources/js/app.js'])
@@ -58,7 +57,7 @@
                     <h2 class="font-['Sora'] text-[22px] font-bold text-[#1E1B4B] mb-[4px] tracking-[-0.5px]">Welcome back, {{ explode(' ', $tutorName)[0] }}! 👋</h2>
                     <p class="text-[13px] text-[#8B8FA8] font-medium">You have {{ $todaySessionsCount }} sessions scheduled today. Let's go!</p>
 
-                    <a href="{{ route('tutor.dashboard') }}" class="mt-[16px] inline-flex items-center gap-[6px] bg-[#6D28D9] text-white text-[12px] font-semibold py-[9px] px-[16px] rounded-[10px] cursor-pointer hover:bg-[#5b21b6] transition shadow-md relative z-20">
+                    <a href="{{ route('tutor.schedule', ['action' => 'add']) }}" class="mt-[16px] inline-flex items-center gap-[6px] bg-[#6D28D9] text-white text-[12px] font-semibold py-[9px] px-[16px] rounded-[10px] cursor-pointer hover:bg-[#5b21b6] transition shadow-md relative z-20">
                         <svg class="w-[14px] h-[14px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                             <line x1="12" y1="5" x2="12" y2="19" />
                             <line x1="5" y1="12" x2="19" y2="12" />
@@ -105,7 +104,7 @@
 
             <div class="flex items-center justify-between mt-2 shrink-0">
                 <h3 class="font-['Sora'] text-[14px] font-bold text-[#1E1B4B]">Today's schedule</h3>
-                <span class="text-[12px] text-[#7C3AED] font-semibold cursor-pointer hover:underline">See all &rarr;</span>
+                
             </div>
 
             <div class="grid grid-cols-4 gap-[16px] shrink-0 mb-[6px]">
@@ -146,7 +145,6 @@
 
             <div class="flex items-center justify-between mt-2 shrink-0">
                 <h3 class="font-['Sora'] text-[14px] font-bold text-[#1E1B4B]">Session history</h3>
-                <span class="text-[12px] text-[#7C3AED] font-semibold cursor-pointer hover:underline">Export &rarr;</span>
             </div>
 
             <div class="flex-1 bg-white rounded-[16px] p-[18px] shadow-sm shrink-0 pb-10 mb-8">
@@ -207,15 +205,19 @@
 
         <aside class="h-full overflow-hidden bg-white py-[24px] px-[20px] flex flex-col items-center border-l border-black/5 shadow-[-4px_0_15px_rgba(0,0,0,0.02)]">
 
-            <div class="w-[72px] h-[72px] bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] rounded-full flex items-center justify-center font-['Sora'] text-[28px] font-bold text-white mb-[12px] relative shadow-md">
-                <div class="absolute -inset-[3px] rounded-full border-2 border-[#DDD6FE]"></div>
-                {{ strtoupper(substr($tutorName, 0, 1)) }}
+            <div class="w-[72px] h-[72px] rounded-full flex items-center justify-center mb-[12px] relative shadow-md overflow-hidden bg-gradient-to-br from-[#7C3AED] to-[#4F46E5]">
+                <div class="absolute -inset-[3px] rounded-full border-2 border-[#DDD6FE] z-10 pointer-events-none"></div>
+                @if(auth()->user()->avatar)
+                    <img src="{{ auth()->user()->avatar_url }}" alt="Profile Picture" class="w-full h-full object-cover">
+                @else
+                    <span class="font-['Sora'] text-[28px] font-bold text-white uppercase">{{ strtoupper(substr($tutorName, 0, 1)) }}</span>
+                @endif
             </div>
 
             <h4 class="font-['Sora'] text-[15px] font-bold text-[#1E1B4B] mb-[3px]">{{ $tutorName }}</h4>
             <p class="text-[12px] text-[#8B8FA8] mb-[20px] font-medium text-center">{{ $tutorEducation }}</p>
 
-            <a href="{{ route('profile.edit') }}" class="w-full text-center block bg-[#EDE9FE] text-[#6D28D9] rounded-[10px] p-[10px] text-[13px] font-semibold cursor-pointer mb-[24px] transition-colors hover:bg-[#DDD6FE]">
+            <a href="{{ route('tutor.settings') }}" class="w-full text-center block bg-[#EDE9FE] text-[#6D28D9] rounded-[10px] p-[10px] text-[13px] font-semibold cursor-pointer mb-[24px] transition-colors hover:bg-[#DDD6FE]">
                 Edit Profile
             </a>
 

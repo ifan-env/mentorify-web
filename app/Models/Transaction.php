@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\User;
 
 class Transaction extends Model
 {
@@ -14,7 +13,7 @@ class Transaction extends Model
         'amount',
         'status',
         'type',
-        'paid_at'
+        'paid_at',
     ];
 
     public function booking()

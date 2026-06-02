@@ -16,7 +16,7 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): View
     {
-        // Sesuaikan dengan nama file blade login kamu, 
+        // Sesuaikan dengan nama file blade login kamu,
         // jika menggunakan login-modern, ubah menjadi view('auth.login-modern')
         return view('auth.login');
     }
@@ -32,7 +32,7 @@ class AuthenticatedSessionController extends Controller
         $user = Auth::user();
 
         if ($user->role_id == 1) {
-            return redirect()->intended(route('admin.dashboard'));
+            return redirect('/admin');
         }
 
         return redirect()->intended(route('landing'));
@@ -51,5 +51,19 @@ class AuthenticatedSessionController extends Controller
 
         // Setelah logout, kembali ke Landing Page
         return redirect('/');
+    }
+
+    public function updateFcmToken(Request $request)
+    {
+        $request->validate([
+            'fcm_token' => 'required|string',
+        ]);
+
+        $user = $request->user();
+        $user->update([
+            'fcm_token' => $request->fcm_token
+        ]);
+
+        return response()->json(['message' => 'FCM Token berhasil diperbarui']);
     }
 }

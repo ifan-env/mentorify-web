@@ -3,22 +3,16 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-
 use App\Models\Booking;
-use Illuminate\Http\Request;
 
 class BookingController extends Controller
 {
-    public function index(Request $request)
+    public function index()
     {
-        $bookings = Booking::with(['student', 'schedule.tutor'])
-            ->when($request->search, function ($q) use ($request) {
-                $q->whereHas('student', fn($s) => $s->where('name', 'like', '%' . $request->search . '%'));
-            })
-            ->when($request->status, fn($q) => $q->where('status', $request->status))
-            ->latest()
-            ->paginate(10)
-            ->withQueryString();
+        $bookings = Booking::with([
+            'student',
+            'schedule.tutor'
+        ])->latest()->paginate(10);
 
         return view('admin.booking', compact('bookings'));
     }
