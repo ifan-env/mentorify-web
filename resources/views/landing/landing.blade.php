@@ -2,10 +2,19 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Mentorify | Temukan Pengajar Terbaikmu</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script>
+        (function(){
+            var t = localStorage.getItem('mentorify-theme');
+            if(t==='dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)){
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&display=swap');
 
@@ -22,6 +31,63 @@
             --accent-warm: #e05a1e;
             --green: #B088DE;
             --radius: 12px;
+            --nav-bg: rgba(255,255,255,0.85);
+            --nav-bg-scrolled: rgba(255,255,255,0.95);
+            --nav-border: rgba(0,0,0,0.09);
+            --nav-border-scrolled: rgba(0,0,0,0.13);
+            --nav-logo-color: #0a0a0a;
+            --nav-link: rgba(0,0,0,0.52);
+            --nav-link-hover: #0a0a0a;
+            --nav-link-hover-bg: rgba(0,0,0,0.05);
+            --lang-btn-bg: rgba(0,0,0,0.04);
+            --lang-btn-border: rgba(0,0,0,0.1);
+            --lang-btn-color: rgba(0,0,0,0.55);
+            --lang-dropdown-bg: #ffffff;
+            --lang-dropdown-border: rgba(0,0,0,0.08);
+            --lang-option-color: #0a0a0a;
+            --lang-option-hover: rgba(0,0,0,0.04);
+            --dd-bg: #ffffff;
+            --dd-border: rgba(0,0,0,0.06);
+            --dd-name: #1a1a1a;
+            --dd-email: #9ca3af;
+            --dd-avatar-inner: #e8e8e8;
+            --dd-item-color: #1a1a1a;
+            --dd-item-hover: #f3f4f6;
+            --dd-divider: #f0f0f0;
+        }
+
+        html.dark {
+            --bg: #09090b;
+            --surface: #18181b;
+            --surface2: #27272a;
+            --border: rgba(255,255,255,0.08);
+            --border-strong: rgba(255,255,255,0.13);
+            --text: #f4f4f5;
+            --text-muted: rgba(255,255,255,0.55);
+            --text-dim: rgba(255,255,255,0.35);
+            --nav-bg: rgba(9,9,11,0.78);
+            --nav-bg-scrolled: rgba(9,9,11,0.92);
+            --nav-border: rgba(255,255,255,0.09);
+            --nav-border-scrolled: rgba(176,136,222,0.12);
+            --nav-logo-color: #ffffff;
+            --nav-link: rgba(255,255,255,0.52);
+            --nav-link-hover: rgba(255,255,255,0.9);
+            --nav-link-hover-bg: rgba(255,255,255,0.07);
+            --lang-btn-bg: rgba(255,255,255,0.06);
+            --lang-btn-border: rgba(255,255,255,0.12);
+            --lang-btn-color: rgba(255,255,255,0.6);
+            --lang-dropdown-bg: #18181b;
+            --lang-dropdown-border: rgba(255,255,255,0.1);
+            --lang-option-color: rgba(255,255,255,0.72);
+            --lang-option-hover: rgba(255,255,255,0.08);
+            --dd-bg: #18181b;
+            --dd-border: rgba(255,255,255,0.1);
+            --dd-name: #f4f4f5;
+            --dd-email: rgba(255,255,255,0.38);
+            --dd-avatar-inner: #27272a;
+            --dd-item-color: rgba(255,255,255,0.78);
+            --dd-item-hover: rgba(255,255,255,0.07);
+            --dd-divider: rgba(255,255,255,0.07);
         }
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -82,24 +148,32 @@
         /* â”€â”€ NAV â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         nav {
             position: fixed;
-            top: 0; left: 0; right: 0;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
             z-index: 100;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            background: rgba(255,255,255,0.88);
-            border-bottom: 1px solid var(--border);
-            transition: box-shadow 0.3s;
+            width: calc(100% - 48px);
+            max-width: 1080px;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            background: var(--nav-bg);
+            border: 1px solid var(--nav-border);
+            border-radius: 16px;
+            box-shadow: 0 4px 28px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.06);
+            transition: background 0.3s, box-shadow 0.3s, border-color 0.3s;
         }
 
         nav.scrolled {
-            box-shadow: 0 1px 24px rgba(0,0,0,0.07);
+            background: var(--nav-bg-scrolled);
+            border-color: var(--nav-border-scrolled);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.07);
         }
 
         .nav-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 24px;
-            height: 56px;
+            max-width: 100%;
+            margin: 0;
+            padding: 0 20px;
+            height: 54px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -111,59 +185,145 @@
             gap: 8px;
             font-weight: 700;
             font-size: 15px;
-            color: var(--text);
+            color: var(--nav-logo-color);
             text-decoration: none;
+            letter-spacing: -0.01em;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 24px;
+            gap: 2px;
         }
 
         .nav-links a {
-            font-size: 14px;
-            color: var(--text-muted);
+            font-size: 13.5px;
+            color: var(--nav-link);
             text-decoration: none;
-            transition: color 0.2s;
+            padding: 6px 12px;
+            border-radius: 9px;
+            transition: color 0.18s, background 0.18s;
         }
 
-        .nav-links a:hover { color: var(--text); }
+        .nav-links a:hover {
+            color: var(--nav-link-hover);
+            background: var(--nav-link-hover-bg);
+        }
 
         .nav-cta {
-            background: var(--text) !important;
+            background: linear-gradient(135deg, #B088DE, #9166cc) !important;
             color: #fff !important;
-            padding: 7px 16px;
-            border-radius: 8px;
+            padding: 7px 18px !important;
+            border-radius: 9px;
             font-size: 13px !important;
             font-weight: 600;
-            transition: opacity 0.2s !important;
+            transition: box-shadow 0.2s, transform 0.15s !important;
+            border: none;
         }
 
-        .nav-cta:hover { opacity: 0.80 !important; }
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 18px rgba(176,136,222,0.45) !important;
+        }
 
         .nav-avatar {
             width: 32px;
             height: 32px;
             border-radius: 50%;
-            overflow: hidden;
-            border: 2px solid var(--border-strong);
+            border: 1.5px solid rgba(176,136,222,0.35);
             flex-shrink: 0;
             cursor: pointer;
-            transition: transform 0.2s, border-color 0.2s;
-            background: var(--surface2);
             display: flex;
             align-items: center;
             justify-content: center;
+            background: rgba(176,136,222,0.14);
+            font-size: 13px;
+            font-weight: 700;
+            color: #e9d5ff;
+            transition: transform 0.2s, border-color 0.2s;
         }
 
         .nav-avatar:hover {
             transform: scale(1.08);
-            border-color: var(--text);
+            border-color: rgba(176,136,222,0.65);
         }
 
-        .nav-avatar svg { color: var(--text-dim); }
-        .nav-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .theme-btn { width:34px; height:34px; border-radius:9px; background:var(--lang-btn-bg); border:1px solid var(--lang-btn-border); cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--lang-btn-color); transition:background 0.2s, color 0.2s; padding:0; flex-shrink:0; }
+        .theme-btn:hover { background:var(--nav-link-hover-bg); color:var(--nav-link-hover); }
+        .icon-sun { display:none; }
+        .icon-moon { display:block; }
+        html.dark .icon-sun { display:block; }
+        html.dark .icon-moon { display:none; }
+
+        /* ── Dark mode overrides ── */
+        html.dark body { background: var(--bg); color: var(--text); }
+        html.dark #page-loader { background: #09090b; }
+        html.dark .loader-logo span { color: #f4f4f5; }
+        html.dark .hero-wrapper { background: #09090b; }
+        html.dark .hero-section { background: #09090b !important; }
+        html.dark .hero-heading { color: #ffffff !important; }
+        html.dark .hero-sub { color: rgba(255,255,255,0.5) !important; }
+        html.dark .hero-tag { background: rgba(176,136,222,0.1) !important; border-color: rgba(176,136,222,0.25) !important; color: #c4a0f0 !important; }
+
+        /* Wave SVG: fill ikut tema */
+        .hero-wave path { fill: var(--bg); }
+
+        /* Teks kurang kontras di dark */
+        html.dark .section-label { color: rgba(255,255,255,0.38); }
+        html.dark .trusted-label { color: rgba(255,255,255,0.38); }
+        html.dark .trusted-logo { color: rgba(255,255,255,0.45); }
+        html.dark .hero-badge { background: rgba(176,136,222,0.12); border-color: rgba(176,136,222,0.25); color: #c4a0f0; }
+        html.dark .hero-badge .dot { background: #B088DE; box-shadow: 0 0 8px rgba(176,136,222,0.5); }
+        html.dark .hero-popular-label { color: rgba(255,255,255,0.38); }
+        html.dark .hero-popular-tag { background: var(--surface2); color: rgba(255,255,255,0.7); border-color: var(--border); }
+        html.dark .hero-stat-label { color: rgba(255,255,255,0.4); }
+        html.dark .hero-note { color: rgba(255,255,255,0.35); }
+        html.dark #search-dropdown { background: var(--surface) !important; box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(176,136,222,.2) !important; }
+
+        /* Carousel */
+        html.dark .carousel-btn { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+        html.dark .carousel-btn:hover { background: rgba(176,136,222,0.18); border-color: rgba(176,136,222,0.35); color: #e9d5ff; }
+
+        /* How section */
+        html.dark .how-step { background: var(--surface); border-color: var(--border); }
+        html.dark .how-step:hover { box-shadow: 0 24px 60px rgba(176,136,222,0.12); border-color: rgba(176,136,222,0.3); }
+        html.dark .how-step-icon { background: linear-gradient(135deg, rgba(176,136,222,0.2), rgba(176,136,222,0.08)); border-color: rgba(176,136,222,0.2); }
+        html.dark .how-step-link { color: #c084fc; }
+
+        /* Why section */
+        html.dark .why-card { background: var(--surface); border-color: var(--border); }
+        html.dark .why-card:hover { box-shadow: 0 16px 48px rgba(0,0,0,0.35); }
+        html.dark .why-card:nth-child(1) { --why-icon-bg: rgba(176,136,222,0.15); }
+        html.dark .why-card:nth-child(2) { --why-icon-bg: rgba(96,165,250,0.15); }
+        html.dark .why-card:nth-child(3) { --why-icon-bg: rgba(52,211,153,0.15); }
+        html.dark .why-card:nth-child(4) { --why-icon-bg: rgba(245,158,11,0.15); }
+        html.dark .why-header-desc { color: var(--text-muted); }
+
+        /* Tutor CTA */
+        html.dark .tutor-cta-note { color: rgba(255,255,255,0.28); }
+
+        /* FAQ & Pricing (jika ada) */
+        html.dark .faq-item { background: var(--surface); border-color: var(--border); }
+        html.dark .pricing-card { background: var(--surface); border-color: var(--border); }
+
+        /* ── Light mode: dropdown eksplisit ── */
+        html:not(.dark) .nav-avatar { color: #7c3aed; background: rgba(176,136,222,0.12); border-color: rgba(176,136,222,0.3); }
+        html:not(.dark) .profile-dropdown { background: #ffffff !important; border-color: rgba(0,0,0,0.08) !important; box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 12px 40px rgba(0,0,0,0.12); }
+        html:not(.dark) .dd-user-name { color: #1a1a1a !important; }
+        html:not(.dark) .dd-user-email { color: #9ca3af !important; }
+        html:not(.dark) .dd-avatar-inner { background: #e8e8e8 !important; color: #555 !important; }
+        html:not(.dark) .dd-item { color: #1a1a1a !important; }
+        html:not(.dark) .dd-item:hover { background: #f3f4f6 !important; }
+        html:not(.dark) .dd-item-icon { color: #374151 !important; }
+        html:not(.dark) .dd-item.danger { color: #dc2626 !important; }
+        html:not(.dark) .dd-item.danger:hover { background: #fef2f2 !important; }
+        html:not(.dark) .dd-item.danger .dd-item-icon { color: #dc2626 !important; }
+        html:not(.dark) .dd-divider { background: #f0f0f0 !important; }
+        html:not(.dark) .dd-item-badge.gray { background: #f3f4f6 !important; color: #6b7280 !important; border-color: #e5e7eb !important; }
+        html:not(.dark) .dd-item-badge.green { background: rgba(176,136,222,0.15) !important; color: #9B6FCC !important; }
+        html:not(.dark) .nav-lang-dropdown { background: #ffffff !important; border-color: rgba(0,0,0,0.08) !important; box-shadow: 0 8px 28px rgba(0,0,0,0.12); }
+        html:not(.dark) .nav-lang-option { color: #0a0a0a !important; }
+        html:not(.dark) .nav-lang-option:hover { background: rgba(0,0,0,0.04) !important; }
 
         /* â”€â”€ HERO â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .hero-wrapper {
@@ -1390,13 +1550,13 @@
         .auth-panel.active { display: block; }
 
         /* ── Lang switcher (guest) ── */
-        .nav-lang-btn { display: flex; align-items: center; gap: 5px; background: none; border: 1.5px solid var(--border-strong); border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; font-family: inherit; transition: border-color 0.18s, color 0.18s; position: relative; }
-        .nav-lang-btn:hover { border-color: var(--text); color: var(--text); }
-        .nav-lang-dropdown { position: absolute; top: calc(100% + 8px); right: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.10); padding: 6px; min-width: 170px; z-index: 300; display: none; }
+        .nav-lang-btn { display: flex; align-items: center; gap: 5px; background: var(--lang-btn-bg); border: 1px solid var(--lang-btn-border); border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 600; color: var(--lang-btn-color); cursor: pointer; font-family: inherit; transition: border-color 0.18s, color 0.18s, background 0.18s; position: relative; }
+        .nav-lang-btn:hover { color: var(--nav-link-hover); background: var(--nav-link-hover-bg); }
+        .nav-lang-dropdown { position: absolute; top: calc(100% + 8px); right: 0; background: var(--lang-dropdown-bg); border: 1px solid var(--lang-dropdown-border); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,0.2); padding: 6px; min-width: 170px; z-index: 300; display: none; }
         .nav-lang-dropdown.open { display: block; }
-        .nav-lang-option { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; font-size: 13px; color: var(--text); transition: background 0.13s; text-decoration: none; }
-        .nav-lang-option:hover { background: var(--surface2); }
-        .nav-lang-option .check { margin-left: auto; color: var(--accent); }
+        .nav-lang-option { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; font-size: 13px; color: var(--lang-option-color); transition: background 0.13s; text-decoration: none; }
+        .nav-lang-option:hover { background: var(--lang-option-hover); }
+        .nav-lang-option .check { margin-left: auto; color: #B088DE; }
 
         /* â”€â”€ PROFILE DROPDOWN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
@@ -1405,29 +1565,30 @@
             position: relative;
         }
         
-        /* Tombol avatar (gantikan .nav-avatar yang sudah ada) */
+        /* Tombol avatar */
         .nav-avatar {
             width: 32px;
             height: 32px;
             border-radius: 50%;
-            border: 2px solid var(--border-strong);
+            border: 1.5px solid rgba(176,136,222,0.35);
             flex-shrink: 0;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--surface2);
+            background: rgba(176,136,222,0.14);
             font-size: 13px;
             font-weight: 700;
-            color: var(--text);
-            transition: transform 0.2s, border-color 0.2s;
+            color: #e9d5ff;
+            transition: transform 0.2s, border-color 0.2s, background 0.2s;
             user-select: none;
-            position: relative; /* untuk ring animasi */
+            position: relative;
         }
-        
+
         .nav-avatar:hover {
             transform: scale(1.08);
-            border-color: var(--text);
+            border-color: rgba(176,136,222,0.65);
+            background: rgba(176,136,222,0.22);
         }
         
         /* Ring animasi saat dropdown terbuka (seperti gambar) */
@@ -1449,22 +1610,17 @@
         
         /* â”€â”€ DROPDOWN CARD â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .profile-dropdown {
-            position: fixed; /* fixed agar bisa menempel persis di bawah navbar */
-            top: 60px;       /* tinggi navbar â€” sesuaikan jika nav kamu berbeda */
-            right: 16px;
-            z-index: 99;     /* di bawah nav (z-index: 100) tapi di atas konten */
-        
+            position: fixed;
+            top: 82px;
+            right: max(16px, calc((100% - min(1080px, 100% - 48px)) / 2 + 8px));
+            z-index: 99;
             width: 260px;
-            background: #fff;
+            background: var(--dd-bg);
+            border: 1px solid var(--dd-border);
             border-radius: 18px;
-            box-shadow:
-                0 0 0 1px rgba(0,0,0,0.06),
-                0 8px 32px rgba(0,0,0,0.12),
-                0 2px 8px rgba(0,0,0,0.06);
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 12px 40px rgba(0,0,0,0.18);
             padding: 8px;
             overflow: hidden;
-        
-            /* Animasi muncul */
             opacity: 0;
             transform: translateY(-6px) scale(0.97);
             pointer-events: none;
@@ -1473,7 +1629,7 @@
                 transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
             transform-origin: top right;
         }
-        
+
         .profile-dropdown.open {
             opacity: 1;
             transform: translateY(0) scale(1);
@@ -1495,16 +1651,16 @@
             font-size: 15px;
             font-weight: 700;
             letter-spacing: -0.01em;
-            color: #1a1a1a;
+            color: var(--dd-name);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
             line-height: 1.3;
         }
-        
+
         .dd-user-email {
             font-size: 12px;
-            color: #9ca3af;
+            color: var(--dd-email);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -1526,13 +1682,13 @@
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            background: #e8e8e8;
+            background: var(--dd-avatar-inner);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 16px;
             font-weight: 700;
-            color: #555;
+            color: var(--dd-item-color);
             overflow: hidden;
         }
         
@@ -1557,10 +1713,10 @@
             border-radius: 10px;
             font-size: 14px;
             font-weight: 500;
-            color: #1a1a1a;
+            color: var(--dd-item-color);
             text-decoration: none;
             cursor: pointer;
-            transition: background 0.13s;
+            transition: background 0.13s, color 0.13s;
             background: none;
             border: none;
             font-family: inherit;
@@ -1569,24 +1725,22 @@
             line-height: 1;
             position: relative;
         }
-        
-        .dd-item:hover { background: #f3f4f6; }
-        
-        .dd-item.active { background: #f3f4f6; }
-        
+
+        .dd-item:hover { background: var(--dd-item-hover); }
+        .dd-item.active { background: var(--dd-item-hover); }
+
         .dd-item-icon {
             width: 20px;
             height: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #374151;
+            color: var(--text-muted);
             flex-shrink: 0;
         }
-        
+
         .dd-item-label { flex: 1; }
-        
-        /* Badge di kanan item */
+
         .dd-item-badge {
             font-size: 11px;
             font-weight: 600;
@@ -1595,115 +1749,214 @@
             flex-shrink: 0;
             line-height: 1.4;
         }
-        
-        .dd-item-badge.green {
-            background: #B088DE;
-            color: #fff;
-        }
-        
-        .dd-item-badge.gray {
-            background: #f3f4f6;
-            border: 1px solid #e5e7eb;
-            color: #6b7280;
-        }
-        
-        /* â”€â”€ DIVIDER â”€â”€ */
+
+        .dd-item-badge.green { background: rgba(176,136,222,0.2); color: #9B6FCC; }
+        .dd-item-badge.gray { background: var(--surface2); border: 1px solid var(--border); color: var(--text-muted); }
+
         .dd-divider {
             height: 1px;
-            background: #f0f0f0;
+            background: var(--dd-divider);
             margin: 5px 4px;
         }
-        
-        /* Warna merah untuk logout */
-        .dd-item.danger { color: #dc2626; }
-        .dd-item.danger .dd-item-icon { color: #dc2626; }
-        .dd-item.danger:hover { background: #fef2f2; }
+
+        .dd-item.danger { color: #ef4444; }
+        .dd-item.danger .dd-item-icon { color: #ef4444; }
+        .dd-item.danger:hover { background: rgba(239,68,68,0.08); }
 
         /* â”€â”€ HERO REDESIGN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        /* ── Hero wrapper ── */
         .hero-wrapper {
-            background: linear-gradient(150deg, #2d1f47 0%, #1e1230 55%, #251642 100%);
+            background: linear-gradient(150deg, #160d2e 0%, #1a0e38 40%, #0f0920 100%);
             position: relative;
             overflow: hidden;
             padding-top: 56px;
         }
 
+        /* Dot grid */
         .hero-dot-pattern {
             position: absolute;
             inset: 0;
-            background-image: radial-gradient(rgba(255,255,255,0.055) 1px, transparent 1px);
-            background-size: 26px 26px;
+            background-image: radial-gradient(rgba(176,136,222,0.07) 1px, transparent 1px);
+            background-size: 28px 28px;
             pointer-events: none;
         }
 
-        .hero-blob {
+        /* Aurora beams */
+        .hero-aurora {
+            position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+        }
+        .hero-aurora::before {
+            content: '';
             position: absolute;
-            border-radius: 50%;
-            filter: blur(90px);
-            pointer-events: none;
+            width: 140%; height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(176,136,222,0.5), rgba(100,60,200,0.8), rgba(176,136,222,0.5), transparent);
+            top: 30%; left: -20%;
+            animation: aurora-sweep 8s ease-in-out infinite;
+            filter: blur(2px);
+        }
+        .hero-aurora::after {
+            content: '';
+            position: absolute;
+            width: 140%; height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(120,80,255,0.3), rgba(200,140,255,0.6), rgba(120,80,255,0.3), transparent);
+            top: 60%; left: -20%;
+            animation: aurora-sweep 11s ease-in-out infinite 3s reverse;
+            filter: blur(1px);
+        }
+        @keyframes aurora-sweep {
+            0%   { transform: translateX(-10%) skewY(-1deg); opacity: 0; }
+            20%  { opacity: 1; }
+            80%  { opacity: 1; }
+            100% { transform: translateX(20%) skewY(1deg); opacity: 0; }
         }
 
+        /* Blobs */
+        .hero-blob { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
         .hero-blob-1 {
-            width: 520px; height: 520px;
-            background: radial-gradient(circle, rgba(176,136,222,0.22) 0%, transparent 70%);
-            top: -140px; left: -120px;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(124,58,237,0.3) 0%, transparent 70%);
+            top: -180px; left: -150px;
+            animation: blob-drift 14s ease-in-out infinite;
         }
-
         .hero-blob-2 {
-            width: 420px; height: 420px;
-            background: radial-gradient(circle, rgba(176,136,222,0.14) 0%, transparent 70%);
-            bottom: -100px; right: -80px;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(176,136,222,0.2) 0%, transparent 70%);
+            bottom: -120px; right: -100px;
+            animation: blob-drift 18s ease-in-out infinite reverse 2s;
+        }
+        .hero-blob-3 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(99,102,241,0.2) 0%, transparent 70%);
+            top: 40%; left: 60%;
+            animation: blob-drift 10s ease-in-out infinite 4s;
+        }
+        @keyframes blob-drift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33%  { transform: translate(30px, -20px) scale(1.05); }
+            66%  { transform: translate(-20px, 15px) scale(0.95); }
         }
 
+        /* Particles */
+        .hero-particles { position: absolute; inset: 0; pointer-events: none; }
+        .particle {
+            position: absolute; border-radius: 50%;
+            background: rgba(176,136,222,0.6);
+            animation: particle-float linear infinite;
+        }
+        @keyframes particle-float {
+            0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 0.6; }
+            100% { transform: translateY(-100px) scale(1); opacity: 0; }
+        }
+
+        /* Main hero content */
         .hero {
-            padding: 80px 24px 72px;
+            padding: 90px 24px 80px;
             text-align: center;
-            max-width: 720px;
+            max-width: 760px;
             margin: 0 auto;
             position: relative;
-            z-index: 1;
+            z-index: 2;
+        }
+
+        /* Badge above title */
+        .hero-badge-top {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(176,136,222,0.12);
+            border: 1px solid rgba(176,136,222,0.3);
+            border-radius: 999px;
+            padding: 6px 16px;
+            font-size: 12.5px; font-weight: 600;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 0.6s 0s ease forwards;
+            backdrop-filter: blur(8px);
+        }
+        .hero-badge-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: #a78bfa;
+            box-shadow: 0 0 8px rgba(167,139,250,0.8);
+            animation: pulse-dot 2s ease infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 8px rgba(167,139,250,0.8); }
+            50% { transform: scale(1.3); box-shadow: 0 0 16px rgba(167,139,250,1); }
         }
 
         .hero h1 {
-            font-size: clamp(38px, 6vw, 62px);
-            font-weight: 800;
-            letter-spacing: -0.035em;
-            line-height: 1.1;
+            font-size: clamp(40px, 6.5vw, 68px);
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 1.05;
             color: #fff;
-            margin-bottom: 16px;
+            margin-bottom: 20px;
             opacity: 0;
-            animation: fadeUp 0.7s 0.1s ease forwards;
+            animation: fadeUp 0.7s 0.15s ease forwards;
         }
 
         .hero h1 em {
             font-style: normal;
-            color: #B088DE;
+            background: linear-gradient(135deg, #c084fc, #a78bfa, #818cf8, #c084fc);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer-text 3s linear infinite;
         }
+        @keyframes shimmer-text {
+            0%   { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Typewriter line */
+        .hero-typewriter {
+            font-size: 15px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 6px;
+            height: 20px;
+            opacity: 0;
+            animation: fadeIn 0.5s 0.3s ease forwards;
+        }
+        .typewriter-word {
+            color: #c084fc;
+            font-weight: 700;
+            border-right: 2px solid #c084fc;
+            animation: blink-cursor 0.8s step-end infinite;
+        }
+        @keyframes blink-cursor { 0%, 100% { border-color: #c084fc; } 50% { border-color: transparent; } }
 
         .hero-sub {
-            font-size: 16px;
-            color: rgba(255,255,255,0.62);
-            max-width: 480px;
-            margin: 0 auto 32px;
-            line-height: 1.65;
+            font-size: 17px;
+            color: rgba(255,255,255,0.65);
+            max-width: 500px;
+            margin: 0 auto 36px;
+            line-height: 1.7;
             opacity: 0;
-            animation: fadeUp 0.7s 0.22s ease forwards;
+            animation: fadeUp 0.7s 0.28s ease forwards;
         }
 
+        /* Search bar */
         .hero-search {
             display: flex;
             align-items: center;
-            background: #fff;
-            border-radius: 10px;
-            max-width: 580px;
-            margin: 0 auto 16px;
-            box-shadow: 0 12px 48px rgba(0,0,0,0.32);
+            background: rgba(255,255,255,0.97);
+            border-radius: 14px;
+            max-width: 600px;
+            margin: 0 auto 0;
+            box-shadow: 0 0 0 1px rgba(176,136,222,0.3), 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(124,58,237,0.2);
             overflow: hidden;
             opacity: 0;
-            animation: fadeUp 0.7s 0.32s ease forwards;
+            animation: fadeUp 0.7s 0.38s ease forwards;
+            transition: box-shadow 0.3s;
+        }
+        .hero-search:focus-within {
+            box-shadow: 0 0 0 2px rgba(167,139,250,0.8), 0 20px 60px rgba(0,0,0,0.4), 0 0 60px rgba(124,58,237,0.35);
         }
 
         .hero-search-icon {
-            padding: 0 4px 0 18px;
+            padding: 0 4px 0 20px;
             color: #9ca3af;
             flex-shrink: 0;
             display: flex;
@@ -1714,102 +1967,171 @@
             flex: 1;
             border: none;
             outline: none;
-            padding: 16px 12px;
+            padding: 18px 14px;
             font-size: 15px;
             font-family: inherit;
             color: #1a1a1a;
             background: transparent;
         }
 
-        .hero-search input::placeholder { color: #b0b0b0; }
+        .hero-search input::placeholder { color: #c0c0c0; }
 
         .hero-search-btn {
-            background: #B088DE;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
             border: none;
-            height: 54px;
-            padding: 0 26px;
+            height: 58px;
+            padding: 0 28px;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 8px;
             font-size: 14px;
             font-weight: 700;
             color: #fff;
             font-family: inherit;
-            transition: background 0.18s;
+            transition: all 0.22s;
             flex-shrink: 0;
             white-space: nowrap;
+            position: relative;
+            overflow: hidden;
         }
+        .hero-search-btn::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: rgba(255,255,255,0.15);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        .hero-search-btn:hover::before { transform: translateX(0); }
+        .hero-search-btn:hover { transform: none; box-shadow: none; }
 
-        .hero-search-btn:hover { background: #9B6FCC; }
-
+        /* Popular tags */
         .hero-popular {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             flex-wrap: wrap;
-            margin-bottom: 48px;
+            margin: 20px 0 48px;
             opacity: 0;
-            animation: fadeUp 0.7s 0.42s ease forwards;
+            animation: fadeUp 0.7s 0.48s ease forwards;
         }
 
         .hero-popular-label {
             font-size: 13px;
-            color: rgba(255,255,255,0.5);
+            color: rgba(255,255,255,0.4);
             font-weight: 500;
         }
 
         .hero-popular-tag {
             display: inline-flex;
             padding: 5px 14px;
-            border: 1px solid rgba(255,255,255,0.26);
+            border: 1px solid rgba(255,255,255,0.18);
             border-radius: 999px;
             font-size: 13px;
-            color: rgba(255,255,255,0.78);
+            color: rgba(255,255,255,0.72);
             text-decoration: none;
-            background: rgba(255,255,255,0.05);
-            transition: all 0.18s;
+            background: rgba(255,255,255,0.04);
+            transition: all 0.22s;
+            backdrop-filter: blur(4px);
         }
 
         .hero-popular-tag:hover {
-            border-color: rgba(255,255,255,0.6);
-            background: rgba(255,255,255,0.12);
-            color: #fff;
+            border-color: rgba(167,139,250,0.7);
+            background: rgba(167,139,250,0.12);
+            color: #e9d5ff;
+            transform: translateY(-1px);
         }
 
+        /* Stats */
         .hero-stats {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 44px;
+            gap: 0;
             flex-wrap: wrap;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 32px;
             opacity: 0;
-            animation: fadeUp 0.7s 0.52s ease forwards;
+            animation: fadeUp 0.7s 0.58s ease forwards;
+        }
+        .hero-stat {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+        .hero-stat:not(:last-child)::after {
+            content: '';
+            position: absolute; right: 0; top: 10%; height: 80%;
+            width: 1px; background: rgba(255,255,255,0.1);
         }
 
         .hero-stat-num {
             display: block;
-            font-size: 26px;
-            font-weight: 800;
+            font-size: 28px;
+            font-weight: 900;
             color: #fff;
-            letter-spacing: -0.03em;
+            letter-spacing: -0.04em;
+            line-height: 1;
         }
+        .hero-stat-num-purple { color: #c084fc; }
 
         .hero-stat-label {
             font-size: 12px;
-            color: rgba(255,255,255,0.48);
-            margin-top: 3px;
+            color: rgba(255,255,255,0.4);
+            margin-top: 5px;
             display: block;
+            font-weight: 500;
+        }
+
+        /* Floating cards */
+        .hero-float-card {
+            position: absolute;
+            background: rgba(255,255,255,0.07);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 16px;
+            padding: 14px 18px;
+            z-index: 3;
+            pointer-events: none;
+        }
+        .hero-float-left  { left: 3%;  top: 22%; animation: float-card 7s ease-in-out infinite; }
+        .hero-float-right { right: 3%; top: 30%; animation: float-card 9s ease-in-out infinite 1.5s; }
+        @keyframes float-card {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(-14px); }
+        }
+        .float-card-inner { display: flex; align-items: center; gap: 10px; }
+        .float-avatar {
+            width: 38px; height: 38px; border-radius: 10px;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; color: #fff; font-size: 15px; flex-shrink: 0;
+        }
+        .float-name  { font-size: 13px; font-weight: 700; color: #fff; }
+        .float-sub   { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+        .float-stars { color: #fbbf24; font-size: 11px; letter-spacing: 1px; }
+        .float-badge {
+            display: inline-flex; align-items: center; gap: 5px;
+            background: rgba(167,139,250,0.2); border-radius: 8px;
+            padding: 4px 10px; margin-top: 6px;
+            font-size: 11px; font-weight: 600; color: #e9d5ff;
+        }
+
+        /* Wave divider */
+        .hero-wave { display: block; width: 100%; height: 80px; margin-top: -2px; }
+
+        @media (max-width: 900px) {
+            .hero-float-left, .hero-float-right { display: none; }
         }
 
         /* â”€â”€ TRUSTED / WAVE DIVIDER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .trusted-section {
             padding: 36px 0 32px;
             border-bottom: 1px solid var(--border);
-            background: #fff;
+            background: var(--bg);
         }
 
         .trusted-inner {
@@ -1849,90 +2171,180 @@
         .trusted-logo:hover { opacity: 0.9; }
 
         /* â”€â”€ HOW IT WORKS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        /* ── CARA KERJA ── */
         .how-section {
-            padding: 80px 0;
-            background: #fff;
+            padding: 96px 0;
+            background: var(--bg);
+            position: relative;
+            overflow: hidden;
         }
 
         .how-inner {
             max-width: 1100px;
             margin: 0 auto;
             padding: 0 24px;
+            position: relative;
+            z-index: 1;
         }
 
         .how-header {
             text-align: center;
-            margin-bottom: 52px;
+            margin-bottom: 64px;
         }
 
         .how-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             font-size: 12px;
             font-weight: 700;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
             color: #B088DE;
-            margin-bottom: 10px;
+            margin-bottom: 14px;
+        }
+
+        .how-eyebrow::before, .how-eyebrow::after {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: rgba(176,136,222,0.5);
         }
 
         .how-title {
-            font-size: clamp(26px, 4vw, 36px);
+            font-size: clamp(28px, 4vw, 40px);
             font-weight: 800;
-            letter-spacing: -0.03em;
+            letter-spacing: -0.035em;
             color: var(--text);
-            line-height: 1.15;
+            line-height: 1.1;
         }
 
         .how-steps {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
+            gap: 16px;
+            position: relative;
+        }
+
+        .how-steps::before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: calc(33.33% - 28px);
+            right: calc(33.33% - 28px);
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(176,136,222,0.4) 20%, rgba(176,136,222,0.4) 80%, transparent);
+            z-index: 0;
+            pointer-events: none;
         }
 
         .how-step {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 32px 26px;
-            transition: transform 0.2s, box-shadow 0.2s;
+            border-radius: 22px;
+            padding: 36px 28px 32px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            transition: transform 0.3s cubic-bezier(0.22,1,0.36,1),
+                        box-shadow 0.3s, border-color 0.3s;
+        }
+
+        .how-step::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 22px;
+            opacity: 0;
+            background: linear-gradient(135deg, rgba(176,136,222,0.06) 0%, transparent 60%);
+            transition: opacity 0.3s;
         }
 
         .how-step:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 16px 40px rgba(0,0,0,0.07);
+            transform: translateY(-8px);
+            box-shadow: 0 24px 60px rgba(176,136,222,0.18);
+            border-color: rgba(176,136,222,0.35);
         }
 
-        .how-step-num {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: #f0e8fa;
-            color: #B088DE;
-            font-size: 17px;
-            font-weight: 800;
+        .how-step:hover::after { opacity: 1; }
+
+        .how-step-bg-num {
+            position: absolute;
+            top: -12px;
+            right: 18px;
+            font-size: 96px;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            line-height: 1;
+            background: linear-gradient(135deg, rgba(176,136,222,0.14), rgba(176,136,222,0.03));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            pointer-events: none;
+            user-select: none;
+            transition: opacity 0.3s;
+        }
+
+        .how-step:hover .how-step-bg-num { opacity: 0.6; }
+
+        .how-step-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, rgba(176,136,222,0.2), rgba(176,136,222,0.08));
+            border: 1px solid rgba(176,136,222,0.2);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 20px;
+            color: #B088DE;
+            margin-bottom: 22px;
+            position: relative;
+            z-index: 1;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .how-step:hover .how-step-icon {
+            background: linear-gradient(135deg, rgba(176,136,222,0.35), rgba(176,136,222,0.15));
+            transform: scale(1.08);
         }
 
         .how-step h3 {
-            font-size: 17px;
+            font-size: 18px;
             font-weight: 700;
             color: var(--text);
             margin-bottom: 10px;
             letter-spacing: -0.02em;
+            position: relative; z-index: 1;
         }
 
         .how-step p {
             font-size: 14px;
             color: var(--text-muted);
-            line-height: 1.65;
+            line-height: 1.7;
+            position: relative; z-index: 1;
         }
 
-        /* â”€â”€ WHY MENTORIFY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        .how-step-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 18px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #B088DE;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.3s, transform 0.3s;
+            position: relative; z-index: 1;
+        }
+
+        .how-step:hover .how-step-link { opacity: 1; transform: none; }
+
+        /* ── MENGAPA MENTORIFY ── */
         .why-section {
-            padding: 80px 0;
+            padding: 96px 0;
             background: var(--surface);
+            position: relative;
         }
 
         .why-inner {
@@ -1942,8 +2354,21 @@
         }
 
         .why-header {
-            text-align: center;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
             margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+
+        .why-header-left {}
+
+        .why-header-desc {
+            font-size: 15px;
+            color: var(--text-muted);
+            max-width: 320px;
+            line-height: 1.6;
         }
 
         .why-grid {
@@ -1953,51 +2378,108 @@
         }
 
         .why-card {
-            background: #fff;
+            background: var(--bg);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 26px 26px;
-            display: flex;
-            gap: 18px;
-            align-items: flex-start;
-            transition: transform 0.2s, box-shadow 0.2s;
+            border-radius: 20px;
+            padding: 28px 28px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s cubic-bezier(0.22,1,0.36,1),
+                        box-shadow 0.3s, border-color 0.3s;
+        }
+
+        .why-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            border-radius: 20px 20px 0 0;
+            background: var(--why-accent, rgba(176,136,222,0.5));
+            opacity: 0;
+            transition: opacity 0.3s;
         }
 
         .why-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 32px rgba(0,0,0,0.07);
+            transform: translateY(-5px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.09);
+            border-color: var(--why-accent-border, rgba(176,136,222,0.3));
+        }
+
+        .why-card:hover::before { opacity: 1; }
+
+        .why-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
         }
 
         .why-card-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: #f0e8fa;
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: var(--why-icon-bg, rgba(176,136,222,0.12));
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            color: #B088DE;
+            color: var(--why-icon-color, #B088DE);
+            transition: transform 0.3s;
+        }
+
+        .why-card:hover .why-card-icon { transform: scale(1.1) rotate(-3deg); }
+
+        .why-card-num {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--why-accent-border, rgba(176,136,222,0.6));
+            letter-spacing: 0.04em;
         }
 
         .why-card h3 {
-            font-size: 15.5px;
+            font-size: 17px;
             font-weight: 700;
             color: var(--text);
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             letter-spacing: -0.02em;
         }
 
         .why-card p {
-            font-size: 13.5px;
+            font-size: 14px;
             color: var(--text-muted);
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
-        /* â”€â”€ TUTOR CTA â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        /* Card accent colors */
+        .why-card:nth-child(1) {
+            --why-accent: linear-gradient(90deg, #B088DE, #9B6FCC);
+            --why-accent-border: rgba(176,136,222,0.4);
+            --why-icon-bg: rgba(176,136,222,0.12);
+            --why-icon-color: #B088DE;
+        }
+        .why-card:nth-child(2) {
+            --why-accent: linear-gradient(90deg, #60a5fa, #3b82f6);
+            --why-accent-border: rgba(96,165,250,0.4);
+            --why-icon-bg: rgba(96,165,250,0.12);
+            --why-icon-color: #60a5fa;
+        }
+        .why-card:nth-child(3) {
+            --why-accent: linear-gradient(90deg, #34d399, #10b981);
+            --why-accent-border: rgba(52,211,153,0.4);
+            --why-icon-bg: rgba(52,211,153,0.12);
+            --why-icon-color: #34d399;
+        }
+        .why-card:nth-child(4) {
+            --why-accent: linear-gradient(90deg, #f59e0b, #d97706);
+            --why-accent-border: rgba(245,158,11,0.4);
+            --why-icon-bg: rgba(245,158,11,0.12);
+            --why-icon-color: #f59e0b;
+        }
+
+        /* ── TUTOR CTA ── */
         .tutor-cta-section {
             padding: 80px 0;
-            background: #fff;
+            background: var(--bg);
         }
 
         .tutor-cta-inner {
@@ -2007,67 +2489,192 @@
         }
 
         .tutor-cta-card {
-            background: linear-gradient(140deg, #2d1f47 0%, #1e1230 100%);
-            border-radius: 24px;
-            padding: 56px 52px;
-            display: flex;
+            background: linear-gradient(135deg, #1a0f2e 0%, #2d1f47 50%, #1a0f2e 100%);
+            border-radius: 28px;
+            padding: 60px 56px;
+            display: grid;
+            grid-template-columns: 1fr auto;
             align-items: center;
-            justify-content: space-between;
-            gap: 32px;
+            gap: 48px;
             position: relative;
             overflow: hidden;
+            border: 1px solid rgba(176,136,222,0.15);
+            box-shadow: 0 0 0 1px rgba(176,136,222,0.08), 0 32px 80px rgba(0,0,0,0.3);
         }
 
+        /* Dot grid */
         .tutor-cta-card::before {
             content: '';
             position: absolute;
             inset: 0;
-            background-image: radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px);
-            background-size: 22px 22px;
+            background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 24px 24px;
             pointer-events: none;
         }
 
-        .tutor-cta-text { position: relative; }
+        /* Aurora orbs inside card */
+        .tutor-cta-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            pointer-events: none;
+        }
 
-        .tutor-cta-text h2 {
-            font-size: clamp(22px, 3.5vw, 32px);
+        .tutor-cta-orb-1 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(176,136,222,0.28) 0%, transparent 70%);
+            top: -80px; left: -60px;
+            animation: ctaOrb1 8s ease-in-out infinite alternate;
+        }
+
+        .tutor-cta-orb-2 {
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(99,102,241,0.22) 0%, transparent 70%);
+            bottom: -60px; right: 200px;
+            animation: ctaOrb2 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes ctaOrb1 {
+            from { transform: translate(0,0) scale(1); }
+            to   { transform: translate(30px,20px) scale(1.1); }
+        }
+        @keyframes ctaOrb2 {
+            from { transform: translate(0,0); }
+            to   { transform: translate(-20px,-15px); }
+        }
+
+        .tutor-cta-content { position: relative; z-index: 1; }
+
+        .tutor-cta-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(176,136,222,0.9);
+            margin-bottom: 16px;
+        }
+
+        .tutor-cta-eyebrow-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #B088DE;
+            box-shadow: 0 0 8px rgba(176,136,222,0.7);
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+
+        .tutor-cta-content h2 {
+            font-size: clamp(24px, 3.5vw, 38px);
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            margin-bottom: 14px;
+        }
+
+        .tutor-cta-content p {
+            font-size: 15px;
+            color: rgba(255,255,255,0.52);
+            max-width: 420px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .tutor-cta-stats {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .tutor-cta-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .tutor-cta-stat-num {
+            font-size: 22px;
             font-weight: 800;
             color: #fff;
             letter-spacing: -0.03em;
-            margin-bottom: 10px;
+            line-height: 1;
         }
 
-        .tutor-cta-text p {
-            font-size: 15px;
-            color: rgba(255,255,255,0.58);
-            max-width: 380px;
-            line-height: 1.6;
+        .tutor-cta-stat-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.45);
+            font-weight: 500;
         }
 
-        .tutor-cta-action { flex-shrink: 0; position: relative; }
+        .tutor-cta-stat-divider {
+            width: 1px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            align-self: center;
+        }
+
+        .tutor-cta-right {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            flex-shrink: 0;
+        }
 
         .tutor-cta-btn {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            background: #B088DE;
+            gap: 10px;
+            background: linear-gradient(135deg, #B088DE, #9166cc);
             color: #fff;
-            padding: 14px 28px;
-            border-radius: 12px;
+            padding: 16px 32px;
+            border-radius: 14px;
             font-size: 15px;
             font-weight: 700;
             text-decoration: none;
-            transition: background 0.18s, transform 0.15s;
+            transition: transform 0.2s, box-shadow 0.2s;
             white-space: nowrap;
+            position: relative;
+            overflow: hidden;
         }
 
-        .tutor-cta-btn:hover { background: #9B6FCC; transform: translateY(-2px); }
+        .tutor-cta-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
 
-        /* â”€â”€ RESPONSIVE ADDITIONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        .tutor-cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 36px rgba(176,136,222,0.5);
+        }
+
+        .tutor-cta-btn:hover::before { opacity: 1; }
+
+        .tutor-cta-note {
+            font-size: 12px;
+            color: rgba(255,255,255,0.32);
+            text-align: center;
+        }
+
+        /* ── RESPONSIVE ADDITIONS ── */
+        @media (max-width: 900px) {
+            .how-steps::before { display: none; }
+            .tutor-cta-card { grid-template-columns: 1fr; gap: 32px; padding: 44px 36px; }
+            .why-header { flex-direction: column; align-items: flex-start; }
+        }
         @media (max-width: 680px) {
             .how-steps { grid-template-columns: 1fr; }
             .why-grid  { grid-template-columns: 1fr; }
-            .tutor-cta-card { flex-direction: column; padding: 36px 26px; }
+            .tutor-cta-card { padding: 36px 26px; }
+            .tutor-cta-stats { gap: 20px; }
             .hero-stats { gap: 24px; }
         }
     </style>
@@ -2077,11 +2684,7 @@
 <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• PAGE LOADER â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <div id="page-loader">
     <div class="loader-logo">
-        <svg width="24" height="24" viewBox="0 0 22 22" fill="none">
-            <rect width="22" height="22" rx="6" fill="#0a0a0a"/>
-            <circle cx="11" cy="11" r="5" stroke="#fff" stroke-width="1.8"/>
-            <circle cx="11" cy="11" r="2" fill="#fff"/>
-        </svg>
+        <img src="{{ asset('images/logo_mentorify.png') }}" alt="Mentorify" style="width:24px; height:24px; object-fit:contain;">
         <span>Mentorify</span>
     </div>
 </div>
@@ -2090,17 +2693,17 @@
 <nav id="main-nav">
     <div class="nav-inner">
         <a href="/" class="nav-logo">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-                <rect width="22" height="22" rx="6" fill="#0a0a0a"/>
-                <circle cx="11" cy="11" r="5" stroke="#fff" stroke-width="1.8"/>
-                <circle cx="11" cy="11" r="2" fill="#fff"/>
-            </svg>
+            <img src="{{ asset('images/logo_mentorify.png') }}" alt="Mentorify" style="height:30px; width:30px; object-fit:contain;">
             Mentorify
         </a>
 
         <div class="nav-links">
             <a href="#features" class="hide-mobile">{{ __('Content') }}</a>
             <a href="{{ route('pengajar') }}" class="hide-mobile">{{ __('Become a Tutor') }}</a>
+            <button id="theme-toggle" onclick="toggleTheme()" class="theme-btn" title="Ganti Tema">
+                <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </button>
             @guest
                 <div style="position:relative;" id="nav-lang-wrap">
                     <button class="nav-lang-btn" onclick="toggleLangMenu(event)">
@@ -2123,6 +2726,22 @@
             @endguest
 
         @auth
+        <div style="position:relative;" id="nav-lang-wrap-auth">
+            <button class="nav-lang-btn" onclick="toggleLangMenu(event)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                {{ strtoupper(app()->getLocale()) }}
+            </button>
+            <div class="nav-lang-dropdown" id="nav-lang-dropdown">
+                <a href="{{ route('lang.switch', 'id') }}" class="nav-lang-option">
+                    <span>🇮🇩</span> {{ __('Indonesian') }}
+                    @if(app()->getLocale() === 'id') <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> @endif
+                </a>
+                <a href="{{ route('lang.switch', 'en') }}" class="nav-lang-option">
+                    <span>🇬🇧</span> {{ __('English') }}
+                    @if(app()->getLocale() === 'en') <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> @endif
+                </a>
+            </div>
+        </div>
         <div class="nav-avatar-wrap">
             {{-- Tombol avatar --}}
             <div class="nav-avatar"
@@ -2168,7 +2787,7 @@
                     </a>
         
                     {{-- Pengaturan --}}
-                    <a href="{{ route('tutor.settings') }}" class="dd-item">
+                    <a href="{{ route('profile.edit') }}" class="dd-item">
                         <span class="dd-item-icon">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="3"/>
@@ -2251,52 +2870,103 @@
 <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• HERO â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <div class="hero-wrapper">
     <div class="hero-dot-pattern"></div>
+    <div class="hero-aurora"></div>
     <div class="hero-blob hero-blob-1"></div>
     <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-blob hero-blob-3"></div>
+    <div class="hero-particles" id="hero-particles"></div>
+
+    {{-- Floating card kiri --}}
+    <div class="hero-float-card hero-float-left">
+        <div class="float-card-inner">
+            <div class="float-avatar">A</div>
+            <div>
+                <div class="float-name">Ahmad R.</div>
+                <div class="float-stars">★★★★★</div>
+                <div class="float-sub">Matematika · 320 sesi</div>
+            </div>
+        </div>
+        <div class="float-badge">
+            <svg width="10" height="10" fill="#a78bfa" viewBox="0 0 20 20"><path d="M10 18l-1.45-1.32C4.4 12.36 2 10.28 2 7.5A5.5 5.5 0 0 1 10 3.09 5.5 5.5 0 0 1 18 7.5c0 2.78-2.4 4.86-6.55 9.18L10 18z"/></svg>
+            Tutor Terpilih
+        </div>
+    </div>
+
+    {{-- Floating card kanan --}}
+    <div class="hero-float-card hero-float-right">
+        <div class="float-card-inner">
+            <div class="float-avatar" style="background:linear-gradient(135deg,#0891b2,#06b6d4);">S</div>
+            <div>
+                <div class="float-name">Sesi baru dimulai</div>
+                <div class="float-sub" style="margin-top:3px;">Fisika Modern · Online</div>
+            </div>
+        </div>
+        <div class="float-badge" style="background:rgba(16,185,129,0.2); color:#6ee7b7;">
+            <span style="width:6px;height:6px;border-radius:50%;background:#10b981;display:inline-block;animation:pulse-dot 1.5s infinite;"></span>
+            Live sekarang
+        </div>
+    </div>
 
     <div class="hero">
+        <div class="hero-badge-top">
+            <span class="hero-badge-dot"></span>
+            Platform Belajar #1 di Indonesia
+        </div>
+
         <h1>Temukan <em>Pengajar</em><br>Terbaikmu</h1>
+
+        <div class="hero-typewriter">
+            Mulai belajar <span class="typewriter-word" id="typewriter-el">Matematika</span>
+        </div>
 
         <p class="hero-sub">Lebih dari 1.000 pengajar berpengalaman siap membantumu berkembang dan mencapai tujuanmu.</p>
 
-        <div class="hero-search">
-            <span class="hero-search-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                </svg>
-            </span>
-            <input type="text" placeholder="Cari materi atau pengajar...">
-            <button class="hero-search-btn">Cari Sekarang</button>
+        <div style="position:relative; max-width:600px; margin:0 auto;" class="hero-search-wrapper">
+            <div class="hero-search">
+                <span class="hero-search-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                </span>
+                <input id="hero-search-input" type="text" placeholder="Cari materi, misal: Matematika, Fisika..." autocomplete="off">
+                <button id="hero-search-btn" class="hero-search-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    Cari Sekarang
+                </button>
+            </div>
+            <div id="search-dropdown" style="display:none; position:absolute; top:calc(100% + 8px); left:0; right:0; background:#fff; border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,.25), 0 0 0 1px rgba(124,58,237,.15); overflow:hidden; z-index:100;"></div>
         </div>
 
         <div class="hero-popular">
             <span class="hero-popular-label">Populer:</span>
-            <a href="#" class="hero-popular-tag">UI/UX Design</a>
-            <a href="#" class="hero-popular-tag">Web Development</a>
-            <a href="#" class="hero-popular-tag">Data Science</a>
-            <a href="#" class="hero-popular-tag">Bahasa Inggris</a>
-            <a href="#" class="hero-popular-tag">Digital Marketing</a>
+            @foreach($popularMateris as $pm)
+            <a href="{{ route('materi.show', $pm->slug) }}" class="hero-popular-tag">{{ $pm->name }}</a>
+            @endforeach
         </div>
 
         <div class="hero-stats">
             <div class="hero-stat">
-                <span class="hero-stat-num">1.000+</span>
+                <span class="hero-stat-num" data-target="1000" data-suffix="+">0</span>
                 <span class="hero-stat-label">Pengajar Aktif</span>
             </div>
             <div class="hero-stat">
-                <span class="hero-stat-num">50+</span>
+                <span class="hero-stat-num" data-target="23" data-suffix="+">0</span>
                 <span class="hero-stat-label">Kategori Materi</span>
             </div>
             <div class="hero-stat">
-                <span class="hero-stat-num">4.9</span>
+                <span class="hero-stat-num hero-stat-num-purple" data-target="49" data-decimal="true">0</span>
                 <span class="hero-stat-label">Rating Rata-rata</span>
             </div>
             <div class="hero-stat">
-                <span class="hero-stat-num">10K+</span>
+                <span class="hero-stat-num" data-target="10" data-suffix="K+">0</span>
                 <span class="hero-stat-label">Sesi Terlaksana</span>
             </div>
         </div>
     </div>
+
+    <svg class="hero-wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path fill="#ffffff" d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"/>
+    </svg>
 </div>
 
 <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• TRUSTED â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
@@ -2475,79 +3145,121 @@
             <h2 class="how-title">Mulai belajar dalam 3 langkah mudah</h2>
         </div>
         <div class="how-steps reveal-stagger">
+
             <div class="how-step">
-                <div class="how-step-num">1</div>
+                <span class="how-step-bg-num">01</span>
+                <div class="how-step-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                </div>
                 <h3>Temukan Pengajar</h3>
                 <p>Cari pengajar berdasarkan keahlian, harga, dan ulasan dari pelajar lainnya yang telah berpengalaman.</p>
+                <span class="how-step-link">
+                    Lihat pengajar
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </span>
             </div>
+
             <div class="how-step">
-                <div class="how-step-num">2</div>
+                <span class="how-step-bg-num">02</span>
+                <div class="how-step-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                </div>
                 <h3>Booking Sesi</h3>
                 <p>Pilih waktu yang sesuai dengan jadwalmu dan lakukan pembayaran dengan aman dan terpercaya.</p>
+                <span class="how-step-link">
+                    Cara booking
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </span>
             </div>
+
             <div class="how-step">
-                <div class="how-step-num">3</div>
+                <span class="how-step-bg-num">03</span>
+                <div class="how-step-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                </div>
                 <h3>Mulai Belajar</h3>
                 <p>Ikuti sesi belajar langsung bersama pengajar pilihanmu dan raih target belajarmu lebih cepat.</p>
+                <span class="how-step-link">
+                    Mulai sekarang
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </span>
             </div>
+
         </div>
     </div>
-
 </div>
 
 <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• WHY MENTORIFY â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <div class="why-section">
     <div class="why-inner">
         <div class="why-header reveal reveal-up">
-            <p class="how-eyebrow">Mengapa Mentorify</p>
-            <h2 class="how-title">Kenapa harus memilih kami</h2>
+            <div class="why-header-left">
+                <p class="how-eyebrow">Mengapa Mentorify</p>
+                <h2 class="how-title">Kenapa harus memilih kami</h2>
+            </div>
+            <p class="why-header-desc">Platform belajar modern dengan pengajar terbaik, proses aman, dan fleksibel sesuai hidupmu.</p>
         </div>
         <div class="why-grid reveal-stagger">
+
             <div class="why-card">
-                <div class="why-card-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-                    </svg>
+                <div class="why-card-top">
+                    <div class="why-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <span class="why-card-num">500+</span>
                 </div>
-                <div>
-                    <h3>Pengajar Terverifikasi</h3>
-                    <p>Setiap pengajar melewati proses seleksi ketat untuk memastikan kualitas pembelajaran terbaik bagimu.</p>
-                </div>
+                <h3>Pengajar Terverifikasi</h3>
+                <p>Setiap pengajar melewati proses seleksi ketat untuk memastikan kualitas pembelajaran terbaik bagimu.</p>
             </div>
+
             <div class="why-card">
-                <div class="why-card-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                    </svg>
+                <div class="why-card-top">
+                    <div class="why-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                    <span class="why-card-num">100%</span>
                 </div>
-                <div>
-                    <h3>Pembayaran Aman</h3>
-                    <p>Uangmu terlindungi sepenuhnya. Dana baru diteruskan ke pengajar setelah sesi belajar selesai.</p>
-                </div>
+                <h3>Pembayaran Aman</h3>
+                <p>Uangmu terlindungi sepenuhnya. Dana baru diteruskan ke pengajar setelah sesi belajar selesai.</p>
             </div>
+
             <div class="why-card">
-                <div class="why-card-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-                    </svg>
+                <div class="why-card-top">
+                    <div class="why-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <span class="why-card-num">24/7</span>
                 </div>
-                <div>
-                    <h3>Jadwal Fleksibel</h3>
-                    <p>Belajar kapan saja sesuai jadwalmu. Pengajar kami tersedia di berbagai waktu dan zona.</p>
-                </div>
+                <h3>Jadwal Fleksibel</h3>
+                <p>Belajar kapan saja sesuai jadwalmu. Pengajar kami tersedia di berbagai waktu dan zona.</p>
             </div>
+
             <div class="why-card">
-                <div class="why-card-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
-                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                    </svg>
+                <div class="why-card-top">
+                    <div class="why-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <span class="why-card-num">10K+</span>
                 </div>
-                <div>
-                    <h3>Komunitas Aktif</h3>
-                    <p>Bergabung dengan ribuan pelajar aktif dan bangun koneksi bersama sesama pebelajar Indonesia.</p>
-                </div>
+                <h3>Komunitas Aktif</h3>
+                <p>Bergabung dengan ribuan pelajar aktif dan bangun koneksi bersama sesama pebelajar Indonesia.</p>
             </div>
+
         </div>
     </div>
 </div>
@@ -2556,17 +3268,42 @@
 <div class="tutor-cta-section reveal reveal-up">
     <div class="tutor-cta-inner">
         <div class="tutor-cta-card">
-            <div class="tutor-cta-text">
+            <div class="tutor-cta-orb tutor-cta-orb-1"></div>
+            <div class="tutor-cta-orb tutor-cta-orb-2"></div>
+
+            <div class="tutor-cta-content">
+                <div class="tutor-cta-eyebrow">
+                    <span class="tutor-cta-eyebrow-dot"></span>
+                    Untuk Para Pengajar
+                </div>
                 <h2>Punya keahlian yang ingin kamu bagikan?</h2>
                 <p>Bergabunglah sebagai pengajar di Mentorify dan mulai hasilkan pendapatan dari ilmu yang kamu miliki.</p>
+                <div class="tutor-cta-stats">
+                    <div class="tutor-cta-stat">
+                        <span class="tutor-cta-stat-num">Rp 5jt+</span>
+                        <span class="tutor-cta-stat-label">Rata-rata/Bulan</span>
+                    </div>
+                    <div class="tutor-cta-stat-divider"></div>
+                    <div class="tutor-cta-stat">
+                        <span class="tutor-cta-stat-num">500+</span>
+                        <span class="tutor-cta-stat-label">Pengajar Aktif</span>
+                    </div>
+                    <div class="tutor-cta-stat-divider"></div>
+                    <div class="tutor-cta-stat">
+                        <span class="tutor-cta-stat-num">4.9 ★</span>
+                        <span class="tutor-cta-stat-label">Rating Rata-rata</span>
+                    </div>
+                </div>
             </div>
-            <div class="tutor-cta-action">
+
+            <div class="tutor-cta-right">
                 <a href="{{ route('pengajar') }}" class="tutor-cta-btn">
-                    Jadi Pengajar
+                    Mulai Mengajar
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
                     </svg>
                 </a>
+                <p class="tutor-cta-note">Gratis bergabung · Tanpa biaya awal</p>
             </div>
         </div>
     </div>
@@ -2577,11 +3314,7 @@
     <div class="container">
         <div class="footer-inner">
             <a href="{{ route('landing') }}" class="footer-logo">
-                <svg width="22" height="22" viewBox="0 0 40 40" fill="none">
-                    <rect width="40" height="40" rx="10" fill="#B088DE"/>
-                    <path d="M12 28 L20 12 L28 28" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M15 22 H25" stroke="white" stroke-width="3" stroke-linecap="round"/>
-                </svg>
+                <img src="{{ asset('images/logo_mentorify.png') }}" alt="Mentorify" style="height:32px; width:32px; object-fit:contain;">
                 Mentorify
             </a>
             <div class="footer-links">
@@ -3090,6 +3823,189 @@
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') closeAuthModal();
     });
+</script>
+
+<script>
+(function () {
+    const input    = document.getElementById('hero-search-input');
+    const dropdown = document.getElementById('search-dropdown');
+    const btn      = document.getElementById('hero-search-btn');
+    let debounce, activeIdx = -1;
+
+    function navigate(slug) { window.location.href = '/materi/' + slug; }
+
+    function getItems() { return dropdown.querySelectorAll('.search-item'); }
+
+    function setActive(idx) {
+        const items = getItems();
+        items.forEach(el => {
+            el.style.background = 'transparent';
+            el.removeAttribute('aria-selected');
+        });
+        if (idx < 0 || idx >= items.length) { activeIdx = -1; return; }
+        activeIdx = idx;
+        items[idx].style.background = '#f5f3ff';
+        items[idx].setAttribute('aria-selected', 'true');
+        items[idx].scrollIntoView({ block: 'nearest' });
+    }
+
+    function renderDropdown(items) {
+        activeIdx = -1;
+        if (!items.length) {
+            dropdown.innerHTML = '<div style="padding:16px 18px; color:#9ca3af; font-size:13px;">Tidak ada hasil ditemukan</div>';
+            dropdown.style.display = 'block';
+            return;
+        }
+        dropdown.innerHTML = items.map(item => `
+            <div class="search-item" data-slug="${item.slug}" role="option"
+                 style="display:flex; align-items:center; gap:12px; padding:12px 18px; cursor:pointer; transition:background .12s;">
+                <span style="font-size:22px; line-height:1;">${item.emoji}</span>
+                <div>
+                    <div style="font-size:14px; font-weight:600; color:#111;">${item.name}</div>
+                    ${item.category ? `<div style="font-size:11px; color:#9ca3af;">${item.category}</div>` : ''}
+                </div>
+                <svg style="margin-left:auto; color:#c4b5fd;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+        `).join('');
+        dropdown.style.display = 'block';
+
+        getItems().forEach(el => {
+            el.addEventListener('click', () => navigate(el.dataset.slug));
+            el.addEventListener('mouseenter', () => {
+                activeIdx = Array.from(getItems()).indexOf(el);
+                setActive(activeIdx);
+            });
+        });
+    }
+
+    function doSearch(q) {
+        if (!q.trim()) { dropdown.style.display = 'none'; activeIdx = -1; return; }
+        fetch('/materi/search?q=' + encodeURIComponent(q))
+            .then(r => r.json())
+            .then(renderDropdown)
+            .catch(() => { dropdown.style.display = 'none'; });
+    }
+
+    input.addEventListener('input', function () {
+        clearTimeout(debounce);
+        activeIdx = -1;
+        debounce = setTimeout(() => doSearch(this.value), 250);
+    });
+
+    input.addEventListener('keydown', function (e) {
+        const items = getItems();
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            setActive(activeIdx < items.length - 1 ? activeIdx + 1 : 0);
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            setActive(activeIdx > 0 ? activeIdx - 1 : items.length - 1);
+        } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (activeIdx >= 0 && items[activeIdx]) {
+                navigate(items[activeIdx].dataset.slug);
+            } else if (items.length) {
+                navigate(items[0].dataset.slug);
+            } else if (this.value.trim()) {
+                doSearch(this.value);
+            }
+        } else if (e.key === 'Escape') {
+            dropdown.style.display = 'none';
+            activeIdx = -1;
+        }
+    });
+
+    btn.addEventListener('click', function () {
+        const items = getItems();
+        if (activeIdx >= 0 && items[activeIdx]) { navigate(items[activeIdx].dataset.slug); return; }
+        if (items.length) { navigate(items[0].dataset.slug); return; }
+        if (input.value.trim()) doSearch(input.value);
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.hero-search-wrapper')) { dropdown.style.display = 'none'; activeIdx = -1; }
+    });
+})();
+</script>
+
+<script>
+// ── Floating particles ──────────────────────────────────
+(function () {
+    const container = document.getElementById('hero-particles');
+    if (!container) return;
+    for (let i = 0; i < 28; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 3 + 1.5;
+        p.style.cssText = `
+            width:${size}px; height:${size}px;
+            left:${Math.random() * 100}%;
+            animation-duration:${Math.random() * 15 + 10}s;
+            animation-delay:${Math.random() * 12}s;
+            opacity:${Math.random() * 0.5 + 0.2};
+        `;
+        container.appendChild(p);
+    }
+})();
+
+// ── Typewriter effect ───────────────────────────────────
+(function () {
+    const el = document.getElementById('typewriter-el');
+    if (!el) return;
+    const words = ['Matematika', 'Fisika', 'Python', 'Bahasa Inggris', 'Kalkulus', 'Flutter', 'Kimia', 'Biologi', 'UI/UX Design', 'Akuntansi'];
+    let wi = 0, ci = 0, deleting = false;
+
+    function tick() {
+        const word = words[wi];
+        if (!deleting) {
+            el.textContent = word.slice(0, ++ci);
+            if (ci === word.length) { deleting = true; setTimeout(tick, 1800); return; }
+        } else {
+            el.textContent = word.slice(0, --ci);
+            if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; setTimeout(tick, 400); return; }
+        }
+        setTimeout(tick, deleting ? 60 : 90);
+    }
+    setTimeout(tick, 1200);
+})();
+
+// ── Counter animation ───────────────────────────────────
+(function () {
+    const els = document.querySelectorAll('.hero-stat-num[data-target]');
+    if (!els.length) return;
+
+    const run = (el) => {
+        const target   = parseInt(el.dataset.target);
+        const suffix   = el.dataset.suffix || '';
+        const decimal  = el.dataset.decimal === 'true';
+        const dur      = 1800;
+        const start    = performance.now();
+
+        function step(now) {
+            const t   = Math.min((now - start) / dur, 1);
+            const ease = 1 - Math.pow(1 - t, 3);
+            const val  = target * ease;
+            el.textContent = decimal
+                ? (val / 10).toFixed(1) + suffix
+                : Math.floor(val).toLocaleString('id') + suffix;
+            if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    };
+
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { run(e.target); obs.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+
+    els.forEach(el => obs.observe(el));
+})();
+</script>
+
+<script>
+function toggleTheme() {
+    var isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('mentorify-theme', isDark ? 'dark' : 'light');
+}
 </script>
 
 </body>
