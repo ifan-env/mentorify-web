@@ -158,10 +158,6 @@ Route::get('lang/{locale}', function ($locale) {
 Route::get('/admin', [AdminController::class, 'index'])->name('admin.dashboard');
 
 // TUTOR
-Route::get('/admin/tutor', [TutorController::class, 'index'])->name('admin.tutor');
-Route::post('/admin/tutor', [TutorController::class, 'store'])->name('admin.tutor.store');
-Route::put('/admin/tutor/{id}', [TutorController::class, 'update'])->name('admin.tutor.update');
-Route::delete('/admin/tutor/{id}', [TutorController::class, 'destroy'])->name('admin.tutor.delete');
 Route::post('/admin/tutor/{id}/approve', [TutorController::class, 'approve'])->name('admin.tutor.approve');
 Route::post('/admin/tutor/{id}/reject', [TutorController::class, 'reject'])->name('admin.tutor.reject');
 

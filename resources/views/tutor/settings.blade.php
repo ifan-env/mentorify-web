@@ -133,14 +133,14 @@
                                     </div>
                                     <div>
                                         <label class="block text-[13px] font-medium text-gray-700 mb-[8px]">Education</label>
-                                        <input type="text" name="education" value="{{ old('education', $tutorProfile->education ?? '') }}" placeholder="e.g. Bachelor of Computer Science" class="w-full bg-[#F8F9FA] border-2 @error('education') border-red-500 @else border-transparent @enderror rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all">
+                                        <input type="text" name="education" value="{{ old('education', is_array($tutorProfile->education) ? collect($tutorProfile->education)->map(fn($e) => ($e['institution'] ?? '') . ($e['field'] ? ' - ' . $e['field'] : '') . ($e['graduation_year'] ? ' (' . $e['graduation_year'] . ')' : ''))->implode('; ') : ($tutorProfile->education ?? '')) }}" placeholder="e.g. Bachelor of Computer Science" class="w-full bg-[#F8F9FA] border-2 @error('education') border-red-500 @else border-transparent @enderror rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all">
                                         @error('education') <p class="text-red-500 text-[12px] mt-[4px] font-medium">{{ $message }}</p> @enderror
                                     </div>
                                 </div>
 
                                 <div>
                                     <label class="block text-[13px] font-medium text-gray-700 mb-[8px]">Experience</label>
-                                    <textarea name="experience" rows="3" placeholder="Describe your teaching experience..." class="w-full bg-[#F8F9FA] border-2 @error('experience') border-red-500 @else border-transparent @enderror rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all resize-none">{{ old('experience', $tutorProfile->experience ?? '') }}</textarea>
+                                    <textarea name="experience" rows="3" placeholder="Describe your teaching experience..." class="w-full bg-[#F8F9FA] border-2 @error('experience') border-red-500 @else border-transparent @enderror rounded-[12px] px-[16px] py-[14px] text-[14px] font-medium text-gray-900 focus:ring-2 focus:ring-[#6D28D9] outline-none transition-all resize-none">{{ old('experience', is_array($tutorProfile->experience) ? collect($tutorProfile->experience)->map(fn($e) => ($e['title'] ?? '') . ($e['company'] ? ' at ' . $e['company'] : '') . ($e['start_year'] || $e['end_year'] ? ' (' . ($e['start_year'] ?? '') . '-' . ($e['end_year'] ?? '') . ')' : '') . ($e['description'] ? ': ' . $e['description'] : ''))->implode("\n") : ($tutorProfile->experience ?? '')) }}</textarea>
                                     @error('experience') <p class="text-red-500 text-[12px] mt-[4px] font-medium">{{ $message }}</p> @enderror
                                 </div>
                             </div>
