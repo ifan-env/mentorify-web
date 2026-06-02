@@ -38,7 +38,7 @@ class AdminController extends Controller
             ->take(5)
             ->get();
 
-        $bestReviews = Review::with('tutor')
+        $bestReviews = Review::with(['booking.schedule.tutor'])
             ->orderBy('rating', 'desc')
             ->take(3)
             ->get();
