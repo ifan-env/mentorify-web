@@ -2,291 +2,334 @@
 
 @section('content')
 
-<div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6 flex items-center justify-between">
-    <div>
-        <h1 class="text-2xl font-bold text-gray-800">Manajemen Pengguna</h1>
-        <p class="text-gray-400 text-sm mt-0.5">Kelola seluruh akun pengguna Mentorify</p>
-    </div>
-    <div class="bg-purple-50 rounded-2xl px-6 py-3 text-center">
-        <p class="text-3xl font-bold text-purple-600">{{ $users->total() }}</p>
-        <p class="text-xs text-purple-400 font-medium tracking-wide uppercase mt-0.5">Total Pengguna</p>
-    </div>
+<!-- Header Halaman -->
+<div class="bg-white rounded-2xl shadow p-6 mb-6">
+
+    <h1 class="text-3xl font-bold text-purple-400 mb-2">
+        Manajemen Pengguna
+    </h1>
+
+    <p class="text-gray-600">
+        Kelola data pengguna Mentorify.
+    </p>
+
 </div>
 
-<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+<!-- Panel Utama -->
+<div class="bg-purple-100 rounded-2xl p-6">
 
-    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-        <form method="GET" class="relative">
-            <span class="absolute inset-y-0 left-3 flex items-center pointer-events-none text-gray-400">
-                <i data-lucide="search" class="w-4 h-4"></i>
-            </span>
-            <input type="text" name="search" value="{{ request('search') }}"
-                placeholder="Cari nama atau email..."
-                class="pl-9 pr-4 py-2 text-sm border border-gray-200 rounded-lg w-64
-                       focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-400 transition">
-        </form>
+    <!-- Header Tabel -->
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
 
-        <button onclick="openModal()"
-            class="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 active:bg-purple-800
-                   text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow-sm shadow-purple-200">
-            <i data-lucide="user-plus" class="w-4 h-4"></i>
-            Tambah Pengguna
-        </button>
+        <!-- Judul -->
+        <h2 class="text-2xl font-bold text-purple-600">
+            Daftar Pengguna
+        </h2>
+
+        <!-- Action -->
+        <div class="flex flex-col sm:flex-row gap-3">
+
+            <!-- Tombol Tambah -->
+            <button onclick="openModal()"
+                class="flex items-center justify-center gap-2
+                       bg-purple-500 hover:bg-purple-600
+                       text-white px-6 py-3 rounded-xl
+                       font-semibold shadow-sm hover:shadow-md
+                       transition duration-300">
+
+                <i data-lucide="plus" class="w-5 h-5"></i>
+                Tambah Pengguna
+            </button>
+
+            <!-- Search -->
+            <form method="GET">
+
+                <div class="relative w-72">
+
+                    <input
+                        type="text"
+                        name="search"
+                        value="{{ request('search') }}"
+                        placeholder="Cari pengguna..."
+                        class="w-full pl-11 pr-4 py-3 rounded-xl
+                               bg-white border border-gray-200
+                               shadow-sm focus:outline-none
+                               focus:ring-2 focus:ring-purple-300">
+
+                    <i data-lucide="search"
+                       class="w-5 h-5 absolute left-4 top-3.5 text-gray-500">
+                    </i>
+
+                </div>
+
+            </form>
+
+        </div>
+
     </div>
 
-    <div class="overflow-x-auto">
-        <table class="w-full text-sm">
-            <thead>
-                <tr class="bg-gray-50 text-xs font-semibold text-gray-400 uppercase tracking-wider">
-                    <th class="px-6 py-3 text-left">Pengguna</th>
-                    <th class="px-6 py-3 text-left">Email</th>
-                    <th class="px-6 py-3 text-left">Role</th>
-                    <th class="px-6 py-3 text-left">Status</th>
-                    <th class="px-6 py-3 text-center">Aksi</th>
+    <!-- Table -->
+    <div class="bg-white rounded-xl shadow overflow-hidden mb-6">
+
+        <table class="w-full text-left">
+
+            <!-- Header -->
+            <thead class="bg-purple-50 text-gray-700">
+
+                <tr>
+
+                    <th class="p-4">
+                        Nama
+                    </th>
+
+                    <th class="p-4">
+                        Email
+                    </th>
+
+                    <th class="p-4">
+                        Role
+                    </th>
+
+                    <th class="p-4">
+                        Status
+                    </th>
+
+                    <th class="p-4">
+                        Aksi
+                    </th>
+
                 </tr>
+
             </thead>
-            <tbody class="divide-y divide-gray-50">
+
+            <!-- Body -->
+            <tbody>
+
                 @forelse($users as $user)
-                <tr class="hover:bg-gray-50/70 transition">
-                    <td class="px-6 py-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-full bg-purple-100 text-purple-600 font-bold text-sm
-                                        flex items-center justify-center flex-shrink-0 select-none">
-                                {{ strtoupper(substr($user->name, 0, 1)) }}
-                            </div>
-                            <span class="font-medium text-gray-800 truncate max-w-[160px]">{{ $user->name }}</span>
-                        </div>
+
+                <tr class="border-t">
+
+                    <!-- Nama -->
+                    <td class="p-4">
+                        {{ $user->name }}
                     </td>
 
-                    <td class="px-6 py-4 text-gray-500 truncate max-w-[200px]">{{ $user->email }}</td>
-
-                    <td class="px-6 py-4">
-                        @php
-                            $roleName = $user->role->name ?? '-';
-                            $badgeClass = match(strtolower($roleName)) {
-                                'admin'            => 'bg-red-50 text-red-500 ring-red-200',
-                                'tutor'            => 'bg-blue-50 text-blue-500 ring-blue-200',
-                                'user', 'student'  => 'bg-emerald-50 text-emerald-500 ring-emerald-200',
-                                default            => 'bg-gray-100 text-gray-400 ring-gray-200',
-                            };
-                        @endphp
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ring-1 {{ $badgeClass }}">
-                            {{ ucfirst($roleName) }}
-                        </span>
+                    <!-- Email -->
+                    <td class="p-4">
+                        {{ $user->email }}
                     </td>
 
-                    <td class="px-6 py-4">
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold
-                                     bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <!-- Role -->
+                    <td class="p-4">
+                        {{ $user->role->name ?? '-' }}
+                    </td>
+
+                    <!-- Status -->
+                    <td class="p-4">
+
+                        <span class="px-3 py-1 bg-green-100
+                                     text-green-600 rounded-full text-sm">
+
                             Aktif
                         </span>
+
                     </td>
 
-                    <td class="px-6 py-4">
-                        <div class="flex items-center justify-center gap-2">
-                            <button onclick='openEditModal(@json($user))'
-                                class="p-1.5 rounded-lg text-amber-500 bg-amber-50 hover:bg-amber-100 transition" title="Edit">
-                                <i data-lucide="pencil" class="w-4 h-4"></i>
-                            </button>
-                            <button onclick="confirmDelete({{ $user->id }})"
-                                class="p-1.5 rounded-lg text-red-500 bg-red-50 hover:bg-red-100 transition" title="Hapus">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
-                        </div>
+                    <!-- Aksi -->
+                    <td class="p-4">
 
-                        <form id="deleteForm{{ $user->id }}"
-                              action="{{ route('admin.pengguna.destroy', $user->id) }}"
-                              method="POST" class="hidden">
+                        <form
+                            action="{{ route('admin.pengguna.destroy', $user->id) }}"
+                            method="POST">
+
                             @csrf
                             @method('DELETE')
+
+                            <button
+                                type="submit"
+                                onclick="return confirm('Yakin ingin menghapus pengguna ini?')"
+                                class="bg-pink-500 hover:bg-pink-600
+                                    text-white px-3 py-1 rounded-lg">
+                                Hapus
+                            </button>
+
                         </form>
+
                     </td>
+
                 </tr>
+
                 @empty
+
+                <!-- Empty State -->
                 <tr>
-                    <td colspan="5" class="py-20 text-center">
-                        <div class="flex flex-col items-center gap-3 text-gray-300">
-                            <i data-lucide="users" class="w-14 h-14"></i>
-                            <p class="text-base font-semibold text-gray-400">Tidak ada pengguna</p>
-                            @if(request('search'))
-                                <p class="text-sm text-gray-400">Hasil pencarian untuk "<strong>{{ request('search') }}</strong>" tidak ditemukan</p>
-                            @endif
+
+                    <td colspan="5" class="p-10 text-center">
+
+                        <div class="flex justify-center mb-3">
+
+                            <i data-lucide="users"
+                               class="w-10 h-10 text-purple-300">
+                            </i>
+
                         </div>
+
+                        <p class="text-gray-400 text-lg font-medium">
+                            Belum ada data pengguna.
+                        </p>
+
+                        <p class="text-gray-300 text-sm mt-1">
+                            Tambahkan pengguna baru untuk mulai mengelola data.
+                        </p>
+
                     </td>
+
                 </tr>
+
                 @endforelse
+
             </tbody>
+
         </table>
+
     </div>
 
-    @if($users->hasPages())
-    <div class="px-6 py-4 border-t border-gray-100 flex items-center justify-between">
-        <p class="text-sm text-gray-400">
-            @if($users->total() > 0)
-                Menampilkan
-                <span class="font-semibold text-gray-600">{{ $users->firstItem() }}</span>–<span class="font-semibold text-gray-600">{{ $users->lastItem() }}</span>
-                dari <span class="font-semibold text-gray-600">{{ $users->total() }}</span> pengguna
-            @else
-                Tidak ada data
-            @endif
-        </p>
-        {{ $users->links() }}
+    <!-- Pagination -->
+    <div class="flex justify-center flex-wrap gap-2">
+
+        <div class="mt-6">
+            {{ $users->appends(request()->query())->links() }}
+        </div>
+
     </div>
-    @endif
 
 </div>
 
+<!-- Modal Tambah -->
+<div id="modalUser"
+class="hidden fixed inset-0 bg-black/40
+       flex items-center justify-center z-50">
 
-<div id="modalUser" class="fixed inset-0 bg-black/40 backdrop-blur-sm hidden items-center justify-center z-50">
-    <div class="bg-white rounded-2xl w-full max-w-md mx-4 shadow-2xl">
+    <div class="bg-white w-full max-w-lg
+                rounded-2xl shadow-xl p-6">
 
-        <div class="flex items-center justify-between px-6 pt-6 pb-4 border-b border-gray-100">
-            <div>
-                <h2 class="text-lg font-bold text-gray-800">Tambah Pengguna</h2>
-                <p class="text-xs text-gray-400 mt-0.5">Isi data untuk membuat akun baru</p>
-            </div>
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-6">
+
+            <h2 class="text-2xl font-bold text-purple-500">
+                Tambah Pengguna
+            </h2>
+
             <button onclick="closeModal()"
-                class="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:bg-gray-100 transition">
-                <i data-lucide="x" class="w-4 h-4"></i>
+                class="text-gray-400 hover:text-red-400 text-2xl">
+
+                ×
             </button>
+
         </div>
 
-        <form method="POST" action="{{ route('admin.pengguna.store') }}" class="p-6 space-y-4">
+        <!-- Form -->
+        <form action="{{ route('admin.pengguna.store') }}"
+            method="POST">
+
             @csrf
 
-            <div>
-                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Nama</label>
-                <input type="text" name="name" placeholder="Nama lengkap"
-                    class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm
-                           focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-400 transition">
+            <!-- Nama -->
+            <div class="mb-4">
+
+                <label class="block mb-2 font-semibold text-gray-700">
+                    Nama
+                </label>
+
+                <input
+                    type="text"
+                    name="name"
+                    required
+                    class="w-full border rounded-xl px-4 py-3">
+
             </div>
 
-            <div>
-                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Email</label>
-                <input type="email" name="email" placeholder="email@contoh.com"
-                    class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm
-                           focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-400 transition">
+            <!-- Email -->
+            <div class="mb-4">
+
+                <label class="block mb-2 font-semibold text-gray-700">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                    required
+                    class="w-full border rounded-xl px-4 py-3">
+
             </div>
 
-            <div>
-                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Password</label>
-                <input type="password" name="password" placeholder="Min. 8 karakter"
-                    class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm
-                           focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-400 transition">
+            <!-- Password -->
+            <div class="mb-4">
+
+                <label class="block mb-2 font-semibold text-gray-700">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    required
+                    class="w-full border rounded-xl px-4 py-3">
+
             </div>
 
-            <div>
-                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Role</label>
-                <select name="role_id"
-                    class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm bg-white
-                           focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-400 transition">
-                    <option value="user" selected>User</option>
-                    <option value="admin">Admin</option>
+            <!-- Role -->
+            <div class="mb-6">
+
+                <label class="block mb-2 font-semibold text-gray-700">
+                    Role
+                </label>
+
+                <select
+                    name="role_id"
+                    class="w-full border rounded-xl px-4 py-3">
+
+                    <option value="admin">
+                        Admin
+                    </option>
+
+                    <option value="user">
+                        User
+                    </option>
+
                 </select>
+
             </div>
 
-            <button type="submit"
-                class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2.5 rounded-lg transition mt-2">
+            <!-- Submit -->
+            <button
+                type="submit"
+                class="w-full bg-purple-500 hover:bg-purple-600
+                       text-white py-3 rounded-xl
+                       font-semibold transition">
+
                 Simpan Pengguna
             </button>
+
         </form>
+
     </div>
-</div>
 
-
-<div id="modalEditUser" class="fixed inset-0 bg-black/40 backdrop-blur-sm hidden items-center justify-center z-50">
-    <div class="bg-white rounded-2xl w-full max-w-md mx-4 shadow-2xl">
-
-        <div class="flex items-center justify-between px-6 pt-6 pb-4 border-b border-gray-100">
-            <div>
-                <h2 class="text-lg font-bold text-gray-800">Edit Pengguna</h2>
-                <p class="text-xs text-gray-400 mt-0.5">Perbarui data pengguna</p>
-            </div>
-            <button onclick="closeEditModal()"
-                class="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:bg-gray-100 transition">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-        </div>
-
-        <form id="formEditUser" method="POST" class="p-6 space-y-4">
-            @csrf
-            @method('PUT')
-
-            <div>
-                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Nama</label>
-                <input type="text" id="editName" name="name"
-                    class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm
-                           focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-400 transition">
-            </div>
-
-            <div>
-                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Email</label>
-                <input type="email" id="editEmail" name="email"
-                    class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm
-                           focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-400 transition">
-            </div>
-
-            <div>
-                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Password Baru <span class="font-normal text-gray-400">(kosongkan jika tidak diubah)</span></label>
-                <input type="password" name="password" placeholder="Password baru"
-                    class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm
-                           focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-400 transition">
-            </div>
-
-            <div>
-                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Role</label>
-                <select id="editRole" name="role_id"
-                    class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm bg-white
-                           focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-400 transition">
-                    <option value="2">User</option>
-                    <option value="1">Admin</option>
-                </select>
-            </div>
-
-            <button type="submit"
-                class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2.5 rounded-lg transition mt-2">
-                Simpan Perubahan
-            </button>
-        </form>
-    </div>
 </div>
 
 <script>
-function openModal() {
-    const m = document.getElementById('modalUser');
-    m.classList.remove('hidden');
-    m.classList.add('flex');
-}
-function closeModal() {
-    const m = document.getElementById('modalUser');
-    m.classList.add('hidden');
-    m.classList.remove('flex');
+
+function openModal(){
+    document.getElementById('modalUser')
+        .classList.remove('hidden');
 }
 
-function openEditModal(user) {
-    const m = document.getElementById('modalEditUser');
-    m.classList.remove('hidden');
-    m.classList.add('flex');
-    document.getElementById('editName').value  = user.name;
-    document.getElementById('editEmail').value = user.email;
-    document.getElementById('editRole').value  = user.role_id;
-    document.getElementById('formEditUser').action = `/admin/pengguna/${user.id}`;
-}
-function closeEditModal() {
-    const m = document.getElementById('modalEditUser');
-    m.classList.add('hidden');
-    m.classList.remove('flex');
+function closeModal(){
+    document.getElementById('modalUser')
+        .classList.add('hidden');
 }
 
-['modalUser', 'modalEditUser'].forEach(id => {
-    document.getElementById(id).addEventListener('click', function(e) {
-        if (e.target === this) {
-            this.classList.add('hidden');
-            this.classList.remove('flex');
-        }
-    });
-});
 </script>
 
 @endsection
