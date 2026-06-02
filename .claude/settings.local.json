@@ -41,7 +41,16 @@
       "Bash(find /c/Users/Mr.Bill -name \"*.png\" -newer /c/Users/Mr.Bill/mentorify-web/composer.json 2>/dev/null | grep -v node_modules | grep -v vendor | head -20)",
       "Read(//c/Users/Mr.Bill/**)",
       "PowerShell(Copy-Item \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\\\\public\\\\images\\\\logo_mentorify.png\" \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\\\\public\\\\favicon.png\" -Force)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git checkout *)",
+      "Bash(grep -n \"^</head>$\\\\|^    </style>$\" /c/Users/Mr.Bill/mentorify-web/.claude/worktrees/agent-af605273fc6ef4eb1/resources/views/landing/landing.blade.php)",
+      "Bash(python3)",
+      "Bash(node -e ' *)",
+      "Bash(grep -n \"^</head>$\\\\|^    </style>$\" /c/Users/Mr.Bill/mentorify-web/.claude/worktrees/agent-af605273fc6ef4eb1/resources/views/landing/landing-tutor.blade.php)",
+      "Bash(git -C \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\" diff --stat HEAD worktree-agent-af605273fc6ef4eb1)",
+      "Bash(git -C \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\" diff --stat HEAD worktree-agent-af605273fc6ef4eb1 -- resources/views/landing/landing.blade.php resources/views/landing/landing-tutor.blade.php)",
+      "Bash(git -C \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\" diff HEAD worktree-agent-af605273fc6ef4eb1 -- resources/views/landing/landing-tutor.blade.php)"
     ],
     "additionalDirectories": [
       "c:\\Users\\Mr.Bill\\mentorify-web\\.claude"

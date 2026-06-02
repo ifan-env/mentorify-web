@@ -2454,11 +2454,7 @@ showView('start');
 <!-- Splash Screen -->
 <div class="splash-screen" id="splash-screen">
     <div class="splash-logo">
-        <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="40" height="40" rx="10" fill="#B088DE"/>
-            <path d="M12 28 L20 12 L28 28" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M15 22 H25" stroke="white" stroke-width="3" stroke-linecap="round"/>
-        </svg>
+        <img src="{{ asset('images/logo_mentorify.png') }}" alt="Mentorify" width="36" height="36" style="object-fit: contain;">
         Mentorify
     </div>
     <div class="splash-spinner"></div>

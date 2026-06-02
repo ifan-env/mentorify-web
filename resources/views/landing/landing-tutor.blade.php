@@ -7,6 +7,14 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Jadi Pengajar | Mentorify</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script>
+        (function(){
+            var t = localStorage.getItem('mentorify-theme');
+            if(t==='dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)){
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&display=swap');
 
@@ -24,7 +32,84 @@
             --accent-light: rgba(176,136,222,0.12);
             --green: #B088DE;
             --radius: 12px;
+            --nav-bg: rgba(9,9,11,0.78);
+            --nav-bg-scrolled: rgba(9,9,11,0.92);
+            --nav-border: rgba(255,255,255,0.09);
+            --nav-border-scrolled: rgba(176,136,222,0.12);
+            --nav-logo-color: #ffffff;
+            --nav-link: rgba(255,255,255,0.52);
+            --nav-link-hover: rgba(255,255,255,0.9);
+            --nav-link-hover-bg: rgba(255,255,255,0.07);
+            --lang-btn-bg: rgba(255,255,255,0.06);
+            --lang-btn-border: rgba(255,255,255,0.12);
+            --lang-btn-color: rgba(255,255,255,0.6);
+            --lang-dropdown-bg: #18181b;
+            --lang-dropdown-border: rgba(255,255,255,0.1);
+            --lang-option-color: rgba(255,255,255,0.72);
+            --lang-option-hover: rgba(255,255,255,0.08);
+            --dd-bg: #18181b;
+            --dd-border: rgba(255,255,255,0.1);
+            --dd-name: #f4f4f5;
+            --dd-email: rgba(255,255,255,0.38);
+            --dd-avatar-inner: #27272a;
+            --dd-item-color: rgba(255,255,255,0.78);
+            --dd-item-hover: rgba(255,255,255,0.07);
+            --dd-divider: rgba(255,255,255,0.07);
         }
+
+        html:not(.dark) {
+            --nav-bg: rgba(255,255,255,0.85);
+            --nav-bg-scrolled: rgba(255,255,255,0.95);
+            --nav-border: rgba(0,0,0,0.09);
+            --nav-border-scrolled: rgba(0,0,0,0.13);
+            --nav-logo-color: #0a0a0a;
+            --nav-link: rgba(0,0,0,0.52);
+            --nav-link-hover: #0a0a0a;
+            --nav-link-hover-bg: rgba(0,0,0,0.05);
+            --lang-btn-bg: rgba(0,0,0,0.04);
+            --lang-btn-border: rgba(0,0,0,0.1);
+            --lang-btn-color: rgba(0,0,0,0.55);
+            --lang-dropdown-bg: #ffffff;
+            --lang-dropdown-border: rgba(0,0,0,0.08);
+            --lang-option-color: #0a0a0a;
+            --lang-option-hover: rgba(0,0,0,0.04);
+            --dd-bg: #ffffff;
+            --dd-border: rgba(0,0,0,0.06);
+            --dd-name: #1a1a1a;
+            --dd-email: #9ca3af;
+            --dd-avatar-inner: #e8e8e8;
+            --dd-item-color: #1a1a1a;
+            --dd-item-hover: #f3f4f6;
+            --dd-divider: #f0f0f0;
+        }
+
+        html.dark {
+            --bg: #09090b;
+            --surface: #18181b;
+            --surface2: #27272a;
+            --border: rgba(255,255,255,0.08);
+            --border-strong: rgba(255,255,255,0.13);
+            --text: #f4f4f5;
+            --text-muted: rgba(255,255,255,0.55);
+            --text-dim: rgba(255,255,255,0.35);
+        }
+
+        /* Hero: dark mode (default) → light mode overrides */
+        html:not(.dark) .hero-section { background: linear-gradient(160deg,#f5f0fd 0%,#ffffff 45%,#f8f0ff 100%) !important; }
+        html:not(.dark) .hero-bg-mesh { filter: none; opacity: 0.5; }
+        html:not(.dark) .hero-orb-1 { background: radial-gradient(circle,rgba(176,136,222,0.18) 0%,transparent 70%); filter: blur(70px); }
+        html:not(.dark) .hero-orb-2 { background: radial-gradient(circle,rgba(99,102,241,0.12) 0%,transparent 70%); }
+        html:not(.dark) .hero-orb-3 { background: radial-gradient(circle,rgba(59,130,246,0.08) 0%,transparent 70%); }
+        html:not(.dark) .hero-h1 { color: #0a0a0a; }
+        html:not(.dark) .hero-gradient-text { background: linear-gradient(135deg,#7c3aed 0%,#9B6FCC 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; filter:drop-shadow(0 0 16px rgba(124,58,237,0.25)); }
+        html:not(.dark) .hero-sub { color: rgba(0,0,0,0.55); }
+        html:not(.dark) .hero-badge { background:rgba(176,136,222,0.1); border-color:rgba(176,136,222,0.25); color:#7c3aed; }
+        html:not(.dark) .hero-stat-card { background:rgba(0,0,0,0.03); border-color:rgba(0,0,0,0.08); }
+        html:not(.dark) .stat-number { background:linear-gradient(135deg,#7c3aed,#9B6FCC); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        html:not(.dark) .stat-label { color:rgba(0,0,0,0.45); }
+        html:not(.dark) .hero-stat-divider { background:rgba(0,0,0,0.08); }
+        html:not(.dark) .btn-outline { background:rgba(0,0,0,0.05); color:rgba(0,0,0,0.72); border-color:rgba(0,0,0,0.14); }
+        html:not(.dark) .btn-outline:hover { background:rgba(0,0,0,0.09); color:#0a0a0a; }
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
@@ -41,22 +126,32 @@
         /* â”€â”€ NAV â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         nav {
             position: fixed;
-            top: 0; left: 0; right: 0;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
             z-index: 100;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            background: rgba(255,255,255,0.92);
-            border-bottom: 1px solid var(--border);
-            transition: box-shadow 0.3s;
+            width: calc(100% - 48px);
+            max-width: 1080px;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            background: var(--nav-bg);
+            border: 1px solid var(--nav-border);
+            border-radius: 16px;
+            box-shadow: 0 4px 28px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);
+            transition: background 0.3s, box-shadow 0.3s, border-color 0.3s;
         }
 
-        nav.scrolled { box-shadow: 0 1px 24px rgba(0,0,0,0.07); }
+        nav.scrolled {
+            background: var(--nav-bg-scrolled);
+            border-color: var(--nav-border-scrolled);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.07);
+        }
 
         .nav-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 24px;
-            height: 60px;
+            max-width: 100%;
+            margin: 0;
+            padding: 0 20px;
+            height: 54px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -68,53 +163,69 @@
             gap: 8px;
             font-weight: 700;
             font-size: 15px;
-            color: var(--text);
+            color: var(--nav-logo-color);
             text-decoration: none;
+            letter-spacing: -0.01em;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 24px;
+            gap: 2px;
         }
 
         .nav-links a {
-            font-size: 14px;
-            color: var(--text-muted);
+            font-size: 13.5px;
+            color: var(--nav-link);
             text-decoration: none;
-            transition: color 0.2s;
+            padding: 6px 12px;
+            border-radius: 9px;
+            transition: color 0.18s, background 0.18s;
         }
 
-        .nav-links a:hover { color: var(--text); }
+        .nav-links a:hover {
+            color: var(--nav-link-hover);
+            background: var(--nav-link-hover-bg);
+        }
 
         .nav-cta-green {
-            background: var(--accent) !important;
+            background: linear-gradient(135deg, #B088DE, #9166cc) !important;
             color: #fff !important;
-            padding: 8px 18px;
-            border-radius: 8px;
+            padding: 7px 18px !important;
+            border-radius: 9px;
             font-size: 13px !important;
             font-weight: 600;
-            transition: background 0.2s !important;
+            transition: box-shadow 0.2s, transform 0.15s !important;
+            border: none;
         }
 
-        .nav-cta-green:hover { background: var(--accent-dark) !important; }
+        .nav-cta-green:hover {
+            background: linear-gradient(135deg, #c49be8, #a87fd6) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 18px rgba(176,136,222,0.45) !important;
+        }
 
         .nav-avatar {
             width: 32px; height: 32px;
             border-radius: 50%;
-            border: 2px solid var(--border-strong);
+            border: 1.5px solid rgba(176,136,222,0.35);
             flex-shrink: 0;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--surface2);
+            background: rgba(176,136,222,0.14);
             font-size: 13px;
             font-weight: 700;
-            transition: transform 0.2s;
+            color: #e9d5ff;
+            transition: transform 0.2s, border-color 0.2s, background 0.2s;
         }
 
-        .nav-avatar:hover { transform: scale(1.08); border-color: var(--text); }
+        .nav-avatar:hover {
+            transform: scale(1.08);
+            border-color: rgba(176,136,222,0.65);
+            background: rgba(176,136,222,0.22);
+        }
 
         /* â”€â”€ LAYOUT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .container {
@@ -125,67 +236,142 @@
 
         /* â”€â”€ HERO â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .hero-section {
-            background: linear-gradient(160deg, #f5f0fd 0%, #ffffff 45%, #f8f0ff 100%);
-            padding: 130px 24px 80px;
-            text-align: center;
             position: relative;
+            background: #09090b;
+            padding: 140px 24px 100px;
+            text-align: center;
             overflow: hidden;
+            isolation: isolate;
         }
 
-        .hero-section::before {
-            content: '';
+        /* Grid mesh */
+        .hero-bg-mesh {
             position: absolute;
-            top: -120px; right: -120px;
-            width: 500px; height: 500px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(176,136,222,0.12) 0%, transparent 70%);
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(176,136,222,0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(176,136,222,0.07) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 100%);
+            animation: meshDrift 18s ease-in-out infinite alternate;
             pointer-events: none;
         }
 
-        .hero-section::after {
-            content: '';
+        @keyframes meshDrift {
+            from { transform: translateY(0px); }
+            to   { transform: translateY(-20px); }
+        }
+
+        /* Aurora orbs */
+        .hero-orb {
             position: absolute;
-            bottom: -80px; left: -80px;
-            width: 400px; height: 400px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(29,191,115,0.08) 0%, transparent 70%);
+            filter: blur(90px);
             pointer-events: none;
         }
 
-        .hero-eyebrow {
-            display: inline-block;
+        .hero-orb-1 {
+            width: 640px; height: 640px;
+            background: radial-gradient(circle, rgba(176,136,222,0.32) 0%, transparent 70%);
+            top: -260px; left: 50%;
+            transform: translateX(-50%);
+            animation: orbFloat1 9s ease-in-out infinite alternate;
+        }
+
+        .hero-orb-2 {
+            width: 420px; height: 420px;
+            background: radial-gradient(circle, rgba(99,102,241,0.22) 0%, transparent 70%);
+            bottom: -120px; right: -80px;
+            animation: orbFloat2 11s ease-in-out infinite alternate;
+        }
+
+        .hero-orb-3 {
+            width: 320px; height: 320px;
+            background: radial-gradient(circle, rgba(59,130,246,0.16) 0%, transparent 70%);
+            top: 60%; left: -60px;
+            animation: orbFloat3 13s ease-in-out infinite alternate;
+        }
+
+        @keyframes orbFloat1 {
+            from { transform: translateX(-50%) translateY(0) scale(1); }
+            to   { transform: translateX(-50%) translateY(-28px) scale(1.08); }
+        }
+        @keyframes orbFloat2 {
+            from { transform: translate(0,0) scale(1); }
+            to   { transform: translate(-18px,-24px) scale(1.1); }
+        }
+        @keyframes orbFloat3 {
+            from { transform: translate(0,0); }
+            to   { transform: translate(16px,-18px); }
+        }
+
+        /* Hero inner */
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        /* Glowing badge */
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(176,136,222,0.1);
+            border: 1px solid rgba(176,136,222,0.28);
+            border-radius: 999px;
+            padding: 6px 18px 6px 10px;
             font-size: 13px;
             font-weight: 600;
-            color: var(--accent);
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            margin-bottom: 18px;
+            color: #c4a0f0;
+            letter-spacing: 0.04em;
+            margin-bottom: 28px;
             opacity: 0;
             animation: fadeUp 0.7s 0.1s ease forwards;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-badge-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: #B088DE;
+            box-shadow: 0 0 8px #B088DE;
+            animation: badgePulse 2s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { box-shadow: 0 0 6px rgba(176,136,222,0.8); }
+            50%       { box-shadow: 0 0 16px rgba(196,160,240,1), 0 0 32px rgba(176,136,222,0.4); }
         }
 
         .hero-h1 {
-            font-size: clamp(38px, 6vw, 68px);
+            font-size: clamp(42px, 7vw, 74px);
             font-weight: 800;
-            letter-spacing: -0.035em;
+            letter-spacing: -0.04em;
             line-height: 1.05;
-            color: var(--text);
-            margin-bottom: 20px;
+            color: #ffffff;
+            margin-bottom: 24px;
             opacity: 0;
             animation: fadeUp 0.7s 0.22s ease forwards;
         }
 
-        .hero-h1 em {
-            font-style: normal;
-            color: var(--accent);
+        .hero-gradient-text {
+            background: linear-gradient(135deg, #e9d5ff 0%, #c084fc 40%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 24px rgba(167,139,250,0.45));
         }
 
         .hero-sub {
             font-size: 17px;
-            color: var(--text-muted);
-            max-width: 500px;
-            margin: 0 auto 32px;
-            line-height: 1.65;
+            color: rgba(255,255,255,0.5);
+            max-width: 520px;
+            margin: 0 auto 36px;
+            line-height: 1.75;
             opacity: 0;
             animation: fadeUp 0.7s 0.34s ease forwards;
         }
@@ -193,82 +379,132 @@
         .hero-cta {
             opacity: 0;
             animation: fadeUp 0.7s 0.44s ease forwards;
-            margin-bottom: 48px;
+            margin-bottom: 64px;
         }
 
         .btn-green {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: var(--accent);
+            background: linear-gradient(135deg, #B088DE, #9B6FCC);
             color: #fff;
             padding: 14px 28px;
             border-radius: 10px;
             font-size: 15px;
             font-weight: 700;
             text-decoration: none;
-            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+            transition: transform 0.15s, box-shadow 0.25s;
             border: none;
             cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-green::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.2s;
         }
 
         .btn-green:hover {
-            background: var(--accent-dark);
             transform: translateY(-2px);
-            box-shadow: 0 8px 28px rgba(29,191,115,0.3);
+            box-shadow: 0 8px 32px rgba(176,136,222,0.5), 0 0 0 1px rgba(176,136,222,0.3);
         }
+
+        .btn-green:hover::before { opacity: 1; }
 
         .btn-outline {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: transparent;
-            color: var(--text);
+            background: rgba(255,255,255,0.06);
+            color: rgba(255,255,255,0.72);
             padding: 14px 28px;
             border-radius: 10px;
             font-size: 15px;
             font-weight: 600;
             text-decoration: none;
-            border: 1.5px solid var(--border-strong);
-            transition: background 0.2s, transform 0.15s;
+            border: 1px solid rgba(255,255,255,0.14);
+            transition: background 0.2s, transform 0.15s, border-color 0.2s, color 0.2s;
             cursor: pointer;
+            backdrop-filter: blur(8px);
         }
 
         .btn-outline:hover {
-            background: var(--surface2);
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.28);
             transform: translateY(-2px);
+            color: #fff;
         }
 
-        .partners-label {
-            font-size: 12px;
-            color: var(--text-dim);
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            margin-bottom: 16px;
-            opacity: 0;
-            animation: fadeUp 0.7s 0.54s ease forwards;
-        }
-
-        .partners-row {
+        /* Hero stats */
+        .hero-stats {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 36px;
+            gap: 12px;
             flex-wrap: wrap;
             opacity: 0;
-            animation: fadeUp 0.7s 0.62s ease forwards;
+            animation: fadeUp 0.7s 0.56s ease forwards;
         }
 
-        .partner-name {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--text-dim);
-            letter-spacing: -0.02em;
-            opacity: 0.55;
-            transition: opacity 0.2s;
+        .hero-stat-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 16px;
+            padding: 16px 24px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            transition: border-color 0.3s, background 0.3s;
+            animation: statFloat var(--dur, 5s) ease-in-out infinite var(--del, 0s) alternate;
         }
 
-        .partner-name:hover { opacity: 0.85; }
+        .hero-stat-card:hover {
+            border-color: rgba(176,136,222,0.35);
+            background: rgba(176,136,222,0.07);
+        }
+
+        @keyframes statFloat {
+            from { transform: translateY(0); }
+            to   { transform: translateY(-7px); }
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #f3e8ff, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 12px;
+            color: rgba(255,255,255,0.38);
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+
+        .hero-stat-divider {
+            width: 1px;
+            height: 40px;
+            background: rgba(255,255,255,0.08);
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 600px) {
+            .hero-stat-divider { display: none; }
+            .hero-stats { gap: 10px; }
+        }
 
         /* â”€â”€ FEATURES GRID â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .features-section {
@@ -1152,13 +1388,21 @@
         }
 
         /* ── Lang switcher (guest) ── */
-        .nav-lang-btn { display: flex; align-items: center; gap: 5px; background: none; border: 1.5px solid var(--border-strong); border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; font-family: inherit; transition: border-color 0.18s, color 0.18s; position: relative; }
-        .nav-lang-btn:hover { border-color: var(--text); color: var(--text); }
-        .nav-lang-dropdown { position: absolute; top: calc(100% + 8px); right: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.10); padding: 6px; min-width: 170px; z-index: 300; display: none; }
+        .nav-lang-btn { display: flex; align-items: center; gap: 5px; background: var(--lang-btn-bg); border: 1px solid var(--lang-btn-border); border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 600; color: var(--lang-btn-color); cursor: pointer; font-family: inherit; transition: border-color 0.18s, color 0.18s, background 0.18s; position: relative; }
+        .nav-lang-btn:hover { color: var(--nav-link-hover); background: var(--nav-link-hover-bg); }
+        .nav-lang-dropdown { position: absolute; top: calc(100% + 8px); right: 0; background: var(--lang-dropdown-bg); border: 1px solid var(--lang-dropdown-border); border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.3); padding: 6px; min-width: 170px; z-index: 300; display: none; }
         .nav-lang-dropdown.open { display: block; }
-        .nav-lang-option { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; font-size: 13px; color: var(--text); transition: background 0.13s; text-decoration: none; }
-        .nav-lang-option:hover { background: var(--surface2); }
+        .nav-lang-option { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; font-size: 13px; color: var(--lang-option-color); transition: background 0.13s; text-decoration: none; }
+        .nav-lang-option:hover { background: var(--lang-option-hover); }
         .nav-lang-option .check { margin-left: auto; color: var(--accent); }
+
+        /* ── Theme toggle ── */
+        .theme-btn { width:34px; height:34px; border-radius:9px; background:var(--lang-btn-bg); border:1px solid var(--lang-btn-border); cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--lang-btn-color); transition:background 0.2s, color 0.2s; padding:0; flex-shrink:0; }
+        .theme-btn:hover { background:var(--nav-link-hover-bg); color:var(--nav-link-hover); }
+        .icon-sun { display:none; }
+        .icon-moon { display:block; }
+        html.dark .icon-sun { display:block; }
+        html.dark .icon-moon { display:none; }
 
         /* â”€â”€ PROFILE DROPDOWN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
@@ -1211,22 +1455,19 @@
         
         /* â”€â”€ DROPDOWN CARD â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .profile-dropdown {
-            position: fixed; /* fixed agar bisa menempel persis di bawah navbar */
-            top: 60px;       /* tinggi navbar â€” sesuaikan jika nav kamu berbeda */
-            right: 16px;
-            z-index: 99;     /* di bawah nav (z-index: 100) tapi di atas konten */
-        
+            position: fixed;
+            top: 82px;
+            right: max(16px, calc((100% - min(1080px, 100% - 48px)) / 2 + 8px));
+            z-index: 99;
+
             width: 260px;
-            background: #fff;
+            background: #18181b;
+            border: 1px solid rgba(255,255,255,0.1);
             border-radius: 18px;
-            box-shadow:
-                0 0 0 1px rgba(0,0,0,0.06),
-                0 8px 32px rgba(0,0,0,0.12),
-                0 2px 8px rgba(0,0,0,0.06);
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.3), 0 12px 40px rgba(0,0,0,0.6);
             padding: 8px;
             overflow: hidden;
-        
-            /* Animasi muncul */
+
             opacity: 0;
             transform: translateY(-6px) scale(0.97);
             pointer-events: none;
@@ -1235,7 +1476,7 @@
                 transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
             transform-origin: top right;
         }
-        
+
         .profile-dropdown.open {
             opacity: 1;
             transform: translateY(0) scale(1);
@@ -1257,16 +1498,16 @@
             font-size: 15px;
             font-weight: 700;
             letter-spacing: -0.01em;
-            color: #1a1a1a;
+            color: #f4f4f5;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
             line-height: 1.3;
         }
-        
+
         .dd-user-email {
             font-size: 12px;
-            color: #9ca3af;
+            color: rgba(255,255,255,0.38);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -1288,13 +1529,13 @@
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            background: #e8e8e8;
+            background: #27272a;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 16px;
             font-weight: 700;
-            color: #555;
+            color: #e9d5ff;
             overflow: hidden;
         }
         
@@ -1319,10 +1560,10 @@
             border-radius: 10px;
             font-size: 14px;
             font-weight: 500;
-            color: #1a1a1a;
+            color: rgba(255,255,255,0.78);
             text-decoration: none;
             cursor: pointer;
-            transition: background 0.13s;
+            transition: background 0.13s, color 0.13s;
             background: none;
             border: none;
             font-family: inherit;
@@ -1331,10 +1572,10 @@
             line-height: 1;
             position: relative;
         }
-        
-        .dd-item:hover { background: #f3f4f6; }
-        
-        .dd-item.active { background: #f3f4f6; }
+
+        .dd-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
+
+        .dd-item.active { background: rgba(255,255,255,0.07); }
         
         .dd-item-icon {
             width: 20px;
@@ -1342,12 +1583,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #374151;
+            color: rgba(255,255,255,0.55);
             flex-shrink: 0;
         }
-        
+
         .dd-item-label { flex: 1; }
-        
+
         /* Badge di kanan item */
         .dd-item-badge {
             font-size: 11px;
@@ -1357,29 +1598,29 @@
             flex-shrink: 0;
             line-height: 1.4;
         }
-        
+
         .dd-item-badge.green {
-            background: #B088DE;
-            color: #fff;
+            background: rgba(176,136,222,0.25);
+            color: #d8b4fe;
         }
-        
+
         .dd-item-badge.gray {
-            background: #f3f4f6;
-            border: 1px solid #e5e7eb;
-            color: #6b7280;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
         }
-        
-        /* â”€â”€ DIVIDER â”€â”€ */
+
+        /* Divider */
         .dd-divider {
             height: 1px;
-            background: #f0f0f0;
+            background: rgba(255,255,255,0.07);
             margin: 5px 4px;
         }
-        
+
         /* Warna merah untuk logout */
-        .dd-item.danger { color: #dc2626; }
-        .dd-item.danger .dd-item-icon { color: #dc2626; }
-        .dd-item.danger:hover { background: #fef2f2; }
+        .dd-item.danger { color: #f87171; }
+        .dd-item.danger .dd-item-icon { color: #f87171; }
+        .dd-item.danger:hover { background: rgba(239,68,68,0.1); color: #fca5a5; }
 
         /* ── Auth Modal ── */
         .auth-modal-overlay {
@@ -1488,6 +1729,10 @@
             <a href="{{ route('landing') }}" class="hide-mobile">{{ __('Home') }}</a>
             <a href="#cara-kerja" class="hide-mobile">{{ __('How It Works') }}</a>
             <a href="#komunitas" class="hide-mobile">{{ __('Community') }}</a>
+            <button id="theme-toggle" onclick="toggleTheme()" class="theme-btn" title="Ganti Tema">
+                <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </button>
 
             @guest
                 <div style="position:relative;" id="nav-lang-wrap">
@@ -1664,39 +1909,70 @@
 
 <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â• HERO â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <section class="hero-section">
-    <span class="hero-eyebrow">Untuk Para Pengajar</span>
+    <div class="hero-bg-mesh"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
 
-    <h1 class="hero-h1">
-        Bagikan <em>bakat</em><br>dan keahlianmu
-    </h1>
-
-    <p class="hero-sub">
-        Ribuan pelajar menunggu untuk belajar dari orang sepertimu. Mulai mengajar, tetapkan hargamu sendiri, dan raih penghasilan dari ilmu yang kamu miliki.
-    </p>
-
-    <div class="hero-cta">
-        <div style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;">
-        @auth
-            @if(isset($tutorProfile) && $tutorProfile && $tutorProfile->status === 'approved')
-                <a href="{{ route('tutor.dashboard') }}" class="btn-green">Ke Dashboard Saya</a>
-            @else
-                <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Buat Profil Pengajarmu</a>
-            @endif
-        @else
-            <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">Buat Profil Pengajarmu</a>
-        @endauth
-            <a href="#cara-kerja" class="btn-outline">Pelajari Cara Kerja</a>
+    <div class="hero-inner">
+        <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Untuk Para Pengajar
         </div>
-    </div>
 
-    <p class="partners-label">Dipercaya oleh pengajar dari universitas ternama</p>
+        <h1 class="hero-h1">
+            Bagikan <span class="hero-gradient-text">bakat</span><br>dan keahlianmu
+        </h1>
 
-    <div class="partners-row">
-        <span class="partner-name">Universitas Indonesia</span>
-        <span class="partner-name">ITB</span>
-        <span class="partner-name">UGM</span>
-        <span class="partner-name">ITS</span>
-        <span class="partner-name">UNAIR</span>
+        <p class="hero-sub">
+            Ribuan pelajar menunggu untuk belajar dari orang sepertimu. Mulai mengajar, tetapkan hargamu sendiri, dan raih penghasilan dari ilmu yang kamu miliki.
+        </p>
+
+        <div class="hero-cta">
+            <div style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;">
+            @auth
+                @if(isset($tutorProfile) && $tutorProfile && $tutorProfile->status === 'approved')
+                    <a href="{{ route('tutor.dashboard') }}" class="btn-green">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                        Ke Dashboard Saya
+                    </a>
+                @else
+                    <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        Buat Profil Pengajarmu
+                    </a>
+                @endif
+            @else
+                <a href="{{ route('tutor.onboarding.start') }}" class="btn-green">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Buat Profil Pengajarmu
+                </a>
+            @endauth
+                <a href="#cara-kerja" class="btn-outline">Pelajari Cara Kerja</a>
+            </div>
+        </div>
+
+        <div class="hero-stats">
+            <div class="hero-stat-card" style="--dur:5s; --del:0s">
+                <span class="stat-number">10K+</span>
+                <span class="stat-label">Pelajar Aktif</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat-card" style="--dur:6s; --del:0.4s">
+                <span class="stat-number">Rp 5jt</span>
+                <span class="stat-label">Rata-rata/Bulan</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat-card" style="--dur:7s; --del:0.8s">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">Pengajar Aktif</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat-card" style="--dur:5.5s; --del:1.2s">
+                <span class="stat-number">4.9 ★</span>
+                <span class="stat-label">Rating Rata-rata</span>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -2601,7 +2877,7 @@
                             Pengajar Terverifikasi
                         </span>
                         <div class="testi-rating">
-                            <span class="testi-stars">â˜…â˜…â˜…â˜…â˜…</span>
+                            <span class="testi-stars"></span>
                             <span>Rating 4.9 dari 120+ ulasan murid</span>
                         </div>
                     </div>
@@ -2623,7 +2899,7 @@
                             Pengajar Terverifikasi
                         </span>
                         <div class="testi-rating">
-                            <span class="testi-stars">â˜…â˜…â˜…â˜…â˜…</span>
+                            <span class="testi-stars"></span>
                             <span>Rating 4.8 dari 90+ ulasan murid</span>
                         </div>
                     </div>
@@ -2645,7 +2921,7 @@
                             Pengajar Terverifikasi
                         </span>
                         <div class="testi-rating">
-                            <span class="testi-stars">â˜…â˜…â˜…â˜…â˜…</span>
+                            <span class="testi-stars"></span>
                             <span>Rating 5.0 dari 55+ ulasan murid</span>
                         </div>
                     </div>
@@ -3322,6 +3598,13 @@ tabBtns.forEach(btn => {
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') closeAuthModal();
     });
+</script>
+
+<script>
+function toggleTheme() {
+    var isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('mentorify-theme', isDark ? 'dark' : 'light');
+}
 </script>
 
 </body>
