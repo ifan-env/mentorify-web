@@ -8,6 +8,7 @@ use App\Models\Booking;
 use App\Models\Review;
 use App\Services\TutorPushNotificationService;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 
 class BookingController extends Controller
 {
@@ -91,7 +92,31 @@ class BookingController extends Controller
 
     public function mySchedules(Request $request, $userId)
     {
-        // Subquery: ambil booking ID terbaru per schedule_id untuk user ini
+        // Auto complete booking yang waktunya sudah lewat
+        $expiredBookings = Booking::with('schedule')
+            ->where('status', 'confirmed')
+            ->get();
+
+        foreach ($expiredBookings as $booking) {
+
+            if (!$booking->schedule) {
+                continue;
+            }
+
+            $endDateTime = Carbon::parse(
+                $booking->schedule->date . ' ' .
+                $booking->schedule->end_time
+            );
+
+            if ($endDateTime->isPast()) {
+
+                $booking->update([
+                    'status' => 'completed',
+                ]);
+            }
+        }
+
+        // Ambil booking terbaru per schedule
         $latestBookingIds = Booking::selectRaw('MAX(id) as id')
             ->where(function ($query) use ($userId) {
                 $query->where('student_id', $userId)
@@ -134,7 +159,6 @@ class BookingController extends Controller
 
         $booking->update([
             'status' => 'completed',
-            'completed_at' => now(),
         ]);
 
         SendClassCompletionNotification::dispatchSync($booking->id, 'completed');
