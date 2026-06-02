@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Schedule Management - {{ config('app.name', 'Mentorify') }}</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     @vite(['resources/js/app.js'])
     <!-- DataTables CSS -->
@@ -98,7 +99,7 @@
     </style>
 </head>
 
-<body class="bg-[#F3E8FF] h-screen w-full overflow-hidden font-['Plus_Jakarta_Sans'] text-gray-900" x-data="{ showAddModal: {{ request('action') == 'add' ? 'true' : 'false' }}, showEditModal: false, showDeleteModal: false, editData: {}, deleteUrl: '' }">
+<body class="bg-[#F3E8FF] h-screen w-full overflow-hidden font-['Plus_Jakarta_Sans'] text-gray-900" x-data="{ showAddModal: {{ request('action') == 'add' ? 'true' : 'false' }}, showEditModal: false, showDeleteModal: false, showDetailModal: false, editData: {}, detailData: {}, deleteUrl: '' }">
 
     <div class="grid grid-cols-[260px_1fr] h-full w-full">
 
@@ -166,6 +167,7 @@
                                 <td>{{ \Carbon\Carbon::parse($schedule->end_time)->format('H:i') }}</td>
                                 <td>
                                     <div class="flex gap-4">
+                                        <button @click="detailData = {{ $schedule->toJson() }}; showDetailModal = true" class="text-blue-500 hover:text-blue-700 text-[14px] font-semibold transition-colors">Detail</button>
                                         <button @click="editData = {{ $schedule->toJson() }}; showEditModal = true" class="text-[#3B4AD0] hover:text-[#2e3ba3] text-[14px] font-semibold transition-colors">Edit</button>
                                         <button @click="deleteUrl = '{{ route('tutor.schedule.destroy', $schedule->id) }}'; showDeleteModal = true" class="text-red-500 hover:text-red-700 text-[14px] font-semibold transition-colors">Delete</button>
                                     </div>
@@ -200,6 +202,7 @@
                     <label class="block text-sm font-medium text-gray-700 mb-1">Date</label>
                     <input type="date" name="date" required class="w-full border border-gray-300 rounded-[12px] px-[16px] py-[10px] outline-none focus:border-[#3B4AD0]">
                 </div>
+
                 <div class="flex gap-[15px]">
                     <div class="flex-1">
                         <label class="block text-sm font-medium text-gray-700 mb-1">Start Time</label>
@@ -237,6 +240,7 @@
                     <label class="block text-sm font-medium text-gray-700 mb-1">Date</label>
                     <input type="date" name="date" x-model="editData.date" required class="w-full border border-gray-300 rounded-[12px] px-[16px] py-[10px] outline-none focus:border-[#3B4AD0]">
                 </div>
+
                 <div class="flex gap-[15px]">
                     <div class="flex-1">
                         <label class="block text-sm font-medium text-gray-700 mb-1">Start Time</label>
@@ -272,6 +276,49 @@
                     @method('DELETE')
                     <button type="submit" class="px-[20px] py-[10px] w-full bg-red-500 rounded-[12px] text-white font-medium hover:bg-red-600 transition-colors shadow-sm shadow-red-500/30">Delete</button>
                 </form>
+            </div>
+        </div>
+    </div>
+
+    {{-- Detail Schedule Modal --}}
+    <div x-show="showDetailModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50" style="display: none;">
+        <div class="bg-white rounded-[24px] w-full max-w-lg p-[30px] shadow-lg" @click.away="showDetailModal = false">
+            <h2 class="text-[24px] font-bold text-[#3B4AD0] mb-[20px]">Schedule Detail</h2>
+            <div class="flex flex-col gap-[15px]">
+                <div>
+                    <label class="block text-sm font-medium text-gray-500 mb-1">Title</label>
+                    <p class="text-[16px] font-semibold text-gray-900" x-text="detailData.title"></p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-500 mb-1">Description</label>
+                    <p class="text-[16px] text-gray-900" x-text="detailData.description"></p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-500 mb-1">Date</label>
+                    <p class="text-[16px] text-gray-900" x-text="detailData.date"></p>
+                </div>
+                <div class="flex gap-[15px]">
+                    <div class="flex-1">
+                        <label class="block text-sm font-medium text-gray-500 mb-1">Start Time</label>
+                        <p class="text-[16px] text-gray-900" x-text="detailData.start_time ? detailData.start_time.substring(0,5) : ''"></p>
+                    </div>
+                    <div class="flex-1">
+                        <label class="block text-sm font-medium text-gray-500 mb-1">End Time</label>
+                        <p class="text-[16px] text-gray-900" x-text="detailData.end_time ? detailData.end_time.substring(0,5) : ''"></p>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-500 mb-1">Meeting URL</label>
+                    <template x-if="detailData.booking && detailData.booking.meeting_link">
+                        <a :href="detailData.booking.meeting_link" target="_blank" class="text-[#3B4AD0] hover:underline text-[16px]" x-text="detailData.booking.meeting_link"></a>
+                    </template>
+                    <template x-if="!(detailData.booking && detailData.booking.meeting_link)">
+                        <p class="text-[16px] text-gray-400 italic">No booking / meeting link available yet</p>
+                    </template>
+                </div>
+                <div class="flex justify-end mt-[10px]">
+                    <button type="button" @click="showDetailModal = false" class="px-[20px] py-[10px] border border-gray-300 rounded-[12px] text-gray-700 font-medium hover:bg-gray-50">Close</button>
+                </div>
             </div>
         </div>
     </div>
