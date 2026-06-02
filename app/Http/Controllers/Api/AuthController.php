@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -51,6 +52,7 @@ class AuthController extends Controller
     /**
      * Data user yang sedang login.
      */
+
     public function me(Request $request)
     {
         return response()->json(['user' => $this->formatUser($request->user())]);
@@ -65,13 +67,36 @@ class AuthController extends Controller
             'fcm_token' => 'required|string',
         ]);
 
-        $user            = $request->user();
+        $user = $request->user();
         $user->fcm_token = $request->fcm_token;
         $user->save();
 
         return response()->json([
             'success' => true,
             'message' => 'FCM Token berhasil diperbarui.',
+        ]);
+    }
+
+    public function changePassword(Request $request)
+    {
+        $request->validate([
+            'current_password' => 'required',
+            'new_password' => 'required|min:8|confirmed',
+        ]);
+
+        $user = $request->user();
+
+        if (!Hash::check($request->current_password, $user->password)) {
+            return response()->json([
+                'message' => 'Password lama salah'
+            ], 422);
+        }
+
+        $user->password = Hash::make($request->new_password);
+        $user->save();
+
+        return response()->json([
+            'message' => 'Password berhasil diubah'
         ]);
     }
 

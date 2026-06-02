@@ -60,12 +60,12 @@ Route::post('/payment/notification', [CheckoutController::class, 'notificationHa
 // Broadcasting channel auth (butuh Sanctum)
 Broadcast::routes(['middleware' => ['auth:sanctum']]);
 
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 // PROTECTED â€” butuh Sanctum token
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+
 Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/notifications', [NotificationController::class, 'index']);
+    Route::post('/change-password', [AuthController::class, 'changePassword']);
 
 
 
@@ -124,3 +124,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/unread-count', [ChatController::class, 'unreadCount']);
 });
 
+Route::middleware('auth:sanctum')->post(
+    '/save-fcm-token',
+    [AuthController::class, 'saveFcmToken']
+);
