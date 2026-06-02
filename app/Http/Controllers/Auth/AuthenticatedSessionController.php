@@ -26,16 +26,15 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
+        // 1. Validasi email dan password (memanggil fungsi di LoginRequest)
         $request->authenticate();
+
+        // 2. Cegah serangan session fixation
         $request->session()->regenerate();
 
-        $user = Auth::user();
-
-        if ($user->role_id == 1) {
-            return redirect('/admin');
-        }
-
-        return redirect()->intended(route('landing'));
+        // 3. Arahkan ke URL tujuan awal mereka sebelum login, 
+        // ATAU lempar ke "Polisi Lalu Lintas" kita di rute /home jika tidak ada tujuan awal.
+        return redirect()->intended(route('home'));
     }
 
     /**

@@ -20,6 +20,7 @@ use App\Http\Controllers\Tutor\ProfileController as TutorProfileController;
 use App\Http\Controllers\Tutor\ReviewController as TutorReviewController;
 use App\Http\Controllers\Tutor\ScheduleController as TutorScheduleController;
 use App\Http\Controllers\Tutor\TutorOnboardingController;
+use App\Http\Controllers\MateriController;
 use App\Http\Controllers\WebviewTutorController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
@@ -45,6 +46,10 @@ Route::view('/karier', 'landing.karier')->name('karier');
 Route::view('/blog', 'landing.blog')->name('blog');
 Route::view('/kebijakan-privasi', 'landing.kebijakan-privasi')->name('kebijakan-privasi');
 Route::view('/syarat-ketentuan', 'landing.syarat-ketentuan')->name('syarat-ketentuan');
+
+// Search materi
+Route::get('/materi/search', [MateriController::class, 'search'])->name('materi.search');
+Route::get('/materi/{slug}', [MateriController::class, 'show'])->name('materi.show');
 
 // Rute sementara untuk melihat UI Login Modern
 Route::get('/login-modern', function () {
