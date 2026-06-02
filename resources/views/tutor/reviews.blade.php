@@ -1,9 +1,8 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/png" href="/favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reviews - {{ config('app.name', 'Mentorify') }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -46,20 +45,21 @@
             <div class="grid grid-cols-[300px_1fr] gap-[24px] items-start flex-1 overflow-hidden pb-[10px]">
 
                 <!-- ================= KOLOM KIRI: STATISTIK ================= -->
-                <div class="bg-white rounded-[24px] p-[28px] shadow-sm flex flex-col items-center h-fit max-h-full overflow-y-auto scroll-area">
+                {{-- SESUDAH --}}
+<div class="bg-white rounded-[24px] p-[20px] shadow-sm flex flex-col items-center h-full overflow-hidden">
 
-                    <div class="w-[72px] h-[72px] bg-[#EDE9FE] rounded-full flex items-center justify-center mb-[16px]">
+                    <div class="w-[56px] h-[56px] bg-[#EDE9FE] rounded-full flex items-center justify-center mb-[10px]">
                         <svg class="w-[32px] h-[32px] text-[#7C3AED]" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                         </svg>
                     </div>
 
                     <h3 class="text-[14px] font-bold text-[#1E1B4B] mb-[4px]">Student reviews</h3>
-                    <div class="font-['Sora'] text-[42px] font-extrabold text-[#1E1B4B] leading-none mb-[8px]">{{ $stats['average'] }}</div>
-                    <div class="text-[12px] text-[#8B8FA8] font-medium mb-[16px]">From {{ $stats['total'] }} Reviews</div>
+                    <div class="font-['Sora'] text-[26px] font-extrabold text-[#1E1B4B] leading-none mb-[4px]">{{ $stats['average'] }}</div>
+                    <div class="text-[12px] text-[#8B8FA8] font-medium mb-[10px]">From {{ $stats['total'] }} Reviews</div>
 
                     <!-- Bintang Rata-rata Dinamis -->
-                    <div class="flex gap-[4px] mb-[32px]">
+                    <div class="flex gap-[4px] mb-[12px]">
                         @php $roundedAvg = round($stats['average']); @endphp
                         @for($i = 1; $i <= 5; $i++)
                             <svg class="w-[18px] h-[18px] {{ $i <= $roundedAvg ? 'text-[#F59E0B]' : 'text-[#E5E7EB]' }}" fill="currentColor" viewBox="0 0 20 20">
@@ -69,7 +69,7 @@
                     </div>
 
                     <!-- Progress Bars -->
-                    <div class="w-full space-y-[12px] mb-[32px]">
+                    <div class="w-full space-y-[8px] mb-[16px]">
                         @for($i = 5; $i >= 1; $i--)
                         <div class="flex items-center gap-[12px]">
                             <div class="flex items-center gap-[4px] w-[24px] shrink-0 text-[12px] font-semibold text-[#8B8FA8]">
@@ -86,34 +86,124 @@
                     </div>
 
                     <!-- Filter by Subject Dinamis -->
-                    <div class="w-full mt-[12px]">
-                        <h4 class="font-['Sora'] text-[14px] font-bold text-[#1E1B4B] mb-[12px]">Filter by Subject</h4>
-                        <div class="space-y-[8px]">
+                    <!-- Filter by Subject -->
+<div class="w-full flex-1 overflow-y-auto scroll-area min-h-0">
+    <h4 class="font-['Sora'] text-[13px] font-bold text-[#1E1B4B] mb-[10px]">Filter by Subject</h4>
+    <div class="space-y-[8px]">
 
-                            <!-- Tombol "Semua Subject" -->
-                            <a href="{{ route('tutor.reviews') }}" class="w-full flex items-center justify-between p-[10px_14px] {{ !$selectedSubject ? 'bg-[#EDE9FE] border-[#7C3AED]' : 'bg-[#F9FAFB] border-black/5 hover:bg-[#F3F4F6]' }} border rounded-[12px] transition cursor-pointer group">
-                                <span class="text-[13px] font-bold {{ !$selectedSubject ? 'text-[#6D28D9]' : 'text-[#374151]' }}">All Subjects</span>
-                            </a>
+        <!-- Tombol "All Subjects" -->
+        <a href="{{ route('tutor.reviews') }}"
+           class="w-full flex items-center justify-between p-[10px_14px]
+                  {{ !$selectedSubject ? 'bg-[#EDE9FE] border-[#7C3AED]' : 'bg-[#F9FAFB] border-black/5 hover:bg-[#F3F4F6]' }}
+                  border rounded-[12px] transition cursor-pointer">
+            <span class="text-[13px] font-bold {{ !$selectedSubject ? 'text-[#6D28D9]' : 'text-[#374151]' }}">
+                All Subjects
+            </span>
+        </a>
 
-                            <!-- Looping Subject dari Database -->
-                            @foreach($subjects as $subject)
-                            @php
-                            $isActive = $selectedSubject == $subject->title;
-                            $initial = strtoupper(substr($subject->title, 0, 1));
-                            @endphp
-                            <a href="{{ route('tutor.reviews', ['subject' => $isActive ? null : $subject->title]) }}" class="w-full flex items-center justify-between p-[10px_14px] {{ $isActive ? 'bg-[#EDE9FE] border-[#7C3AED]' : 'bg-[#F9FAFB] border-black/5 hover:bg-[#F3F4F6]' }} border rounded-[12px] transition cursor-pointer group">
-                                <div class="flex items-center gap-[10px]">
-                                    <div class="w-[28px] h-[28px] rounded-[8px] {{ $isActive ? 'bg-[#7C3AED] text-white' : 'bg-[#E5E7EB] text-[#6B7280] group-hover:bg-white group-hover:shadow-sm' }} flex items-center justify-center font-bold text-[12px] transition shadow-sm">
-                                        {{ $initial }}
-                                    </div>
-                                    <span class="text-[13px] {{ $isActive ? 'font-bold text-[#6D28D9]' : 'font-semibold text-[#374151]' }}">{{ $subject->title }}</span>
-                                </div>
-                                <span class="text-[11px] {{ $isActive ? 'font-bold text-[#6D28D9]' : 'font-semibold text-[#6B7280]' }} bg-white px-[8px] py-[4px] rounded-[6px] {{ $isActive ? 'shadow-sm' : 'border border-black/5' }}">{{ $subject->review_count }} reviews</span>
-                            </a>
-                            @endforeach
-
-                        </div>
+        <!-- TOP 3 SUBJECTS -->
+        @foreach($subjects['top'] as $subject)
+            @php
+                $isActive = $selectedSubject == $subject->title;
+                $initial  = strtoupper(substr($subject->title, 0, 1));
+            @endphp
+            <a href="{{ route('tutor.reviews', ['subject' => $isActive ? null : $subject->title]) }}"
+               class="w-full flex items-center justify-between p-[10px_14px]
+                      {{ $isActive ? 'bg-[#EDE9FE] border-[#7C3AED]' : 'bg-[#F9FAFB] border-black/5 hover:bg-[#F3F4F6]' }}
+                      border rounded-[12px] transition cursor-pointer group">
+                <div class="flex items-center gap-[10px]">
+                    <div class="w-[28px] h-[28px] rounded-[8px]
+                                {{ $isActive ? 'bg-[#7C3AED] text-white' : 'bg-[#E5E7EB] text-[#6B7280] group-hover:bg-white group-hover:shadow-sm' }}
+                                flex items-center justify-center font-bold text-[12px] transition shadow-sm">
+                        {{ $initial }}
                     </div>
+                    <span class="text-[13px] {{ $isActive ? 'font-bold text-[#6D28D9]' : 'font-semibold text-[#374151]' }}">
+                        {{ $subject->title }}
+                    </span>
+                </div>
+                <span class="text-[11px] {{ $isActive ? 'font-bold text-[#6D28D9]' : 'font-semibold text-[#6B7280]' }}
+                             bg-white px-[8px] py-[4px] rounded-[6px] {{ $isActive ? 'shadow-sm' : 'border border-black/5' }}">
+                    {{ $subject->review_count }} reviews
+                </span>
+            </a>
+        @endforeach
+
+        <!-- TOMBOL "Other Subjects" — hanya muncul kalau ada subject selain top 3 -->
+        @if($subjects['others']->isNotEmpty())
+            <button onclick="document.getElementById('otherSubjectsModal').classList.remove('hidden')"
+                    class="w-full flex items-center justify-center gap-[8px] p-[10px_14px]
+                           bg-[#F9FAFB] border border-dashed border-[#C4B5FD] hover:bg-[#EDE9FE]
+                           rounded-[12px] transition cursor-pointer group">
+                <svg class="w-[14px] h-[14px] text-[#7C3AED]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                <span class="text-[13px] font-semibold text-[#7C3AED]">
+                    Other Subjects ({{ $subjects['others']->count() }})
+                </span>
+            </button>
+        @endif
+
+    </div>
+</div>
+
+<!-- ===== MODAL OTHER SUBJECTS ===== -->
+@if($subjects['others']->isNotEmpty())
+<div id="otherSubjectsModal"
+     class="hidden fixed inset-0 z-50 flex items-center justify-center"
+     onclick="if(event.target === this) this.classList.add('hidden')">
+
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/30 backdrop-blur-sm"></div>
+
+    <!-- Modal Box -->
+    <div class="relative bg-white rounded-[24px] shadow-xl w-[320px] max-h-[480px] flex flex-col overflow-hidden z-10">
+
+        <!-- Header Modal -->
+        <div class="flex items-center justify-between px-[24px] py-[20px] border-b border-gray-100 shrink-0">
+            <div>
+                <h3 class="font-['Sora'] text-[16px] font-bold text-[#1E1B4B]">Other Subjects</h3>
+                <p class="text-[12px] text-[#8B8FA8] mt-[2px]">{{ $subjects['others']->count() }} subjects available</p>
+            </div>
+            <button onclick="document.getElementById('otherSubjectsModal').classList.add('hidden')"
+                    class="w-[32px] h-[32px] rounded-full bg-[#F3F4F6] hover:bg-[#EDE9FE] flex items-center justify-center transition">
+                <svg class="w-[14px] h-[14px] text-[#6B7280]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- List Subject di Modal -->
+        <div class="overflow-y-auto scroll-area flex-1 p-[16px] space-y-[8px]">
+            @foreach($subjects['others'] as $subject)
+                @php
+                    $isActive = $selectedSubject == $subject->title;
+                    $initial  = strtoupper(substr($subject->title, 0, 1));
+                @endphp
+                <a href="{{ route('tutor.reviews', ['subject' => $isActive ? null : $subject->title]) }}"
+                   class="w-full flex items-center justify-between p-[10px_14px]
+                          {{ $isActive ? 'bg-[#EDE9FE] border-[#7C3AED]' : 'bg-[#F9FAFB] border-black/5 hover:bg-[#F3F4F6]' }}
+                          border rounded-[12px] transition cursor-pointer group">
+                    <div class="flex items-center gap-[10px]">
+                        <div class="w-[28px] h-[28px] rounded-[8px]
+                                    {{ $isActive ? 'bg-[#7C3AED] text-white' : 'bg-[#E5E7EB] text-[#6B7280] group-hover:bg-white' }}
+                                    flex items-center justify-center font-bold text-[12px] transition shadow-sm">
+                            {{ $initial }}
+                        </div>
+                        <span class="text-[13px] {{ $isActive ? 'font-bold text-[#6D28D9]' : 'font-semibold text-[#374151]' }}">
+                            {{ $subject->title }}
+                        </span>
+                    </div>
+                    <span class="text-[11px] {{ $isActive ? 'font-bold text-[#6D28D9]' : 'font-semibold text-[#6B7280]' }}
+                                 bg-white px-[8px] py-[4px] rounded-[6px] {{ $isActive ? 'shadow-sm' : 'border border-black/5' }}">
+                        {{ $subject->review_count }} reviews
+                    </span>
+                </a>
+            @endforeach
+        </div>
+
+    </div>
+</div>
+@endif
                 </div>
 
                 <!-- ================= KOLOM KANAN: BUNGKUS UTAMA ================= -->

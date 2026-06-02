@@ -38,6 +38,7 @@ class DashboardController extends Controller
     private function getWalletBalance($userId)
     {
         $wallet = DB::table('wallets')->where('user_id', $userId)->first();
+
         return $wallet ? $wallet->balance : 0;
     }
 
@@ -118,6 +119,7 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
     }
+
     private function getWeeklyIncome($tutorId)
     {
 
@@ -130,6 +132,7 @@ class DashboardController extends Controller
             ->whereBetween('created_at', [$startDate, $endDate])
             ->sum('amount');
     }
+
     private function getWeeklyStudent($tutorId)
     {
         $startDate = now()->startOfWeek(); // 7 hari ke belakang
@@ -147,20 +150,22 @@ class DashboardController extends Controller
 
         return $students->count();
     }
+
     private function getRatingStatus($avgRating)
     {
-        $status = "";
+        $status = '';
         if ($avgRating >= 4.8) {
-            $status = "Excellent";
+            $status = 'Excellent';
         } elseif ($avgRating >= 4.0) {
-            $status = "Verry good";
+            $status = 'Verry good';
         } elseif ($avgRating >= 3.0) {
-            $status = "Good";
+            $status = 'Good';
         } elseif ($avgRating >= 2.0) {
-            $status = "Fair";
+            $status = 'Fair';
         } else {
-            $status = "Poor";
+            $status = 'Poor';
         }
+
         return $status;
     }
 }

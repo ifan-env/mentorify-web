@@ -3,8 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-
-use App\Models\Materi;
 use App\Models\TutorProfile;
 use Illuminate\Support\Facades\Auth;
 
@@ -12,8 +10,7 @@ class LandingController extends Controller
 {
     public function index()
     {
-        $popularMateris = Materi::inRandomOrder()->limit(5)->get();
-        return view('landing.landing', compact('popularMateris'));
+        return view('landing.landing');
     }
 
     public function tutorLanding()
