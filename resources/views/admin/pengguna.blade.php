@@ -146,9 +146,10 @@
                             @method('DELETE')
 
                             <button
+                                type="submit"
+                                onclick="return confirm('Yakin ingin menghapus pengguna ini?')"
                                 class="bg-pink-500 hover:bg-pink-600
-                                       text-white px-3 py-1 rounded-lg">
-
+                                    text-white px-3 py-1 rounded-lg">
                                 Hapus
                             </button>
 
