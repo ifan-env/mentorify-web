@@ -25,14 +25,12 @@ class TutorProfile extends Model
     ];
 
     protected $casts = [
-        'languages'         => 'array',
-        'skills'            => 'array',
-        'certifications'    => 'array',
-        'portfolio_links'   => 'array',
-        'education'         => 'array',
-        'experience'        => 'array',
+        'languages' => 'array',
+        'skills' => 'array',
+        'certifications' => 'array',
+        'portfolio_links' => 'array',
         'price_per_session' => 'decimal:2',
-        'rating'            => 'float',
+        'rating' => 'float',
     ];
 
     public function user()

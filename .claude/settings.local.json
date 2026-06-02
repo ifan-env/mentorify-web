@@ -50,7 +50,12 @@
       "Bash(grep -n \"^</head>$\\\\|^    </style>$\" /c/Users/Mr.Bill/mentorify-web/.claude/worktrees/agent-af605273fc6ef4eb1/resources/views/landing/landing-tutor.blade.php)",
       "Bash(git -C \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\" diff --stat HEAD worktree-agent-af605273fc6ef4eb1)",
       "Bash(git -C \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\" diff --stat HEAD worktree-agent-af605273fc6ef4eb1 -- resources/views/landing/landing.blade.php resources/views/landing/landing-tutor.blade.php)",
-      "Bash(git -C \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\" diff HEAD worktree-agent-af605273fc6ef4eb1 -- resources/views/landing/landing-tutor.blade.php)"
+      "Bash(git -C \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\" diff HEAD worktree-agent-af605273fc6ef4eb1 -- resources/views/landing/landing-tutor.blade.php)",
+      "Bash(grep -v \"\\\\/\\\\*\\\\|hover\\\\|::before\\\\|::after\\\\|@media\\\\|transition\\\\|animation\")",
+      "Bash(powershell -Command \"\\(Get-Content 'c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\\\\.env'\\) -replace 'SESSION_DRIVER=database', 'SESSION_DRIVER=file' | Set-Content 'c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\\\\.env'\")",
+      "Bash(python3 -c \"import sys,json; routes=json.load\\(sys.stdin\\); names=[r['name'] for r in routes if r.get\\('name'\\)]; print\\('\\\\n'.join\\(sorted\\(set\\(names\\)\\)\\)\\)\")",
+      "Bash(grep -v \"^$\")",
+      "Bash(grep -oP \"[\\\\w.]+$\")"
     ],
     "additionalDirectories": [
       "c:\\Users\\Mr.Bill\\mentorify-web\\.claude"

@@ -3,10 +3,9 @@
 namespace App\Http\Controllers\Api\tutor;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-
 use App\Models\Transaction;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 
 class WalletController extends Controller
 {
@@ -17,10 +16,10 @@ class WalletController extends Controller
     public function getBalance(Request $request)
     {
         $user = $request->user();
-        
+
         // Mengambil data wallet terkait user
         $wallet = $user->wallet;
-        
+
         // Jika wallet belum ada, anggap saldo 0
         $balance = $wallet ? $wallet->balance : 0;
 
@@ -35,8 +34,39 @@ class WalletController extends Controller
             'message' => 'Data saldo tutor berhasil diambil',
             'data' => [
                 'balance' => (int) $balance,
-                'today_balance' => (int) $todayBalance
-            ]
+                'today_balance' => (int) $todayBalance,
+            ],
+        ]);
+    }
+
+    /**
+     * Mengambil riwayat transaksi saldo masuk (dari booking kelas).
+     */
+    public function getTransactions(Request $request)
+    {
+        $user = $request->user();
+        
+        $transactions = Transaction::with(['booking.student', 'booking.schedule'])
+            ->where('tutor_id', $user->id)
+            ->where('status', 'paid')
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->map(function ($trx) {
+                return [
+                    'id' => $trx->id,
+                    'amount' => $trx->amount,
+                    'status' => $trx->status,
+                    'student_name' => $trx->booking && $trx->booking->student ? $trx->booking->student->name : 'Siswa',
+                    'description' => $trx->booking && $trx->booking->schedule ? 'Kelas: ' . $trx->booking->schedule->title : 'Pembayaran Kelas',
+                    'created_at' => $trx->created_at,
+                    'paid_at' => $trx->paid_at,
+                ];
+            });
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Data transaksi berhasil diambil',
+            'data' => $transactions
         ]);
     }
 }
