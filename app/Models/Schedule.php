@@ -12,11 +12,16 @@ class Schedule extends Model
         'description',
         'date',
         'start_time',
-        'end_time'
+        'end_time',
     ];
 
     public function tutor()
     {
         return $this->belongsTo(User::class, 'tutor_id');
+    }
+
+    public function booking()
+    {
+        return $this->hasOne(Booking::class);
     }
 }
