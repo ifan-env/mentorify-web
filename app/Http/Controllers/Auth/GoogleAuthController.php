@@ -63,8 +63,11 @@ class GoogleAuthController extends Controller
                 Auth::login($user);
             }
 
-            // Arahkan ke rute 'home' yang sudah punya "Polisi Lalu Lintas"
-            return redirect()->route('home');
+            if ($user->role_id == 1) {
+                return redirect()->route('admin.dashboard');
+            }
+
+            return redirect()->route('landing');
         } catch (\Exception $e) {
             return redirect()->route('login')->with('error', 'Gagal terhubung dengan Google.');
         }

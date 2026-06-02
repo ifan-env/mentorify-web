@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mentorify Admin</title>
 
@@ -41,7 +42,7 @@
             text: 'Sesi kamu akan berakhir.',
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#7C3AED', 
+            confirmButtonColor: '#7C3AED',
             cancelButtonColor: '#9CA3AF',
             confirmButtonText: 'Ya, Logout',
             cancelButtonText: 'Batal'
@@ -58,7 +59,7 @@
             text: 'Data yang dihapus tidak bisa dikembalikan.',
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#EF4444', 
+            confirmButtonColor: '#EF4444',
             cancelButtonColor: '#9CA3AF',
             confirmButtonText: 'Ya, Hapus',
             cancelButtonText: 'Batal'
