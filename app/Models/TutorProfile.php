@@ -27,6 +27,8 @@ class TutorProfile extends Model
     protected $casts = [
         'languages' => 'array',
         'skills' => 'array',
+        'experience' => 'array',
+        'education' => 'array',
         'certifications' => 'array',
         'portfolio_links' => 'array',
         'price_per_session' => 'decimal:2',

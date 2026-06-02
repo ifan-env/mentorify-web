@@ -20,7 +20,6 @@ use App\Http\Controllers\Tutor\ProfileController as TutorProfileController;
 use App\Http\Controllers\Tutor\ReviewController as TutorReviewController;
 use App\Http\Controllers\Tutor\ScheduleController as TutorScheduleController;
 use App\Http\Controllers\Tutor\TutorOnboardingController;
-use App\Http\Controllers\MateriController;
 use App\Http\Controllers\WebviewTutorController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;

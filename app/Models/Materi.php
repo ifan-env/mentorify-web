@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class Materi extends Model
 {
     use HasFactory;
-{
     protected $fillable = [
         'slug', 'name', 'emoji', 'color_from', 'color_to', 'category',
         'intro', 'description', 'fun_facts', 'topics',

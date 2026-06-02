@@ -380,7 +380,7 @@
 
 <!-- Modal Tambah -->
 <div id="modalTutor"
-     class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50 transition-opacity">
+     class="hidden fixed inset-0 bg-black/40 items-center justify-center z-50 transition-opacity">
 
     <div class="bg-white w-full max-w-lg rounded-2xl shadow-xl p-6 relative">
 

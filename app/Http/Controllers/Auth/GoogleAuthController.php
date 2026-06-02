@@ -14,8 +14,10 @@ class GoogleAuthController extends Controller
     // Mengarahkan user ke halaman login Google
     public function redirect()
     {
-        return Socialite::driver('google')
-            ->scopes(['openid', 'profile', 'email'])
+        /** @var \Laravel\Socialite\Two\GoogleProvider $driver */
+        $driver = Socialite::driver('google');
+
+        return $driver->scopes(['openid', 'profile', 'email'])
             ->redirect();
     }
 
@@ -23,7 +25,9 @@ class GoogleAuthController extends Controller
     public function callback()
     {
         try {
-            $googleUser = Socialite::driver('google')->stateless()->user();
+            /** @var \Laravel\Socialite\Two\GoogleProvider $driver */
+            $driver = Socialite::driver('google');
+            $googleUser = $driver->stateless()->user();
 
             // Cek apakah email ini sudah pernah terdaftar sebelumnya
             $user = User::where('email', $googleUser->getEmail())->first();

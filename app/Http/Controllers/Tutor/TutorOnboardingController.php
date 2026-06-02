@@ -125,13 +125,13 @@ class TutorOnboardingController extends Controller
             'display_name' => $request->display_name,
             'title' => $request->title,
             'bio' => $request->about,
-            'languages' => json_decode($request->languages, true) ?? [],
-            'skills' => json_decode($request->skills, true) ?? [],
+            'languages' => is_array($request->languages) ? $request->languages : (json_decode($request->languages, true) ?? []),
+            'skills' => is_array($request->skills) ? $request->skills : (json_decode($request->skills, true) ?? []),
             'experience' => $workExperience,
             'education' => $education,
             'certifications' => $certifications,
             'portfolio_links' => $portfolioLinks,
-            'status' => 'approved',
+            'status' => 'pending',
         ];
 
         // Hanya update avatar jika user mengunggah file baru
