@@ -2,13 +2,11 @@
 
 @section('content')
 
-{{-- Header --}}
 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
     <h1 class="text-2xl font-bold text-gray-800">Manajemen Keuangan</h1>
     <p class="text-gray-400 text-sm mt-0.5">Pantau saldo dan transaksi pengguna Mentorify</p>
 </div>
 
-{{-- Stat Cards --}}
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
 
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center gap-4">
@@ -45,10 +43,8 @@
 
 </div>
 
-{{-- Main Card --}}
 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
 
-    {{-- Toolbar --}}
     <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
         <div>
             <h2 class="text-base font-bold text-gray-700">Daftar Transaksi</h2>
@@ -66,13 +62,12 @@
         </form>
     </div>
 
-    {{-- Table --}}
     <div class="overflow-x-auto">
         <table class="w-full text-sm">
             <thead>
                 <tr class="bg-gray-50 text-xs font-semibold text-gray-400 uppercase tracking-wider">
                     <th class="px-6 py-3 text-left">ID</th>
-                    <th class="px-6 py-3 text-left">Pengguna</th>
+                    <th class="px-6 py-3 text-left">Tutor</th>
                     <th class="px-6 py-3 text-left">Jenis</th>
                     <th class="px-6 py-3 text-right">Nominal</th>
                     <th class="px-6 py-3 text-left">Tanggal</th>
@@ -143,7 +138,14 @@
         </table>
     </div>
 
-    @include('admin.partials.pagination', ['paginator' => $transactions, 'label' => 'transaksi'])
+    @if($transactions->hasPages())
+    <div class="px-6 py-4 border-t border-gray-100 flex items-center justify-between">
+        <p class="text-xs text-gray-400">
+            Menampilkan {{ $transactions->firstItem() }}–{{ $transactions->lastItem() }} dari {{ $transactions->total() }} transaksi
+        </p>
+        {{ $transactions->links() }}
+    </div>
+    @endif
 
 </div>
 
