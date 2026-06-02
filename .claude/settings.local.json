@@ -9,6 +9,7 @@
       "Bash(Out-String)",
       "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\" -Recurse -Directory -Filter \"*lang*\")",
       "Bash(Select-Object FullName)",
+      "Bash(git pull *)",
       "Bash(git push *)",
       "Bash(ls \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-mobile\" 2>&1 | head -30)",
       "Read(//c/Users/Mr.Bill/mentorify-mobile/**)",
@@ -28,7 +29,36 @@
       "Bash(findstr \"IPv4\")",
       "Bash(findstr /s \"init\" \"c:\\\\Users\\\\Mr.Bill\\\\flutter\\\\.pub-cache\\\\hosted\\\\pub.dev\\\\pusher_channels_flutter-2.1.0\\\\lib\\\\pusher_channels_flutter.dart\")",
       "Bash(findstr broadcast *)",
-      "Bash(netsh advfirewall *)"
+      "Bash(netsh advfirewall *)",
+      "Bash(cd \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\" && rm .claude/settings.local.json.bak)",
+      "PowerShell(New-Item -ItemType Directory -Force \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\\\\resources\\\\views\\\\admin\")",
+      "PowerShell(Invoke-WebRequest -Uri \"https://brenna-nonimbricate-randall.ngrok-free.dev/api/auth/me\" -Method GET -TimeoutSec 5 -ErrorAction SilentlyContinue)",
+      "Bash(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -X POST https://uninstall-acorn-duchess.ngrok-free.dev/api/auth/login -H 'Content-Type: application/json' -H 'Accept: application/json' -H 'ngrok-skip-browser-warning: true' -d '{\"email\":\"omcabul49@gmail.com\",\"password\":\"password123\"}')",
+      "Bash(curl -s -o /dev/null -w '%{http_code}' --max-time 8 https://uninstall-acorn-duchess.ngrok-free.dev/api/auth/login -X POST -H 'Content-Type: application/json' -H 'Accept: application/json' -H 'ngrok-skip-browser-warning: true' -d '{\"email\":\"omcabul49@gmail.com\",\"password\":\"password123\"}')",
+      "Bash(curl -s -X POST https://uninstall-acorn-duchess.ngrok-free.dev/api/auth/login -H 'Content-Type: application/json' -H 'Accept: application/json' -H 'ngrok-skip-browser-warning: true' -d '{\"email\":\"omcabul49@gmail.com\",\"password\":\"password123\"}')",
+      "Bash(curl -s -X POST http://localhost:8000/api/auth/login -H 'Content-Type: application/json' -H 'Accept: application/json' -d '{\"email\":\"omcabul49@gmail.com\",\"password\":\"password123\"}')",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" --max-time 5 \"http://192.168.1.19:8080\")",
+      "Bash(find /c/Users/Mr.Bill -name \"*.png\" -newer /c/Users/Mr.Bill/mentorify-web/composer.json 2>/dev/null | grep -v node_modules | grep -v vendor | head -20)",
+      "Read(//c/Users/Mr.Bill/**)",
+      "PowerShell(Copy-Item \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\\\\public\\\\images\\\\logo_mentorify.png\" \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\\\\public\\\\favicon.png\" -Force)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git checkout *)",
+      "Bash(grep -n \"^</head>$\\\\|^    </style>$\" /c/Users/Mr.Bill/mentorify-web/.claude/worktrees/agent-af605273fc6ef4eb1/resources/views/landing/landing.blade.php)",
+      "Bash(python3)",
+      "Bash(node -e ' *)",
+      "Bash(grep -n \"^</head>$\\\\|^    </style>$\" /c/Users/Mr.Bill/mentorify-web/.claude/worktrees/agent-af605273fc6ef4eb1/resources/views/landing/landing-tutor.blade.php)",
+      "Bash(git -C \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\" diff --stat HEAD worktree-agent-af605273fc6ef4eb1)",
+      "Bash(git -C \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\" diff --stat HEAD worktree-agent-af605273fc6ef4eb1 -- resources/views/landing/landing.blade.php resources/views/landing/landing-tutor.blade.php)",
+      "Bash(git -C \"c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\" diff HEAD worktree-agent-af605273fc6ef4eb1 -- resources/views/landing/landing-tutor.blade.php)",
+      "Bash(grep -v \"\\\\/\\\\*\\\\|hover\\\\|::before\\\\|::after\\\\|@media\\\\|transition\\\\|animation\")",
+      "Bash(powershell -Command \"\\(Get-Content 'c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\\\\.env'\\) -replace 'SESSION_DRIVER=database', 'SESSION_DRIVER=file' | Set-Content 'c:\\\\Users\\\\Mr.Bill\\\\mentorify-web\\\\.env'\")",
+      "Bash(python3 -c \"import sys,json; routes=json.load\\(sys.stdin\\); names=[r['name'] for r in routes if r.get\\('name'\\)]; print\\('\\\\n'.join\\(sorted\\(set\\(names\\)\\)\\)\\)\")",
+      "Bash(grep -v \"^$\")",
+      "Bash(grep -oP \"[\\\\w.]+$\")"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\Mr.Bill\\mentorify-web\\.claude"
     ]
   }
 }

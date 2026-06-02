@@ -1,7 +1,8 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pengaturan | Mentorify</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -572,12 +573,7 @@
 <nav class="top-nav">
     <div class="nav-inner">
         <a href="/" class="nav-logo">
-            <div class="nav-logo-box">
-                <svg width="14" height="14" viewBox="0 0 22 22" fill="none">
-                    <circle cx="11" cy="11" r="5" stroke="#fff" stroke-width="1.8"/>
-                    <circle cx="11" cy="11" r="2" fill="#fff"/>
-                </svg>
-            </div>
+            <img src="{{ asset('images/logo_mentorify.png') }}" alt="Mentorify" style="height:30px; width:30px; object-fit:contain;">
             Mentorify
         </a>
         <div class="nav-links-center">
