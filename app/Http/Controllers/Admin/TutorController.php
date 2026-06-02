@@ -3,10 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-
+use App\Models\Role;
 use App\Models\TutorProfile;
 use App\Models\User;
-use App\Models\Role;
 use Illuminate\Http\Request;
 
 class TutorController extends Controller
@@ -33,7 +32,7 @@ class TutorController extends Controller
             [
                 'name' => $request->name,
                 'password' => bcrypt('12345678'),
-                'role_id' => 2
+                'role_id' => 2,
             ]
         );
 
@@ -41,7 +40,7 @@ class TutorController extends Controller
             'user_id' => $user->id,
             'status' => 'pending',
             'cv_file' => $cvPath,
-            'title' => $request->keahlian
+            'title' => $request->keahlian,
         ]);
 
         return back()->with('success', 'Data berhasil ditambahkan');
@@ -53,19 +52,19 @@ class TutorController extends Controller
 
         // ubah status jadi approved
         $profile->update([
-            'status' => 'approved'
+            'status' => 'approved',
         ]);
 
         // ubah role user jadi tutor
         $tutorRole = Role::where('name', 'tutor')->first();
         if ($tutorRole) {
             $profile->user->update([
-                'role_id' => $tutorRole->id
+                'role_id' => $tutorRole->id,
             ]);
         } else {
             // fallback if role tutor not found by name
             $profile->user->update([
-                'role_id' => 3 
+                'role_id' => 3,
             ]);
         }
 
@@ -77,7 +76,7 @@ class TutorController extends Controller
         $profile = TutorProfile::findOrFail($id);
 
         $profile->update([
-            'status' => 'rejected'
+            'status' => 'rejected',
         ]);
 
         return back()->with('success', 'Pengajuan tutor ditolak');

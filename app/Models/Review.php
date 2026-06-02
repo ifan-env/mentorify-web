@@ -8,13 +8,18 @@ use Illuminate\Support\Facades\DB;
 
 class Review extends Model
 {
+    public function booking(): BelongsTo
+    {
+        return $this->belongsTo(Booking::class);
+    }
+
     public function user(): BelongsTo
     {
-        // Ganti 'user_id' jika nama kolom foreign key di tabel reviews berbeda
         return $this->belongsTo(User::class, 'user_id');
     }
 
     protected $fillable = ['booking_id', 'rating', 'comment'];
+
     protected static function booted()
     {
         // 'created' berarti otomatis jalan setelah murid klik submit review
