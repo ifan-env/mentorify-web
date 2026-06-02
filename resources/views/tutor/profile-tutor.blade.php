@@ -74,8 +74,8 @@
                                 <h2 class="font-['Sora'] text-[28px] font-bold text-gray-900">{{ $user->name }}</h2>
                                 <div class="flex items-center gap-[6px]">
                                     <span class="text-yellow-400 text-[20px]">★</span>
-                                    <span class="font-bold text-gray-900 text-[18px]">{{ number_format($tutorProfile->rating ?? 0, 1) }}</span>
-                                    <span class="text-gray-400 text-[14px] font-medium">(0 reviews)</span>
+                                    <span class="font-bold text-gray-900 text-[18px]">{{ number_format($rating ?? 0, 1) }}</span>
+                                    <span class="text-gray-400 text-[14px] font-medium">({{ $reviewCount ?? 0 }} reviews)</span>
                                 </div>
                             </div>
                             <div class="flex items-center gap-[8px] text-gray-500 mb-[24px] font-medium">
@@ -111,19 +111,12 @@
                         <div class="text-[12px] font-bold text-gray-400 uppercase tracking-[1px] mb-[8px]">Price per lesson</div>
                         <div class="font-['Sora'] text-[42px] font-bold text-[#6D28D9] mb-[4px]">Rp{{ number_format($tutorProfile->price_per_session ?? 0, 0, ',', '.') }}</div>
                         <div class="text-[13px] text-gray-400 font-medium mb-[20px]">per lesson</div>
-                        <div class="bg-gray-100 text-gray-400 px-[20px] py-[8px] rounded-full text-[12px] font-bold flex items-center gap-[6px]">
-                            <svg class="w-[14px] h-[14px]" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                            </svg>
-                            Not Verified
-                        </div>
                     </div>
 
                 </div>
 
                 {{-- Bottom Section: Education, Experience, Contact --}}
                 <div class="grid grid-cols-3 gap-[24px]">
-                    
                     {{-- Education --}}
                     <div class="bg-white rounded-[24px] p-[32px] shadow-sm border border-gray-100">
                         <div class="flex items-center gap-[12px] mb-[24px]">
@@ -135,8 +128,16 @@
                             </div>
                             <h3 class="font-bold text-[18px] text-gray-900">Education</h3>
                         </div>
-                        <div class="flex flex-col gap-[20px]">
-                            <p class="text-[13px] text-gray-600 font-medium">{{ $tutorProfile->education ?? 'No education history added.' }}</p>
+                        <div class="flex flex-col gap-[8px]">
+                            @forelse($tutorProfile->education ?? [] as $edu)
+                                <p class="text-[13px] text-gray-600 font-medium">
+                                    {{ $edu['institution'] ?? '-' }}
+                                </p>
+                            @empty
+                                <p class="text-[13px] text-gray-600 font-medium">
+                                    No education history added.
+                                </p>
+                            @endforelse
                         </div>
                     </div>
 
@@ -151,8 +152,19 @@
                             </div>
                             <h3 class="font-bold text-[18px] text-gray-900">Experience</h3>
                         </div>
-                        <div class="flex flex-col gap-[20px]">
-                            <p class="text-[13px] text-gray-600 font-medium">{{ $tutorProfile->experience ?? 'No experience history added.' }}</p>
+                        <div class="flex flex-col gap-[8px]">
+                            @forelse($tutorProfile->experience ?? [] as $exp)
+                                <p class="text-[13px] text-gray-600 font-medium">
+                                    {{ $exp['position'] ?? '' }}
+                                    @if(!empty($exp['company']))
+                                        - {{ $exp['company'] }}
+                                    @endif
+                                </p>
+                            @empty
+                                <p class="text-[13px] text-gray-600 font-medium">
+                                    No experience history added.
+                                </p>
+                            @endforelse
                         </div>
                     </div>
 
