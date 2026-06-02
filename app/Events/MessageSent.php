@@ -21,24 +21,24 @@ class MessageSent implements ShouldBroadcastNow
     public function broadcastOn(): array
     {
         return [
-            new PrivateChannel('conversation.' . $this->message->conversation_id),
+            new PrivateChannel('conversation.'.$this->message->conversation_id),
         ];
     }
 
     public function broadcastWith(): array
     {
         return [
-            'id'             => $this->message->id,
-            'conversation_id'=> $this->message->conversation_id,
-            'sender_id'      => $this->message->sender_id,
-            'receiver_id'    => $this->message->receiver_id,
-            'message'        => $this->message->message,
-            'message_type'   => $this->message->message_type,
+            'id' => $this->message->id,
+            'conversation_id' => $this->message->conversation_id,
+            'sender_id' => $this->message->sender_id,
+            'receiver_id' => $this->message->receiver_id,
+            'message' => $this->message->message,
+            'message_type' => $this->message->message_type,
             'attachment_url' => $this->message->attachment_url,
-            'is_read'        => $this->message->is_read,
-            'created_at'     => $this->message->created_at->toIso8601String(),
-            'sender'         => [
-                'id'   => $this->message->sender->id,
+            'is_read' => $this->message->is_read,
+            'created_at' => $this->message->created_at->toIso8601String(),
+            'sender' => [
+                'id' => $this->message->sender->id,
                 'name' => $this->message->sender->name,
             ],
         ];

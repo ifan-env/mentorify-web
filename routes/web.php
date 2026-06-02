@@ -1,11 +1,7 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Session;
-use Illuminate\Support\Facades\Redirect;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\BookingController;
-use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
 use App\Http\Controllers\Admin\EbookController;
 use App\Http\Controllers\Admin\LandingController;
 use App\Http\Controllers\Admin\ReviewController;
@@ -15,12 +11,21 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WalletController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Auth\OtpVerificationController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
 use App\Http\Controllers\Tutor\ProfileController as TutorProfileController;
 use App\Http\Controllers\Tutor\ReviewController as TutorReviewController;
 use App\Http\Controllers\Tutor\ScheduleController as TutorScheduleController;
 use App\Http\Controllers\Tutor\TutorOnboardingController;
-use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\WebviewTutorController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Http\Request;
+use Laravel\Sanctum\PersonalAccessToken;
+use App\Services\GoogleMeetService;
+
 
 // ==============================================================
 // 1. ZONA PUBLIK (Bisa diakses siapa saja tanpa login)
@@ -39,8 +44,8 @@ Route::get('/login-modern', function () {
 })->name('login.modern');
 
 Route::get('/home', function () {
-    if (Illuminate\Support\Facades\Auth::check()) {
-        $user = Illuminate\Support\Facades\Auth::user();
+    if (Auth::check()) {
+        $user = Auth::user();
 
         // Jika dia Admin, lempar ke Dashboard Admin
         if ($user->role_id == 1) {
@@ -50,15 +55,56 @@ Route::get('/home', function () {
         // Selain Admin (Murid atau Tutor), lempar ke halaman depan/Landing Page
         return redirect()->route('landing');
     }
+
     return redirect()->route('login');
 })->name('home');
+
+
+Route::get('/webview/gateway', function (Request $request) {
+    $token = $request->query('token');
+
+    if ($token) {
+        // Cari user berdasarkan token API-nya
+        $accessToken = PersonalAccessToken::findToken($token);
+
+        if ($accessToken) {
+            // 1. Login-kan user ke Sesi Web
+            Auth::login($accessToken->tokenable);
+
+            // 2. Tinggalkan jejak bahwa ini dari aplikasi mobile
+            session(['is_webview' => true]);
+
+            // 3. Arahkan masuk ke halaman form aslimu!
+            return redirect('/tutor/onboarding');
+        }
+    }
+
+    // Kalau token salah/kosong, tampilkan pesan error ini di layar HP
+    return "Akses Ditolak: Token tidak valid atau sesi kadaluarsa.";
+});
+
+// URL Pancingan untuk menutup layar Flutter (tetap biarkan ada)
+Route::get('/webview/success', function () {
+    return "Sukses";
+});
+
+// URL untuk membuka form pendaftaran (Membawa token dari Flutter)
+Route::get('/webview/tutor-register', [WebviewTutorController::class, 'webviewRegister']);
+
+// URL saat tombol submit ditekan di dalam form
+Route::post('/webview/tutor-register', [WebviewTutorController::class, 'storeRegistration'])->name('webview.tutor.store');
+
+// URL pancingan sukses (Bisa halaman kosong biasa, karena Flutter akan langsung menutup layarnya sepersekian detik setelah URL ini terpanggil)
+Route::get('/webview/success', function () {
+    return "Pendaftaran berhasil! Silakan kembali ke aplikasi.";
+});
 
 // ==============================================================
 // 1a. OTP VERIFIKASI (guest, sebelum akun dibuat)
 // ==============================================================
-Route::get('/verify-otp',   [OtpVerificationController::class, 'show'])   ->name('otp.verify');
-Route::post('/verify-otp',  [OtpVerificationController::class, 'check'])  ->name('otp.check');
-Route::post('/otp/resend',  [OtpVerificationController::class, 'resend']) ->name('otp.resend');
+Route::get('/verify-otp', [OtpVerificationController::class, 'show'])->name('otp.verify');
+Route::post('/verify-otp', [OtpVerificationController::class, 'check'])->name('otp.check');
+Route::post('/otp/resend', [OtpVerificationController::class, 'resend'])->name('otp.resend');
 
 // ==============================================================
 // 2. ZONA GENERAL AUTH (Bisa diakses siapa saja yang sudah login)
@@ -83,10 +129,12 @@ Route::controller(OtpVerificationController::class)->group(function () {
     Route::post('/verify-otp', 'check')->name('otp.check');
 });
 
-
 // Localization
 Route::get('lang/{locale}', function ($locale) {
-    if (in_array($locale, ['id', 'en'])) Session::put('locale', $locale);
+    if (in_array($locale, ['id', 'en'])) {
+        Session::put('locale', $locale);
+    }
+
     return Redirect::back();
 })->name('lang.switch');
 /*
@@ -110,7 +158,6 @@ Route::delete('/admin/tutor/{id}', [TutorController::class, 'destroy'])->name('a
 Route::post('/admin/tutor/{id}/approve', [TutorController::class, 'approve'])->name('admin.tutor.approve');
 Route::post('/admin/tutor/{id}/reject', [TutorController::class, 'reject'])->name('admin.tutor.reject');
 
-
 // RATING
 Route::get('/admin/rating', [ReviewController::class, 'index'])->name('admin.rating');
 Route::delete('/admin/rating/{id}', [ReviewController::class, 'destroy'])->name('admin.rating.delete');
@@ -120,23 +167,21 @@ Route::get('/admin/ebook', [EbookController::class, 'index'])->name('admin.ebook
 Route::get('/admin/pemesanan', [BookingController::class, 'index'])->name('admin.booking');
 Route::get('/admin/dompet', [WalletController::class, 'index'])->name('admin.wallet');
 
-
 /*
 |--------------------------------------------------------------------------
 | 2. AUTHENTICATED ROUTES (GENERAL)
 |--------------------------------------------------------------------------
 */
-// Route::middleware('auth')->group(function () {
-//     // Rute Profile (Perbaikan untuk error "profile.edit not defined")
-//     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-//     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-//     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-// });
+Route::middleware('auth')->group(function () {
+    // Rute Profile (Perbaikan untuk error "profile.edit not defined")
+    // Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    // Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    // Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
 Route::middleware('auth')->group(function () {
     Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
 });
-
 
 /*
 |--------------------------------------------------------------------------
@@ -144,14 +189,13 @@ Route::middleware('auth')->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () {
-    Route::get('/onboarding',            [TutorOnboardingController::class, 'start'])->name('onboarding.start');
-    Route::post('/onboarding/manual',    [TutorOnboardingController::class, 'manualStore'])->name('onboarding.manual.store');
+    Route::get('/onboarding', [TutorOnboardingController::class, 'start'])->name('onboarding.start');
+    Route::post('/onboarding/manual', [TutorOnboardingController::class, 'manualStore'])->name('onboarding.manual.store');
     Route::post('/onboarding/upload-cv', [TutorOnboardingController::class, 'uploadCv'])->name('onboarding.upload-cv');
-    Route::post('/onboarding/parse-cv',  [TutorOnboardingController::class, 'parseCv'])->name('onboarding.parse-cv');
-});
+    Route::post('/onboarding/parse-cv', [TutorOnboardingController::class, 'parseCv'])->name('onboarding.parse-cv');
 
-// --- FITUR TUTOR: Butuh login + punya tutor profile ---
-Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () {
+
+
 
     // Area A: Pendaftaran & Status
     Route::get('/apply-tutor', [TutorRegistrationController::class, 'create'])->name('register');
@@ -173,11 +217,10 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () 
         Route::get('/settings', [TutorProfileController::class, 'editTutorSettings'])->name('settings');
         Route::put('/settings', [TutorProfileController::class, 'updateTutorSettings'])->name('settings.update');
 
-        // Profile & Settings
+        //Profile & Settings
 
     });
 });
-
 
 /*
 |--------------------------------------------------------------------------
@@ -202,6 +245,42 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::delete('/rating/{id}', [ReviewController::class, 'destroy'])->name('rating.delete');
     Route::get('/pemesanan', [BookingController::class, 'index'])->name('booking');
     Route::get('/dompet', [WalletController::class, 'index'])->name('wallet');
+});
+
+Route::get('/test-meet', function (
+    GoogleMeetService $meetService
+) {
+
+    $link = $meetService->createMeeting(
+        'Testing Mentorify',
+        '2026-06-05',
+        '19:00:00',
+        '20:00:00'
+    );
+
+    dd($link);
+});
+
+Route::get('/test-booking-meet/{id}', function ($id) {
+
+    $booking = \App\Models\Booking::findOrFail($id);
+
+    $schedule = $booking->schedule;
+
+    $meetLink = app(\App\Services\GoogleMeetService::class)
+        ->createMeeting(
+            $schedule->title,
+            $schedule->date,
+            $schedule->start_time,
+            $schedule->end_time
+        );
+
+    $booking->update([
+        'meeting_link' => $meetLink,
+        'status' => 'confirmed'
+    ]);
+
+    return $meetLink;
 });
 
 require __DIR__ . '/auth.php';

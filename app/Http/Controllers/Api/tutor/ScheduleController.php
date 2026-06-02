@@ -24,7 +24,7 @@ class ScheduleController extends Controller
             $query->whereDate('date', $request->date);
         }
         // Filter berdasarkan bulan dan tahun jika ada (Berguna untuk TableCalendar di Flutter)
-        else if ($request->filled('month')) {
+        elseif ($request->filled('month')) {
             $query->whereMonth('date', $request->month);
             if ($request->filled('year')) {
                 $query->whereYear('date', $request->year);
@@ -36,8 +36,8 @@ class ScheduleController extends Controller
         // Format data sesuai struktur yang lebih fleksibel di Flutter
         $formatted = $schedules->map(function ($s) {
             // Menggabungkan tanggal dan jam mulai/selesai untuk di-parse menjadi DateTime di Dart
-            $startDateTime = Carbon::parse($s->date . ' ' . $s->start_time)->toIso8601String();
-            $endDateTime = Carbon::parse($s->date . ' ' . $s->end_time)->toIso8601String();
+            $startDateTime = Carbon::parse($s->date.' '.$s->start_time)->toIso8601String();
+            $endDateTime = Carbon::parse($s->date.' '.$s->end_time)->toIso8601String();
 
             $isBooked = $s->booking !== null;
             $studentName = $isBooked && $s->booking->student ? $s->booking->student->name : null;
@@ -62,7 +62,7 @@ class ScheduleController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'data' => $formatted
+            'data' => $formatted,
         ]);
     }
 
@@ -161,7 +161,7 @@ class ScheduleController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Schedule deleted successfully'
+            'message' => 'Schedule deleted successfully',
         ]);
     }
 
