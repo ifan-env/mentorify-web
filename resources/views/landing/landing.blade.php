@@ -1355,6 +1355,17 @@
             .services-header { flex-direction: column; align-items: flex-start; gap: 12px; }
         }
 
+        /* ── Download App Modal ── */
+        #download-modal .auth-card {
+            transform: translateY(-8px) scale(0.97);
+            opacity: 0;
+            transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), opacity 0.28s;
+        }
+        #download-modal.open .auth-card {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
         /* ── Auth Modal ── */
         .auth-modal-overlay {
             display: none;
@@ -2705,6 +2716,7 @@
         <div class="nav-links">
             <a href="#features" class="hide-mobile">{{ __('Content') }}</a>
             <a href="{{ route('pengajar') }}" class="hide-mobile">{{ __('Become a Tutor') }}</a>
+            <a href="#" onclick="openDownloadModal();return false;" class="hide-mobile">{{ __('Download App') }}</a>
             <button id="theme-toggle" onclick="toggleTheme()" class="theme-btn" title="Ganti Tema">
                 <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                 <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -3326,6 +3338,7 @@
                 <a href="{{ route('tentang-kami') }}">Tentang Kami</a>
                 <a href="{{ route('karier') }}">Karier</a>
                 <a href="{{ route('pengajar') }}">Jadi Pengajar</a>
+                <a href="#" onclick="openDownloadModal();return false;">Download App</a>
                 <a href="{{ route('kebijakan-privasi') }}">Privasi</a>
                 <a href="{{ route('syarat-ketentuan') }}">Syarat & Ketentuan</a>
             </div>
@@ -3659,6 +3672,37 @@
     </div>
 </div>
 
+{{-- ══ DOWNLOAD APP MODAL ═══════════════════════════════════════════════════ --}}
+<div class="auth-modal-overlay" id="download-modal" onclick="if(event.target===this)closeDownloadModal()">
+    <div class="auth-blob-wrap">
+        <div class="auth-blob auth-blob-1"></div>
+        <div class="auth-blob auth-blob-2"></div>
+        <div class="auth-blob auth-blob-3"></div>
+    </div>
+    <div class="auth-card" style="max-width:400px;">
+        <button class="auth-close" onclick="closeDownloadModal()" aria-label="Tutup">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <div class="auth-icon-box" style="background:#7C3AED;">
+            <svg width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </div>
+        <h2 class="auth-title">Download App</h2>
+        <p class="auth-subtitle">Download aplikasi Mentorify sekarang dan akses semua fitur di mana saja.</p>
+
+        <div style="display:flex;justify-content:center;margin-bottom:20px;">
+            <img src="{{ asset('images/qr-app.png') }}" alt="QR Code" style="width:180px;height:180px;border-radius:16px;border:2px solid #f3f0ff;box-shadow:0 4px 16px rgba(0,0,0,0.08);">
+        </div>
+
+        <a href="https://bit.ly/4vvwCE9" target="_blank" rel="noopener noreferrer" class="auth-submit" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;">
+            <svg width="18" height="18" fill="#fff" viewBox="0 0 24 24"><path d="M3 20.5v-17c0-.8.7-1.5 1.5-1.5h8.5v20H4.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M13 2h6.5c.8 0 1.5.7 1.5 1.5v17c0 .8-.7 1.5-1.5 1.5H13V2z"/><circle cx="7.5" cy="17.5" r="1.5" fill="#fff"/></svg>
+            Download APK
+        </a>
+        <p class="auth-footer" style="margin-top:10px;font-size:12px;">
+            Scan QR atau klik tombol di atas
+        </p>
+    </div>
+</div>
+
 <script>
     const authCard = document.querySelector('.auth-card');
 
@@ -3669,6 +3713,15 @@
     }
     function closeAuthModal() {
         document.getElementById('auth-modal').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    function openDownloadModal() {
+        document.getElementById('download-modal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeDownloadModal() {
+        document.getElementById('download-modal').classList.remove('open');
         document.body.style.overflow = '';
     }
     function switchAuthPanel(panel) {
