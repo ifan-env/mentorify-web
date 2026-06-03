@@ -122,29 +122,25 @@ class ProfileController extends Controller
 
         $user->fill($request->only(['name', 'email', 'phone', 'address']));
 
-        if ($request->hasFile('avatar')) {
-            if ($user->avatar) {
-                \Illuminate\Support\Facades\Storage::disk('public')->delete($user->avatar);
-            }
-            $path = $request->file('avatar')->store('avatars', 'public');
-            $user->avatar = $path;
-
-            // Hapus juga avatar lama dari tutor_profiles
-            $oldAvatar = $user->tutorProfile?->avatar;
-            if ($oldAvatar && $oldAvatar !== $user->getOriginal('avatar')) {
-                \Illuminate\Support\Facades\Storage::disk('public')->delete($oldAvatar);
-            }
-        }
-
         if ($user->isDirty('email')) {
             $user->email_verified_at = null;
         }
 
         $user->save();
 
+        $profileData = $request->only(['bio', 'price_per_session', 'education', 'experience']);
+
+        if ($request->hasFile('avatar')) {
+            $profile = $user->tutorProfile;
+            if ($profile && $profile->avatar) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($profile->avatar);
+            }
+            $profileData['avatar'] = $request->file('avatar')->store('avatars', 'public');
+        }
+
         $user->tutorProfile()->updateOrCreate(
             ['user_id' => $user->id],
-            $request->only(['bio', 'price_per_session', 'education', 'experience'])
+            $profileData
         );
 
         return Redirect::route('tutor.profile')->with('status', 'profile-updated');

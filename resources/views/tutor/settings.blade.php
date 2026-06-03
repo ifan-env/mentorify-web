@@ -60,9 +60,9 @@
                             {{-- Avatar Upload Section --}}
                             <div class="flex items-center gap-[24px] mb-[32px] pb-[32px] border-b border-gray-100">
                                 <div class="relative group">
-                                    <div id="avatar-container" class="w-[100px] h-[100px] rounded-full overflow-hidden border-4 border-[#F3E8FF] flex items-center justify-center shadow-inner relative {{ $user->avatar ? 'bg-gray-50' : 'bg-gradient-to-br from-[#7C3AED] to-[#4F46E5]' }}">
-                                        @if($user->avatar)
-                                            <img id="avatar-preview" src="{{ asset('storage/' . $user->avatar) }}" alt="Avatar Preview" class="w-full h-full object-cover">
+                                    <div id="avatar-container" class="w-[100px] h-[100px] rounded-full overflow-hidden border-4 border-[#F3E8FF] flex items-center justify-center shadow-inner relative {{ $tutorProfile?->avatar ? 'bg-gray-50' : 'bg-gradient-to-br from-[#7C3AED] to-[#4F46E5]' }}">
+                                        @if($tutorProfile?->avatar)
+                                            <img id="avatar-preview" src="{{ asset('storage/' . $tutorProfile->avatar) }}" alt="Avatar Preview" class="w-full h-full object-cover">
                                         @else
                                             <span id="avatar-initials" class="font-['Sora'] text-[36px] font-bold text-white uppercase select-none">{{ strtoupper(substr($user->name, 0, 1)) }}</span>
                                             <img id="avatar-preview" src="" alt="Avatar Preview" class="w-full h-full object-cover absolute inset-0 hidden">

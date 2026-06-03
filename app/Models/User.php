@@ -103,7 +103,7 @@ class User extends Authenticatable
 
     public function getAvatarUrlAttribute()
     {
-        $avatar = $this->avatar ?? $this->tutorProfile?->avatar;
+        $avatar = $this->tutorProfile?->avatar ?? $this->avatar;
 
         if ($avatar) {
             return asset('storage/'.$avatar);
