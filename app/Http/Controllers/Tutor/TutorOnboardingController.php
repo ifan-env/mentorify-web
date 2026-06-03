@@ -137,6 +137,8 @@ class TutorOnboardingController extends Controller
         // Hanya update avatar jika user mengunggah file baru
         if ($avatarPath) {
             $data['avatar'] = $avatarPath;
+            $user->avatar = $avatarPath;
+            $user->save();
         }
 
         TutorProfile::updateOrCreate(['user_id' => $user->id], $data);

@@ -208,7 +208,7 @@
 
             <div class="w-[72px] h-[72px] rounded-full flex items-center justify-center mb-[12px] relative shadow-md overflow-hidden bg-gradient-to-br from-[#7C3AED] to-[#4F46E5]">
                 <div class="absolute -inset-[3px] rounded-full border-2 border-[#DDD6FE] z-10 pointer-events-none"></div>
-                @if(auth()->user()->tutorProfile?->avatar || auth()->user()->avatar)
+                @if(auth()->user()->avatar)
                     <img src="{{ auth()->user()->avatar_url }}" alt="Profile Picture" class="w-full h-full object-cover">
                 @else
                     <span class="font-['Sora'] text-[28px] font-bold text-white uppercase">{{ strtoupper(substr($tutorName, 0, 1)) }}</span>

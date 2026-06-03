@@ -55,9 +55,9 @@
                     {{-- Profile Card --}}
                     <div class="bg-white rounded-[24px] p-[32px] flex items-center gap-[32px] shadow-sm border border-gray-100 w-full">
                         <div class="relative">
-                            <div class="w-[140px] h-[140px] rounded-full overflow-hidden border-4 border-[#F3E8FF] flex items-center justify-center shadow-inner {{ $tutorProfile?->avatar ? 'bg-gray-50' : 'bg-gradient-to-br from-[#7C3AED] to-[#4F46E5]' }}">
-                                @if($tutorProfile?->avatar)
-                                    <img src="{{ asset('storage/' . $tutorProfile->avatar) }}" alt="{{ $user->name }}" class="w-full h-full object-cover">
+                            <div class="w-[140px] h-[140px] rounded-full overflow-hidden border-4 border-[#F3E8FF] flex items-center justify-center shadow-inner {{ $user->avatar ? 'bg-gray-50' : 'bg-gradient-to-br from-[#7C3AED] to-[#4F46E5]' }}">
+                                @if($user->avatar)
+                                    <img src="{{ asset('storage/' . $user->avatar) }}" alt="{{ $user->name }}" class="w-full h-full object-cover">
                                 @else
                                     <span class="font-['Sora'] text-[48px] font-bold text-white uppercase select-none">{{ strtoupper(substr($user->name, 0, 1)) }}</span>
                                 @endif

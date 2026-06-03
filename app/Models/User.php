@@ -103,10 +103,8 @@ class User extends Authenticatable
 
     public function getAvatarUrlAttribute()
     {
-        $avatar = $this->tutorProfile?->avatar ?? $this->avatar;
-
-        if ($avatar) {
-            return asset('storage/'.$avatar);
+        if ($this->avatar) {
+            return asset('storage/'.$this->avatar);
         }
 
         return 'https://ui-avatars.com/api/?name='.urlencode($this->name).'&background=8B5CF6&color=fff';
