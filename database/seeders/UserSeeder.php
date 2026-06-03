@@ -2,16 +2,12 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         User::create([
@@ -27,11 +23,40 @@ class UserSeeder extends Seeder
             'password' => Hash::make('password'),
             'role_id' => '3',
         ]);
+
         User::create([
-            'name' => 'tutor',
-            'email' => 'tutor@gmail.com',
+            'name' => 'Nurul',
+            'email' => 'Nurul@gmail.com',
             'password' => Hash::make('password'),
             'role_id' => '2',
         ]);
+        User::create([
+            'name' => 'Apis',
+            'email' => 'Apis@gmail.com',
+            'password' => Hash::make('password'),
+            'role_id' => '2',
+        ]);
+        User::create([
+            'name' => 'abil',
+            'email' => 'abil@gmail.com',
+            'password' => Hash::make('password'),
+            'role_id' => '2',
+        ]);
+        User::create([
+            'name' => 'ifan',
+            'email' => 'ifan@gmail.com',
+            'password' => Hash::make('password'),
+            'role_id' => '2',
+        ]);
+        User::create([
+            'name' => 'fitri',
+            'email' => 'fitri@gmail.com',
+            'password' => Hash::make('password'),
+            'role_id' => '2',
+        ]);
+
+
+        // Tambah 20 student random pake factory
+        User::factory()->count(5)->create();
     }
 }
