@@ -128,6 +128,12 @@ class ProfileController extends Controller
             }
             $path = $request->file('avatar')->store('avatars', 'public');
             $user->avatar = $path;
+
+            // Hapus juga avatar lama dari tutor_profiles
+            $oldAvatar = $user->tutorProfile?->avatar;
+            if ($oldAvatar && $oldAvatar !== $user->getOriginal('avatar')) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($oldAvatar);
+            }
         }
 
         if ($user->isDirty('email')) {

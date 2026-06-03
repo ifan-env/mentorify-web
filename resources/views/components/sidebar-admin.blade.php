@@ -1,9 +1,9 @@
 <nav class="w-[260px] shrink-0 bg-gradient-to-b from-[#EDE6FA] to-[#FDF2FE] pt-[28px] pb-[28px] px-[20px] flex flex-col gap-[6px] min-h-screen font-['Plus_Jakarta_Sans'] border-r border-purple-100/50 shadow-[4px_0_24px_rgba(109,40,217,0.04)]">
     
     <!-- Logo -->
-    <div class="text-white font-['Sora'] text-[20px] font-bold tracking-[-0.5px] mb-[28px] pb-[20px] border-b border-purple-200/50">
+    <a href="{{ route('landing') }}" class="text-white font-['Sora'] text-[20px] font-bold tracking-[-0.5px] mb-[28px] pb-[20px] border-b border-purple-200/50 block no-underline">
         ✦ <span class="text-purple-600">Mentorify</span> <span class="text-purple-300 text-[12px] font-normal tracking-normal uppercase ml-1">Admin</span>
-    </div>
+    </a>
 
     <div class="text-[10px] font-semibold text-gray-400 tracking-[1px] uppercase pt-[8px] px-[14px] pb-[6px]">
         Menu Utama

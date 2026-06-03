@@ -28,6 +28,9 @@ class User extends Authenticatable
         'google_id',
         'email_verified_at',
         'fcm_token',
+        'phone',
+        'address',
+        'avatar',
     ];
 
     public function role()
@@ -100,13 +103,12 @@ class User extends Authenticatable
 
     public function getAvatarUrlAttribute()
     {
-        // Jika user sudah punya foto, ambil dari folder storage server kamu
-        if ($this->avatar) {
-            return asset('storage/'.$this->avatar);
+        $avatar = $this->avatar ?? $this->tutorProfile?->avatar;
+
+        if ($avatar) {
+            return asset('storage/'.$avatar);
         }
 
-        // Jika masih kosong, buatkan foto profil otomatis dari inisial nama mereka!
-        // Contoh: Nama "Budi Santoso" otomatis jadi gambar berinisial "BS"
         return 'https://ui-avatars.com/api/?name='.urlencode($this->name).'&background=8B5CF6&color=fff';
     }
 }

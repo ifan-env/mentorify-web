@@ -7,6 +7,7 @@
     <title>Dashboard Tutor - {{ config('app.name', 'Mentorify') }}</title>
     @vite(['resources/js/app.js'])
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap');
 
@@ -335,6 +336,23 @@
 
             renderCalendar(currentDate);
         });
+
+        function confirmLogout() {
+            Swal.fire({
+                title: 'Yakin ingin logout?',
+                text: 'Sesi kamu akan berakhir.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#7C3AED',
+                cancelButtonColor: '#9CA3AF',
+                confirmButtonText: 'Ya, Logout',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById('logoutForm').submit();
+                }
+            });
+        }
     </script>
 </body>
 

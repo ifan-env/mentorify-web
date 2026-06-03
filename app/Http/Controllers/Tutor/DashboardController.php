@@ -75,9 +75,19 @@ class DashboardController extends Controller
             ->where('user_id', $userId)
             ->first();
 
-        return $profile && $profile->education
-            ? $profile->education
-            : 'Informatics Engineering';
+        if (!$profile || !$profile->education) {
+            return 'Informatics Engineering';
+        }
+
+        $education = json_decode($profile->education, true);
+
+        if (is_array($education)) {
+            return collect($education)
+                ->map(fn($e) => ($e['institution'] ?? '') . ($e['field'] ? ' - ' . $e['field'] : '') . ($e['graduation_year'] ? ' (' . $e['graduation_year'] . ')' : ''))
+                ->implode('; ');
+        }
+
+        return $profile->education;
     }
 
     private function getUpcomingSchedules($userId)

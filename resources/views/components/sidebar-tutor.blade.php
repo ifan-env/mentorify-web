@@ -1,7 +1,7 @@
 <nav class="bg-gradient-to-b from-[#EDE6FA] to-[#FDF2FE] pt-[28px] pb-[28px] px-[20px] flex flex-col gap-[6px] h-full font-['Plus_Jakarta_Sans']">
-    <div class="text-white font-['Sora'] text-[18px] font-bold tracking-[-0.5px] mb-[28px] pb-[20px] border-b border-white/15">
+    <a href="{{ route('landing') }}" class="text-white font-['Sora'] text-[18px] font-bold tracking-[-0.5px] mb-[28px] pb-[20px] border-b border-white/15 block no-underline">
         ✦ <span class="text-purple-600">Mentorify</span>
-    </div>
+    </a>
 
     <div class="text-[10px] font-semibold text-gray-600 tracking-[1px] uppercase pt-[16px] px-[14px] pb-[6px]">
         Main
@@ -56,16 +56,17 @@
         Setting
     </a>
 
-    <form method="POST" action="{{ route('logout') }}" class="mt-auto">
-        @csrf
-        <button type="submit" class="w-full flex items-center gap-[10px] px-[14px] py-[10px] rounded-[10px] text-gray-600 text-[13px] font-medium cursor-pointer transition-all duration-150 hover:bg-white/10 hover:text-purple-600">
-            <!-- Icon Sign Out (Log out arrow) -->
-            <svg class="w-[16px] h-[16px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                <polyline points="16 17 21 12 16 7"></polyline>
-                <line x1="21" y1="12" x2="9" y2="12"></line>
-            </svg>
-            Sign out
-        </button>
-    </form>
+    <div class="mt-auto">
+        <form id="logoutForm" method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="button" onclick="confirmLogout()" class="w-full flex items-center gap-[10px] px-[14px] py-[10px] rounded-[10px] text-red-500 text-[13px] font-semibold cursor-pointer transition-all duration-150 hover:bg-red-50 hover:text-red-600">
+                <svg class="w-[16px] h-[16px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Keluar
+            </button>
+        </form>
+    </div>
 </nav>
