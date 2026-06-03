@@ -19,6 +19,9 @@ class TutorOnboardingController extends Controller
         if ($profile && $profile->status === 'approved') {
             return redirect()->route('tutor.dashboard');
         }
+        if ($profile && $profile->status === 'pending') {
+            return redirect()->route('tutor.waiting');
+        }
 
         return view('landing.start');
     }
@@ -131,7 +134,7 @@ class TutorOnboardingController extends Controller
             'education' => $education,
             'certifications' => $certifications,
             'portfolio_links' => $portfolioLinks,
-            'status' => 'approved',
+            'status' => 'pending',
         ];
 
         // Hanya update avatar jika user mengunggah file baru
@@ -147,8 +150,8 @@ class TutorOnboardingController extends Controller
             return redirect('/webview/success');
         }
 
-        return redirect()->route('tutor.dashboard')
-            ->with('success', 'Profil pengajarmu berhasil dibuat! Selamat datang di dashboard.');
+        return redirect()->route('tutor.waiting')
+            ->with('success', 'Profil pengajarmu berhasil dikirim! Silakan tunggu konfirmasi admin.');
     }
 
     /**
