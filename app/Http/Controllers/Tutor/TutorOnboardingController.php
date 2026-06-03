@@ -143,6 +143,10 @@ class TutorOnboardingController extends Controller
 
         TutorProfile::updateOrCreate(['user_id' => $user->id], $data);
 
+        if (session()->pull('is_webview', false)) {
+            return redirect('/webview/success');
+        }
+
         return redirect()->route('tutor.dashboard')
             ->with('success', 'Profil pengajarmu berhasil dibuat! Selamat datang di dashboard.');
     }
