@@ -104,5 +104,17 @@
         Butuh bantuan? Hubungi <a href="mailto:support@mentorify.id" class="text-green-600 hover:underline">support@mentorify.id</a>
     </p>
 
+<script>
+const checkStatus = () => {
+    fetch('{{ route("tutor.status") }}')
+        .then(r => r.json())
+        .then(d => {
+            if (d.status === 'approved') window.location.href = '{{ route("tutor.dashboard") }}';
+            else if (d.status === 'rejected') window.location.href = '{{ route("tutor.rejected") }}';
+        });
+};
+setInterval(checkStatus, 10000);
+checkStatus();
+</script>
 </body>
 </html>

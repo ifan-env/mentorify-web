@@ -204,6 +204,10 @@ Route::prefix('tutor')->name('tutor.')->middleware(['auth'])->group(function () 
     Route::post('/apply-tutor', [TutorRegistrationController::class, 'store'])->name('register.store');
     Route::view('/waiting-approval', 'tutor.waiting')->name('waiting');
     Route::view('/rejected', 'tutor.rejected')->name('rejected');
+    Route::get('/status', function () {
+        $profile = \App\Models\TutorProfile::where('user_id', auth()->id())->first();
+        return response()->json(['status' => $profile?->status ?? 'none']);
+    })->name('status');
 
     // Area B: Fitur Inti Tutor (butuh profil tutor approved)
     Route::middleware(['is.tutor'])->group(function () {
