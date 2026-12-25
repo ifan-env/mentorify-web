@@ -6,8 +6,8 @@
 /storage/*.key
 /vendor
 .env
-.env.backup
-.env.production
+.env.*
+!.env.example
 .phpunit.result.cache
 Homestead.json
 Homestead.yaml
@@ -17,6 +17,18 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Sensitive service-account credentials
+storage/app/firebase-auth.json
+storage/app/public/firebase-auth.json.json
+storage/app/google-calendar/service-account.json
+**/firebase-auth*.json
+**/service-account.json
 
 # Claude Code
 .claude/
