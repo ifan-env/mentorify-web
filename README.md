@@ -7,7 +7,13 @@
 
 ## Ringkasan & Permasalahan
 
-Murid yang mencari mentoring online sering kali harus melalui alur kerja yang terpecah-pecah: mencari tutor tepercaya, mengecek ketersediaan jadwal, melakukan pembayaran, menyiapkan tautan video call, hingga bertukar ulasan di aplikasi yang berbeda. **Mentorify** menyatukan seluruh proses tersebut dalam satu backend yang melayani tiga portal web (halaman landing/materi belajar, ruang kerja tutor, dan panel moderasi admin) sekaligus REST API berbasis Sanctum untuk aplikasi mobile Flutter pendampingnya.
+> **Pameran Resmi:** **TIF Exhibition Semester Genap 2025/2026** — Program Studi Teknik Informatika, Jurusan Teknologi Informasi, Politeknik Negeri Jember (Tim **CodeMix5Team**).
+>
+> *"Belajar Lebih Mudah Dengan Mentorify — Temukan mentor terbaik & mulai belajar tanpa batas."*
+
+Mentorify adalah platform digital yang menjembatani jarak antara mentor berpengalaman dengan pelajar maupun individu yang ingin mengembangkan keterampilan akademik, pengembangan profesional, dan eksplorasi keahlian baru melalui antarmuka yang bersih serta navigasi yang intuitif.
+
+Dalam praktiknya, murid sering kali harus melalui alur kerja yang terpecah-pecah: mencari tutor tepercaya, mengecek ketersediaan jadwal, melakukan pembayaran, menyiapkan tautan video call, hingga bertukar ulasan di aplikasi yang berbeda. **mentorify-web** menyatukan seluruh proses tersebut dalam satu backend Laravel 11 yang melayani tiga portal web (halaman landing/materi belajar, ruang kerja tutor, dan panel moderasi admin) sekaligus REST API berbasis Sanctum untuk aplikasi mobile Flutter pendampingnya.
 
 ## Fitur Utama
 
@@ -21,15 +27,15 @@ Murid yang mencari mentoring online sering kali harus melalui alur kerja yang te
 
 ## Tim Pengembang & Pembagian Peran
 
-Proyek ini dikembangkan secara kolaboratif oleh tim dengan fokus kontribusi utama sebagai berikut:
+Proyek ini dikembangkan oleh **CodeMix5Team** (TIF Exhibition Semester Genap 2025/2026 — JTI Polije) dengan pembagian peran dan fokus kontribusi utama sebagai berikut:
 
-| Kontributor | Area Kontribusi Utama |
-| :--- | :--- |
-| **ifan** (`ifan-env`) | Manajemen jadwal tutor (`Tutor\ScheduleController`, `Api\tutor\ScheduleController`), dashboard tutor (web & API), modul rating & ulasan, serta sejumlah endpoint REST API |
-| **iqdabil** | UI landing page, halaman materi & search bar, pembaruan tema/navbar, lanjutan fitur chat & logika role, serta integrasi/finalisasi branch |
-| **nurulhidayah-sfw** | Dashboard admin & pagination, pengelolaan withdrawal admin, setup notifikasi FCM, serta pembuatan conversation & alur messaging pasca-pembayaran |
-| **Fitri** | Manajemen pengguna & tutor admin (upload CV & alur approval), integrasi Google Meet, API booking/ebook, serta perbaikan schedule & rating |
-| **HafizFikri22** | UI schedule management, profil & pengaturan tutor, integrasi API Google Calendar, serta penambahan endpoint & controller API |
+| Nama | Peran | GitHub | Area Kontribusi Utama |
+| :--- | :--- | :--- | :--- |
+| **Nurul Hidayah** | Ketua Kelompok | `nurulhidayah-sfw` | Dashboard admin & pagination, pengelolaan withdrawal admin, setup notifikasi FCM, serta pembuatan conversation & alur messaging pasca-pembayaran |
+| **Achmad Ifan Dwi Septian** | Anggota | `ifan-env` | Manajemen jadwal tutor (`Tutor\ScheduleController`, `Api\tutor\ScheduleController`), dashboard tutor (web & API), modul rating & ulasan, serta sejumlah endpoint REST API |
+| **Iqdabil Ikhtar Siera Gynasti** | Anggota | `iqdabil` | UI landing page, halaman materi & search bar, pembaruan tema/navbar, lanjutan fitur chat & logika role, serta integrasi/finalisasi branch |
+| **Nur Fitri Romadhani** | Anggota | `Fitri` | Manajemen pengguna & tutor admin (upload CV & alur approval), integrasi Google Meet, API booking/ebook, serta perbaikan schedule & rating |
+| **M. Alhafizul Fikri** | Anggota | `HafizFikri22` | UI schedule management, profil & pengaturan tutor, integrasi API Google Calendar, serta penambahan endpoint & controller API |
 
 ## Tech Stack
 
@@ -56,14 +62,19 @@ flowchart LR
 
 ## Demo & Visual
 
-> **Status Deployment:** Server live saat ini **sudah dimatikan (decommissioned)**. Repositori ini dipertahankan sebagai arsip portofolio dari kode proyek tim aslinya.
+> **Status Deployment:** Server live (`mentorify.my.id`) saat ini **sudah dimatikan (decommissioned)**. Repositori ini dipertahankan sebagai arsip portofolio dari kode proyek tim aslinya.
 
-- **Video Demo:** `[INSERT_LIVE_OR_VIDEO_LINK]`
-- **Tangkapan Layar:**
+- **Halaman Pameran Resmi:** [TIF Exhibition JTI Polije — Mentorify](https://pameran-jti.polije.ac.id/product/680/mentorify)
+- **Video Demo (YouTube):** [Tonton Demo Mentorify](https://www.youtube.com/watch?v=p8fS7NRtdxM)
+- **Tangkapan Layar & Poster:**
 
-| Dashboard Tutor | Manajemen Jadwal |
+| Halaman Landing Web | Dashboard Tutor Web |
 | :---: | :---: |
-| ![Dashboard Tutor](docs/screenshots/tutor-dashboard.png) | ![Manajemen Jadwal](docs/screenshots/schedule-management.png) |
+| ![Halaman Landing Web](docs/screenshots/web-landing.jpg) | ![Dashboard Tutor Web](docs/screenshots/web-tutor-dashboard.jpg) |
+
+| Dashboard Admin Web | Poster Pameran |
+| :---: | :---: |
+| ![Dashboard Admin Web](docs/screenshots/web-admin-dashboard.jpg) | ![Poster Pameran](docs/screenshots/poster.jpg) |
 
 ## Panduan Setup Lokal
 
