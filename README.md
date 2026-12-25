@@ -1,103 +1,103 @@
 # Mentorify Web & API
 
-> A Laravel 11 tutoring marketplace web platform and REST API connecting students and tutors for online mentoring, scheduling, Midtrans payments, real-time chat, and automated Google Meet sessions.
+> Platform web dan REST API marketplace mentoring berbasis Laravel 11 yang menghubungkan murid dan tutor untuk penjadwalan sesi, pembayaran Midtrans, chat real-time, serta kelas online Google Meet otomatis.
 
 ![Tech Stack](https://img.shields.io/badge/Stack-Laravel%2011%20%7C%20PHP%208.2-blue)
-![Status](https://img.shields.io/badge/Status-Portfolio%20Archive%20(Decommissioned)-lightgrey)
+![Status](https://img.shields.io/badge/Status-Arsip%20Portofolio%20(Server%20Nonaktif)-lightgrey)
 
-## Overview & Problem Statement
+## Ringkasan & Permasalahan
 
-Students looking for personalized online mentoring often face fragmented workflows: finding vetted tutors, checking real-time availability, paying for sessions, coordinating video call links, and exchanging feedback across separate tools. **Mentorify** centralizes this workflow into a single backend serving three web portals (public landing/learning materials, tutor workspace, and admin moderation panel) alongside a Sanctum-authenticated REST API for the companion Flutter mobile application.
+Murid yang mencari mentoring online sering kali harus melalui alur kerja yang terpecah-pecah: mencari tutor tepercaya, mengecek ketersediaan jadwal, melakukan pembayaran, menyiapkan tautan video call, hingga bertukar ulasan di aplikasi yang berbeda. **Mentorify** menyatukan seluruh proses tersebut dalam satu backend yang melayani tiga portal web (halaman landing/materi belajar, ruang kerja tutor, dan panel moderasi admin) sekaligus REST API berbasis Sanctum untuk aplikasi mobile Flutter pendampingnya.
 
-## Key Features
+## Fitur Utama
 
-- **Role-Based Web Portals & Mobile REST API:** Supports Admin, Tutor, and Student flows via Laravel Breeze session auth, Google OAuth (Socialite), email OTP verification, Laravel Sanctum API tokens, and a Flutter WebView onboarding bridge.
-- **Tutor Schedule Management & Recurring Slots:** Web and mobile API CRUD for mentoring slots with date/month/year calendar filtering, booked-schedule edit/delete protection, and automatic 4-week recurring slot generation (`repeat_days`).
-- **Tutor Analytics Dashboard:** Aggregates wallet balance, daily/weekly revenue, completed session counts, unique students, upcoming meetings, and rating summaries across both the web dashboard and mobile API.
-- **Student Rating & Review System:** Restricts reviews to completed bookings (1–5 stars with comments), tracks star distribution percentages, and supports subject-grouped review filtering for tutors.
-- **Payment & Automated Video Class Provisioning:** Integrates Midtrans Snap checkout with SHA-512 webhook signature verification and automated Google Meet link generation via the Google Calendar API.
-- **Real-Time Chat & Multi-Channel Notifications:** Private WebSocket chat channels powered by Laravel Reverb, database notifications, Firebase Cloud Messaging (HTTP v1) push notifications, and an Artisan command/job for class completion reminders.
-- **Tutor Onboarding with PDF CV Parsing & Admin Moderation:** Extracts structured profile details from uploaded PDF CVs (`CvParserService`), supports tutor approval workflows, wallet/withdrawal management, bilingual (`id`/`en`) landing pages, and learning materials search.
+- **Portal Web Berbasis Role & REST API Mobile:** Mendukung alur Admin, Tutor, dan Murid melalui autentikasi sesi Laravel Breeze, Google OAuth (Socialite), verifikasi OTP email, token API Laravel Sanctum, serta jembatan onboarding WebView untuk Flutter.
+- **Manajemen Jadwal Tutor & Slot Berulang:** CRUD jadwal mentoring di web dan API mobile dengan filter kalender berdasarkan tanggal/bulan/tahun, proteksi edit/hapus untuk jadwal yang sudah dipesan, serta pembuatan jadwal berulang otomatis selama 4 minggu (`repeat_days`).
+- **Dashboard Analitik Tutor:** Merangkum saldo wallet, pendapatan harian/mingguan, progres sesi selesai, jumlah murid unik, jadwal kelas mendatang, dan ringkasan rating pada dashboard web maupun API mobile.
+- **Sistem Rating & Ulasan Murid:** Membatasi pemberian ulasan hanya pada booking yang sudah selesai (rating 1–5 bintang beserta komentar), menampilkan distribusi persentase bintang, serta menyediakan filter ulasan berdasarkan mata pelajaran/kelas bagi tutor.
+- **Pembayaran & Pembuatan Kelas Video Otomatis:** Mengintegrasikan checkout Midtrans Snap dengan verifikasi tanda tangan webhook SHA-512 dan pembuatan tautan Google Meet otomatis melalui Google Calendar API.
+- **Chat Real-Time & Notifikasi Multi-Kanal:** Kanal chat WebSocket privat dengan Laravel Reverb, notifikasi database, push notification Firebase Cloud Messaging (HTTP v1), serta command/job Artisan untuk pengingat penyelesaian kelas.
+- **Onboarding Tutor dengan Parsing CV PDF & Moderasi Admin:** Mengekstrak detail profil dari CV PDF yang diunggah (`CvParserService`), mendukung alur persetujuan tutor, pengelolaan wallet/penarikan dana (withdrawal), halaman landing dwibahasa (`id`/`en`), dan pencarian materi belajar.
 
-## My Role & Contributions
+## Peran & Kontribusi Saya
 
-This was a **team project**. My personal contributions focused on:
+Proyek ini merupakan **proyek tim**. Kontribusi pribadi saya berfokus pada:
 
-- **Tutor Schedule Management (`Tutor\ScheduleController`, `Api\tutor\ScheduleController`):** Implemented schedule CRUD for both the web portal and Flutter mobile API, date/month/year calendar filtering, booked-slot modification guards, and 4-week recurring slot creation (`repeat_days`).
-- **Tutor Dashboard (`Tutor\DashboardController`, `Api\tutor\DashboardController`):** Built tutor analytics endpoints and dashboard views aggregating wallet balances, daily/weekly earnings, completed session progress, unique student counts, upcoming booked classes, and recent feedback.
-- **Rating & Review Module (`Tutor\ReviewController`, `Api\BookingController::review`):** Built the post-completion review submission flow and tutor review analytics with 1–5 star distribution percentages and subject-based filtering.
-- **Selected REST API Endpoints (`routes/api.php`):** Built and integrated Sanctum-authenticated JSON endpoints consumed by the companion Flutter mobile application.
+- **Manajemen Jadwal Tutor (`Tutor\ScheduleController`, `Api\tutor\ScheduleController`):** Mengimplementasikan CRUD jadwal untuk portal web dan API mobile Flutter, filter kalender tanggal/bulan/tahun, proteksi perubahan jadwal yang sudah di-booking, serta pembuatan jadwal berulang otomatis 4 minggu (`repeat_days`).
+- **Dashboard Tutor (`Tutor\DashboardController`, `Api\tutor\DashboardController`):** Membangun tampilan dashboard dan endpoint analitik tutor yang mengagregasi saldo wallet, pendapatan harian/mingguan, progres sesi selesai, jumlah murid unik, kelas yang sedang di-booking, serta ulasan terbaru.
+- **Modul Rating & Ulasan (`Tutor\ReviewController`, `Api\BookingController::review`):** Mengembangkan alur pengiriman ulasan pasca-kelas (khusus booking selesai) dan analitik ulasan tutor lengkap dengan distribusi persentase bintang 1–5 serta filter berdasarkan kelas/materi.
+- **Sejumlah Endpoint REST API (`routes/api.php`):** Membangun dan mengintegrasikan endpoint JSON terautentikasi Sanctum yang dikonsumsi oleh aplikasi mobile Flutter.
 
 ## Tech Stack
 
-| Layer | Technology | Purpose |
+| Lapisan | Teknologi | Fungsi |
 | :--- | :--- | :--- |
-| **Backend / API** | Laravel 11, PHP 8.2, Sanctum, Socialite, Breeze | Web portals, REST API, OAuth, OTP & token authentication |
-| **Real-Time & Push** | Laravel Reverb, Laravel Echo, Pusher JS, FCM HTTP v1 | Private WebSocket chat channels and mobile push notifications |
-| **Frontend** | Blade, Tailwind CSS, Alpine.js, Vite | Public landing pages, tutor workspace, and admin dashboard UI |
-| **Database** | MySQL (`AFTER INSERT` trigger, Eloquent / Query Builder) | Relational storage for users, schedules, bookings, transactions, wallets, and reviews |
-| **Integrations** | Midtrans Snap PHP SDK, Google Calendar/Meet API, Smalot PDF Parser | Payments, automated video meeting links, and PDF CV parsing |
+| **Backend / API** | Laravel 11, PHP 8.2, Sanctum, Socialite, Breeze | Portal web, REST API, OAuth, OTP & autentikasi token |
+| **Real-Time & Push** | Laravel Reverb, Laravel Echo, Pusher JS, FCM HTTP v1 | Kanal chat WebSocket privat dan push notification mobile |
+| **Frontend** | Blade, Tailwind CSS, Alpine.js, Vite | Halaman landing publik, ruang kerja tutor, dan UI dashboard admin |
+| **Database** | MySQL (trigger `AFTER INSERT`, Eloquent / Query Builder) | Penyimpanan relasional untuk pengguna, jadwal, booking, transaksi, wallet, dan ulasan |
+| **Integrasi** | Midtrans Snap PHP SDK, Google Calendar/Meet API, Smalot PDF Parser | Pembayaran, pembuatan tautan Google Meet otomatis, dan parsing CV PDF |
 
-## System Architecture
+## Arsitektur Sistem
 
 ```mermaid
 flowchart LR
-    WebClient[Web Browser - Blade / Alpine.js] -->|Session Auth / Blade| Laravel[Laravel 11 Backend]
-    MobileClient[Flutter Mobile App] -->|Sanctum REST API + Reverb WebSockets| Laravel
-    Laravel --> DB[(MySQL Database)]
-    Laravel -->|Snap Checkout| Midtrans[Midtrans Snap Payment Gateway]
-    Midtrans -->|SHA-512 Webhook Callback| Laravel
+    WebClient[Browser Web - Blade / Alpine.js] -->|Autentikasi Sesi / Blade| Laravel[Backend Laravel 11]
+    MobileClient[Aplikasi Mobile Flutter] -->|Sanctum REST API + WebSocket Reverb| Laravel
+    Laravel --> DB[(Database MySQL)]
+    Laravel -->|Checkout Snap| Midtrans[Payment Gateway Midtrans Snap]
+    Midtrans -->|Callback Webhook SHA-512| Laravel
     Laravel --> GMeet[Google OAuth & Calendar/Meet API]
     Laravel --> FCM[Firebase Cloud Messaging v1]
 ```
 
-## Demo & Visuals
+## Demo & Visual
 
-> **Deployment Status:** The live server has been **decommissioned**. This repository is maintained as a read-only portfolio archive reflecting the original team codebase.
+> **Status Deployment:** Server live saat ini **sudah dimatikan (decommissioned)**. Repositori ini dipertahankan sebagai arsip portofolio dari kode proyek tim aslinya.
 
-- **Demo Video:** `[INSERT_LIVE_OR_VIDEO_LINK]`
-- **Screenshots:**
+- **Video Demo:** `[INSERT_LIVE_OR_VIDEO_LINK]`
+- **Tangkapan Layar:**
 
-| Tutor Dashboard | Schedule Management |
+| Dashboard Tutor | Manajemen Jadwal |
 | :---: | :---: |
-| ![Tutor Dashboard](docs/screenshots/tutor-dashboard.png) | ![Schedule Management](docs/screenshots/schedule-management.png) |
+| ![Dashboard Tutor](docs/screenshots/tutor-dashboard.png) | ![Manajemen Jadwal](docs/screenshots/schedule-management.png) |
 
-## Local Setup Instructions
+## Panduan Setup Lokal
 
 ```bash
-# 1. Clone the repository
+# 1. Clone repositori
 git clone https://github.com/ifan-env/mentorify-web.git
 cd mentorify-web
 
-# 2. Configure environment variables
+# 2. Konfigurasi variabel environment
 cp .env.example .env
-# Fill in your MySQL database, Midtrans, Google, Reverb, and Firebase credentials in .env
+# Lengkapi kredensial MySQL, Midtrans, Google, Reverb, dan Firebase di dalam .env
 
-# 3. Install dependencies
+# 3. Install dependensi
 composer install
 npm install
 
-# 4. Generate application key, migrate & seed database, and link storage
+# 4. Buat application key, jalankan migrasi & seeder, lalu hubungkan storage
 php artisan key:generate
 php artisan migrate --seed
 php artisan storage:link
 
-# 5. Start local servers (in separate terminals)
+# 5. Jalankan server lokal (di terminal terpisah)
 php artisan serve
 php artisan reverb:start
 npm run dev
 ```
 
-> **Setup Notes:**
-> - **MySQL** is recommended over the default SQLite stub because migration `2026_04_26_122033_create_wallet_trigger_after_user_insert` uses MySQL `AFTER INSERT` trigger syntax.
-> - `CvParserService`, `GoogleMeetService`, and `FcmNotificationService` reference `smalot/pdfparser`, `google/apiclient`, and `google/auth`, which are currently not listed in `composer.json`. Install them via Composer if you plan to run those integrations locally.
+> **Catatan Setup:**
+> - **MySQL** direkomendasikan daripada SQLite default karena migrasi `2026_04_26_122033_create_wallet_trigger_after_user_insert` menggunakan sintaks trigger `AFTER INSERT` khusus MySQL.
+> - `CvParserService`, `GoogleMeetService`, dan `FcmNotificationService` menggunakan paket `smalot/pdfparser`, `google/apiclient`, dan `google/auth` yang saat ini belum tercantum di `composer.json`. Pasang paket tersebut via Composer jika ingin menjalankan integrasi terkait secara lokal.
 
-## Known Limitations & Future Improvements
+## Keterbatasan & Rencana Pengembangan
 
-This repository preserves the original team codebase as an archive. The following technical debt items were intentionally documented rather than refactored:
+Repositori ini mempertahankan kode tim aslinya sebagai arsip. Beberapa technical debt berikut sengaja didokumentasikan tanpa direfaktor:
 
-1. **Duplicate Unauthenticated Admin & Debug Routes (`routes/web.php`):** Duplicate `/admin/*` and `/admin/withdrawals/*` routes exist outside the `['auth', 'role:admin']` middleware group, alongside `/test-meet`, `/test-booking-meet/{id}`, and a leftover `dd()` in `WebviewTutorController::handle()`. **Future Improvement:** Consolidate all admin routes under `['auth', 'role:admin']` and remove debug routes and `dd()` calls.
-2. **Payment Webhook Concurrency, Sync External Calls & Withdrawal Refund Gap:** `CheckoutController::notificationHandler()` updates transaction/wallet state without `DB::transaction()` and pessimistic row locking (`lockForUpdate()`), invokes Google Meet creation synchronously inside the webhook, hardcodes `Config::$isProduction = false`, and `Admin\WithdrawalController::reject()` does not refund the deducted tutor wallet balance. **Future Improvement:** Wrap financial mutations in atomic transactions with row locks, dispatch Google Meet provisioning to an async queue job, load `midtrans.is_production` via `config()`, and refund wallet balance atomically on withdrawal rejection.
-3. **Dashboard Query Redundancy, Schedule Overlap & Review Aggregation Scalability:** `Tutor\DashboardController::index()` executes redundant queries per request (calling weekly income, weekly student, and rating helpers twice each), `Tutor\ReviewController::getOverviewStats()` loads all ratings into PHP memory (`pluck()`) without pagination, and `ScheduleController` lacks time-slot overlap validation and blocks editing schedules that only have canceled bookings. **Future Improvement:** Cache/consolidate dashboard aggregates, compute star distribution via SQL `GROUP BY`, paginate reviews, and enforce interval-overlap checks (`start_time < existing.end_time AND end_time > existing.start_time`).
-4. **Direct `env()` Calls & Missing Composer Packages:** `CheckoutController` and `FcmNotificationService` call `env()` directly outside `config/` (which returns `null` when `php artisan config:cache` is active), and `smalot/pdfparser`, `google/apiclient`, and `google/auth` are omitted from `composer.json`. **Future Improvement:** Move all environment reads into `config/*.php` and declare all runtime packages in `composer.json`.
-5. **Side Effects in `GET /api/my-schedules/{studentId}`:** `Api\BookingController::mySchedules()` scans and updates all expired `confirmed` bookings on every GET request. **Future Improvement:** Offload auto-completion to a scheduled Artisan command (`Schedule::command(...)`).
+1. **Duplikasi Route Admin & Debug Tanpa Autentikasi (`routes/web.php`):** Terdapat duplikasi route `/admin/*` dan `/admin/withdrawals/*` di luar grup middleware `['auth', 'role:admin']`, serta route debug `/test-meet`, `/test-booking-meet/{id}`, dan sisa `dd()` di `WebviewTutorController::handle()`. **Rencana Pengembangan:** Satukan seluruh route admin ke dalam middleware `['auth', 'role:admin']` dan hapus route debug serta pemanggilan `dd()`.
+2. **Konkurensi Webhook Pembayaran, Panggilan Eksternal Sinkron & Celah Refund Withdrawal:** `CheckoutController::notificationHandler()` memperbarui status transaksi/wallet tanpa `DB::transaction()` dan row locking (`lockForUpdate()`), memanggil pembuatan Google Meet secara sinkron di dalam webhook, men-hardcode `Config::$isProduction = false`, dan `Admin\WithdrawalController::reject()` belum mengembalikan saldo wallet tutor yang sudah dipotong. **Rencana Pengembangan:** Bungkus mutasi finansial dalam transaksi atomik dengan row lock, pindahkan pembuatan Google Meet ke job queue asinkron, baca `midtrans.is_production` lewat `config()`, dan kembalikan saldo wallet secara atomik saat penarikan ditolak.
+3. **Redundansi Query Dashboard, Validasi Bentrok Jadwal & Skalabilitas Agregasi Ulasan:** `Tutor\DashboardController::index()` menjalankan query berulang per request (memanggil helper pendapatan mingguan, murid mingguan, dan rating masing-masing dua kali), `Tutor\ReviewController::getOverviewStats()` memuat semua rating ke memori PHP (`pluck()`) tanpa pagination, dan `ScheduleController` belum memvalidasi bentrok waktu antar slot serta masih memblokir pengeditan jadwal yang hanya memiliki booking berstatus `canceled`. **Rencana Pengembangan:** Gabungkan/cache agregasi dashboard, hitung distribusi bintang melalui `GROUP BY` di SQL, tambahkan pagination ulasan, dan terapkan pengecekan overlap interval (`start_time < existing.end_time AND end_time > existing.start_time`).
+4. **Pemanggilan `env()` Langsung & Paket Composer Belum Tercantum:** `CheckoutController` dan `FcmNotificationService` memanggil `env()` langsung di luar `config/` (akan bernilai `null` saat `php artisan config:cache` aktif), serta `smalot/pdfparser`, `google/apiclient`, dan `google/auth` belum tercantum di `composer.json`. **Rencana Pengembangan:** Pindahkan seluruh pembacaan environment ke `config/*.php` dan daftarkan seluruh paket runtime di `composer.json`.
+5. **Efek Samping pada `GET /api/my-schedules/{studentId}`:** `Api\BookingController::mySchedules()` memindai dan mengubah seluruh booking `confirmed` yang sudah kedaluwarsa pada setiap request GET. **Rencana Pengembangan:** Pindahkan proses penyelesaian otomatis ke command Artisan terjadwal (`Schedule::command(...)`).
