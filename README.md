@@ -19,14 +19,17 @@ Murid yang mencari mentoring online sering kali harus melalui alur kerja yang te
 - **Chat Real-Time & Notifikasi Multi-Kanal:** Kanal chat WebSocket privat dengan Laravel Reverb, notifikasi database, push notification Firebase Cloud Messaging (HTTP v1), serta command/job Artisan untuk pengingat penyelesaian kelas.
 - **Onboarding Tutor dengan Parsing CV PDF & Moderasi Admin:** Mengekstrak detail profil dari CV PDF yang diunggah (`CvParserService`), mendukung alur persetujuan tutor, pengelolaan wallet/penarikan dana (withdrawal), halaman landing dwibahasa (`id`/`en`), dan pencarian materi belajar.
 
-## Peran & Kontribusi Saya
+## Tim Pengembang & Pembagian Peran
 
-Proyek ini merupakan **proyek tim**. Kontribusi pribadi saya berfokus pada:
+Proyek ini dikembangkan secara kolaboratif oleh tim dengan fokus kontribusi utama sebagai berikut:
 
-- **Manajemen Jadwal Tutor (`Tutor\ScheduleController`, `Api\tutor\ScheduleController`):** Mengimplementasikan CRUD jadwal untuk portal web dan API mobile Flutter, filter kalender tanggal/bulan/tahun, proteksi perubahan jadwal yang sudah di-booking, serta pembuatan jadwal berulang otomatis 4 minggu (`repeat_days`).
-- **Dashboard Tutor (`Tutor\DashboardController`, `Api\tutor\DashboardController`):** Membangun tampilan dashboard dan endpoint analitik tutor yang mengagregasi saldo wallet, pendapatan harian/mingguan, progres sesi selesai, jumlah murid unik, kelas yang sedang di-booking, serta ulasan terbaru.
-- **Modul Rating & Ulasan (`Tutor\ReviewController`, `Api\BookingController::review`):** Mengembangkan alur pengiriman ulasan pasca-kelas (khusus booking selesai) dan analitik ulasan tutor lengkap dengan distribusi persentase bintang 1–5 serta filter berdasarkan kelas/materi.
-- **Sejumlah Endpoint REST API (`routes/api.php`):** Membangun dan mengintegrasikan endpoint JSON terautentikasi Sanctum yang dikonsumsi oleh aplikasi mobile Flutter.
+| Kontributor | Area Kontribusi Utama |
+| :--- | :--- |
+| **ifan** (`ifan-env`) | Manajemen jadwal tutor (`Tutor\ScheduleController`, `Api\tutor\ScheduleController`), dashboard tutor (web & API), modul rating & ulasan, serta sejumlah endpoint REST API |
+| **iqdabil** | UI landing page, halaman materi & search bar, pembaruan tema/navbar, lanjutan fitur chat & logika role, serta integrasi/finalisasi branch |
+| **nurulhidayah-sfw** | Dashboard admin & pagination, pengelolaan withdrawal admin, setup notifikasi FCM, serta pembuatan conversation & alur messaging pasca-pembayaran |
+| **Fitri** | Manajemen pengguna & tutor admin (upload CV & alur approval), integrasi Google Meet, API booking/ebook, serta perbaikan schedule & rating |
+| **HafizFikri22** | UI schedule management, profil & pengaturan tutor, integrasi API Google Calendar, serta penambahan endpoint & controller API |
 
 ## Tech Stack
 
